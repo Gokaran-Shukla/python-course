@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object-Oriented Python and the Data Model · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class="active"><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="13-oop-data-model">
+  <div class="module-hero">
+    <div class="kicker">Module 13 <span class="pill focus">★★ Core</span><span class="pill">⏱ 8 h</span><span class="pill">10 quizzes</span></div>
+    <h1>Object-Oriented Python and the Data Model</h1>
+    <p class="lede">Classes, instances and attribute lookup; class vs instance attributes; methods and binding; inheritance, super() and the C3 MRO; the dunder protocols (repr, equality, ordering, arithmetic with NotImplemented, containers, callables); properties, class and static methods; dataclasses; ABCs and Protocols; composition.</p>
+    <div class="mod-score" data-mod="13-oop-data-model"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#13-1-classes-instances-and-attribute-lookup">13.1 Classes, instances and attribute lookup</a></li><li><a href="#13-2-inheritance-super-and-the-mro">13.2 Inheritance, super() and the MRO</a></li><li><a href="#13-3-string-representations-and-equality">13.3 String representations and equality</a></li><li><a href="#13-4-operator-overloading-and-notimplemented">13.4 Operator overloading and NotImplemented</a></li><li><a href="#13-5-container-protocols">13.5 Container protocols</a></li><li><a href="#13-6-properties-classmethods-and-staticmethods">13.6 Properties, classmethods and staticmethods</a></li><li><a href="#13-7-dataclasses">13.7 Dataclasses</a></li><li><a href="#13-8-abstract-base-classes-protocols-and-composition">13.8 Abstract base classes, Protocols and composition</a></li><li><a href="#module-project-a-polynomial-class-that-behaves-like-a-number">Module project: a Polynomial class that behaves like a number</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Python's object model is uniform: <strong>everything is an object</strong>, and syntax such as <code>a + b</code>, <code>len(x)</code>, <code>x[i]</code>, <code>for v in x</code> and <code>f()</code> is translated into calls to special "dunder" methods. Implement the right dunders and your own types behave like built-ins. This is the <strong>data model</strong>.</p>
+<h2 id="13-1-classes-instances-and-attribute-lookup"><a class="anchor" href="#13-1-classes-instances-and-attribute-lookup">#</a>13.1 Classes, instances and attribute lookup</h2>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Particle</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>                         <span class="c1"># class attribute: shared by all instances</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">mass</span> <span class="o">=</span> <span class="n">mass</span>              <span class="c1"># instance attributes live in the instance's __dict__</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln">        <span class="n">Particle</span><span class="o">.</span><span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dx</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="n">dx</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">p</span> <span class="o">=</span> <span class="n">Particle</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">q</span> <span class="o">=</span> <span class="n">Particle</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">p</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">Particle</span><span class="o">.</span><span class="n">count</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Particle:
+    count = 0                         # class attribute: shared by all instances
+
+    def __init__(self, mass, x=0.0):
+        self.mass = mass              # instance attributes live in the instance&#x27;s __dict__
+        self.x = x
+        Particle.count += 1
+
+    def move(self, dx):
+        self.x += dx
+        return self
+
+p = Particle(1.0)
+q = Particle(2.0, 5.0)
+p.move(3)
+print(p.x, q.x, Particle.count, p.__dict__)</textarea></div>
+<ul>
+<li><code>class</code> creates a <strong>class object</strong>. Calling it, as in <code>Particle(1.0)</code>, creates an instance and runs <code>__init__</code> on it.</li>
+<li><code>self</code> is just the conventional name of the first parameter: the instance.</li>
+<li><code>p.move(3)</code> is shorthand for <code>Particle.move(p, 3)</code>. Accessing <code>p.move</code> creates a <strong>bound method</strong> that remembers <code>p</code>.</li>
+</ul>
+<p><strong>Attribute lookup order for <code>obj.name</code></strong> (simplified): (1) data descriptors on the type, such as properties; (2) the instance's <code>__dict__</code>; (3) other attributes on the class and its bases, following the MRO; (4) <code>__getattr__</code>, if defined. Module 19 covers the full descriptor story.</p>
+<aside class="callout warn"><div class="callout-title">Mutable class attributes are shared</div><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Bad</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>                   <span class="c1"># ONE list shared by every instance</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Bad</span><span class="p">(),</span> <span class="n">Bad</span><span class="p">()</span>
+</span><span class="ln"><span class="n">a</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>                   <span class="c1"># [1]: surprise! Create per-instance state in __init__.</span>
+</span></code></pre><textarea class="raw" hidden>class Bad:
+    items = []                   # ONE list shared by every instance
+    def add(self, x): self.items.append(x)
+
+a, b = Bad(), Bad()
+a.add(1)
+print(b.items)                   # [1]: surprise! Create per-instance state in __init__.</textarea></div></aside>
+<div class="quiz" data-qid="13-oop-data-model-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Given <code>class C: n = 0</code> and <code>c = C(); c.n += 1</code>, what are <code>c.n</code> and <code>C.n</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="13-oop-data-model-q1"><span class="opt-text">1 and 0</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q1"><span class="opt-text">1 and 1</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q1"><span class="opt-text">0 and 0</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q1"><span class="opt-text">AttributeError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>c.n += 1</code> reads <code>C.n</code> (0) through the class, then <strong>assigns</strong> 1 to an instance attribute <code>c.n</code>, which shadows the class attribute. <code>C.n</code> is unchanged.</p></div></div>
+<div class="quiz" data-qid="13-oop-data-model-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q2"><span class="opt-text"><code>obj.method(1)</code> is equivalent to <code>type(obj).method(obj, 1)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q2"><span class="opt-text">Instance attributes are usually stored in <code>obj.__dict__</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="13-oop-data-model-q2"><span class="opt-text"><code>self</code> is a reserved keyword</span></label><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q2"><span class="opt-text">A class attribute holding a list is shared by all instances unless shadowed</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>self</code> is only a convention. Any name works, but don't use another one.</p></div></div>
+<h2 id="13-2-inheritance-super-and-the-mro"><a class="anchor" href="#13-2-inheritance-super-and-the-mro">#</a>13.2 Inheritance, super() and the MRO</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Shape</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> with area </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">area</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Rect</span><span class="p">(</span><span class="n">Shape</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"rectangle"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">h</span> <span class="o">=</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">h</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="p">(</span><span class="n">Rect</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"square"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Rect</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">Square</span><span class="p">(</span><span class="mi">4</span><span class="p">)]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">describe</span><span class="p">(),</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">Rect</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Shape:
+    def __init__(self, name):
+        self.name = name
+    def area(self):
+        raise NotImplementedError
+    def describe(self):
+        return f&quot;{self.name} with area {self.area():.2f}&quot;
+
+class Rect(Shape):
+    def __init__(self, w, h):
+        super().__init__(&quot;rectangle&quot;)
+        self.w, self.h = w, h
+    def area(self):
+        return self.w * self.h
+
+class Square(Rect):
+    def __init__(self, s):
+        super().__init__(s, s)
+        self.name = &quot;square&quot;
+
+for s in [Rect(2, 3), Square(4)]:
+    print(s.describe(), isinstance(s, Rect), type(s).__mro__)</textarea></div>
+<p>With <strong>multiple inheritance</strong>, Python linearises the class hierarchy with the <strong>C3 algorithm</strong> into the <strong>method resolution order</strong> (MRO). <code>super()</code> means "the next class in the MRO of the <em>instance's</em> type", which is not necessarily the parent. This is what makes <strong>cooperative</strong> multiple inheritance work:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"Base.setup"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Logging</span><span class="p">(</span><span class="n">Base</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"Logging.setup"</span><span class="p">)</span>
+</span><span class="ln">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Caching</span><span class="p">(</span><span class="n">Base</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"Caching.setup"</span><span class="p">)</span>
+</span><span class="ln">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Service</span><span class="p">(</span><span class="n">Logging</span><span class="p">,</span> <span class="n">Caching</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"Service.setup"</span><span class="p">)</span>
+</span><span class="ln">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">Service</span><span class="p">()</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">c</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">Service</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>class Base:
+    def setup(self):
+        print(&quot;Base.setup&quot;)
+
+class Logging(Base):
+    def setup(self):
+        print(&quot;Logging.setup&quot;)
+        super().setup()
+
+class Caching(Base):
+    def setup(self):
+        print(&quot;Caching.setup&quot;)
+        super().setup()
+
+class Service(Logging, Caching):
+    def setup(self):
+        print(&quot;Service.setup&quot;)
+        super().setup()
+
+Service().setup()
+print([c.__name__ for c in Service.__mro__])</textarea></div>
+<p>Each <code>setup</code> runs <strong>exactly once</strong>, even though <code>Base</code> is reachable through two paths (the "diamond").</p>
+<div class="quiz" data-qid="13-oop-data-model-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>For <code>class D(B, C)</code> where <code>B(A)</code> and <code>C(A)</code>, what is <code>D.__mro__</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q3"><span class="opt-text">D, B, A, C, A, object</span></label><label class="opt" data-correct="1"><input type="radio" name="13-oop-data-model-q3"><span class="opt-text">D, B, C, A, object</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q3"><span class="opt-text">D, C, B, A, object</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q3"><span class="opt-text">D, A, B, C, object</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>C3 keeps the local precedence order (B before C) and puts every class before its bases. So A comes after both B and C, and appears once.</p></div></div>
+<h2 id="13-3-string-representations-and-equality"><a class="anchor" href="#13-3-string-representations-and-equality">#</a>13.3 String representations and equality</h2>
+<ul>
+<li><code>__repr__</code>: an unambiguous, developer-facing representation, ideally valid Python that recreates the object. It is used by the REPL, containers and debuggers.</li>
+<li><code>__str__</code>: a readable, user-facing form for <code>print</code>. It falls back to <code>__repr__</code>.</li>
+<li><code>__eq__</code>: value equality. Defining it <strong>disables the default hash</strong> (Module 8). Also define <code>__hash__</code> if the objects are immutable.</li>
+</ul>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Money</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">currency</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">amount</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">currency</span> <span class="o">=</span> <span class="n">amount</span><span class="p">,</span> <span class="n">currency</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Money(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">amount</span><span class="si">!r}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">currency</span><span class="si">!r}</span><span class="s2">)"</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">amount</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">currency</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Money</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">amount</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">currency</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">amount</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">currency</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">hash</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">amount</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">currency</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">m</span> <span class="o">=</span> <span class="n">Money</span><span class="p">(</span><span class="mf">9.5</span><span class="p">,</span> <span class="s2">"SAR"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="p">[</span><span class="n">m</span><span class="p">],</span> <span class="n">m</span> <span class="o">==</span> <span class="n">Money</span><span class="p">(</span><span class="mf">9.5</span><span class="p">,</span> <span class="s2">"SAR"</span><span class="p">),</span> <span class="n">m</span> <span class="o">==</span> <span class="mf">9.5</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Money:
+    def __init__(self, amount, currency):
+        self.amount, self.currency = amount, currency
+    def __repr__(self):
+        return f&quot;Money({self.amount!r}, {self.currency!r})&quot;
+    def __str__(self):
+        return f&quot;{self.amount:.2f} {self.currency}&quot;
+    def __eq__(self, other):
+        if not isinstance(other, Money):
+            return NotImplemented
+        return (self.amount, self.currency) == (other.amount, other.currency)
+    def __hash__(self):
+        return hash((self.amount, self.currency))
+
+m = Money(9.5, &quot;SAR&quot;)
+print(m, repr(m), [m], m == Money(9.5, &quot;SAR&quot;), m == 9.5)</textarea></div>
+<div class="quiz" data-qid="13-oop-data-model-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which method does <code>print([obj])</code> use to display <code>obj</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q4"><span class="opt-text"><code>__str__</code></span></label><label class="opt" data-correct="1"><input type="radio" name="13-oop-data-model-q4"><span class="opt-text"><code>__repr__</code></span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q4"><span class="opt-text"><code>__format__</code></span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q4"><span class="opt-text"><code>__doc__</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Containers display their elements with <code>repr</code>, even when the container itself is printed with <code>str</code>.</p></div></div>
+<h2 id="13-4-operator-overloading-and-notimplemented"><a class="anchor" href="#13-4-operator-overloading-and-notimplemented">#</a>13.4 Operator overloading and NotImplemented</h2>
+<p>For <code>a + b</code>, Python calls <code>a.__add__(b)</code>. If that returns <strong><code>NotImplemented</code></strong> (or doesn't exist), Python tries the <strong>reflected</strong> method <code>b.__radd__(a)</code>. Return <code>NotImplemented</code>, don't raise, so that the other operand gets its chance.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Vec</span><span class="p">:</span>
+</span><span class="ln">    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="sa">f</span><span class="s2">"Vec(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="si">}</span><span class="s2">)"</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Vec</span><span class="p">):</span> <span class="k">return</span> <span class="n">Vec</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">o</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">o</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span> <span class="k">return</span> <span class="n">Vec</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">k</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span class="ln">    <span class="fm">__rmul__</span> <span class="o">=</span> <span class="fm">__mul__</span>                       <span class="c1"># makes 3 * v work, not just v * 3</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__matmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">y</span>    <span class="c1"># v @ w = dot product</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="n">Vec</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__abs__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span> <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Vec</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__bool__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">yield</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">;</span> <span class="k">yield</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span>      <span class="c1"># enables unpacking: x, y = v</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">v</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">Vec</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">Vec</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="n">v</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">v</span> <span class="o">@</span> <span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">v</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">Vec</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="nb">list</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+</span><span class="ln"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">v</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">v</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math
+
+class Vec:
+    __slots__ = (&quot;x&quot;, &quot;y&quot;)
+    def __init__(self, x, y): self.x, self.y = x, y
+    def __repr__(self): return f&quot;Vec({self.x}, {self.y})&quot;
+    def __add__(self, o):
+        if isinstance(o, Vec): return Vec(self.x + o.x, self.y + o.y)
+        return NotImplemented
+    def __mul__(self, k):
+        if isinstance(k, (int, float)): return Vec(self.x * k, self.y * k)
+        return NotImplemented
+    __rmul__ = __mul__                       # makes 3 * v work, not just v * 3
+    def __matmul__(self, o): return self.x * o.x + self.y * o.y    # v @ w = dot product
+    def __neg__(self): return Vec(-self.x, -self.y)
+    def __abs__(self): return math.hypot(self.x, self.y)
+    def __eq__(self, o): return isinstance(o, Vec) and (self.x, self.y) == (o.x, o.y)
+    def __bool__(self): return bool(self.x or self.y)
+    def __iter__(self): yield self.x; yield self.y      # enables unpacking: x, y = v
+
+v, w = Vec(3, 4), Vec(1, 2)
+print(v + w, 2 * v, v * 2, v @ w, -v, abs(v), bool(Vec(0, 0)), list(v))
+x, y = v
+print(x, y)
+try:
+    v + 1
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)</textarea></div>
+<p>The common protocols:</p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Dunder</th>
+<th>Syntax</th>
+<th>Dunder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a + b</code> / <code>b + a</code></td>
+<td><code>__add__</code> / <code>__radd__</code></td>
+<td><code>a += b</code></td>
+<td><code>__iadd__</code> (falls back to <code>__add__</code>)</td>
+</tr>
+<tr>
+<td><code>a &lt; b</code></td>
+<td><code>__lt__</code> (reflected: <code>__gt__</code>)</td>
+<td><code>len(a)</code></td>
+<td><code>__len__</code></td>
+</tr>
+<tr>
+<td><code>a[k]</code> / <code>a[k] = v</code></td>
+<td><code>__getitem__</code> / <code>__setitem__</code></td>
+<td><code>k in a</code></td>
+<td><code>__contains__</code> (falls back to iteration)</td>
+</tr>
+<tr>
+<td><code>for x in a</code></td>
+<td><code>__iter__</code> (or <code>__getitem__</code> from 0)</td>
+<td><code>a(...)</code></td>
+<td><code>__call__</code></td>
+</tr>
+<tr>
+<td><code>bool(a)</code></td>
+<td><code>__bool__</code> (falls back to <code>__len__</code>)</td>
+<td><code>with a:</code></td>
+<td><code>__enter__</code> / <code>__exit__</code></td>
+</tr>
+<tr>
+<td><code>hash(a)</code></td>
+<td><code>__hash__</code></td>
+<td><code>format(a, spec)</code></td>
+<td><code>__format__</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>functools.total_ordering</code> fills in the other comparisons from <code>__eq__</code> and one of <code>__lt__</code>, <code>__le__</code>, <code>__gt__</code> or <code>__ge__</code>.</p>
+<div class="quiz" data-qid="13-oop-data-model-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p><code>v.__add__(1)</code> returns <code>NotImplemented</code> and <code>int.__radd__</code> cannot handle a Vec either. What happens?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q5"><span class="opt-text">The result is <code>NotImplemented</code></span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q5"><span class="opt-text">The result is <code>None</code></span></label><label class="opt" data-correct="1"><input type="radio" name="13-oop-data-model-q5"><span class="opt-text">Python raises <code>TypeError: unsupported operand type(s)</code></span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q5"><span class="opt-text">Python returns <code>v</code> unchanged</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>NotImplemented</code> is a signal to the interpreter, not a result. When both sides decline, Python raises a TypeError.</p></div></div>
+<div class="quiz" data-qid="13-oop-data-model-q6" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which are true about making <code>2 * v</code> work when <code>v * 2</code> already works?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q6"><span class="opt-text">You need <code>__rmul__</code> on Vec's class</span></label><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q6"><span class="opt-text"><code>int.__mul__(2, v)</code> returns <code>NotImplemented</code> first</span></label><label class="opt" data-correct="0"><input type="checkbox" name="13-oop-data-model-q6"><span class="opt-text">Python automatically swaps the operands of every operator</span></label><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q6"><span class="opt-text"><code>__rmul__ = __mul__</code> is fine when the operation is commutative</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Reflection only happens after the left operand declines. For non-commutative operations, implement <code>__rmul__</code> carefully.</p></div></div>
+<h2 id="13-5-container-protocols"><a class="anchor" href="#13-5-container-protocols">#</a>13.5 Container protocols</h2>
+<p>Implement <code>__len__</code> and <code>__getitem__</code> and you get indexing, slicing, iteration, <code>in</code>, and <code>reversed</code> for free:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Polyline</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">points</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_pts</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_pts</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">slice</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">Polyline</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_pts</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>     <span class="c1"># slicing returns the same type</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Polyline(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_pts</span><span class="si">}</span><span class="s2">)"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">pl</span> <span class="o">=</span> <span class="n">Polyline</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pl</span><span class="p">),</span> <span class="n">pl</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pl</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">pl</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">in</span> <span class="n">pl</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">pl</span><span class="p">))[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pl</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Polyline:
+    def __init__(self, points):
+        self._pts = list(points)
+    def __len__(self):
+        return len(self._pts)
+    def __getitem__(self, i):
+        if isinstance(i, slice):
+            return Polyline(self._pts[i])     # slicing returns the same type
+        return self._pts[i]
+    def __repr__(self):
+        return f&quot;Polyline({self._pts})&quot;
+
+pl = Polyline([(0, 0), (1, 1), (2, 0), (3, 3)])
+print(len(pl), pl[0], pl[-1], pl[1:3], (2, 0) in pl, list(reversed(pl))[0])
+for p in pl:
+    print(p, end=&quot; &quot;)</textarea></div>
+<p>For full sequence or mapping behaviour, inherit from <code>collections.abc.Sequence</code> or <code>MutableMapping</code>. You implement a few abstract methods and get <code>index</code>, <code>count</code>, <code>get</code>, <code>items</code> and more as <strong>mixin methods</strong>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">MutableMapping</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">LowerDict</span><span class="p">(</span><span class="n">MutableMapping</span><span class="p">):</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""A case-insensitive dict for element symbols."""</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_d</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>              <span class="c1"># update is a free mixin method</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">[</span><span class="n">k</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">[</span><span class="n">k</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="n">v</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__delitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span> <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">[</span><span class="n">k</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="n">LowerDict</span><span class="p">(</span><span class="n">Fe</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">NI</span><span class="o">=</span><span class="mi">28</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"fe"</span><span class="p">],</span> <span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Ni"</span><span class="p">),</span> <span class="s2">"FE"</span> <span class="ow">in</span> <span class="n">d</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+</span></code></pre><textarea class="raw" hidden>from collections.abc import MutableMapping
+
+class LowerDict(MutableMapping):
+    &quot;&quot;&quot;A case-insensitive dict for element symbols.&quot;&quot;&quot;
+    def __init__(self, *args, **kw):
+        self._d = {}
+        self.update(*args, **kw)              # update is a free mixin method
+    def __getitem__(self, k): return self._d[k.lower()]
+    def __setitem__(self, k, v): self._d[k.lower()] = v
+    def __delitem__(self, k): del self._d[k.lower()]
+    def __iter__(self): return iter(self._d)
+    def __len__(self): return len(self._d)
+
+d = LowerDict(Fe=26, NI=28)
+print(d[&quot;fe&quot;], d.get(&quot;Ni&quot;), &quot;FE&quot; in d, dict(d.items()))</textarea></div>
+<div class="quiz" data-qid="13-oop-data-model-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A class defines only <code>__len__</code> and <code>__getitem__</code> (integer indices from 0). Which of these does NOT work automatically?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q7"><span class="opt-text"><code>for x in obj</code></span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q7"><span class="opt-text"><code>x in obj</code></span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q7"><span class="opt-text"><code>reversed(obj)</code></span></label><label class="opt" data-correct="1"><input type="radio" name="13-oop-data-model-q7"><span class="opt-text"><code>obj.index(x)</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Iteration, membership and <code>reversed</code> fall back to the sequence protocol. <code>index</code> and <code>count</code> come from the <code>Sequence</code> ABC mixin, if you inherit from it.</p></div></div>
+<h2 id="13-6-properties-classmethods-and-staticmethods"><a class="anchor" href="#13-6-properties-classmethods-and-staticmethods">#</a>13.6 Properties, classmethods and staticmethods</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Temperature</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kelvin</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">kelvin</span> <span class="o">=</span> <span class="n">kelvin</span>                <span class="c1"># goes through the property setter</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">kelvin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_k</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@kelvin</span><span class="o">.</span><span class="n">setter</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">kelvin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"below absolute zero"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_k</span> <span class="o">=</span> <span class="n">value</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">celsius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>                      <span class="c1"># computed, read-only</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_k</span> <span class="o">-</span> <span class="mf">273.15</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@classmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">from_celsius</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>               <span class="c1"># alternative constructor; cls supports subclasses</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="mf">273.15</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@staticmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">is_valid</span><span class="p">(</span><span class="n">kelvin</span><span class="p">):</span>                   <span class="c1"># utility: needs neither self nor cls</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">kelvin</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">Temperature</span><span class="o">.</span><span class="n">from_celsius</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">kelvin</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">celsius</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">Temperature</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">t</span><span class="o">.</span><span class="n">kelvin</span> <span class="o">=</span> <span class="o">-</span><span class="mi">5</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Temperature:
+    def __init__(self, kelvin):
+        self.kelvin = kelvin                # goes through the property setter
+
+    @property
+    def kelvin(self):
+        return self._k
+
+    @kelvin.setter
+    def kelvin(self, value):
+        if value &lt; 0:
+            raise ValueError(&quot;below absolute zero&quot;)
+        self._k = value
+
+    @property
+    def celsius(self):                      # computed, read-only
+        return self._k - 273.15
+
+    @classmethod
+    def from_celsius(cls, c):               # alternative constructor; cls supports subclasses
+        return cls(c + 273.15)
+
+    @staticmethod
+    def is_valid(kelvin):                   # utility: needs neither self nor cls
+        return kelvin &gt;= 0
+
+t = Temperature.from_celsius(25)
+print(t.kelvin, round(t.celsius, 2), Temperature.is_valid(-1))
+try:
+    t.kelvin = -5
+except ValueError as e:
+    print(e)</textarea></div>
+<p><strong>Use properties</strong> to add validation or computation later <strong>without changing the public interface</strong>. In Python you start with plain attributes and never write Java-style <code>get_x()</code>/<code>set_x()</code> boilerplate up front.</p>
+<div class="quiz" data-qid="13-oop-data-model-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why use <code>cls(...)</code> instead of <code>Temperature(...)</code> inside a classmethod alternative constructor?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="13-oop-data-model-q8"><span class="opt-text">So that subclasses calling <code>Sub.from_celsius(...)</code> get a <code>Sub</code> instance</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q8"><span class="opt-text">Because <code>Temperature</code> is not defined inside its own class body</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q8"><span class="opt-text">It is faster</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q8"><span class="opt-text">There is no difference</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>cls</code> is whatever class the method was called on. That keeps alternative constructors inheritance-friendly.</p></div></div>
+<h2 id="13-7-dataclasses"><a class="anchor" href="#13-7-dataclasses">#</a>13.7 Dataclasses</h2>
+<p><code>@dataclass</code> generates <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> (and optionally ordering, hashing, <code>__slots__</code> and immutability) from type-annotated fields:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">replace</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Atom</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">symbol</span><span class="p">:</span> <span class="nb">str</span>
+</span><span class="ln">    <span class="n">position</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+</span><span class="ln">    <span class="n">charge</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@dataclass</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Structure</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+</span><span class="ln">    <span class="n">atoms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Atom</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>    <span class="c1"># NEVER `= []` (Module 4)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"name required"</span><span class="p">)</span>
+</span><span class="ln">    <span class="nd">@property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">formula</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="si">}{</span><span class="n">n</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Counter</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">symbol</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">atoms</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="n">Structure</span><span class="p">(</span><span class="s2">"water"</span><span class="p">,</span> <span class="p">[</span><span class="n">Atom</span><span class="p">(</span><span class="s2">"O"</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">Atom</span><span class="p">(</span><span class="s2">"H"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.76</span><span class="p">,</span> <span class="mf">0.59</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">Atom</span><span class="p">(</span><span class="s2">"H"</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.76</span><span class="p">,</span> <span class="mf">0.59</span><span class="p">,</span> <span class="mi">0</span><span class="p">))])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">formula</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">atoms</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">asdict</span><span class="p">(</span><span class="n">s</span><span class="p">)[</span><span class="s2">"atoms"</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="s2">"symbol"</span><span class="p">])</span>
+</span><span class="ln"><span class="n">h2</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">atoms</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">charge</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>                    <span class="c1"># a "modified copy" of a frozen instance</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">h2</span><span class="p">,</span> <span class="n">h2</span> <span class="o">&gt;</span> <span class="n">s</span><span class="o">.</span><span class="n">atoms</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">hash</span><span class="p">(</span><span class="n">h2</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">h2</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from dataclasses import dataclass, field, asdict, replace
+
+@dataclass(frozen=True, slots=True, order=True)
+class Atom:
+    symbol: str
+    position: tuple[float, float, float]
+    charge: float = 0.0
+
+@dataclass
+class Structure:
+    name: str
+    atoms: list[Atom] = field(default_factory=list)    # NEVER `= []` (Module 4)
+    def __post_init__(self):
+        if not self.name:
+            raise ValueError(&quot;name required&quot;)
+    @property
+    def formula(self):
+        from collections import Counter
+        return &quot;&quot;.join(f&quot;{s}{n if n &gt; 1 else &#x27;&#x27;}&quot; for s, n in sorted(Counter(a.symbol for a in self.atoms).items()))
+
+s = Structure(&quot;water&quot;, [Atom(&quot;O&quot;, (0, 0, 0)), Atom(&quot;H&quot;, (0.76, 0.59, 0)), Atom(&quot;H&quot;, (-0.76, 0.59, 0))])
+print(s.formula, s.atoms[0], asdict(s)[&quot;atoms&quot;][1][&quot;symbol&quot;])
+h2 = replace(s.atoms[1], charge=0.4)                    # a &quot;modified copy&quot; of a frozen instance
+print(h2, h2 &gt; s.atoms[0], hash(h2) is not None)
+try:
+    h2.charge = 1.0
+except Exception as e:
+    print(type(e).__name__)</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frozen=True</code></td>
+<td>assignments raise; generates <code>__hash__</code> (a safe dict key)</td>
+</tr>
+<tr>
+<td><code>slots=True</code> (3.10+)</td>
+<td>uses <code>__slots__</code>: less memory, faster attribute access</td>
+</tr>
+<tr>
+<td><code>order=True</code></td>
+<td><code>&lt;</code>, <code>&lt;=</code> and so on compare the fields as a tuple, in order</td>
+</tr>
+<tr>
+<td><code>kw_only=True</code></td>
+<td>all fields are keyword-only in <code>__init__</code></td>
+</tr>
+<tr>
+<td><code>field(default_factory=…)</code></td>
+<td>a fresh mutable default per instance</td>
+</tr>
+</tbody>
+</table>
+<div class="quiz" data-qid="13-oop-data-model-q9" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>@dataclass</code> are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q9"><span class="opt-text">It generates <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> by default</span></label><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q9"><span class="opt-text"><code>frozen=True</code> makes instances hashable (if all fields are hashable) and immutable</span></label><label class="opt" data-correct="0"><input type="checkbox" name="13-oop-data-model-q9"><span class="opt-text"><code>items: list = []</code> is a safe default</span></label><label class="opt" data-correct="1"><input type="checkbox" name="13-oop-data-model-q9"><span class="opt-text"><code>__post_init__</code> runs after the generated <code>__init__</code>, which is useful for validation</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Dataclasses refuse a mutable default like <code>[]</code> with a ValueError. Use <code>field(default_factory=list)</code>.</p></div></div>
+<h2 id="13-8-abstract-base-classes-protocols-and-composition"><a class="anchor" href="#13-8-abstract-base-classes-protocols-and-composition">#</a>13.8 Abstract base classes, Protocols and composition</h2>
+<p><strong>ABCs</strong> declare a required interface. A class cannot be instantiated until it implements every abstract method:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Integrator</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+</span><span class="ln">    <span class="nd">@abstractmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span> <span class="o">...</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">accel</span><span class="p">,</span> <span class="n">dt</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>          <span class="c1"># a template method using the abstract step</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">x</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">accel</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">dt</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Euler</span><span class="p">(</span><span class="n">Integrator</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">v</span> <span class="o">*</span> <span class="n">dt</span><span class="p">,</span> <span class="n">v</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">dt</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">VelocityVerlet</span><span class="p">(</span><span class="n">Integrator</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">accel</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">accel</span> <span class="o">=</span> <span class="n">accel</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">x_new</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">v</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">dt</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x_new</span><span class="p">,</span> <span class="n">v</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">accel</span><span class="p">(</span><span class="n">x_new</span><span class="p">))</span> <span class="o">*</span> <span class="n">dt</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">spring</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span>                           <span class="c1"># harmonic oscillator, ω = 1</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">integ</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Euler</span><span class="p">(),</span> <span class="n">VelocityVerlet</span><span class="p">(</span><span class="n">spring</span><span class="p">)]:</span>
+</span><span class="ln">    <span class="n">x</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">integ</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">spring</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">)</span>   <span class="c1"># 100 time units</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">integ</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"energy = </span><span class="si">{</span><span class="mf">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> (exact 0.5)"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">Integrator</span><span class="p">()</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from abc import ABC, abstractmethod
+
+class Integrator(ABC):
+    @abstractmethod
+    def step(self, x, v, a, dt): ...
+    def run(self, x, v, accel, dt, n):          # a template method using the abstract step
+        for _ in range(n):
+            x, v = self.step(x, v, accel(x), dt)
+        return x, v
+
+class Euler(Integrator):
+    def step(self, x, v, a, dt):
+        return x + v * dt, v + a * dt
+
+class VelocityVerlet(Integrator):
+    def __init__(self, accel): self.accel = accel
+    def step(self, x, v, a, dt):
+        x_new = x + v * dt + 0.5 * a * dt * dt
+        return x_new, v + 0.5 * (a + self.accel(x_new)) * dt
+
+spring = lambda x: -x                           # harmonic oscillator, ω = 1
+for integ in [Euler(), VelocityVerlet(spring)]:
+    x, v = integ.run(1.0, 0.0, spring, 0.01, 10_000)   # 100 time units
+    print(type(integ).__name__, f&quot;energy = {0.5 * v * v + 0.5 * x * x:.5f} (exact 0.5)&quot;)
+try:
+    Integrator()
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)</textarea></div>
+<p><strong>Protocols</strong> (<code>typing.Protocol</code>) give <em>structural</em> typing, i.e. static "duck typing": any class with the right methods qualifies, <strong>without inheriting</strong>. Type checkers verify this, and <code>@runtime_checkable</code> allows <code>isinstance</code> checks.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@runtime_checkable</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">SupportsEnergy</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">energy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span> <span class="o">...</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Spring</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">k</span><span class="p">,</span> <span class="n">x</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">energy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">total_energy</span><span class="p">(</span><span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">SupportsEnergy</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">energy</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">total_energy</span><span class="p">([</span><span class="n">Spring</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">Spring</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]),</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">Spring</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">SupportsEnergy</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from typing import Protocol, runtime_checkable
+
+@runtime_checkable
+class SupportsEnergy(Protocol):
+    def energy(self) -&gt; float: ...
+
+class Spring:
+    def __init__(self, k, x): self.k, self.x = k, x
+    def energy(self): return 0.5 * self.k * self.x ** 2
+
+def total_energy(parts: list[SupportsEnergy]) -&gt; float:
+    return sum(p.energy() for p in parts)
+
+print(total_energy([Spring(2, 1), Spring(1, 3)]), isinstance(Spring(1, 1), SupportsEnergy))</textarea></div>
+<p><strong>Composition over inheritance:</strong> prefer "has-a" relationships (an object holding collaborators) to deep "is-a" hierarchies. Inheritance couples you to the parent's implementation. Composition lets you swap parts, as the <code>Integrator</code> strategy shows.</p>
+<div class="quiz" data-qid="13-oop-data-model-q10" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does the Euler integrator's energy drift while velocity Verlet's stays near 0.5?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q10"><span class="opt-text">Euler has a bug in the code</span></label><label class="opt" data-correct="1"><input type="radio" name="13-oop-data-model-q10"><span class="opt-text">Velocity Verlet is symplectic and time-reversible, so it conserves a shadow energy; explicit Euler is not, and its energy grows systematically</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q10"><span class="opt-text">Verlet uses a smaller time step</span></label><label class="opt" data-correct="0"><input type="radio" name="13-oop-data-model-q10"><span class="opt-text">The ABC changes the numerics</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>This is a key point in molecular dynamics: the choice of integrator matters more than the step size for long-time stability.</p></div></div>
+<h2 id="module-project-a-polynomial-class-that-behaves-like-a-number"><a class="anchor" href="#module-project-a-polynomial-class-that-behaves-like-a-number">#</a>Module project: a Polynomial class that behaves like a number</h2>
+<p><strong>Goal.</strong> Implement <code>Polynomial</code> with coefficients stored lowest degree first. It needs: <code>__repr__</code>/<code>__str__</code> (pretty form like <code>3x^2 - x + 2</code>), <code>+ - *</code> with other polynomials <strong>and</strong> numbers on either side, <code>**</code> with a non-negative int, <code>==</code>, <code>__call__</code> (Horner evaluation), <code>derivative()</code>, <code>integral(c=0)</code>, <code>__len__</code> (degree + 1), <code>__getitem__</code> (coefficient), and <code>__hash__</code> (immutable). Verify by checking (p·q)′ = p′q + pq′.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Number</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">zip_longest</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Polynomial</span><span class="p">:</span>
+</span><span class="ln">    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_c"</span><span class="p">,)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coeffs</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">c</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">coeffs</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">c</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">c</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_c</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@staticmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">_wrap</span><span class="p">(</span><span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Polynomial</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">o</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Number</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">Polynomial</span><span class="p">([</span><span class="n">o</span><span class="p">])</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">o</span> <span class="ow">is</span> <span class="bp">NotImplemented</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">o</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Polynomial</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">zip_longest</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">_c</span><span class="p">,</span> <span class="n">fillvalue</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+</span><span class="ln">    <span class="fm">__radd__</span> <span class="o">=</span> <span class="fm">__add__</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Polynomial</span><span class="p">(</span><span class="o">-</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">o</span> <span class="k">if</span> <span class="n">o</span> <span class="ow">is</span> <span class="bp">NotImplemented</span> <span class="k">else</span> <span class="bp">self</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__rsub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="p">)</span> <span class="o">+</span> <span class="n">o</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">o</span> <span class="ow">is</span> <span class="bp">NotImplemented</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">o</span>
+</span><span class="ln">        <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">_c</span><span class="p">):</span>
+</span><span class="ln">                <span class="n">out</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Polynomial</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+</span><span class="ln">    <span class="fm">__rmul__</span> <span class="o">=</span> <span class="fm">__mul__</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span class="ln">        <span class="n">result</span><span class="p">,</span> <span class="n">base</span> <span class="o">=</span> <span class="n">Polynomial</span><span class="p">([</span><span class="mi">1</span><span class="p">]),</span> <span class="bp">self</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">n</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">n</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">*</span> <span class="n">base</span>
+</span><span class="ln">            <span class="n">base</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">base</span> <span class="o">*</span> <span class="n">base</span><span class="p">,</span> <span class="n">n</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">result</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">acc</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">acc</span> <span class="o">=</span> <span class="n">acc</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">a</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">acc</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">derivative</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Polynomial</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">a</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">integral</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Polynomial</span><span class="p">([</span><span class="n">c</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">a</span> <span class="o">/</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)])</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrap</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">NotImplemented</span> <span class="k">if</span> <span class="n">o</span> <span class="ow">is</span> <span class="bp">NotImplemented</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_c</span> <span class="o">==</span> <span class="n">o</span><span class="o">.</span><span class="n">_c</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Polynomial(</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">terms</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_c</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">continue</span>
+</span><span class="ln">            <span class="n">sign</span> <span class="o">=</span> <span class="s2">"-"</span> <span class="k">if</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"+"</span>
+</span><span class="ln">            <span class="n">mag</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">coef</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="p">(</span><span class="n">mag</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mag</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">            <span class="n">var</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"x"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"x^</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sign</span><span class="p">,</span> <span class="n">coef</span> <span class="o">+</span> <span class="n">var</span><span class="p">))</span>
+</span><span class="ln">        <span class="n">s</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">sg</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">sg</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">s</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"+ "</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"-"</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"- "</span><span class="p">)</span> <span class="k">else</span> <span class="n">s</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">p</span> <span class="o">=</span> <span class="n">Polynomial</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+</span><span class="ln"><span class="n">q</span> <span class="o">=</span> <span class="n">Polynomial</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">q</span> <span class="o">**</span> <span class="mi">3</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">p</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">p</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+</span><span class="ln"><span class="n">lhs</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">derivative</span><span class="p">()</span>
+</span><span class="ln"><span class="n">rhs</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">derivative</span><span class="p">()</span> <span class="o">*</span> <span class="n">q</span> <span class="o">+</span> <span class="n">p</span> <span class="o">*</span> <span class="n">q</span><span class="o">.</span><span class="n">derivative</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">lhs</span> <span class="o">==</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">lhs</span><span class="p">,</span> <span class="s2">"| integral of p:"</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">integral</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">({</span><span class="n">p</span><span class="p">:</span> <span class="s2">"cached"</span><span class="p">}[</span><span class="n">Polynomial</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">])],</span> <span class="n">Polynomial</span><span class="p">([</span><span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from numbers import Number
+from itertools import zip_longest
+
+class Polynomial:
+    __slots__ = (&quot;_c&quot;,)
+
+    def __init__(self, coeffs):
+        c = list(coeffs)
+        while len(c) &gt; 1 and c[-1] == 0:
+            c.pop()
+        self._c = tuple(c) if c else (0,)
+
+    @staticmethod
+    def _wrap(o):
+        if isinstance(o, Polynomial):
+            return o
+        if isinstance(o, Number):
+            return Polynomial([o])
+        return NotImplemented
+
+    def __add__(self, o):
+        o = self._wrap(o)
+        if o is NotImplemented:
+            return o
+        return Polynomial(a + b for a, b in zip_longest(self._c, o._c, fillvalue=0))
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Polynomial(-a for a in self._c)
+
+    def __sub__(self, o):
+        o = self._wrap(o)
+        return o if o is NotImplemented else self + (-o)
+
+    def __rsub__(self, o):
+        return (-self) + o
+
+    def __mul__(self, o):
+        o = self._wrap(o)
+        if o is NotImplemented:
+            return o
+        out = [0] * (len(self._c) + len(o._c) - 1)
+        for i, a in enumerate(self._c):
+            for j, b in enumerate(o._c):
+                out[i + j] += a * b
+        return Polynomial(out)
+    __rmul__ = __mul__
+
+    def __pow__(self, n):
+        if not isinstance(n, int) or n &lt; 0:
+            return NotImplemented
+        result, base = Polynomial([1]), self
+        while n:
+            if n &amp; 1:
+                result = result * base
+            base, n = base * base, n &gt;&gt; 1
+        return result
+
+    def __call__(self, x):
+        acc = 0
+        for a in reversed(self._c):
+            acc = acc * x + a
+        return acc
+
+    def derivative(self):
+        return Polynomial(i * a for i, a in enumerate(self._c) if i &gt; 0)
+
+    def integral(self, c=0):
+        return Polynomial([c] + [a / (i + 1) for i, a in enumerate(self._c)])
+
+    def __len__(self):
+        return len(self._c)
+
+    def __getitem__(self, i):
+        return self._c[i] if i &lt; len(self._c) else 0
+
+    def __eq__(self, o):
+        o = self._wrap(o)
+        return NotImplemented if o is NotImplemented else self._c == o._c
+
+    def __hash__(self):
+        return hash(self._c)
+
+    def __repr__(self):
+        return f&quot;Polynomial({list(self._c)})&quot;
+
+    def __str__(self):
+        terms = []
+        for i in range(len(self._c) - 1, -1, -1):
+            a = self._c[i]
+            if a == 0 and len(self._c) &gt; 1:
+                continue
+            sign = &quot;-&quot; if a &lt; 0 else &quot;+&quot;
+            mag = abs(a)
+            coef = &quot;&quot; if (mag == 1 and i &gt; 0) else f&quot;{mag:g}&quot;
+            var = &quot;&quot; if i == 0 else (&quot;x&quot; if i == 1 else f&quot;x^{i}&quot;)
+            terms.append((sign, coef + var))
+        s = &quot;&quot;.join(f&quot; {sg} {t}&quot; for sg, t in terms).strip()
+        return s[2:] if s.startswith(&quot;+ &quot;) else &quot;-&quot; + s[2:] if s.startswith(&quot;- &quot;) else s
+
+p = Polynomial([2, -1, 3])
+q = Polynomial([0, 1])
+print(p, &quot;|&quot;, q ** 3 - 1, &quot;|&quot;, 2 * p + 1, &quot;|&quot;, p(2), p[2], len(p))
+lhs = (p * q).derivative()
+rhs = p.derivative() * q + p * q.derivative()
+print(lhs == rhs, lhs, &quot;| integral of p:&quot;, p.integral())
+print({p: &quot;cached&quot;}[Polynomial([2, -1, 3, 0])], Polynomial([0]) == 0)</textarea></div>
+<ul>
+<li><strong>L5</strong> <code>__slots__</code> with one field: small objects and no accidental attributes.</li>
+<li><strong>L7–L11</strong> Normalise by trimming trailing zero coefficients, so that equal polynomials have identical tuples (needed for <code>==</code> and <code>hash</code>). Storing a <strong>tuple</strong> makes the object immutable, so hashing is safe.</li>
+<li><strong>L13–L19</strong> <code>_wrap</code> lifts numbers to constant polynomials and returns <code>NotImplemented</code> for anything else. That one helper serves every operator.</li>
+<li><strong>L21–L25</strong> Addition combines the coefficients pairwise. <code>zip_longest</code> pads the shorter one with 0. The constructor accepts a generator.</li>
+<li><strong>L26</strong> Addition is commutative, so <code>__radd__ = __add__</code> makes <code>1 + p</code> work.</li>
+<li><strong>L31–L36</strong> Subtraction is addition of the negation. <code>__rsub__</code> handles <code>5 - p</code>, which is (−p) + 5.</li>
+<li><strong>L38–L46</strong> Convolution of coefficients: the term i of p times the term j of q contributes to degree i+j. That is O(nm).</li>
+<li><strong>L49–L57</strong> <strong>Exponentiation by squaring</strong>: O(log n) multiplications instead of n. Non-integer or negative exponents return <code>NotImplemented</code>.</li>
+<li><strong>L59–L63</strong> <strong>Horner's rule</strong> evaluates aₙxⁿ + … + a₀ as (((aₙ)x + aₙ₋₁)x + …), with n multiplications and no powers. It is also numerically better.</li>
+<li><strong>L65–L69</strong> Calculus on coefficients: the derivative maps aᵢxⁱ to i·aᵢxⁱ⁻¹, and the integral shifts the coefficients up, dividing by i+1.</li>
+<li><strong>L71–L75</strong> <code>__len__</code> and <code>__getitem__</code> (returning 0 beyond the degree) give sequence-like access.</li>
+<li><strong>L77–L82</strong> Equality through <code>_wrap</code>, so <code>Polynomial([0]) == 0</code> is True. The hash matches the normalised tuple, consistent with <code>__eq__</code>.</li>
+<li><strong>L87–L99</strong> Pretty printing: go from the highest degree down, skip zero terms, hide coefficients of 1 (except the constant), and fix the leading sign.</li>
+<li><strong>L101–L107</strong> The checks: printing gives <code>3x^2 - x + 2</code>; (pq)′ = p′q + pq′ (the product rule) prints <code>True</code>; and equal polynomials work as the same dict key.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Predict the MRO.</strong> Given <code>class A: pass</code>, <code>class B(A): pass</code>, <code>class C(A): pass</code>, <code>class D(B, C): pass</code> and <code>class E(C, B): pass</code>, what are <code>D.__mro__</code> and <code>E.__mro__</code>? Why does <code>class F(D, E): pass</code> fail?</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">A</span><span class="p">:</span> <span class="k">pass</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">B</span><span class="p">(</span><span class="n">A</span><span class="p">):</span> <span class="k">pass</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="p">(</span><span class="n">A</span><span class="p">):</span> <span class="k">pass</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">D</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">):</span> <span class="k">pass</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">E</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span> <span class="k">pass</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">k</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">D</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">k</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">E</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">])</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">class</span><span class="w"> </span><span class="nc">F</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">E</span><span class="p">):</span> <span class="k">pass</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class A: pass
+class B(A): pass
+class C(A): pass
+class D(B, C): pass
+class E(C, B): pass
+print([k.__name__ for k in D.__mro__])
+print([k.__name__ for k in E.__mro__])
+try:
+    class F(D, E): pass
+except TypeError as err:
+    print(&quot;TypeError:&quot;, err)</textarea></div>
+<ul>
+<li><strong>L1–L5</strong> Two diamonds over A, but D lists B before C while E lists C before B.</li>
+<li><strong>L6</strong> D's MRO is D, B, C, A, object. C3 merges the bases' MROs while preserving each list's order.</li>
+<li><strong>L7</strong> E's MRO is E, C, B, A, object.</li>
+<li><strong>L8–L11</strong> F would need B before C (from D) <strong>and</strong> C before B (from E). No linear order satisfies both constraints, so C3 fails and Python raises <code>TypeError: Cannot create a consistent method resolution order</code>. That is a feature: Python refuses ambiguous hierarchies at class-creation time.</li>
+</ul></div></details>
+<p><strong>Challenge 2: A matrix class with <code>@</code>.</strong> Write a minimal <code>Matrix</code> (a list of rows) supporting <code>@</code> (matrix product), <code>==</code>, <code>.T</code> (transpose, as a property), <code>__repr__</code> and <code>Matrix.identity(n)</code> (a classmethod). Verify that (AB)ᵀ = BᵀAᵀ.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Matrix</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">len</span><span class="p">({</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">})</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ragged rows"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@classmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">identity</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">cls</span><span class="p">([[</span><span class="mi">1</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="k">else</span> <span class="mi">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">T</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Matrix</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__matmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">other</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shape mismatch </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">other</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">cols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">other</span><span class="o">.</span><span class="n">rows</span><span class="p">))</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Matrix</span><span class="p">([[</span><span class="nb">sum</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">])</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">rows</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Matrix(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="si">}</span><span class="s2">)"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">A</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+</span><span class="ln"><span class="n">B</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">B</span><span class="p">,</span> <span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">T</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">A</span> <span class="o">@</span> <span class="n">Matrix</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="n">A</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Matrix:
+    def __init__(self, rows):
+        self.rows = [list(r) for r in rows]
+        if len({len(r) for r in self.rows}) &gt; 1:
+            raise ValueError(&quot;ragged rows&quot;)
+
+    @classmethod
+    def identity(cls, n):
+        return cls([[1 if i == j else 0 for j in range(n)] for i in range(n)])
+
+    @property
+    def shape(self):
+        return len(self.rows), len(self.rows[0]) if self.rows else 0
+
+    @property
+    def T(self):
+        return Matrix(zip(*self.rows))
+
+    def __matmul__(self, other):
+        if not isinstance(other, Matrix):
+            return NotImplemented
+        if self.shape[1] != other.shape[0]:
+            raise ValueError(f&quot;shape mismatch {self.shape} @ {other.shape}&quot;)
+        cols = list(zip(*other.rows))
+        return Matrix([[sum(a * b for a, b in zip(r, c)) for c in cols] for r in self.rows])
+
+    def __eq__(self, other):
+        return isinstance(other, Matrix) and self.rows == other.rows
+
+    def __repr__(self):
+        return f&quot;Matrix({self.rows})&quot;
+
+A = Matrix([[1, 2, 3], [4, 5, 6]])
+B = Matrix([[1, 0], [2, 1], [0, 3]])
+print(A @ B, (A @ B).T == B.T @ A.T, A @ Matrix.identity(3) == A)</textarea></div>
+<ul>
+<li><strong>L2–L5</strong> Copy the rows (so we never alias the caller's lists, Module 5) and validate that they are rectangular. The set of row lengths must have size 1.</li>
+<li><strong>L7–L9</strong> An alternative constructor, as a classmethod.</li>
+<li><strong>L11–L13</strong> A computed <code>shape</code> property.</li>
+<li><strong>L15–L17</strong> The transpose via <code>zip(*rows)</code>, read-only, as a property: <code>A.T</code> reads like the mathematics.</li>
+<li><strong>L19–L25</strong> <code>@</code> dispatches to <code>__matmul__</code>. Precompute the columns once, then each entry is the dot product of a row and a column. That is O(n·m·p) in pure Python, fine for teaching. Use NumPy for real work.</li>
+<li><strong>L35</strong> Prints the product, <code>True</code> for the transpose identity, and <code>True</code> for multiplying by the identity.</li>
+</ul></div></details>
+<p><strong>Challenge 3: A callable, comparable version string.</strong> Implement <code>Version("1.10.2")</code> that compares correctly (<code>Version("1.10") &gt; Version("1.9")</code>, while the strings compare the other way). Use <code>functools.total_ordering</code>, make it hashable, and let <code>Version("1.2")("major")</code> return 1.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">total_ordering</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@total_ordering</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Version</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">parts</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">_key</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">p</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">p</span> <span class="ow">and</span> <span class="n">p</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">p</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Version</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">()</span> <span class="o">==</span> <span class="n">o</span><span class="o">.</span><span class="n">_key</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__lt__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Version</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">o</span><span class="o">.</span><span class="n">_key</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">which</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">[{</span><span class="s2">"major"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"minor"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"patch"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}[</span><span class="n">which</span><span class="p">]]</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Version(</span><span class="si">{</span><span class="s1">'.'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">))</span><span class="si">!r}</span><span class="s2">)"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"1.10"</span> <span class="o">&gt;</span> <span class="s2">"1.9"</span><span class="p">,</span> <span class="n">Version</span><span class="p">(</span><span class="s2">"1.10"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">Version</span><span class="p">(</span><span class="s2">"1.9"</span><span class="p">),</span> <span class="n">Version</span><span class="p">(</span><span class="s2">"1.2"</span><span class="p">)</span> <span class="o">==</span> <span class="n">Version</span><span class="p">(</span><span class="s2">"1.2.0"</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">Version</span><span class="p">,</span> <span class="p">[</span><span class="s2">"1.10"</span><span class="p">,</span> <span class="s2">"1.2.1"</span><span class="p">,</span> <span class="s2">"1.9"</span><span class="p">,</span> <span class="s2">"1.2"</span><span class="p">])),</span> <span class="n">Version</span><span class="p">(</span><span class="s2">"3.12.1"</span><span class="p">)(</span><span class="s2">"minor"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from functools import total_ordering
+
+@total_ordering
+class Version:
+    def __init__(self, s):
+        self.parts = tuple(int(p) for p in s.split(&quot;.&quot;))
+
+    def _key(self):
+        p = list(self.parts)
+        while p and p[-1] == 0:
+            p.pop()
+        return tuple(p)
+
+    def __eq__(self, o):
+        return isinstance(o, Version) and self._key() == o._key()
+
+    def __lt__(self, o):
+        if not isinstance(o, Version):
+            return NotImplemented
+        return self._key() &lt; o._key()
+
+    def __hash__(self):
+        return hash(self._key())
+
+    def __call__(self, which):
+        return self.parts[{&quot;major&quot;: 0, &quot;minor&quot;: 1, &quot;patch&quot;: 2}[which]]
+
+    def __repr__(self):
+        return f&quot;Version({&#x27;.&#x27;.join(map(str, self.parts))!r})&quot;
+
+print(&quot;1.10&quot; &gt; &quot;1.9&quot;, Version(&quot;1.10&quot;) &gt; Version(&quot;1.9&quot;), Version(&quot;1.2&quot;) == Version(&quot;1.2.0&quot;))
+print(sorted(map(Version, [&quot;1.10&quot;, &quot;1.2.1&quot;, &quot;1.9&quot;, &quot;1.2&quot;])), Version(&quot;3.12.1&quot;)(&quot;minor&quot;))</textarea></div>
+<ul>
+<li><strong>L3</strong> <code>total_ordering</code> derives <code>&lt;=</code>, <code>&gt;</code> and <code>&gt;=</code> from <code>__eq__</code> and <code>__lt__</code>.</li>
+<li><strong>L6</strong> Parse into a tuple of ints. Tuples compare lexicographically <strong>as numbers</strong>, so (1, 10) &gt; (1, 9), whereas the strings compare character by character and "1.10" &lt; "1.9".</li>
+<li><strong>L8–L12</strong> Normalise trailing zeros so that 1.2 == 1.2.0.</li>
+<li><strong>L14–L20</strong> Equality and ordering use the same key, which keeps them consistent.</li>
+<li><strong>L22–L23</strong> The hash matches equality (the normalised key), so <code>{Version("1.2"), Version("1.2.0")}</code> has one element.</li>
+<li><strong>L25–L26</strong> <code>__call__</code> makes instances callable like functions.</li>
+<li><strong>L31–L32</strong> Prints <code>False True True</code>, the versions in correct order, and <code>12</code>.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="13-oop-data-model">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="12-iterators-generators.html">← 12. Iterators, Generators and Lazy Evaluation</a><a class="next" href="14-closures-decorators-context.html">14. Closures, Decorators and Context Managers →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

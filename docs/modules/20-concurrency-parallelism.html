@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concurrency and Parallelism: Threads, Processes, asyncio, the GIL · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class="active"><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="20-concurrency-parallelism">
+  <div class="module-hero">
+    <div class="kicker">Module 20 <span class="pill focus">★★ Expert</span><span class="pill">⏱ 8 h</span><span class="pill">8 quizzes</span></div>
+    <h1>Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</h1>
+    <p class="lede">Concurrency vs parallelism; the GIL and what it really blocks; threads for I/O; race conditions, locks and queues; processes for CPU-bound work and the cost of pickling; shared memory; concurrent.futures; asyncio&#x27;s event loop, coroutines, gather and semaphores; free-threaded Python (PEP 703); choosing the right model.</p>
+    <div class="mod-score" data-mod="20-concurrency-parallelism"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#20-1-concurrency-parallelism-and-the-gil">20.1 Concurrency, parallelism and the GIL</a></li><li><a href="#20-2-threads-for-io-bound-work">20.2 Threads for I/O-bound work</a></li><li><a href="#20-3-race-conditions-locks-and-queues">20.3 Race conditions, locks and queues</a></li><li><a href="#20-4-processes-for-cpu-bound-work">20.4 Processes for CPU-bound work</a></li><li><a href="#20-5-asyncio-cooperative-concurrency-on-one-thread">20.5 asyncio: cooperative concurrency on one thread</a></li><li><a href="#20-6-choosing-a-model">20.6 Choosing a model</a></li><li><a href="#module-project-an-async-rate-limited-job-runner-for-simulations">Module project: an async, rate-limited &quot;job runner&quot; for simulations</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Modern machines have many cores, and programs wait on networks and disks. Python offers three concurrency models (threads, processes and async), and choosing the wrong one can make code <em>slower</em>. This module explains how each one works and when to use it.</p>
+<aside class="callout note"><div class="callout-title">Running these examples</div><p>The in-browser Python (WebAssembly) has no real threads or processes, so those examples are marked <em>display only</em>: copy them and run them with <code>python3</code> locally. The asyncio examples do run in the browser.</p></aside>
+<h2 id="20-1-concurrency-parallelism-and-the-gil"><a class="anchor" href="#20-1-concurrency-parallelism-and-the-gil">#</a>20.1 Concurrency, parallelism and the GIL</h2>
+<ul>
+<li><strong>Concurrency</strong>: dealing with many tasks at once by interleaving them (one cook juggling several pans).</li>
+<li><strong>Parallelism</strong>: <em>doing</em> many things at the same instant on several cores (several cooks).</li>
+</ul>
+<p>The <strong>Global Interpreter Lock (GIL)</strong> in standard CPython allows <strong>only one thread to execute Python bytecode at a time</strong>. It exists because reference counting (Module 17) is not thread-safe without it, and a single lock is fast for single-threaded code.</p>
+<p><strong>What the GIL does <em>not</em> block:</strong></p>
+<ul>
+<li>Threads waiting on <strong>I/O</strong> (sockets, files, <code>time.sleep</code>) release the GIL, so I/O-bound threads overlap perfectly.</li>
+<li>C extensions that release the GIL during heavy computation (NumPy's BLAS, hashlib, zlib, many SciPy routines) run in parallel.</li>
+</ul>
+<p>So: <strong>threads help I/O-bound Python code; processes (or GIL-releasing native code) help CPU-bound Python code.</strong></p>
+<aside class="callout deep"><div class="callout-title">Free-threaded CPython (PEP 703)</div><p>Python 3.13 ships an optional <strong>free-threaded build</strong> (<code>python3.13t</code>) without the GIL. It relies on biased reference counting, immortal objects and per-object locks. Pure-Python CPU-bound threads can then scale across cores, at the cost of some single-thread overhead, and C extensions must be updated to be thread-safe. In 3.14 it became officially supported but optional. Check <code>sys._is_gil_enabled()</code>.</p></aside>
+<div class="quiz" data-qid="20-concurrency-parallelism-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A pure-Python, CPU-bound function is run in 4 threads on a 4-core machine with standard CPython. The speed-up is about…</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="20-concurrency-parallelism-q1"><span class="opt-text">1× (no speed-up, possibly slower)</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q1"><span class="opt-text">2×</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q1"><span class="opt-text">4×</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q1"><span class="opt-text">8×</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Only one thread runs bytecode at a time, and switching threads adds overhead. Use processes, or free-threaded Python.</p></div></div>
+<div class="quiz" data-qid="20-concurrency-parallelism-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which workloads can run in parallel across threads in standard CPython?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q2"><span class="opt-text">Downloading many URLs</span></label><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q2"><span class="opt-text">Large NumPy matrix multiplications (BLAS releases the GIL)</span></label><label class="opt" data-correct="0"><input type="checkbox" name="20-concurrency-parallelism-q2"><span class="opt-text">A pure-Python nested loop computing primes</span></label><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q2"><span class="opt-text">Waiting on many database queries</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>I/O waits and GIL-releasing native code overlap. Pure-Python bytecode does not.</p></div></div>
+<h2 id="20-2-threads-for-io-bound-work"><a class="anchor" href="#20-2-threads-for-io-bound-work">#</a>20.2 Threads for I/O-bound work</h2>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fake_download</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>                    <span class="c1"># stands in for network I/O; releases the GIL</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"file</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln"><span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">fake_download</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sequential: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln"><span class="k">with</span> <span class="n">ThreadPoolExecutor</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">fake_download</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)))</span>     <span class="c1"># results keep the input order</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"8 threads:  </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">,</span> <span class="n">results</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>import threading, time
+from concurrent.futures import ThreadPoolExecutor
+
+def fake_download(i):
+    time.sleep(0.5)                    # stands in for network I/O; releases the GIL
+    return f&quot;file{i}&quot;
+
+t0 = time.perf_counter()
+results = [fake_download(i) for i in range(8)]
+print(f&quot;sequential: {time.perf_counter() - t0:.2f} s&quot;)
+
+t0 = time.perf_counter()
+with ThreadPoolExecutor(max_workers=8) as pool:
+    results = list(pool.map(fake_download, range(8)))     # results keep the input order
+print(f&quot;8 threads:  {time.perf_counter() - t0:.2f} s&quot;, results[:3])</textarea></div>
+<p>Expect about 4 s sequentially versus about 0.5 s with threads. For real HTTP, combine this with <code>requests</code> or <code>httpx</code> sessions.</p>
+<h2 id="20-3-race-conditions-locks-and-queues"><a class="anchor" href="#20-3-race-conditions-locks-and-queues">#</a>20.3 Race conditions, locks and queues</h2>
+<p>A <strong>race condition</strong> occurs when the result depends on how the threads happen to interleave. <code>counter += 1</code> is <strong>not atomic</strong>: it is a load, an add and a store, and a thread switch can happen in between.</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">unsafe</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">global</span> <span class="n">counter</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>            <span class="c1"># read-modify-write: not atomic</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+</span><span class="ln"><span class="n">safe_counter</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">safe</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">global</span> <span class="n">safe_counter</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">with</span> <span class="n">lock</span><span class="p">:</span>              <span class="c1"># only one thread inside at a time</span>
+</span><span class="ln">            <span class="n">safe_counter</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">fn</span> <span class="ow">in</span> <span class="p">(</span><span class="n">unsafe</span><span class="p">,</span> <span class="n">safe</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">fn</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="mi">200_000</span><span class="p">,))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"unsafe:"</span><span class="p">,</span> <span class="n">counter</span><span class="p">,</span> <span class="s2">" safe:"</span><span class="p">,</span> <span class="n">safe_counter</span><span class="p">,</span> <span class="s2">" expected:"</span><span class="p">,</span> <span class="mi">800_000</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import threading
+
+counter = 0
+def unsafe(n):
+    global counter
+    for _ in range(n):
+        counter += 1            # read-modify-write: not atomic
+
+lock = threading.Lock()
+safe_counter = 0
+def safe(n):
+    global safe_counter
+    for _ in range(n):
+        with lock:              # only one thread inside at a time
+            safe_counter += 1
+
+for fn in (unsafe, safe):
+    threads = [threading.Thread(target=fn, args=(200_000,)) for _ in range(4)]
+    for t in threads: t.start()
+    for t in threads: t.join()
+print(&quot;unsafe:&quot;, counter, &quot; safe:&quot;, safe_counter, &quot; expected:&quot;, 800_000)</textarea></div>
+<p>Whether the unsafe version loses updates depends on the Python version and timing, which is exactly what makes races so nasty. <strong>Never rely on luck.</strong></p>
+<p><strong>Producer–consumer with <code>queue.Queue</code></strong>: the thread-safe way to hand work between threads, with no explicit locks:</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">queue</span><span class="o">,</span><span class="w"> </span><span class="nn">threading</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">q</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">Queue</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>          <span class="c1"># a bounded queue applies back-pressure to the producer</span>
+</span><span class="ln"><span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">producer</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">q</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">q</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>                       <span class="c1"># sentinel: no more work</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">consumer</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">while</span> <span class="p">(</span><span class="n">item</span> <span class="o">:=</span> <span class="n">q</span><span class="o">.</span><span class="n">get</span><span class="p">())</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span> <span class="o">*</span> <span class="n">item</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">q</span><span class="o">.</span><span class="n">task_done</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">threads</span> <span class="o">=</span> <span class="p">[</span><span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">producer</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,)),</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">consumer</span><span class="p">)]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">results</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import queue, threading, time
+
+q = queue.Queue(maxsize=10)          # a bounded queue applies back-pressure to the producer
+results = []
+
+def producer(n):
+    for i in range(n):
+        q.put(i)
+    q.put(None)                       # sentinel: no more work
+
+def consumer():
+    while (item := q.get()) is not None:
+        results.append(item * item)
+        q.task_done()
+
+threads = [threading.Thread(target=producer, args=(20,)), threading.Thread(target=consumer)]
+for t in threads: t.start()
+for t in threads: t.join()
+print(sum(results))</textarea></div>
+<p>Other primitives: <code>RLock</code> (re-entrant), <code>Semaphore</code> (allow N at once), <code>Event</code> (signal), <code>Condition</code>, <code>Barrier</code>. <strong>Deadlock</strong> happens when two threads each hold a lock the other needs. Avoid it by always acquiring locks in the same global order, by using timeouts, or better, by sharing nothing and communicating through queues.</p>
+<div class="quiz" data-qid="20-concurrency-parallelism-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why can <code>counter += 1</code> from several threads give a wrong total?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q3"><span class="opt-text">Integers are mutable</span></label><label class="opt" data-correct="1"><input type="radio" name="20-concurrency-parallelism-q3"><span class="opt-text">The operation is several bytecode steps (load, add, store); a thread switch between them causes lost updates</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q3"><span class="opt-text">The GIL prevents any thread from writing</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q3"><span class="opt-text">Python threads run on the GPU</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The GIL makes individual bytecodes atomic, not compound operations. Protect shared state with a lock, or avoid sharing it.</p></div></div>
+<div class="quiz" data-qid="20-concurrency-parallelism-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which are good practices for threaded code?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q4"><span class="opt-text">Communicate through <code>queue.Queue</code> instead of sharing mutable state</span></label><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q4"><span class="opt-text">Acquire multiple locks in a consistent global order</span></label><label class="opt" data-correct="0"><input type="checkbox" name="20-concurrency-parallelism-q4"><span class="opt-text">Rely on the GIL to make <code>dict</code> updates and <code>+=</code> safe</span></label><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q4"><span class="opt-text">Use <code>with lock:</code> rather than manual acquire/release</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A context manager guarantees the release, even on exceptions.</p></div></div>
+<h2 id="20-4-processes-for-cpu-bound-work"><a class="anchor" href="#20-4-processes-for-cpu-bound-work">#</a>20.4 Processes for CPU-bound work</h2>
+<p><code>multiprocessing</code> and <code>ProcessPoolExecutor</code> run separate interpreters, each with its own GIL, on separate cores. The costs: process start-up, and <strong>pickling</strong> the arguments and results to send them between processes.</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProcessPoolExecutor</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">count_primes</span><span class="p">(</span><span class="n">bounds</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">bounds</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">hi</span><span class="p">)</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>                       <span class="c1"># REQUIRED for spawn-based start methods (Windows, macOS)</span>
+</span><span class="ln">    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">50_000</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400_000</span><span class="p">,</span> <span class="mi">50_000</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">serial</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">count_primes</span><span class="p">,</span> <span class="n">chunks</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">with</span> <span class="n">ProcessPoolExecutor</span><span class="p">()</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">parallel</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">count_primes</span><span class="p">,</span> <span class="n">chunks</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">serial</span> <span class="o">==</span> <span class="n">parallel</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"serial </span><span class="si">{</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s  processes </span><span class="si">{</span><span class="n">t2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t1</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math, time
+from concurrent.futures import ProcessPoolExecutor
+
+def count_primes(bounds):
+    lo, hi = bounds
+    return sum(1 for n in range(max(lo, 2), hi) if all(n % d for d in range(2, math.isqrt(n) + 1)))
+
+if __name__ == &quot;__main__&quot;:                       # REQUIRED for spawn-based start methods (Windows, macOS)
+    chunks = [(i, i + 50_000) for i in range(0, 400_000, 50_000)]
+    t0 = time.perf_counter()
+    serial = sum(map(count_primes, chunks))
+    t1 = time.perf_counter()
+    with ProcessPoolExecutor() as pool:
+        parallel = sum(pool.map(count_primes, chunks))
+    t2 = time.perf_counter()
+    print(serial == parallel, f&quot;serial {t1 - t0:.2f}s  processes {t2 - t1:.2f}s&quot;)</textarea></div>
+<p><strong>Rules for process parallelism:</strong></p>
+<ol>
+<li>Make tasks coarse enough that the computation dominates the pickling and IPC overhead (chunk the work).</li>
+<li>Send small inputs and outputs, not huge arrays. For big arrays, use <code>multiprocessing.shared_memory</code> or memory-mapped files.</li>
+<li>Worker functions must be importable (defined at module top level) so they can be pickled.</li>
+<li>Guard the entry point with <code>if __name__ == "__main__":</code>.</li>
+</ol>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">shared_memory</span><span class="p">,</span> <span class="n">Process</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">shm</span> <span class="o">=</span> <span class="n">shared_memory</span><span class="o">.</span><span class="n">SharedMemory</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">buffer</span><span class="o">=</span><span class="n">shm</span><span class="o">.</span><span class="n">buf</span><span class="p">)</span>   <span class="c1"># a view: no copy</span>
+</span><span class="ln">    <span class="n">arr</span><span class="p">[</span><span class="n">row</span><span class="p">]</span> <span class="o">*=</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="n">shm</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">shm</span> <span class="o">=</span> <span class="n">shared_memory</span><span class="o">.</span><span class="n">SharedMemory</span><span class="p">(</span><span class="n">create</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">nbytes</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">shared</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">buffer</span><span class="o">=</span><span class="n">shm</span><span class="o">.</span><span class="n">buf</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">shared</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">data</span>
+</span><span class="ln">    <span class="n">ps</span> <span class="o">=</span> <span class="p">[</span><span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">worker</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">shm</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">ps</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">ps</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">shared</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">shm</span><span class="o">.</span><span class="n">close</span><span class="p">();</span> <span class="n">shm</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>          <span class="c1"># free the segment</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+from multiprocessing import shared_memory, Process
+
+def worker(name, shape, row):
+    shm = shared_memory.SharedMemory(name=name)
+    arr = np.ndarray(shape, dtype=np.float64, buffer=shm.buf)   # a view: no copy
+    arr[row] *= 2
+    shm.close()
+
+if __name__ == &quot;__main__&quot;:
+    data = np.arange(12, dtype=np.float64).reshape(3, 4)
+    shm = shared_memory.SharedMemory(create=True, size=data.nbytes)
+    shared = np.ndarray(data.shape, dtype=data.dtype, buffer=shm.buf)
+    shared[:] = data
+    ps = [Process(target=worker, args=(shm.name, data.shape, r)) for r in range(3)]
+    for p in ps: p.start()
+    for p in ps: p.join()
+    print(shared)
+    shm.close(); shm.unlink()          # free the segment</textarea></div>
+<div class="quiz" data-qid="20-concurrency-parallelism-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why might a <code>ProcessPoolExecutor</code> be <em>slower</em> than a serial loop?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q5"><span class="opt-text">Processes share one GIL</span></label><label class="opt" data-correct="1"><input type="radio" name="20-concurrency-parallelism-q5"><span class="opt-text">Each task's arguments and results are pickled and sent between processes; for tiny tasks this overhead dominates</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q5"><span class="opt-text">Processes cannot run on separate cores</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q5"><span class="opt-text">Python forbids more than 2 processes</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Batch the work into larger chunks (<code>chunksize=</code> in <code>pool.map</code>) so the computation outweighs the communication.</p></div></div>
+<h2 id="20-5-asyncio-cooperative-concurrency-on-one-thread"><a class="anchor" href="#20-5-asyncio-cooperative-concurrency-on-one-thread">#</a>20.5 asyncio: cooperative concurrency on one thread</h2>
+<p><code>asyncio</code> runs many <strong>coroutines</strong> on a single thread. A coroutine runs until it hits <code>await</code> on something that isn't ready (a network reply, a timer). It then <strong>yields control to the event loop</strong>, which resumes another coroutine whose data is ready. There is no preemption, so there are no data races between awaits, and tens of thousands of concurrent connections are cheap.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">delay</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"start </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>          <span class="c1"># a non-blocking wait: other coroutines run meanwhile</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"done  </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">delay</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">results</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span> <span class="n">fetch</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span> <span class="n">fetch</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">))</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s (not 0.6 s)"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>import asyncio, time
+
+async def fetch(name, delay):
+    print(f&quot;start {name}&quot;)
+    await asyncio.sleep(delay)          # a non-blocking wait: other coroutines run meanwhile
+    print(f&quot;done  {name}&quot;)
+    return f&quot;{name}:{delay}&quot;
+
+async def main():
+    t0 = time.perf_counter()
+    results = await asyncio.gather(fetch(&quot;A&quot;, 0.3), fetch(&quot;B&quot;, 0.1), fetch(&quot;C&quot;, 0.2))
+    print(results, f&quot;in {time.perf_counter() - t0:.2f} s (not 0.6 s)&quot;)
+
+asyncio.run(main())</textarea></div>
+<p><strong>Limiting concurrency</strong> with a semaphore, plus timeouts:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">job</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">sem</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">async</span> <span class="k">with</span> <span class="n">sem</span><span class="p">:</span>                               <span class="c1"># at most 3 jobs inside at once</span>
+</span><span class="ln">        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">))</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">i</span> <span class="o">*</span> <span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">sem</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Semaphore</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">tasks</span> <span class="o">=</span> <span class="p">[</span><span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">job</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">sem</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">done</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="n">tasks</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span><span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">timeout</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">TimeoutError</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"timed out as expected"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">done</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">()))</span>
+</span></code></pre><textarea class="raw" hidden>import asyncio, random
+
+async def job(i, sem):
+    async with sem:                               # at most 3 jobs inside at once
+        await asyncio.sleep(random.uniform(0.05, 0.15))
+        return i * i
+
+async def main():
+    sem = asyncio.Semaphore(3)
+    tasks = [asyncio.create_task(job(i, sem)) for i in range(10)]
+    done = await asyncio.gather(*tasks)
+    try:
+        await asyncio.wait_for(asyncio.sleep(1), timeout=0.05)
+    except asyncio.TimeoutError:
+        print(&quot;timed out as expected&quot;)
+    return done
+
+print(asyncio.run(main()))</textarea></div>
+<aside class="callout warn"><div class="callout-title">Never block the event loop</div><p><code>time.sleep()</code>, a CPU-heavy loop, or a blocking library call (<code>requests.get</code>) inside a coroutine <strong>freezes every coroutine</strong>. Use async libraries (<code>aiohttp</code>, <code>httpx.AsyncClient</code>, <code>asyncpg</code>), or push blocking work to a thread with <code>await asyncio.to_thread(func, *args)</code>.</p></aside>
+<div class="quiz" data-qid="20-concurrency-parallelism-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What happens if a coroutine calls <code>time.sleep(2)</code> instead of <code>await asyncio.sleep(2)</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q6"><span class="opt-text">Only that coroutine pauses</span></label><label class="opt" data-correct="1"><input type="radio" name="20-concurrency-parallelism-q6"><span class="opt-text">The whole event loop (every coroutine) is blocked for 2 seconds</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q6"><span class="opt-text">Python raises a SyntaxError</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q6"><span class="opt-text">It is automatically converted to asyncio.sleep</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>asyncio is cooperative. A coroutine only gives up control at <code>await</code> points.</p></div></div>
+<div class="quiz" data-qid="20-concurrency-parallelism-q7" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about asyncio are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q7"><span class="opt-text">Coroutines switch only at <code>await</code> points</span></label><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q7"><span class="opt-text"><code>asyncio.gather</code> runs awaitables concurrently and returns their results in order</span></label><label class="opt" data-correct="0"><input type="checkbox" name="20-concurrency-parallelism-q7"><span class="opt-text">asyncio uses multiple CPU cores automatically</span></label><label class="opt" data-correct="1"><input type="checkbox" name="20-concurrency-parallelism-q7"><span class="opt-text"><code>asyncio.to_thread</code> runs blocking code without stalling the loop</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>asyncio is single-threaded concurrency. Combine it with processes for CPU parallelism.</p></div></div>
+<h2 id="20-6-choosing-a-model"><a class="anchor" href="#20-6-choosing-a-model">#</a>20.6 Choosing a model</h2>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Best tool</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Many network/disk waits, moderate count</td>
+<td><code>ThreadPoolExecutor</code></td>
+<td>simple; the GIL is released during I/O</td>
+</tr>
+<tr>
+<td>Thousands of concurrent connections</td>
+<td><code>asyncio</code></td>
+<td>cheap coroutines, no thread overhead</td>
+</tr>
+<tr>
+<td>CPU-heavy pure Python</td>
+<td><code>ProcessPoolExecutor</code> / <code>multiprocessing</code></td>
+<td>separate GILs</td>
+</tr>
+<tr>
+<td>CPU-heavy numeric</td>
+<td>NumPy/Numba/Cython (with nogil) + threads, or vectorise</td>
+<td>native code releases the GIL</td>
+</tr>
+<tr>
+<td>Cluster / HPC</td>
+<td><code>mpi4py</code>, Dask, Ray</td>
+<td>multi-node parallelism</td>
+</tr>
+<tr>
+<td>CPU-heavy Python, 3.13t+</td>
+<td>free-threaded threads</td>
+<td>real parallel threads, no GIL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Amdahl's law:</strong> if a fraction <em>p</em> of the work can be parallelised over <em>N</em> workers, the speed-up is S = 1 / ((1 − p) + p/N). With p = 0.9, even infinitely many cores give at most 10×. <strong>Optimise the serial part.</strong></p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">amdahl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="n">p</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"p=</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">: "</span> <span class="o">+</span> <span class="s2">"  "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N=</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">amdahl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">x"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>def amdahl(p, n):
+    return 1 / ((1 - p) + p / n)
+
+for p in (0.5, 0.9, 0.99):
+    print(f&quot;p={p}: &quot; + &quot;  &quot;.join(f&quot;N={n}:{amdahl(p, n):5.1f}x&quot; for n in (2, 8, 64, 10**6)))</textarea></div>
+<div class="quiz" data-qid="20-concurrency-parallelism-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A program is 95% parallelisable. What is the maximum possible speed-up with unlimited cores?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q8"><span class="opt-text">95×</span></label><label class="opt" data-correct="1"><input type="radio" name="20-concurrency-parallelism-q8"><span class="opt-text">20×</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q8"><span class="opt-text">100×</span></label><label class="opt" data-correct="0"><input type="radio" name="20-concurrency-parallelism-q8"><span class="opt-text">Unlimited</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>1 / (1 − 0.95) = 20. The 5% serial part dominates eventually.</p></div></div>
+<h2 id="module-project-an-async-rate-limited-job-runner-for-simulations"><a class="anchor" href="#module-project-an-async-rate-limited-job-runner-for-simulations">#</a>Module project: an async, rate-limited "job runner" for simulations</h2>
+<p><strong>Goal.</strong> Simulate submitting 20 calculations to a cluster API that allows <strong>at most 4 concurrent jobs</strong>. Each job has a random run time, and 10% fail transiently and must be <strong>retried</strong> (up to 2 times) with exponential back-off. Report a progress line as each job finishes, the total wall time against the sum of the job times, and a summary of the failures. Use only asyncio (it runs in the browser).</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">TransientError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">pass</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">run_job</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">duration</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">duration</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.1</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="n">TransientError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"node failure on job </span><span class="si">{</span><span class="n">job_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">duration</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">with_retry</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">sem</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">retries</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">base_delay</span><span class="o">=</span><span class="mf">0.02</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">retries</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">async</span> <span class="k">with</span> <span class="n">sem</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">return</span> <span class="n">job_id</span><span class="p">,</span> <span class="k">await</span> <span class="n">run_job</span><span class="p">(</span><span class="n">job_id</span><span class="p">,</span> <span class="n">rng</span><span class="p">),</span> <span class="n">attempt</span>
+</span><span class="ln">            <span class="k">except</span> <span class="n">TransientError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">if</span> <span class="n">attempt</span> <span class="o">==</span> <span class="n">retries</span><span class="p">:</span>
+</span><span class="ln">                    <span class="k">return</span> <span class="n">job_id</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">attempt</span>
+</span><span class="ln">        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">base_delay</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">attempt</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">max_concurrent</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">sem</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Semaphore</span><span class="p">(</span><span class="n">max_concurrent</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">tasks</span> <span class="o">=</span> <span class="p">[</span><span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">with_retry</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">sem</span><span class="p">,</span> <span class="n">rng</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_jobs</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">busy</span><span class="p">,</span> <span class="n">failures</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">fut</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">asyncio</span><span class="o">.</span><span class="n">as_completed</span><span class="p">(</span><span class="n">tasks</span><span class="p">),</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">job_id</span><span class="p">,</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">attempts</span> <span class="o">=</span> <span class="k">await</span> <span class="n">fut</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">outcome</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">failures</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">job_id</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">outcome</span><span class="p">)))</span>
+</span><span class="ln">            <span class="n">status</span> <span class="o">=</span> <span class="s2">"FAILED"</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">busy</span> <span class="o">+=</span> <span class="n">outcome</span>
+</span><span class="ln">            <span class="n">status</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">outcome</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">" (after </span><span class="si">{</span><span class="n">attempts</span><span class="si">}</span><span class="s2"> retr</span><span class="si">{</span><span class="s1">'y'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">attempts</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'ies'</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">attempts</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">n_jobs</span><span class="si">}</span><span class="s2">] job </span><span class="si">{</span><span class="n">job_id</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">wall</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wall </span><span class="si">{</span><span class="n">wall</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s vs total job time </span><span class="si">{</span><span class="n">busy</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s -&gt; effective concurrency </span><span class="si">{</span><span class="n">busy</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">wall</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"permanent failures:"</span><span class="p">,</span> <span class="n">failures</span> <span class="ow">or</span> <span class="s2">"none"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>import asyncio, random, time
+
+class TransientError(Exception):
+    pass
+
+async def run_job(job_id, rng):
+    duration = rng.uniform(0.05, 0.25)
+    await asyncio.sleep(duration)
+    if rng.random() &lt; 0.1:
+        raise TransientError(f&quot;node failure on job {job_id}&quot;)
+    return duration
+
+async def with_retry(job_id, sem, rng, retries=2, base_delay=0.02):
+    for attempt in range(retries + 1):
+        async with sem:
+            try:
+                return job_id, await run_job(job_id, rng), attempt
+            except TransientError as e:
+                if attempt == retries:
+                    return job_id, e, attempt
+        await asyncio.sleep(base_delay * 2 ** attempt)
+
+async def main(n_jobs=20, max_concurrent=4, seed=7):
+    rng = random.Random(seed)
+    sem = asyncio.Semaphore(max_concurrent)
+    t0 = time.perf_counter()
+    tasks = [asyncio.create_task(with_retry(i, sem, rng)) for i in range(n_jobs)]
+    busy, failures = 0.0, []
+    for k, fut in enumerate(asyncio.as_completed(tasks), 1):
+        job_id, outcome, attempts = await fut
+        if isinstance(outcome, Exception):
+            failures.append((job_id, str(outcome)))
+            status = &quot;FAILED&quot;
+        else:
+            busy += outcome
+            status = f&quot;{outcome:.2f}s&quot; + (f&quot; (after {attempts} retr{&#x27;y&#x27; if attempts == 1 else &#x27;ies&#x27;})&quot; if attempts else &quot;&quot;)
+        print(f&quot;[{k:2}/{n_jobs}] job {job_id:2} {status}&quot;)
+    wall = time.perf_counter() - t0
+    print(f&quot;wall {wall:.2f}s vs total job time {busy:.2f}s -&gt; effective concurrency {busy / wall:.1f}&quot;)
+    print(&quot;permanent failures:&quot;, failures or &quot;none&quot;)
+
+asyncio.run(main())</textarea></div>
+<ul>
+<li><strong>L3–L4</strong> A specific exception type, so we retry <strong>only</strong> transient failures (Module 15).</li>
+<li><strong>L6–L11</strong> A fake remote job: a non-blocking sleep, with a 10% failure rate. Real code would <code>await</code> an HTTP call here.</li>
+<li><strong>L13–L21</strong> The retry wrapper. The semaphore is held only <strong>while a job runs</strong> (L15). The back-off sleep (L21) happens outside it, so a waiting retry doesn't occupy a cluster slot.</li>
+<li><strong>L17</strong> On success, return (id, duration, attempts).</li>
+<li><strong>L19–L20</strong> After the last retry, return the exception as a <strong>value</strong> instead of raising it, so one failure doesn't cancel the reporting of the others.</li>
+<li><strong>L21</strong> Exponential back-off: 20 ms, then 40 ms… This is standard practice for remote APIs.</li>
+<li><strong>L24–L25</strong> One shared RNG (seeded for reproducibility) and a semaphore allowing 4 concurrent jobs.</li>
+<li><strong>L27</strong> <code>create_task</code> schedules all 20 coroutines immediately. The semaphore throttles them.</li>
+<li><strong>L29</strong> <code>as_completed</code> yields the futures in <strong>completion order</strong>, so progress is reported live rather than in submission order.</li>
+<li><strong>L30–L37</strong> Separate the failures from the successes. The status string includes the retry count.</li>
+<li><strong>L39–L40</strong> The <strong>effective concurrency</strong>, busy time divided by wall time, approaches the semaphore limit of 4 (about 3 here: the retried jobs' back-off and the last few stragglers leave slots idle). That confirms the jobs overlapped as intended.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: An async pipeline with queues.</strong> Build a 3-stage async pipeline: a producer puts the numbers 1..20 on a queue, 3 workers square them (with a small <code>await asyncio.sleep</code>) and push the results onto a second queue, and a collector sums them. Shut everything down cleanly.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">producer</span><span class="p">(</span><span class="n">q_in</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">await</span> <span class="n">q_in</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="n">q_in</span><span class="p">,</span> <span class="n">q_out</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">x</span> <span class="o">=</span> <span class="k">await</span> <span class="n">q_in</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">await</span> <span class="n">q_out</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">q_in</span><span class="o">.</span><span class="n">task_done</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">collector</span><span class="p">(</span><span class="n">q_out</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">total</span> <span class="o">+=</span> <span class="k">await</span> <span class="n">q_out</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">total</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">q_in</span><span class="p">,</span> <span class="n">q_out</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Queue</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Queue</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">ws</span> <span class="o">=</span> <span class="p">[</span><span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">worker</span><span class="p">(</span><span class="n">q_in</span><span class="p">,</span> <span class="n">q_out</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">workers</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">col</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="n">collector</span><span class="p">(</span><span class="n">q_out</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">await</span> <span class="n">producer</span><span class="p">(</span><span class="n">q_in</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">await</span> <span class="n">q_in</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">ws</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">w</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="n">ws</span><span class="p">,</span> <span class="n">return_exceptions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="k">await</span> <span class="n">col</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">()),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">21</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>import asyncio
+
+async def producer(q_in, n):
+    for i in range(1, n + 1):
+        await q_in.put(i)
+
+async def worker(q_in, q_out):
+    while True:
+        x = await q_in.get()
+        await asyncio.sleep(0.01)
+        await q_out.put(x * x)
+        q_in.task_done()
+
+async def collector(q_out, n):
+    total = 0
+    for _ in range(n):
+        total += await q_out.get()
+    return total
+
+async def main(n=20, workers=3):
+    q_in, q_out = asyncio.Queue(maxsize=5), asyncio.Queue()
+    ws = [asyncio.create_task(worker(q_in, q_out)) for _ in range(workers)]
+    col = asyncio.create_task(collector(q_out, n))
+    await producer(q_in, n)
+    await q_in.join()
+    for w in ws:
+        w.cancel()
+    await asyncio.gather(*ws, return_exceptions=True)
+    return await col
+
+print(asyncio.run(main()), sum(i * i for i in range(1, 21)))</textarea></div>
+<ul>
+<li><strong>L3–L5</strong> The producer awaits <code>put</code>. With <code>maxsize=5</code>, it pauses when the workers fall behind: <strong>back-pressure</strong>.</li>
+<li><strong>L7–L12</strong> Each worker loops forever, taking an item, processing it, and passing the result on. <code>task_done()</code> tells the queue that this item is finished.</li>
+<li><strong>L14–L18</strong> The collector knows how many results to expect.</li>
+<li><strong>L23</strong> Start the workers and the collector as tasks.</li>
+<li><strong>L24–L25</strong> Produce everything, then <code>q_in.join()</code> waits until every item has been processed (task_done called for each).</li>
+<li><strong>L26–L28</strong> The workers loop forever, so <strong>cancel</strong> them explicitly and await their cancellation (<code>return_exceptions=True</code> collects the <code>CancelledError</code>s instead of raising them).</li>
+<li><strong>L29–L31</strong> Both numbers printed are 2870.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Is a thread pool worth it here?</strong> For a CPU-bound function <code>f(n) = sum(i*i for i in range(n))</code> with n = 200 000 run 8 times, predict and then measure the time with a <code>ThreadPoolExecutor(8)</code> against a serial loop. Then explain the result using the GIL, and state what you would use instead.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span><span class="p">,</span> <span class="n">ProcessPoolExecutor</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="mi">200_000</span><span class="p">]</span> <span class="o">*</span> <span class="mi">8</span>
+</span><span class="ln">    <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="p">[</span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">args</span><span class="p">];</span> <span class="n">serial</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln">    <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">with</span> <span class="n">ThreadPoolExecutor</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">ex</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">args</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">threads</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln">    <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">with</span> <span class="n">ProcessPoolExecutor</span><span class="p">()</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">ex</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">args</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">procs</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"serial </span><span class="si">{</span><span class="n">serial</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s  threads </span><span class="si">{</span><span class="n">threads</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s  processes </span><span class="si">{</span><span class="n">procs</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import time
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
+
+def f(n):
+    return sum(i * i for i in range(n))
+
+if __name__ == &quot;__main__&quot;:
+    args = [200_000] * 8
+    t = time.perf_counter(); [f(a) for a in args]; serial = time.perf_counter() - t
+    t = time.perf_counter()
+    with ThreadPoolExecutor(8) as ex: list(ex.map(f, args))
+    threads = time.perf_counter() - t
+    t = time.perf_counter()
+    with ProcessPoolExecutor() as ex: list(ex.map(f, args))
+    procs = time.perf_counter() - t
+    print(f&quot;serial {serial:.2f}s  threads {threads:.2f}s  processes {procs:.2f}s&quot;)</textarea></div>
+<ul>
+<li><strong>L4–L5</strong> Pure-Python arithmetic: the thread holds the GIL the whole time (apart from periodic forced switches).</li>
+<li><strong>L9</strong> Serial baseline.</li>
+<li><strong>L10–L12</strong> Threads: about the same as serial, or slightly worse, because only one thread executes bytecode at a time and switching costs time.</li>
+<li><strong>L13–L15</strong> Processes: close to an N-core speed-up minus the start-up cost, because each process has its own interpreter and GIL. The arguments (an int) and results (an int) are tiny, so the pickling overhead is negligible.</li>
+<li><strong>Instead:</strong> use processes, vectorise with NumPy (<code>(np.arange(n)**2).sum()</code>, which is about 100× faster, Module 21), use Numba with <code>parallel=True</code>, or run the free-threaded 3.13t build with threads.</li>
+</ul></div></details>
+<p><strong>Challenge 3: A deadlock and its fix.</strong> Write two threads that deadlock by acquiring two locks in opposite orders (use <code>acquire(timeout=1)</code> so the demo terminates), then fix it with lock ordering.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">(),</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">results</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">with</span> <span class="n">first</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">got</span> <span class="o">=</span> <span class="n">second</span><span class="o">.</span><span class="n">acquire</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">name</span><span class="p">,</span> <span class="s2">"ok"</span> <span class="k">if</span> <span class="n">got</span> <span class="k">else</span> <span class="s2">"DEADLOCK (timed out)"</span><span class="p">))</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">got</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">second</span><span class="o">.</span><span class="n">release</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">order1</span><span class="p">,</span> <span class="n">order2</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="n">t1</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">worker</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="o">*</span><span class="n">order1</span><span class="p">,</span> <span class="s2">"T1"</span><span class="p">,</span> <span class="n">results</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">t2</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">worker</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="o">*</span><span class="n">order2</span><span class="p">,</span> <span class="s2">"T2"</span><span class="p">,</span> <span class="n">results</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">t1</span><span class="o">.</span><span class="n">start</span><span class="p">();</span> <span class="n">t2</span><span class="o">.</span><span class="n">start</span><span class="p">();</span> <span class="n">t1</span><span class="o">.</span><span class="n">join</span><span class="p">();</span> <span class="n">t2</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">results</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"opposite order:"</span><span class="p">,</span> <span class="n">run</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"same order:    "</span><span class="p">,</span> <span class="n">run</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>import threading, time
+
+a, b = threading.Lock(), threading.Lock()
+
+def worker(first, second, name, results):
+    with first:
+        time.sleep(0.1)
+        got = second.acquire(timeout=1)
+        results.append((name, &quot;ok&quot; if got else &quot;DEADLOCK (timed out)&quot;))
+        if got:
+            second.release()
+
+def run(order1, order2):
+    results = []
+    t1 = threading.Thread(target=worker, args=(*order1, &quot;T1&quot;, results))
+    t2 = threading.Thread(target=worker, args=(*order2, &quot;T2&quot;, results))
+    t1.start(); t2.start(); t1.join(); t2.join()
+    return results
+
+print(&quot;opposite order:&quot;, run((a, b), (b, a)))
+print(&quot;same order:    &quot;, run((a, b), (a, b)))</textarea></div>
+<ul>
+<li><strong>L5–L10</strong> Each worker holds its first lock, pauses (which makes the bad interleaving very likely), then tries to take its second lock with a timeout, so the demo can't hang forever.</li>
+<li><strong>L20</strong> T1 holds a and waits for b, while T2 holds b and waits for a. That circular wait is a deadlock. One acquisition times out after 1 s; that thread then releases its first lock, which lets the other thread finish. Without the timeout, both threads would hang forever.</li>
+<li><strong>L21</strong> <strong>Fix:</strong> both threads take the locks in the same global order (a, then b). A circular wait is then impossible: whichever thread gets <code>a</code> first finishes, and the other proceeds.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="20-concurrency-parallelism">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="19-metaprogramming.html">← 19. Metaprogramming: Descriptors, Metaclasses and AST</a><a class="next" href="21-high-performance-numpy.html">21. High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

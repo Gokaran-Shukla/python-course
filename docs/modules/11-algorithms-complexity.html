@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithms and Complexity Analysis · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class="active"><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="11-algorithms-complexity">
+  <div class="module-hero">
+    <div class="kicker">Module 11 <span class="pill focus">★★★ Core focus</span><span class="pill">⏱ 10 h</span><span class="pill">9 quizzes</span></div>
+    <h1>Algorithms and Complexity Analysis</h1>
+    <p class="lede">Big-O, Θ and amortised reasoning; measuring with timeit and cProfile; divide and conquer (merge sort, quicksort, master theorem); the comparison-sorting lower bound; two pointers and sliding windows; dynamic programming (memoisation and tabulation); greedy algorithms; backtracking.</p>
+    <div class="mod-score" data-mod="11-algorithms-complexity"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#11-1-asymptotic-notation">11.1 Asymptotic notation</a></li><li><a href="#11-2-measuring-timeit-perf_counter-and-cprofile">11.2 Measuring: timeit, perf_counter and cProfile</a></li><li><a href="#11-3-divide-and-conquer-merge-sort-and-quicksort">11.3 Divide and conquer: merge sort and quicksort</a></li><li><a href="#11-4-two-pointers-sliding-windows-and-binary-search-on-the-answer">11.4 Two pointers, sliding windows and binary search on the answer</a></li><li><a href="#11-5-dynamic-programming">11.5 Dynamic programming</a></li><li><a href="#11-6-greedy-algorithms-and-backtracking">11.6 Greedy algorithms and backtracking</a></li><li><a href="#module-project-an-empirical-complexity-analyser">Module project: an empirical complexity analyser</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Data structures store information. <strong>Algorithms</strong> transform it. This module gives you the vocabulary to predict performance before you run code, the tools to measure it when you do, and the core design paradigms behind almost every algorithm you will meet.</p>
+<h2 id="11-1-asymptotic-notation"><a class="anchor" href="#11-1-asymptotic-notation">#</a>11.1 Asymptotic notation</h2>
+<p>We describe how running time (or memory) <strong>grows</strong> with the input size n, ignoring constant factors and lower-order terms.</p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(f)</td>
+<td>upper bound: grows <strong>at most</strong> like f</td>
+<td>insertion sort is O(n²)</td>
+</tr>
+<tr>
+<td>Ω(f)</td>
+<td>lower bound: <strong>at least</strong> like f</td>
+<td>comparison sorting is Ω(n log n)</td>
+</tr>
+<tr>
+<td>Θ(f)</td>
+<td>tight: both</td>
+<td>merge sort is Θ(n log n)</td>
+</tr>
+<tr>
+<td>amortised</td>
+<td>average per operation over a worst-case sequence</td>
+<td><code>list.append</code> is O(1) amortised</td>
+</tr>
+</tbody>
+</table>
+<p>Growth rates, from best to worst: O(1) &lt; O(log n) &lt; O(√n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ) &lt; O(n!).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'n'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'log n'</span><span class="si">:</span><span class="s2">&gt;7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'n log n'</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'n^2'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'2^n'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">two_n</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mi">2</span><span class="o">**</span><span class="n">n</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">1000</span> <span class="k">else</span> <span class="s2">"astronomical"</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;7.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="o">*</span><span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;10.3g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">&gt;12.3g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">two_n</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math
+print(f&quot;{&#x27;n&#x27;:&gt;8} {&#x27;log n&#x27;:&gt;7} {&#x27;n log n&#x27;:&gt;10} {&#x27;n^2&#x27;:&gt;12} {&#x27;2^n&#x27;:&gt;12}&quot;)
+for n in [10, 100, 1000, 10**6]:
+    two_n = f&quot;{2**n:.2e}&quot; if n &lt;= 1000 else &quot;astronomical&quot;
+    print(f&quot;{n:&gt;8} {math.log2(n):&gt;7.1f} {n*math.log2(n):&gt;10.3g} {n**2:&gt;12.3g} {two_n:&gt;12}&quot;)</textarea></div>
+<p><strong>Rules of thumb for 1 second of pure Python</strong> (about 10⁷ simple operations): n ≤ 10⁷ for O(n), about 10⁶ for O(n log n), about 3000 for O(n²), about 200 for O(n³), and about 25 for O(2ⁿ). NumPy or compiled code moves each limit up by roughly 10–100×.</p>
+<p><strong>Analysing code:</strong> sequential blocks add, nested loops multiply, and a loop that halves its range each time contributes log n.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>          <span class="c1"># n</span>
+</span><span class="ln">        <span class="n">j</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>            <span class="c1"># log n: j doubles</span>
+</span><span class="ln">            <span class="n">total</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="n">j</span> <span class="o">*=</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">total</span>                 <span class="c1"># O(n log n)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">1024</span><span class="p">),</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def f(n):
+    total = 0
+    for i in range(n):          # n
+        j = 1
+        while j &lt; n:            # log n: j doubles
+            total += 1
+            j *= 2
+    return total                 # O(n log n)
+
+print(f(1024), 1024 * 10)</textarea></div>
+<div class="quiz" data-qid="11-algorithms-complexity-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is the complexity of this function?</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
+</span><span class="ln">                <span class="k">return</span> <span class="kc">True</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">False</span>
+</span></code></pre><textarea class="raw" hidden>def g(a):
+    for i in range(len(a)):
+        for j in range(i):
+            if a[i] == a[j]:
+                return True
+    return False</textarea></div></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q1"><span class="opt-text">O(n)</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q1"><span class="opt-text">O(n log n)</span></label><label class="opt" data-correct="1"><input type="radio" name="11-algorithms-complexity-q1"><span class="opt-text">O(n²)</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q1"><span class="opt-text">O(2ⁿ)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The inner loop runs 0 + 1 + … + (n−1) = n(n−1)/2 times in the worst case. Using a set would make it O(n).</p></div></div>
+<div class="quiz" data-qid="11-algorithms-complexity-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q2"><span class="opt-text">O(3n² + 100n + 7) = O(n²)</span></label><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q2"><span class="opt-text">An O(n log n) algorithm can be slower than an O(n²) one for small n</span></label><label class="opt" data-correct="0"><input type="checkbox" name="11-algorithms-complexity-q2"><span class="opt-text">O(log₂ n) and O(log₁₀ n) are different complexity classes</span></label><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q2"><span class="opt-text">Θ(n) implies both O(n) and Ω(n)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Constants matter in practice: insertion sort beats merge sort for n below about 20, which is why Timsort uses it on short runs. Logarithms in different bases differ only by a constant factor.</p></div></div>
+<h2 id="11-2-measuring-timeit-perf_counter-and-cprofile"><a class="anchor" href="#11-2-measuring-timeit-perf_counter-and-cprofile">#</a>11.2 Measuring: timeit, perf_counter and cProfile</h2>
+<p>Never guess, <strong>measure</strong>. Use <code>time.perf_counter()</code> for wall time, <code>timeit</code> for micro-benchmarks (it repeats, disables the GC, and you take the minimum), and <code>cProfile</code> to find hot spots in whole programs.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">timeit</span>
+</span><span class="ln"><span class="n">setup</span> <span class="o">=</span> <span class="s2">"data = list(range(10_000)); s = set(data)"</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">stmt</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"9_999 in data"</span><span class="p">,</span> <span class="s2">"9_999 in s"</span><span class="p">,</span> <span class="s2">"sorted(data)"</span><span class="p">,</span> <span class="s2">"data.sort()"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">t</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">timeit</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">stmt</span><span class="p">,</span> <span class="n">setup</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span> <span class="o">/</span> <span class="mi">200</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stmt</span><span class="si">:</span><span class="s2">15</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">9.2f</span><span class="si">}</span><span class="s2"> µs"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import timeit
+setup = &quot;data = list(range(10_000)); s = set(data)&quot;
+for stmt in [&quot;9_999 in data&quot;, &quot;9_999 in s&quot;, &quot;sorted(data)&quot;, &quot;data.sort()&quot;]:
+    t = min(timeit.repeat(stmt, setup, number=200, repeat=3)) / 200
+    print(f&quot;{stmt:15} {t * 1e6:9.2f} µs&quot;)</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">cProfile</span><span class="o">,</span><span class="w"> </span><span class="nn">pstats</span><span class="o">,</span><span class="w"> </span><span class="nn">io</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">slow_unique</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">out</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">work</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="mi">500</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20_000</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">slow_unique</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">sorted</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">pr</span> <span class="o">=</span> <span class="n">cProfile</span><span class="o">.</span><span class="n">Profile</span><span class="p">()</span>
+</span><span class="ln"><span class="n">pr</span><span class="o">.</span><span class="n">enable</span><span class="p">();</span> <span class="n">work</span><span class="p">();</span> <span class="n">pr</span><span class="o">.</span><span class="n">disable</span><span class="p">()</span>
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+</span><span class="ln"><span class="n">pstats</span><span class="o">.</span><span class="n">Stats</span><span class="p">(</span><span class="n">pr</span><span class="p">,</span> <span class="n">stream</span><span class="o">=</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">sort_stats</span><span class="p">(</span><span class="s2">"cumulative"</span><span class="p">)</span><span class="o">.</span><span class="n">print_stats</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()[:</span><span class="mi">1200</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>import cProfile, pstats, io
+
+def slow_unique(xs):
+    out = []
+    for x in xs:
+        if x not in out:
+            out.append(x)
+    return out
+
+def work():
+    data = [i % 500 for i in range(20_000)]
+    slow_unique(data)
+    sorted(data)
+
+pr = cProfile.Profile()
+pr.enable(); work(); pr.disable()
+s = io.StringIO()
+pstats.Stats(pr, stream=s).sort_stats(&quot;cumulative&quot;).print_stats(5)
+print(s.getvalue()[:1200])</textarea></div>
+<aside class="callout tip"><div class="callout-title">Benchmarking hygiene</div><ol>
+<li>Warm up, repeat, and report the <strong>minimum</strong> or the median, not a single run.</li>
+<li>Benchmark realistic sizes and data distributions.</li>
+<li>Change one thing at a time.</li>
+<li>Beware of caches (and <code>functools.lru_cache</code>) making later runs look faster.</li>
+<li>For scaling, plot time against n on <strong>log–log axes</strong>: the slope is the exponent (this module's project).</li>
+</ol></aside>
+<div class="quiz" data-qid="11-algorithms-complexity-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does <code>timeit</code> report the <em>minimum</em> of several repeats as the most reliable estimate?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q3"><span class="opt-text">The minimum is the average</span></label><label class="opt" data-correct="1"><input type="radio" name="11-algorithms-complexity-q3"><span class="opt-text">Noise from other processes and the OS only ever adds time; the minimum is closest to the true cost</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q3"><span class="opt-text">Python runs faster on later repeats only</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q3"><span class="opt-text">The maximum would include garbage collection</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Interference inflates timings; it never makes code faster than it really is.</p></div></div>
+<h2 id="11-3-divide-and-conquer-merge-sort-and-quicksort"><a class="anchor" href="#11-3-divide-and-conquer-merge-sort-and-quicksort">#</a>11.3 Divide and conquer: merge sort and quicksort</h2>
+<p><strong>Divide and conquer:</strong> split the problem, solve the parts recursively, combine the results. The cost follows a recurrence. The <strong>master theorem</strong> solves T(n) = a·T(n/b) + O(n^d):</p>
+<ul>
+<li>if d &gt; log_b a, then T = O(n^d);</li>
+<li>if d = log_b a, then T = O(n^d log n);</li>
+<li>if d &lt; log_b a, then T = O(n^(log_b a)).</li>
+</ul>
+<p>Merge sort is T(n) = 2T(n/2) + O(n). Here a = 2, b = 2 and d = 1 = log₂2, so T = <strong>O(n log n)</strong>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">merge_sort</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">a</span>
+</span><span class="ln">    <span class="n">mid</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">merge_sort</span><span class="p">(</span><span class="n">a</span><span class="p">[:</span><span class="n">mid</span><span class="p">]),</span> <span class="n">merge_sort</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">mid</span><span class="p">:])</span>
+</span><span class="ln">    <span class="n">out</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="ow">and</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">right</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">right</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>          <span class="c1"># &lt;= keeps the sort stable</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">right</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span> <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="n">out</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">:]);</span> <span class="n">out</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">right</span><span class="p">[</span><span class="n">j</span><span class="p">:])</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">quicksort</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">a</span>
+</span><span class="ln">    <span class="n">pivot</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>             <span class="c1"># a random pivot avoids the O(n²) worst case on sorted input</span>
+</span><span class="ln">    <span class="n">less</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">a</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">pivot</span><span class="p">]</span>
+</span><span class="ln">    <span class="n">equal</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">a</span> <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">pivot</span><span class="p">]</span>  <span class="c1"># three-way partition handles duplicates</span>
+</span><span class="ln">    <span class="n">greater</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">a</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">pivot</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">quicksort</span><span class="p">(</span><span class="n">less</span><span class="p">)</span> <span class="o">+</span> <span class="n">equal</span> <span class="o">+</span> <span class="n">quicksort</span><span class="p">(</span><span class="n">greater</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">99</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">merge_sort</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">==</span> <span class="n">quicksort</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])
+    out, i, j = [], 0, 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:          # &lt;= keeps the sort stable
+            out.append(left[i]); i += 1
+        else:
+            out.append(right[j]); j += 1
+    out.extend(left[i:]); out.extend(right[j:])
+    return out
+
+import random
+def quicksort(a):
+    if len(a) &lt;= 1:
+        return a
+    pivot = random.choice(a)             # a random pivot avoids the O(n²) worst case on sorted input
+    less = [x for x in a if x &lt; pivot]
+    equal = [x for x in a if x == pivot]  # three-way partition handles duplicates
+    greater = [x for x in a if x &gt; pivot]
+    return quicksort(less) + equal + quicksort(greater)
+
+data = [random.randint(0, 99) for _ in range(20)]
+print(merge_sort(data) == quicksort(data) == sorted(data))</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Extra memory</th>
+<th>Stable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>insertion sort</td>
+<td>n</td>
+<td>n²</td>
+<td>n²</td>
+<td>1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>merge sort</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>quicksort (random pivot)</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n² (rare)</td>
+<td>log n (in place)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>heapsort</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>1</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Timsort (Python)</td>
+<td><strong>n</strong></td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>counting / radix sort</td>
+<td>n + k</td>
+<td>n + k</td>
+<td>n + k</td>
+<td>n + k</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout deep"><div class="callout-title">The Ω(n log n) lower bound</div><p>Any comparison sort is a binary decision tree whose leaves are the n! possible orderings. A tree of height h has at most 2ʰ leaves, so h ≥ log₂(n!) ≈ n log₂ n − 1.44n. Non-comparison sorts (counting, radix) escape the bound by using the key values directly, for example small integers.</p></aside>
+<div class="quiz" data-qid="11-algorithms-complexity-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Using the master theorem, T(n) = 2T(n/2) + O(1) (for example, finding the max by divide and conquer) is…</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="11-algorithms-complexity-q4"><span class="opt-text">O(n)</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q4"><span class="opt-text">O(n log n)</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q4"><span class="opt-text">O(log n)</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q4"><span class="opt-text">O(n²)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>a = 2, b = 2 and d = 0 &lt; log₂2 = 1, so T = O(n^1).</p></div></div>
+<div class="quiz" data-qid="11-algorithms-complexity-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about sorting are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q5"><span class="opt-text">No comparison sort can beat Ω(n log n) in the worst case</span></label><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q5"><span class="opt-text">Quicksort with a fixed first-element pivot degrades to O(n²) on already sorted input</span></label><label class="opt" data-correct="0"><input type="checkbox" name="11-algorithms-complexity-q5"><span class="opt-text">Merge sort sorts in place with O(1) extra memory</span></label><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q5"><span class="opt-text">Counting sort can be O(n) for small integer keys</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The standard merge sort needs O(n) auxiliary space.</p></div></div>
+<h2 id="11-4-two-pointers-sliding-windows-and-binary-search-on-the-answer"><a class="anchor" href="#11-4-two-pointers-sliding-windows-and-binary-search-on-the-answer">#</a>11.4 Two pointers, sliding windows and binary search on the answer</h2>
+<p>These patterns turn O(n²) brute force into O(n) or O(n log n).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">pair_with_sum_sorted</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>        <span class="c1"># two pointers on sorted data</span>
+</span><span class="ln">    <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">j</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">s</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span> <span class="k">return</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">s</span> <span class="o">&lt;</span> <span class="n">target</span><span class="p">:</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span> <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">longest_unique_substring</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>            <span class="c1"># variable-size sliding window</span>
+</span><span class="ln">    <span class="n">last</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">best</span> <span class="o">=</span> <span class="p">{},</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">last</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">start</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">start</span> <span class="o">=</span> <span class="n">last</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>           <span class="c1"># shrink the window past the duplicate</span>
+</span><span class="ln">        <span class="n">last</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+</span><span class="ln">        <span class="n">best</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">i</span> <span class="o">-</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">best</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">pair_with_sum_sorted</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">],</span> <span class="mi">13</span><span class="p">),</span> <span class="n">longest_unique_substring</span><span class="p">(</span><span class="s2">"abcabcbb"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def pair_with_sum_sorted(a, target):        # two pointers on sorted data
+    i, j = 0, len(a) - 1
+    while i &lt; j:
+        s = a[i] + a[j]
+        if s == target: return a[i], a[j]
+        if s &lt; target: i += 1
+        else: j -= 1
+    return None
+
+def longest_unique_substring(s):            # variable-size sliding window
+    last, start, best = {}, 0, 0
+    for i, ch in enumerate(s):
+        if last.get(ch, -1) &gt;= start:
+            start = last[ch] + 1           # shrink the window past the duplicate
+        last[ch] = i
+        best = max(best, i - start + 1)
+    return best
+
+print(pair_with_sum_sorted([1, 3, 4, 6, 9, 11], 13), longest_unique_substring(&quot;abcabcbb&quot;))</textarea></div>
+<p><strong>Binary search on the answer:</strong> when a predicate is monotonic in a parameter ("can we do it with capacity C?"), binary-search the smallest feasible value. The same idea gives the bisection method for root finding.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">min_capacity</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">days</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">feasible</span><span class="p">(</span><span class="n">cap</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">d</span><span class="p">,</span> <span class="n">load</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">weights</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">load</span> <span class="o">+</span> <span class="n">w</span> <span class="o">&gt;</span> <span class="n">cap</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">d</span><span class="p">,</span> <span class="n">load</span> <span class="o">=</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln">            <span class="n">load</span> <span class="o">+=</span> <span class="n">w</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">days</span>
+</span><span class="ln">    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">weights</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">lo</span> <span class="o">&lt;</span> <span class="n">hi</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">feasible</span><span class="p">(</span><span class="n">mid</span><span class="p">):</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">mid</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">mid</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">lo</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">bisect_root</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">fa</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">b</span> <span class="o">-</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">tol</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+</span><span class="ln">        <span class="k">if</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">fa</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span> <span class="n">a</span><span class="p">,</span> <span class="n">fa</span> <span class="o">=</span> <span class="n">m</span><span class="p">,</span> <span class="n">f</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span> <span class="n">b</span> <span class="o">=</span> <span class="n">m</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">min_capacity</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="n">bisect_root</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">3</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def min_capacity(weights, days):
+    def feasible(cap):
+        d, load = 1, 0
+        for w in weights:
+            if load + w &gt; cap:
+                d, load = d + 1, 0
+            load += w
+        return d &lt;= days
+    lo, hi = max(weights), sum(weights)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if feasible(mid): hi = mid
+        else: lo = mid + 1
+    return lo
+
+def bisect_root(f, a, b, tol=1e-12):
+    fa = f(a)
+    while b - a &gt; tol:
+        m = (a + b) / 2
+        if (f(m) &gt; 0) == (fa &gt; 0): a, fa = m, f(m)
+        else: b = m
+    return (a + b) / 2
+
+print(min_capacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5), bisect_root(lambda x: x**3 - 2, 0, 2))</textarea></div>
+<div class="quiz" data-qid="11-algorithms-complexity-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>The sliding-window "longest substring without repeats" algorithm above runs in…</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="11-algorithms-complexity-q6"><span class="opt-text">O(n)</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q6"><span class="opt-text">O(n log n)</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q6"><span class="opt-text">O(n²)</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q6"><span class="opt-text">O(2ⁿ)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>start</code> only moves forward and each character is processed once. Dict operations are O(1).</p></div></div>
+<h2 id="11-5-dynamic-programming"><a class="anchor" href="#11-5-dynamic-programming">#</a>11.5 Dynamic programming</h2>
+<p>DP applies when a problem has <strong>optimal substructure</strong> (an optimal solution is built from optimal sub-solutions) and <strong>overlapping subproblems</strong> (the same subproblems recur). There are two styles:</p>
+<ul>
+<li><strong>Top-down memoisation</strong>: write the recursion, cache the results (<code>functools.cache</code>).</li>
+<li><strong>Bottom-up tabulation</strong>: fill a table in dependency order. This avoids recursion limits and often allows memory reduction.</li>
+</ul>
+<p><strong>Example 1: coin change</strong>, the fewest coins to make an amount:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">min_coins_memo</span><span class="p">(</span><span class="n">coins</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+</span><span class="ln">    <span class="nd">@cache</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">best</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="mi">0</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="nb">min</span><span class="p">(</span><span class="n">best</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">coins</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">r</span> <span class="o">=</span> <span class="n">best</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span> <span class="k">else</span> <span class="n">r</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">min_coins_table</span><span class="p">(</span><span class="n">coins</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">INF</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">dp</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">INF</span><span class="p">]</span> <span class="o">*</span> <span class="n">amount</span>               <span class="c1"># dp[a] = fewest coins for amount a</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">amount</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">coins</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="n">a</span> <span class="ow">and</span> <span class="n">dp</span><span class="p">[</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="n">dp</span><span class="p">[</span><span class="n">a</span><span class="p">]:</span>
+</span><span class="ln">                <span class="n">dp</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">a</span> <span class="o">-</span> <span class="n">c</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">dp</span><span class="p">[</span><span class="n">amount</span><span class="p">]</span> <span class="o">==</span> <span class="n">INF</span> <span class="k">else</span> <span class="n">dp</span><span class="p">[</span><span class="n">amount</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">min_coins_memo</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="mi">63</span><span class="p">),</span> <span class="n">min_coins_table</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">],</span> <span class="mi">63</span><span class="p">),</span> <span class="n">min_coins_table</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="mi">5</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from functools import cache
+
+def min_coins_memo(coins, amount):
+    @cache
+    def best(a):
+        if a == 0: return 0
+        if a &lt; 0: return float(&quot;inf&quot;)
+        return 1 + min(best(a - c) for c in coins)
+    r = best(amount)
+    return -1 if r == float(&quot;inf&quot;) else r
+
+def min_coins_table(coins, amount):
+    INF = float(&quot;inf&quot;)
+    dp = [0] + [INF] * amount               # dp[a] = fewest coins for amount a
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c &lt;= a and dp[a - c] + 1 &lt; dp[a]:
+                dp[a] = dp[a - c] + 1
+    return -1 if dp[amount] == INF else dp[amount]
+
+print(min_coins_memo((1, 5, 10, 25), 63), min_coins_table([1, 5, 10, 25], 63), min_coins_table([4, 7], 5))</textarea></div>
+<p><strong>Example 2: 0/1 knapsack</strong> with O(W) memory. Iterate the capacity <strong>downwards</strong> so that each item is used at most once:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">knapsack</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">W</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">dp</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">W</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>                      <span class="c1"># dp[w] = best value with capacity w</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">weight</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">W</span><span class="p">,</span> <span class="n">weight</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>  <span class="c1"># downward: dp[w - weight] is still the previous row</span>
+</span><span class="ln">            <span class="n">dp</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="n">w</span><span class="p">],</span> <span class="n">dp</span><span class="p">[</span><span class="n">w</span> <span class="o">-</span> <span class="n">weight</span><span class="p">]</span> <span class="o">+</span> <span class="n">value</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">dp</span><span class="p">[</span><span class="n">W</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">knapsack</span><span class="p">([(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">)],</span> <span class="mi">7</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def knapsack(items, W):
+    dp = [0] * (W + 1)                      # dp[w] = best value with capacity w
+    for weight, value in items:
+        for w in range(W, weight - 1, -1):  # downward: dp[w - weight] is still the previous row
+            dp[w] = max(dp[w], dp[w - weight] + value)
+    return dp[W]
+
+print(knapsack([(1, 1), (3, 4), (4, 5), (5, 7)], 7))</textarea></div>
+<p><strong>Example 3: edit distance</strong> (Levenshtein), the basis of spell-checking and sequence alignment in bioinformatics:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">edit_distance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">prev</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">cur</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">cost</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">else</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="n">cur</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">prev</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>        <span class="c1"># deletion</span>
+</span><span class="ln">                         <span class="n">cur</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>     <span class="c1"># insertion</span>
+</span><span class="ln">                         <span class="n">prev</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">cost</span><span class="p">)</span> <span class="c1"># substitution / match</span>
+</span><span class="ln">        <span class="n">prev</span> <span class="o">=</span> <span class="n">cur</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">prev</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">edit_distance</span><span class="p">(</span><span class="s2">"kitten"</span><span class="p">,</span> <span class="s2">"sitting"</span><span class="p">),</span> <span class="n">edit_distance</span><span class="p">(</span><span class="s2">"graphene"</span><span class="p">,</span> <span class="s2">"graphite"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def edit_distance(a, b):
+    prev = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        cur = [i] + [0] * len(b)
+        for j in range(1, len(b) + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            cur[j] = min(prev[j] + 1,        # deletion
+                         cur[j - 1] + 1,     # insertion
+                         prev[j - 1] + cost) # substitution / match
+        prev = cur
+    return prev[-1]
+
+print(edit_distance(&quot;kitten&quot;, &quot;sitting&quot;), edit_distance(&quot;graphene&quot;, &quot;graphite&quot;))</textarea></div>
+<aside class="callout tip"><div class="callout-title">The DP recipe</div><ol>
+<li>Define the <strong>state</strong> precisely ("dp[i][j] = edit distance between a[:i] and b[:j]").</li>
+<li>Write the <strong>recurrence</strong> and the base cases.</li>
+<li>Pick an <strong>evaluation order</strong> in which dependencies are computed first.</li>
+<li>Read off the answer; reconstruct choices if needed.</li>
+<li>Optimise memory (keep only the rows you need).</li>
+</ol></aside>
+<div class="quiz" data-qid="11-algorithms-complexity-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>In the 1-D 0/1 knapsack, why must the inner loop over capacity run <em>downwards</em>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q7"><span class="opt-text">It's faster</span></label><label class="opt" data-correct="1"><input type="radio" name="11-algorithms-complexity-q7"><span class="opt-text">So <code>dp[w - weight]</code> still holds the value from <em>before</em> this item, preventing the item from being used twice</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q7"><span class="opt-text">Because Python ranges must decrease</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q7"><span class="opt-text">It doesn't matter</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Iterating upwards would read values already updated with the current item. That gives the <em>unbounded</em> knapsack, where items can be reused.</p></div></div>
+<div class="quiz" data-qid="11-algorithms-complexity-q8" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which problems have the overlapping-subproblem structure that makes DP effective?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q8"><span class="opt-text">Fibonacci numbers</span></label><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q8"><span class="opt-text">Edit distance</span></label><label class="opt" data-correct="0"><input type="checkbox" name="11-algorithms-complexity-q8"><span class="opt-text">Binary search</span></label><label class="opt" data-correct="1"><input type="checkbox" name="11-algorithms-complexity-q8"><span class="opt-text">Longest common subsequence</span></label><label class="opt" data-correct="0"><input type="checkbox" name="11-algorithms-complexity-q8"><span class="opt-text">Merge sort</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Binary search and merge sort split into <em>disjoint</em> subproblems (that is divide and conquer). Nothing is recomputed, so memoisation gains nothing.</p></div></div>
+<h2 id="11-6-greedy-algorithms-and-backtracking"><a class="anchor" href="#11-6-greedy-algorithms-and-backtracking">#</a>11.6 Greedy algorithms and backtracking</h2>
+<p><strong>Greedy:</strong> make the locally best choice and never reconsider. It is correct only when you can prove that a greedy choice is always part of some optimal solution (an <em>exchange argument</em>).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">max_non_overlapping</span><span class="p">(</span><span class="n">intervals</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">count</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"-inf"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">iv</span><span class="p">:</span> <span class="n">iv</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>   <span class="c1"># earliest finishing first</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;=</span> <span class="n">end</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">count</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">e</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">count</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">max_non_overlapping</span><span class="p">([(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]))</span>
+</span><span class="ln"><span class="c1"># Greedy fails for coin change with coins {1, 3, 4} and amount 6: greedy gives 4+1+1 (3 coins); optimal is 3+3.</span>
+</span></code></pre><textarea class="raw" hidden>def max_non_overlapping(intervals):
+    count, end = 0, float(&quot;-inf&quot;)
+    for s, e in sorted(intervals, key=lambda iv: iv[1]):   # earliest finishing first
+        if s &gt;= end:
+            count, end = count + 1, e
+    return count
+
+print(max_non_overlapping([(1, 3), (2, 4), (3, 5), (0, 7), (5, 8)]))
+# Greedy fails for coin change with coins {1, 3, 4} and amount 6: greedy gives 4+1+1 (3 coins); optimal is 3+3.</textarea></div>
+<p><strong>Backtracking:</strong> a depth-first search over partial solutions that <strong>prunes</strong> branches which can't lead to a valid solution.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">n_queens</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">cols</span><span class="p">,</span> <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="nb">set</span><span class="p">(),</span> <span class="nb">set</span><span class="p">(),</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">nonlocal</span> <span class="n">count</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="n">n</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="k">return</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols</span> <span class="ow">or</span> <span class="n">r</span> <span class="o">-</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">d1</span> <span class="ow">or</span> <span class="n">r</span> <span class="o">+</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">d2</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">continue</span>                      <span class="c1"># prune: square under attack</span>
+</span><span class="ln">            <span class="n">cols</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">c</span><span class="p">);</span> <span class="n">d1</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="n">c</span><span class="p">);</span> <span class="n">d2</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">place</span><span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">cols</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">c</span><span class="p">);</span> <span class="n">d1</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="n">c</span><span class="p">);</span> <span class="n">d2</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">r</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span>   <span class="c1"># undo (backtrack)</span>
+</span><span class="ln">    <span class="n">place</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">count</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">n_queens</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)])</span>
+</span></code></pre><textarea class="raw" hidden>def n_queens(n):
+    cols, d1, d2, count = set(), set(), set(), 0
+    def place(r):
+        nonlocal count
+        if r == n:
+            count += 1; return
+        for c in range(n):
+            if c in cols or r - c in d1 or r + c in d2:
+                continue                      # prune: square under attack
+            cols.add(c); d1.add(r - c); d2.add(r + c)
+            place(r + 1)
+            cols.remove(c); d1.remove(r - c); d2.remove(r + c)   # undo (backtrack)
+    place(0)
+    return count
+
+print([n_queens(n) for n in range(1, 9)])</textarea></div>
+<div class="quiz" data-qid="11-algorithms-complexity-q9" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does greedy "largest coin first" fail for coins {1, 3, 4} and amount 6?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="11-algorithms-complexity-q9"><span class="opt-text">It picks 4 + 1 + 1 (3 coins), but 3 + 3 (2 coins) is optimal; the greedy-choice property doesn't hold for this coin system</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q9"><span class="opt-text">Greedy cannot handle amounts above 5</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q9"><span class="opt-text">It loops forever</span></label><label class="opt" data-correct="0"><input type="radio" name="11-algorithms-complexity-q9"><span class="opt-text">It returns no solution</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Greedy works for "canonical" coin systems like {1, 5, 10, 25}, but not in general. DP is always correct.</p></div></div>
+<h2 id="module-project-an-empirical-complexity-analyser"><a class="anchor" href="#module-project-an-empirical-complexity-analyser">#</a>Module project: an empirical complexity analyser</h2>
+<p><strong>Goal.</strong> Write <code>estimate_exponent(func, make_input, sizes)</code>. It times <code>func</code> on inputs of increasing size, fits a straight line to log(time) against log(n) by least squares (write the fit yourself), and returns the slope. Use it to show:</p>
+<ol>
+<li>insertion sort ≈ 2, merge sort ≈ 1 (n log n looks like a slope of about 1.1),</li>
+<li><code>sorted</code> on already sorted data ≈ 1 (Timsort detects runs),</li>
+<li><code>x in list</code> ≈ 1 and <code>x in set</code> ≈ 0.</li>
+</ol>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">arg</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">best</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">repeat</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">data</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="n">arg</span>
+</span><span class="ln">        <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">        <span class="n">func</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">best</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">best</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fit_slope</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">mx</span><span class="p">,</span> <span class="n">my</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">ys</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+</span><span class="ln">    <span class="n">sxy</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">mx</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">my</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">sxx</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">mx</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">sxy</span> <span class="o">/</span> <span class="n">sxx</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">estimate_exponent</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">make_input</span><span class="p">,</span> <span class="n">sizes</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">logs_n</span><span class="p">,</span> <span class="n">logs_t</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">sizes</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">t</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">make_input</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln">        <span class="n">logs_n</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln">        <span class="n">logs_t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">fit_slope</span><span class="p">(</span><span class="n">logs_n</span><span class="p">,</span> <span class="n">logs_t</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">insertion_sort</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)):</span>
+</span><span class="ln">        <span class="n">x</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">x</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">a</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+</span><span class="ln">            <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">a</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">merge_sort</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">a</span>
+</span><span class="ln">    <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="n">l</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">merge_sort</span><span class="p">(</span><span class="n">a</span><span class="p">[:</span><span class="n">m</span><span class="p">]),</span> <span class="n">merge_sort</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">m</span><span class="p">:])</span>
+</span><span class="ln">    <span class="n">out</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span> <span class="ow">and</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">r</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span> <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span> <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span> <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span> <span class="o">+</span> <span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">:]</span> <span class="o">+</span> <span class="n">r</span><span class="p">[</span><span class="n">j</span><span class="p">:]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">rand</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">experiments</span> <span class="o">=</span> <span class="p">[</span>
+</span><span class="ln">    <span class="p">(</span><span class="s2">"insertion sort"</span><span class="p">,</span> <span class="n">insertion_sort</span><span class="p">,</span> <span class="n">rand</span><span class="p">,</span> <span class="p">[</span><span class="mi">250</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">2000</span><span class="p">]),</span>
+</span><span class="ln">    <span class="p">(</span><span class="s2">"merge sort"</span><span class="p">,</span> <span class="n">merge_sort</span><span class="p">,</span> <span class="n">rand</span><span class="p">,</span> <span class="p">[</span><span class="mi">4000</span><span class="p">,</span> <span class="mi">8000</span><span class="p">,</span> <span class="mi">16000</span><span class="p">,</span> <span class="mi">32000</span><span class="p">]),</span>
+</span><span class="ln">    <span class="p">(</span><span class="s2">"sorted() on sorted data"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)),</span> <span class="p">[</span><span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">]),</span>
+</span><span class="ln">    <span class="p">(</span><span class="s2">"x in list (miss)"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span> <span class="ow">in</span> <span class="n">d</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">)],</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)),</span> <span class="p">[</span><span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">]),</span>
+</span><span class="ln">    <span class="p">(</span><span class="s2">"x in set (miss)"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span> <span class="ow">in</span> <span class="n">d</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">)],</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)),</span> <span class="p">[</span><span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">]),</span>
+</span><span class="ln"><span class="p">]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">make</span><span class="p">,</span> <span class="n">sizes</span> <span class="ow">in</span> <span class="n">experiments</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">26</span><span class="si">}</span><span class="s2"> slope ≈ </span><span class="si">{</span><span class="n">estimate_exponent</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">make</span><span class="p">,</span><span class="w"> </span><span class="n">sizes</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math, random, time
+
+def measure(func, arg, repeat=3):
+    best = float(&quot;inf&quot;)
+    for _ in range(repeat):
+        data = list(arg) if isinstance(arg, list) else arg
+        t = time.perf_counter()
+        func(data)
+        best = min(best, time.perf_counter() - t)
+    return best
+
+def fit_slope(xs, ys):
+    n = len(xs)
+    mx, my = sum(xs) / n, sum(ys) / n
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = sum((x - mx) ** 2 for x in xs)
+    return sxy / sxx
+
+def estimate_exponent(func, make_input, sizes):
+    logs_n, logs_t = [], []
+    for n in sizes:
+        t = measure(func, make_input(n))
+        logs_n.append(math.log(n))
+        logs_t.append(math.log(t))
+    return fit_slope(logs_n, logs_t)
+
+def insertion_sort(a):
+    for i in range(1, len(a)):
+        x, j = a[i], i - 1
+        while j &gt;= 0 and a[j] &gt; x:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = x
+
+def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    m = len(a) // 2
+    l, r = merge_sort(a[:m]), merge_sort(a[m:])
+    out, i, j = [], 0, 0
+    while i &lt; len(l) and j &lt; len(r):
+        if l[i] &lt;= r[j]: out.append(l[i]); i += 1
+        else: out.append(r[j]); j += 1
+    return out + l[i:] + r[j:]
+
+rand = lambda n: [random.random() for _ in range(n)]
+experiments = [
+    (&quot;insertion sort&quot;, insertion_sort, rand, [250, 500, 1000, 2000]),
+    (&quot;merge sort&quot;, merge_sort, rand, [4000, 8000, 16000, 32000]),
+    (&quot;sorted() on sorted data&quot;, sorted, lambda n: list(range(n)), [10**5, 2 * 10**5, 4 * 10**5, 8 * 10**5]),
+    (&quot;x in list (miss)&quot;, lambda d: [-1 in d for _ in range(50)], lambda n: list(range(n)), [10**4, 2 * 10**4, 4 * 10**4, 8 * 10**4]),
+    (&quot;x in set (miss)&quot;, lambda d: [-1 in d for _ in range(50)], lambda n: set(range(n)), [10**4, 2 * 10**4, 4 * 10**4, 8 * 10**4]),
+]
+for name, f, make, sizes in experiments:
+    print(f&quot;{name:26} slope ≈ {estimate_exponent(f, make, sizes):.2f}&quot;)</textarea></div>
+<ul>
+<li><strong>L3–L10</strong> <code>measure</code> repeats each run and keeps the <strong>minimum</strong> (§11.2). For list inputs, it copies the data on every repeat (L6), because in-place sorts would otherwise receive already sorted data from the second repeat on, which ruins the experiment.</li>
+<li><strong>L12–L17</strong> Ordinary least squares for a line y = mx + c. The slope is cov(x, y)/var(x). No NumPy needed.</li>
+<li><strong>L19–L25</strong> If t ≈ c·nᵏ, then log t = log c + k·log n, so the slope of the log–log fit estimates the exponent k.</li>
+<li><strong>L27–L33</strong> Insertion sort shifts elements right until x fits. On random data that is O(n²); on sorted data it is O(n).</li>
+<li><strong>L35–L44</strong> Merge sort, as in §11.3.</li>
+<li><strong>L46</strong> Random float inputs.</li>
+<li><strong>L47–L53</strong> Each experiment uses sizes that double, so the points are evenly spaced on a log scale. The size ranges are chosen to keep the total run time to a few seconds.</li>
+<li><strong>L54–L55</strong> Typical output: insertion ≈ 2.0, merge ≈ 1.1 (the log n factor adds a little), sorted() on sorted data ≈ 1.0, list membership ≈ 1.0, and set membership ≈ 0 (constant time, so only noise remains). Expect ±0.15 run-to-run noise in a browser.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Longest increasing subsequence in O(n log n).</strong> Return the <em>length</em> of the LIS of <code>[10, 9, 2, 5, 3, 7, 101, 18]</code> (answer 4) using patience sorting with <code>bisect</code>. Then explain the invariant of the <code>tails</code> array.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">bisect</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">lis_length</span><span class="p">(</span><span class="n">nums</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">tails</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">i</span> <span class="o">=</span> <span class="n">bisect</span><span class="o">.</span><span class="n">bisect_left</span><span class="p">(</span><span class="n">tails</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">tails</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">tails</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">tails</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">tails</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">lis_length</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">18</span><span class="p">]),</span> <span class="n">lis_length</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="n">lis_length</span><span class="p">([]))</span>
+</span></code></pre><textarea class="raw" hidden>import bisect
+
+def lis_length(nums):
+    tails = []
+    for x in nums:
+        i = bisect.bisect_left(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return len(tails)
+
+print(lis_length([10, 9, 2, 5, 3, 7, 101, 18]), lis_length([0, 1, 0, 3, 2, 3]), lis_length([]))</textarea></div>
+<ul>
+<li><strong>L4</strong> <strong>Invariant:</strong> <code>tails[k]</code> is the <em>smallest possible tail value</em> of any increasing subsequence of length k+1 seen so far. <code>tails</code> is therefore strictly increasing, so binary search applies.</li>
+<li><strong>L6</strong> Find the first tail ≥ x in O(log n).</li>
+<li><strong>L7–L8</strong> If x is larger than every tail, it extends the longest subsequence: the length grows by one.</li>
+<li><strong>L9–L10</strong> Otherwise, x replaces a tail with a smaller value. That doesn't change any length, but it makes future extensions easier, and the invariant still holds.</li>
+<li><strong>L11</strong> The length of <code>tails</code> is the LIS length. Total O(n log n), versus O(n²) for the classic DP. (<code>tails</code> itself is <em>not</em> necessarily a valid subsequence. Reconstruction needs parent pointers.)</li>
+</ul></div></details>
+<p><strong>Challenge 2: Edit distance with alignment.</strong> Extend the edit distance to return the actual operations (match, substitute, insert, delete) that transform <code>"intention"</code> into <code>"execution"</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">align</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">dp</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span> <span class="n">dp</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">j</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">cost</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">b</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">            <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">cost</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">ops</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">n</span><span class="p">,</span> <span class="n">m</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">j</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">j</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">b</span><span class="p">[</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+</span><span class="ln">            <span class="n">ops</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"match"</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">b</span><span class="p">[</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"sub"</span><span class="p">,</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]));</span> <span class="n">i</span> <span class="o">-=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">ops</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"del"</span><span class="p">,</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">));</span> <span class="n">i</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">ops</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"ins"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]));</span> <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">dp</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">m</span><span class="p">],</span> <span class="n">ops</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">d</span><span class="p">,</span> <span class="n">ops</span> <span class="o">=</span> <span class="n">align</span><span class="p">(</span><span class="s2">"intention"</span><span class="p">,</span> <span class="s2">"execution"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">o</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">ops</span><span class="p">));</span> <span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">o</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">ops</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def align(a, b):
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1): dp[i][0] = i
+    for j in range(m + 1): dp[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            cost = a[i - 1] != b[j - 1]
+            dp[i][j] = min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + cost)
+    ops, i, j = [], n, m
+    while i &gt; 0 or j &gt; 0:
+        if i &gt; 0 and j &gt; 0 and dp[i][j] == dp[i-1][j-1] + (a[i-1] != b[j-1]):
+            ops.append((&quot;match&quot; if a[i-1] == b[j-1] else &quot;sub&quot;, a[i-1], b[j-1])); i -= 1; j -= 1
+        elif i &gt; 0 and dp[i][j] == dp[i-1][j] + 1:
+            ops.append((&quot;del&quot;, a[i-1], &quot;-&quot;)); i -= 1
+        else:
+            ops.append((&quot;ins&quot;, &quot;-&quot;, b[j-1])); j -= 1
+    return dp[n][m], ops[::-1]
+
+d, ops = align(&quot;intention&quot;, &quot;execution&quot;)
+print(d)
+print(&quot; &quot;.join(o[1] for o in ops)); print(&quot; &quot;.join(o[2] for o in ops))</textarea></div>
+<ul>
+<li><strong>L3–L5</strong> Keep the full table (n+1)×(m+1), which reconstruction needs. Row 0 and column 0 are the costs of transforming from or to the empty string.</li>
+<li><strong>L6–L9</strong> The same recurrence as §11.5. A bool <code>cost</code> acts as 0 or 1.</li>
+<li><strong>L10</strong> Walk back from the bottom-right corner.</li>
+<li><strong>L12–L13</strong> If the diagonal explains the value, it was a match or substitution: move diagonally.</li>
+<li><strong>L14–L15</strong> If the cell above explains it, <code>a[i-1]</code> was deleted.</li>
+<li><strong>L16–L17</strong> Otherwise it was an insertion of <code>b[j-1]</code>.</li>
+<li><strong>L18</strong> The operations were collected backwards, so reverse them. Prints distance 5 and an aligned pair of rows with <code>-</code> gaps. This is exactly how DNA and protein alignment (Needleman–Wunsch) works, with different scores.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Subset sum by bitset DP.</strong> Decide whether some subset of <code>[3, 34, 4, 12, 5, 2]</code> sums to 9 using a single Python <strong>int as a bitset</strong>: bit k set means "sum k is reachable". Explain why this is fast.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">subset_sum</span><span class="p">(</span><span class="n">nums</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">reach</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">reach</span> <span class="o">|=</span> <span class="n">reach</span> <span class="o">&lt;&lt;</span> <span class="n">x</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">reach</span> <span class="o">&gt;&gt;</span> <span class="n">target</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">subset_sum</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">9</span><span class="p">),</span> <span class="n">subset_sum</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">30</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">bin</span><span class="p">(</span><span class="mi">1</span> <span class="o">|</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">3</span> <span class="o">|</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">4</span> <span class="o">|</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">7</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def subset_sum(nums, target):
+    reach = 1
+    for x in nums:
+        reach |= reach &lt;&lt; x
+    return bool(reach &gt;&gt; target &amp; 1)
+
+print(subset_sum([3, 34, 4, 12, 5, 2], 9), subset_sum([3, 34, 4, 12, 5, 2], 30))
+print(bin(1 | 1 &lt;&lt; 3 | 1 &lt;&lt; 4 | 1 &lt;&lt; 7))</textarea></div>
+<ul>
+<li><strong>L2</strong> Initially only the sum 0 is reachable, so bit 0 is set.</li>
+<li><strong>L4</strong> <code>reach &lt;&lt; x</code> shifts every reachable sum s to s + x (we take item x). OR-ing with the old set (we skip x) gives all sums reachable with the items so far. This is the 0/1 subset-sum DP row, computed <strong>in one big-integer operation</strong>.</li>
+<li><strong>L5</strong> Test bit <code>target</code>. Operator precedence: <code>&gt;&gt;</code> binds tighter than <code>&amp;</code>.</li>
+<li><strong>Why fast:</strong> Python big ints process 30 bits per machine word in C loops, so each item costs O(S/30) word operations, where S is the sum range, instead of S Python-level iterations. It is often 100× faster than a list-based DP. Prints <code>True False</code>.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="11-algorithms-complexity">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="10-data-structures-trees-graphs.html">← 10. Classic Data Structures II: Trees, Tries, Graphs, Union-Find</a><a class="next" href="12-iterators-generators.html">12. Iterators, Generators and Lazy Evaluation →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

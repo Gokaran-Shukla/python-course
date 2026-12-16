@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Flow: Decisions, Loops and Patterns · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class="active"><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="03-control-flow">
+  <div class="module-hero">
+    <div class="kicker">Module 03 <span class="pill focus">Foundation</span><span class="pill">⏱ 4 h</span><span class="pill">9 quizzes</span></div>
+    <h1>Control Flow: Decisions, Loops and Patterns</h1>
+    <p class="lede">if/elif/else, while and for loops, range, enumerate and zip, break/continue and the loop-else clause, the walrus operator, comprehensions, and structural pattern matching with match/case.</p>
+    <div class="mod-score" data-mod="03-control-flow"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#3-1-if-elif-else">3.1 if / elif / else</a></li><li><a href="#3-2-while-loops">3.2 while loops</a></li><li><a href="#3-3-for-loops-range-enumerate-zip">3.3 for loops, range, enumerate, zip</a></li><li><a href="#3-4-break-continue-and-the-loop-else">3.4 break, continue and the loop-else</a></li><li><a href="#3-5-the-walrus-operator">3.5 The walrus operator :=</a></li><li><a href="#3-6-comprehensions-the-pythonic-loop">3.6 Comprehensions: the Pythonic loop</a></li><li><a href="#3-7-structural-pattern-matching-match-case">3.7 Structural pattern matching: match / case</a></li><li><a href="#module-project-prime-sieve-and-number-classification-report">Module project: prime sieve and number-classification report</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Programs become interesting once they make decisions and repeat work. Python's control flow is small but expressive. Mastering the idioms here (iterating directly, <code>enumerate</code>, <code>zip</code>, comprehensions) is the first step from code that merely works to code that reads like Python.</p>
+<h2 id="3-1-if-elif-else"><a class="anchor" href="#3-1-if-elif-else">#</a>3.1 if / elif / else</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">classify</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"negative"</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"zero"</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"positive even"</span>
+</span><span class="ln">    <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"positive odd"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">classify</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def classify(n):
+    if n &lt; 0:
+        return &quot;negative&quot;
+    elif n == 0:
+        return &quot;zero&quot;
+    elif n % 2 == 0:
+        return &quot;positive even&quot;
+    else:
+        return &quot;positive odd&quot;
+
+for n in [-3, 0, 4, 7]:
+    print(n, classify(n))</textarea></div>
+<p>Branches are tested <strong>top to bottom</strong>, and only the <strong>first</strong> true branch runs. Order conditions from the most specific to the most general.</p>
+<p><strong>Guard clauses</strong> reduce nesting: handle the special cases first and <code>return</code> early.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">safe_ratio</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">None</span>          <span class="c1"># guard: deal with the edge case and leave</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span>             <span class="c1"># main path stays un-indented</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">safe_ratio</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">safe_ratio</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def safe_ratio(a, b):
+    if b == 0:
+        return None          # guard: deal with the edge case and leave
+    return a / b             # main path stays un-indented
+
+print(safe_ratio(1, 0), safe_ratio(1, 4))</textarea></div>
+<div class="quiz" data-qid="03-control-flow-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>With <code>x = 15</code>, which line is printed?</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">elif</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"B"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">else</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"C"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>if x &gt; 10:
+    print(&quot;A&quot;)
+elif x &gt; 5:
+    print(&quot;B&quot;)
+else:
+    print(&quot;C&quot;)</textarea></div></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="03-control-flow-q1"><span class="opt-text"><code>A</code> only</span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q1"><span class="opt-text"><code>A</code> and <code>B</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q1"><span class="opt-text"><code>B</code> only</span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q1"><span class="opt-text"><code>C</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Only the first true branch runs. <code>x &gt; 5</code> is also true, but it is never checked because an earlier branch already matched.</p></div></div>
+<h2 id="3-2-while-loops"><a class="anchor" href="#3-2-while-loops">#</a>3.2 while loops</h2>
+<p><code>while condition:</code> repeats as long as the condition is truthy. Use it when you <strong>don't know in advance</strong> how many iterations you need: convergence loops, reading until a sentinel, game loops.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># Collatz sequence: how many steps to reach 1?</span>
+</span><span class="ln"><span class="n">n</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">while</span> <span class="n">n</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"steps:"</span><span class="p">,</span> <span class="n">steps</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden># Collatz sequence: how many steps to reach 1?
+n, steps = 27, 0
+while n != 1:
+    n = n // 2 if n % 2 == 0 else 3 * n + 1
+    steps += 1
+print(&quot;steps:&quot;, steps)</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># Fixed-point iteration: solve x = cos(x)</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="n">x</span><span class="p">,</span> <span class="n">tol</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1e-12</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>            <span class="c1"># always cap iterations in numerical loops!</span>
+</span><span class="ln">    <span class="n">new</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">new</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">break</span>
+</span><span class="ln">    <span class="n">x</span> <span class="o">=</span> <span class="n">new</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x = </span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2"> after </span><span class="si">{</span><span class="n">it</span><span class="si">}</span><span class="s2"> iterations"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden># Fixed-point iteration: solve x = cos(x)
+import math
+x, tol = 1.0, 1e-12
+for it in range(1000):            # always cap iterations in numerical loops!
+    new = math.cos(x)
+    if abs(new - x) &lt; tol:
+        break
+    x = new
+print(f&quot;x = {x:.12f} after {it} iterations&quot;)</textarea></div>
+<aside class="callout warn"><div class="callout-title">Infinite loops</div><p>If the condition never becomes false, the loop runs forever. On this site, the runner stops code after a few seconds. In a terminal, press <strong>Ctrl+C</strong>. In numerical code, prefer <code>for it in range(max_iter)</code> with a <code>break</code> so a non-converging case cannot hang your job on a cluster.</p></aside>
+<div class="quiz" data-qid="03-control-flow-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which loop is the most robust way to iterate a numerical solver until convergence?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q2"><span class="opt-text"><code>while abs(err) &gt; tol:</code></span></label><label class="opt" data-correct="1"><input type="radio" name="03-control-flow-q2"><span class="opt-text"><code>for it in range(max_iter):</code> with a <code>break</code> on convergence</span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q2"><span class="opt-text"><code>while True:</code> with no exit condition</span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q2"><span class="opt-text">Recursion until the error is small</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A capped <code>for</code> loop guarantees termination even if the method diverges or oscillates. Check afterwards whether it converged.</p></div></div>
+<h2 id="3-3-for-loops-range-enumerate-zip"><a class="anchor" href="#3-3-for-loops-range-enumerate-zip">#</a>3.3 for loops, range, enumerate, zip</h2>
+<p>A Python <code>for</code> loop iterates over <strong>any iterable</strong>: lists, strings, files, dicts, generators. It is not a C-style counter loop.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"abc"</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>            <span class="c1"># 0, 1, 2</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>  <span class="c1"># start, stop (excluded), step</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)))</span>  <span class="c1"># counting down</span>
+</span></code></pre><textarea class="raw" hidden>for ch in &quot;abc&quot;:
+    print(ch, end=&quot; &quot;)
+print()
+for i in range(3):            # 0, 1, 2
+    print(i, end=&quot; &quot;)
+print()
+print(list(range(2, 11, 3)))  # start, stop (excluded), step
+print(list(range(5, 0, -1)))  # counting down</textarea></div>
+<p><code>range</code> is <strong>lazy</strong>. It stores only <code>start, stop, step</code>, so <code>range(10**12)</code> uses a few bytes. It also supports <code>len</code>, indexing and an O(1) <code>in</code> test.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">12</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">r</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="mi">700</span> <span class="ow">in</span> <span class="n">r</span><span class="p">,</span> <span class="mi">701</span> <span class="ow">in</span> <span class="n">r</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>r = range(0, 10**12, 7)
+print(len(r), r[10], 700 in r, 701 in r)</textarea></div>
+<p><strong>Idioms that replace index juggling:</strong></p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"Grace"</span><span class="p">,</span> <span class="s2">"Alan"</span><span class="p">]</span>
+</span><span class="ln"><span class="n">years</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1815</span><span class="p">,</span> <span class="mi">1906</span><span class="p">,</span> <span class="mi">1912</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>      <span class="c1"># index + item</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">year</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>           <span class="c1"># walk in lockstep</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> born </span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>                    <span class="c1"># backwards, no copy</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">):</span>             <span class="c1"># sorted copy</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>names = [&quot;Ada&quot;, &quot;Grace&quot;, &quot;Alan&quot;]
+years = [1815, 1906, 1912]
+
+for i, name in enumerate(names, start=1):      # index + item
+    print(i, name)
+
+for name, year in zip(names, years):           # walk in lockstep
+    print(f&quot;{name} born {year}&quot;)
+
+for name in reversed(names):                    # backwards, no copy
+    print(name, end=&quot; &quot;)
+print()
+for name in sorted(names, key=len):             # sorted copy
+    print(name, end=&quot; &quot;)</textarea></div>
+<p><code>zip</code> stops at the <strong>shortest</strong> input. Use <code>zip(a, b, strict=True)</code> (3.10+) to raise an error on a length mismatch, which catches silent data-alignment bugs.</p>
+<aside class="callout warn"><div class="callout-title">Don&#x27;t modify a list while iterating over it</div><p>Removing items during a <code>for</code> loop over the same list skips elements. Build a new list (a comprehension, §3.6) or iterate over a copy: <code>for x in items[:]</code>.</p></aside>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">nums</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">nums</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>          <span class="c1"># [1, 3, 2, 4]: one 2 survived. Bug!</span>
+</span><span class="ln"><span class="n">nums</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">nums</span> <span class="k">if</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">])</span>   <span class="c1"># correct</span>
+</span></code></pre><textarea class="raw" hidden>nums = [1, 2, 2, 3, 2, 4]
+for x in nums:
+    if x == 2:
+        nums.remove(x)
+print(nums)          # [1, 3, 2, 4]: one 2 survived. Bug!
+nums = [1, 2, 2, 3, 2, 4]
+print([x for x in nums if x != 2])   # correct</textarea></div>
+<div class="quiz" data-qid="03-control-flow-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>list(zip([1, 2, 3], "ab"))</code> produce?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="03-control-flow-q3"><span class="opt-text"><code>[(1, 'a'), (2, 'b')]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q3"><span class="opt-text"><code>[(1, 'a'), (2, 'b'), (3, None)]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q3"><span class="opt-text"><code>ValueError</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q3"><span class="opt-text"><code>[1, 'a', 2, 'b', 3]</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>zip</code> stops at the shortest iterable. Use <code>itertools.zip_longest</code> to pad, or <code>strict=True</code> to raise an error.</p></div></div>
+<div class="quiz" data-qid="03-control-flow-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>range(10**15)</code> are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q4"><span class="opt-text">Creating it is instant and uses almost no memory</span></label><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q4"><span class="opt-text"><code>10**14 in range(10**15)</code> is computed in O(1)</span></label><label class="opt" data-correct="0"><input type="checkbox" name="03-control-flow-q4"><span class="opt-text">It builds a list of 10¹⁵ integers</span></label><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q4"><span class="opt-text"><code>len(range(10**15))</code> works</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>range</code> is a lazy <em>sequence</em>: it computes elements, length and membership arithmetically. (Very large ranges are fine; only <code>len</code> is limited to <code>sys.maxsize</code>.)</p></div></div>
+<h2 id="3-4-break-continue-and-the-loop-else"><a class="anchor" href="#3-4-break-continue-and-the-loop-else">#</a>3.4 break, continue and the loop-else</h2>
+<ul>
+<li><code>break</code> leaves the innermost loop immediately.</li>
+<li><code>continue</code> skips to the next iteration.</li>
+<li>A loop's <strong><code>else</code> block runs only if the loop finished without <code>break</code></strong>. Read it as "no break".</li>
+</ul>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">find_prime_factor</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">d</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">break</span>
+</span><span class="ln">    <span class="k">else</span><span class="p">:</span>                              <span class="c1"># only if no divisor was found</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> is prime"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">find_prime_factor</span><span class="p">(</span><span class="mi">91</span><span class="p">)</span>
+</span><span class="ln"><span class="n">find_prime_factor</span><span class="p">(</span><span class="mi">97</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def find_prime_factor(n):
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            print(f&quot;{n} = {d} x {n // d}&quot;)
+            break
+    else:                              # only if no divisor was found
+        print(f&quot;{n} is prime&quot;)
+
+find_prime_factor(91)
+find_prime_factor(97)</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">]:</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">continue</span>          <span class="c1"># skip negatives</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>for x in [3, -1, 4, -5, 9]:
+    if x &lt; 0:
+        continue          # skip negatives
+    print(x, end=&quot; &quot;)</textarea></div>
+<p>To break out of <strong>nested</strong> loops, put them in a function and <code>return</code>. This is cleaner than flags.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">find_pair</span><span class="p">(</span><span class="n">nums</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">return</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span>           <span class="c1"># exits both loops at once</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">find_pair</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span> <span class="mi">18</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def find_pair(nums, target):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return i, j           # exits both loops at once
+    return None
+
+print(find_pair([2, 7, 11, 15], 18))</textarea></div>
+<div class="quiz" data-qid="03-control-flow-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>When does the <code>else</code> clause of a <code>for</code> loop execute?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q5"><span class="opt-text">When the loop body raises an exception</span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q5"><span class="opt-text">When the iterable is empty, and only then</span></label><label class="opt" data-correct="1"><input type="radio" name="03-control-flow-q5"><span class="opt-text">When the loop ends normally, without hitting <code>break</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q5"><span class="opt-text">Always, after the loop</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>"for … else" means "no break". An empty iterable also ends normally, so <code>else</code> runs then too. That is one case of the rule, not the rule itself.</p></div></div>
+<h2 id="3-5-the-walrus-operator"><a class="anchor" href="#3-5-the-walrus-operator">#</a>3.5 The walrus operator <code>:=</code></h2>
+<p>An <strong>assignment expression</strong> (3.8+) assigns <em>and</em> returns a value, so you can use it inside a condition:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span><span class="ln"><span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">:=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"long list (</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> items)"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># read chunks until exhausted, without repeating the read call</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+</span><span class="ln"><span class="n">stream</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="s2">"line1</span><span class="se">\n</span><span class="s2">line2</span><span class="se">\n</span><span class="s2">line3</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">while</span> <span class="p">(</span><span class="n">line</span> <span class="o">:=</span> <span class="n">stream</span><span class="o">.</span><span class="n">readline</span><span class="p">()):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>data = [5, 3, 8, 1, 9, 2]
+if (n := len(data)) &gt; 5:
+    print(f&quot;long list ({n} items)&quot;)
+
+# read chunks until exhausted, without repeating the read call
+import io
+stream = io.StringIO(&quot;line1\nline2\nline3\n&quot;)
+while (line := stream.readline()):
+    print(line.strip())</textarea></div>
+<p>Use it where it removes duplication. Do not use it to make one-liners cryptic.</p>
+<div class="quiz" data-qid="03-control-flow-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is the value of <code>y</code> after <code>x = (y := 5) + 1</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="03-control-flow-q6"><span class="opt-text"><code>5</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q6"><span class="opt-text"><code>6</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q6"><span class="opt-text"><code>None</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q6"><span class="opt-text">SyntaxError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>y := 5</code> binds <code>y</code> to 5 and evaluates to 5, so <code>x</code> is 6 and <code>y</code> is 5.</p></div></div>
+<h2 id="3-6-comprehensions-the-pythonic-loop"><a class="anchor" href="#3-6-comprehensions-the-pythonic-loop">#</a>3.6 Comprehensions: the Pythonic loop</h2>
+<p>A <strong>list comprehension</strong> builds a list from an iterable in one expression:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">evens</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+</span><span class="ln"><span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">j</span><span class="p">]</span>   <span class="c1"># nested: same order as nested for loops</span>
+</span><span class="ln"><span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"even"</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"odd"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>   <span class="c1"># if/else goes BEFORE for</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">,</span> <span class="n">evens</span><span class="p">,</span> <span class="n">pairs</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>squares = [x * x for x in range(10)]
+evens = [x for x in range(20) if x % 2 == 0]
+pairs = [(i, j) for i in range(3) for j in range(3) if i &lt; j]   # nested: same order as nested for loops
+labels = [&quot;even&quot; if x % 2 == 0 else &quot;odd&quot; for x in range(5)]   # if/else goes BEFORE for
+print(squares, evens, pairs, labels, sep=&quot;\n&quot;)</textarea></div>
+<p>The same syntax builds dicts and sets, and with round brackets you get a lazy <strong>generator expression</strong> (Module 12):</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">,</span> <span class="s2">"avocado"</span><span class="p">]</span>
+</span><span class="ln"><span class="n">lengths</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">}</span>          <span class="c1"># dict comprehension</span>
+</span><span class="ln"><span class="n">initials</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">}</span>              <span class="c1"># set comprehension</span>
+</span><span class="ln"><span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">)</span>            <span class="c1"># generator: no intermediate list</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">lengths</span><span class="p">,</span> <span class="n">initials</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>words = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;, &quot;avocado&quot;]
+lengths = {w: len(w) for w in words}          # dict comprehension
+initials = {w[0] for w in words}              # set comprehension
+total = sum(len(w) for w in words)            # generator: no intermediate list
+print(lengths, initials, total)</textarea></div>
+<p><strong>Rules of thumb:</strong>
+- Use a comprehension to <em>build a collection</em>, not for side effects (<code>[print(x) for x in …]</code> is an anti-pattern).
+- If it needs more than about two <code>for</code>/<code>if</code> clauses, write a normal loop.
+- Comprehensions have their <strong>own scope</strong>: the loop variable does not leak into the enclosing code.</p>
+<aside class="callout deep"><div class="callout-title">Why are comprehensions faster than append loops?</div><p>A comprehension compiles to a tight loop using the <code>LIST_APPEND</code> bytecode. A manual loop must look up the <code>result.append</code> attribute and call it on every iteration. The gain is typically 20–40%. (In 3.12+, comprehensions are also <em>inlined</em>, PEP 709, which removes the hidden function call.)</p></aside>
+<div class="quiz" data-qid="03-control-flow-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>[x if x &gt; 0 else 0 for x in [-2, 3, -1, 5]]</code> produce?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q7"><span class="opt-text"><code>[3, 5]</code></span></label><label class="opt" data-correct="1"><input type="radio" name="03-control-flow-q7"><span class="opt-text"><code>[0, 3, 0, 5]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q7"><span class="opt-text">SyntaxError</span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q7"><span class="opt-text"><code>[-2, 3, -1, 5]</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The <code>a if cond else b</code> before <code>for</code> <em>transforms</em> every element. A trailing <code>if</code> (after the <code>for</code>) <em>filters</em> elements.</p></div></div>
+<div class="quiz" data-qid="03-control-flow-q8" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about comprehensions are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q8"><span class="opt-text"><code>{k: v for k, v in pairs}</code> builds a dict</span></label><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q8"><span class="opt-text"><code>(x*x for x in data)</code> builds a lazy generator, not a tuple</span></label><label class="opt" data-correct="0"><input type="checkbox" name="03-control-flow-q8"><span class="opt-text">The loop variable of a list comprehension remains defined after it finishes</span></label><label class="opt" data-correct="1"><input type="checkbox" name="03-control-flow-q8"><span class="opt-text"><code>[(i, j) for i in A for j in B]</code> loops over <code>B</code> inside the loop over <code>A</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Round brackets give a generator expression (use <code>tuple(...)</code> for a tuple). Comprehension variables are local to the comprehension. Multiple <code>for</code> clauses nest left to right.</p></div></div>
+<h2 id="3-7-structural-pattern-matching-match-case"><a class="anchor" href="#3-7-structural-pattern-matching-match-case">#</a>3.7 Structural pattern matching: match / case</h2>
+<p><code>match</code> (3.10+) is <strong>not</strong> just a switch statement. It <em>destructures</em> data by shape:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">cmd</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">match</span> <span class="n">cmd</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">case</span> <span class="p">[</span><span class="s2">"go"</span><span class="p">,</span> <span class="n">direction</span><span class="p">]:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="sa">f</span><span class="s2">"move </span><span class="si">{</span><span class="n">direction</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">        <span class="k">case</span> <span class="p">[</span><span class="s2">"take"</span><span class="p">,</span> <span class="o">*</span><span class="n">items</span><span class="p">]</span> <span class="k">if</span> <span class="n">items</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="sa">f</span><span class="s2">"pick up </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">items</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">        <span class="k">case</span> <span class="p">{</span><span class="s2">"action"</span><span class="p">:</span> <span class="s2">"say"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">)}:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="sa">f</span><span class="s2">"say </span><span class="si">{</span><span class="n">text</span><span class="si">!r}</span><span class="s2">"</span>
+</span><span class="ln">        <span class="k">case</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">|</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="s2">"negative number"</span>
+</span><span class="ln">        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="s2">"unknown"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[[</span><span class="s2">"go"</span><span class="p">,</span> <span class="s2">"north"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"take"</span><span class="p">,</span> <span class="s2">"key"</span><span class="p">,</span> <span class="s2">"lamp"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"action"</span><span class="p">:</span> <span class="s2">"say"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"hi"</span><span class="p">},</span> <span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"??"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">describe</span><span class="p">(</span><span class="n">c</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def describe(cmd):
+    match cmd:
+        case [&quot;go&quot;, direction]:
+            return f&quot;move {direction}&quot;
+        case [&quot;take&quot;, *items] if items:
+            return f&quot;pick up {&#x27;, &#x27;.join(items)}&quot;
+        case {&quot;action&quot;: &quot;say&quot;, &quot;text&quot;: str(text)}:
+            return f&quot;say {text!r}&quot;
+        case int(n) | float(n) if n &lt; 0:
+            return &quot;negative number&quot;
+        case _:
+            return &quot;unknown&quot;
+
+for c in [[&quot;go&quot;, &quot;north&quot;], [&quot;take&quot;, &quot;key&quot;, &quot;lamp&quot;], {&quot;action&quot;: &quot;say&quot;, &quot;text&quot;: &quot;hi&quot;}, -3, &quot;??&quot;]:
+    print(c, &quot;-&gt;&quot;, describe(c))</textarea></div>
+<p>Pattern types:</p>
+<ul>
+<li><strong>literal</strong> <code>case 0:</code></li>
+<li><strong>capture</strong> <code>case x:</code> (binds anything)</li>
+<li><strong>wildcard</strong> <code>_</code></li>
+<li><strong>sequence</strong> <code>[a, b, *rest]</code></li>
+<li><strong>mapping</strong> <code>{"k": v}</code> (extra keys are allowed)</li>
+<li><strong>class</strong> <code>Point(x=0, y=y)</code></li>
+<li><strong>or</strong> <code>p1 | p2</code></li>
+<li><strong>guard</strong> <code>case p if cond:</code></li>
+</ul>
+<aside class="callout warn"><div class="callout-title">Bare names capture; they don&#x27;t compare</div><p><code>case RED:</code> binds a new variable named <code>RED</code> that matches <em>anything</em>. It does not compare with your constant <code>RED</code>. To compare against a constant, use a dotted name such as <code>case Color.RED:</code> (an Enum) or a literal.</p></aside>
+<div class="quiz" data-qid="03-control-flow-q9" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>match [1, 2, 3]:</code> with <code>case [first, *rest]:</code> bind?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="03-control-flow-q9"><span class="opt-text"><code>first = 1</code>, <code>rest = [2, 3]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q9"><span class="opt-text"><code>first = [1]</code>, <code>rest = [2, 3]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q9"><span class="opt-text"><code>first = 1</code>, <code>rest = (2, 3)</code></span></label><label class="opt" data-correct="0"><input type="radio" name="03-control-flow-q9"><span class="opt-text">It does not match</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A starred capture in a sequence pattern always collects into a <strong>list</strong>.</p></div></div>
+<h2 id="module-project-prime-sieve-and-number-classification-report"><a class="anchor" href="#module-project-prime-sieve-and-number-classification-report">#</a>Module project: prime sieve and number-classification report</h2>
+<p><strong>Goal.</strong> For all n ≤ 10 000: (1) build the list of primes with the <strong>Sieve of Eratosthenes</strong>, (2) count twin primes (p, p+2), (3) classify every n ≤ 30 as <em>prime</em>, <em>perfect</em>, <em>square</em>, or <em>other</em> using <code>match</code>, and (4) find the first n whose Collatz sequence takes more than 200 steps.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">sieve</span><span class="p">(</span><span class="n">limit</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">is_prime</span> <span class="o">=</span> <span class="p">[</span><span class="kc">True</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">is_prime</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">is_prime</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">limit</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">is_prime</span><span class="p">[</span><span class="n">p</span><span class="p">]:</span>
+</span><span class="ln">            <span class="k">for</span> <span class="n">multiple</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+</span><span class="ln">                <span class="n">is_prime</span><span class="p">[</span><span class="n">multiple</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">flag</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">is_prime</span><span class="p">)</span> <span class="k">if</span> <span class="n">flag</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">primes</span> <span class="o">=</span> <span class="n">sieve</span><span class="p">(</span><span class="mi">10_000</span><span class="p">)</span>
+</span><span class="ln"><span class="n">prime_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">primes</span><span class="p">)</span>
+</span><span class="ln"><span class="n">twins</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">primes</span> <span class="k">if</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">2</span> <span class="ow">in</span> <span class="n">prime_set</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">primes</span><span class="p">),</span> <span class="s2">"primes;"</span><span class="p">,</span> <span class="n">twins</span><span class="p">,</span> <span class="s2">"twin pairs"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">kind</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">divisor_sum</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">match</span> <span class="n">n</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">case</span><span class="w"> </span><span class="k">_</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">prime_set</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="s2">"prime"</span>
+</span><span class="ln">        <span class="k">case</span><span class="w"> </span><span class="k">_</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">divisor_sum</span> <span class="o">==</span> <span class="n">n</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="s2">"perfect"</span>
+</span><span class="ln">        <span class="k">case</span><span class="w"> </span><span class="k">_</span> <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">==</span> <span class="n">n</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="s2">"square"</span>
+</span><span class="ln">        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="s2">"other"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">({</span><span class="n">n</span><span class="p">:</span> <span class="n">kind</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">if</span> <span class="n">kind</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"other"</span><span class="p">})</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">collatz_steps</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">steps</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">n</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">steps</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">n</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln"><span class="k">while</span> <span class="n">collatz_steps</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">200</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"first n with &gt;200 Collatz steps:"</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def sieve(limit):
+    is_prime = [True] * (limit + 1)
+    is_prime[0] = is_prime[1] = False
+    for p in range(2, int(limit ** 0.5) + 1):
+        if is_prime[p]:
+            for multiple in range(p * p, limit + 1, p):
+                is_prime[multiple] = False
+    return [n for n, flag in enumerate(is_prime) if flag]
+
+primes = sieve(10_000)
+prime_set = set(primes)
+twins = sum(1 for p in primes if p + 2 in prime_set)
+print(len(primes), &quot;primes;&quot;, twins, &quot;twin pairs&quot;)
+
+def kind(n):
+    divisor_sum = sum(d for d in range(1, n) if n % d == 0)
+    match n:
+        case _ if n in prime_set:
+            return &quot;prime&quot;
+        case _ if n &gt; 1 and divisor_sum == n:
+            return &quot;perfect&quot;
+        case _ if int(n ** 0.5) ** 2 == n:
+            return &quot;square&quot;
+        case _:
+            return &quot;other&quot;
+
+print({n: kind(n) for n in range(1, 31) if kind(n) != &quot;other&quot;})
+
+def collatz_steps(n):
+    steps = 0
+    while n != 1:
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+        steps += 1
+    return steps
+
+n = 1
+while collatz_steps(n) &lt;= 200:
+    n += 1
+print(&quot;first n with &gt;200 Collatz steps:&quot;, n)</textarea></div>
+<ul>
+<li><strong>L2</strong> A list of booleans indexed by number, <code>limit+1</code> long so that index <code>limit</code> exists.</li>
+<li><strong>L3</strong> 0 and 1 are not prime. Chained assignment sets both.</li>
+<li><strong>L4</strong> We only need to sieve with p ≤ √limit: any composite number has a factor no larger than its square root.</li>
+<li><strong>L5</strong> Skip p if it was already crossed out (it is composite).</li>
+<li><strong>L6–L7</strong> Cross out multiples of p starting at <strong>p²</strong>. Smaller multiples were already crossed out by smaller primes. Total cost: O(n log log n).</li>
+<li><strong>L8</strong> <code>enumerate</code> pairs each index with its flag, and the comprehension keeps the indices that are still True.</li>
+<li><strong>L11</strong> Convert to a <code>set</code> so <code>p + 2 in prime_set</code> is O(1) instead of an O(n) list scan (Module 8).</li>
+<li><strong>L12</strong> <code>sum(1 for …)</code> counts matches lazily, without building a list.</li>
+<li><strong>L16</strong> Sum of proper divisors (fine for small n).</li>
+<li><strong>L17–L25</strong> <code>match</code> with guard-only patterns (<code>case _ if …</code>) acts as an ordered decision table. The first case whose guard holds wins.</li>
+<li><strong>L27</strong> A dict comprehension that keeps only the interesting classes.</li>
+<li><strong>L29–L34</strong> Collatz step counter, as in §3.2.</li>
+<li><strong>L36–L39</strong> <code>while</code> is the right tool here because we don't know how far to search. Prints 2463 (its Collatz sequence takes 208 steps).</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: FizzBuzz without if.</strong> Print FizzBuzz for 1..15 using no <code>if</code> statement and no conditional expression. (Hint: string multiplication by a bool and the <code>or</code> operator.)</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">word</span> <span class="o">=</span> <span class="s2">"Fizz"</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"Buzz"</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">word</span> <span class="ow">or</span> <span class="n">n</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>for n in range(1, 16):
+    word = &quot;Fizz&quot; * (n % 3 == 0) + &quot;Buzz&quot; * (n % 5 == 0)
+    print(word or n)</textarea></div>
+<ul>
+<li><strong>L1</strong> Loop over 1..15 (the stop value is excluded).</li>
+<li><strong>L2</strong> <code>n % 3 == 0</code> is a bool, i.e. 0 or 1. <code>"Fizz" * True</code> is <code>"Fizz"</code> and <code>"Fizz" * False</code> is <code>""</code>. Concatenating the two gives <code>""</code>, <code>"Fizz"</code>, <code>"Buzz"</code> or <code>"FizzBuzz"</code>.</li>
+<li><strong>L3</strong> <code>or</code> returns the first truthy operand. An empty string is falsy, so the number is printed instead.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Spiral matrix.</strong> Write <code>spiral(n)</code>, which returns an n×n list of lists filled with 1..n² in clockwise spiral order. Use direction vectors and a single loop.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">spiral</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">grid</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">dr</span><span class="p">,</span> <span class="n">dc</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</span><span class="ln">    <span class="n">r</span> <span class="o">=</span> <span class="n">c</span> <span class="o">=</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">grid</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+</span><span class="ln">        <span class="n">nr</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="n">dr</span><span class="p">[</span><span class="n">d</span><span class="p">],</span> <span class="n">c</span> <span class="o">+</span> <span class="n">dc</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">nr</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">nc</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">grid</span><span class="p">[</span><span class="n">nr</span><span class="p">][</span><span class="n">nc</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span>
+</span><span class="ln">            <span class="n">nr</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="n">dr</span><span class="p">[</span><span class="n">d</span><span class="p">],</span> <span class="n">c</span> <span class="o">+</span> <span class="n">dc</span><span class="p">[</span><span class="n">d</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">nr</span><span class="p">,</span> <span class="n">nc</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">grid</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">spiral</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">row</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def spiral(n):
+    grid = [[0] * n for _ in range(n)]
+    dr, dc = [0, 1, 0, -1], [1, 0, -1, 0]
+    r = c = d = 0
+    for value in range(1, n * n + 1):
+        grid[r][c] = value
+        nr, nc = r + dr[d], c + dc[d]
+        if not (0 &lt;= nr &lt; n and 0 &lt;= nc &lt; n and grid[nr][nc] == 0):
+            d = (d + 1) % 4
+            nr, nc = r + dr[d], c + dc[d]
+        r, c = nr, nc
+    return grid
+
+for row in spiral(4):
+    print(&quot; &quot;.join(f&quot;{v:2}&quot; for v in row))</textarea></div>
+<ul>
+<li><strong>L2</strong> Build each row independently with a comprehension. <code>[[0]*n]*n</code> would alias the rows (Module 5's classic trap).</li>
+<li><strong>L3</strong> The four directions as row/column deltas: right, down, left, up.</li>
+<li><strong>L4</strong> Start at the top-left, facing right (<code>d = 0</code>).</li>
+<li><strong>L5–L6</strong> Place the values 1..n² one per step.</li>
+<li><strong>L7</strong> Tentatively compute the next cell in the current direction.</li>
+<li><strong>L8</strong> A chained comparison does the bounds check. If the cell is outside the grid or already filled…</li>
+<li><strong>L9–L10</strong> …turn clockwise (<code>% 4</code> wraps from up back to right) and recompute.</li>
+<li><strong>L11</strong> Move. A single loop with a direction state replaces four nested loops.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Parse commands with match.</strong> Write <code>calc(tokens)</code> that evaluates <code>["add", 2, 3]</code>, <code>["neg", 5]</code>, <code>["sum", 1, 2, 3, 4]</code> and <code>{"op": "pow", "args": [2, 10]}</code>, and raises <code>ValueError</code> otherwise.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">calc</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">match</span> <span class="n">expr</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">case</span> <span class="p">[</span><span class="s2">"add"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">|</span> <span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">|</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="p">)]:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+</span><span class="ln">        <span class="k">case</span> <span class="p">[</span><span class="s2">"neg"</span><span class="p">,</span> <span class="n">x</span><span class="p">]:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="o">-</span><span class="n">x</span>
+</span><span class="ln">        <span class="k">case</span> <span class="p">[</span><span class="s2">"sum"</span><span class="p">,</span> <span class="o">*</span><span class="n">nums</span><span class="p">]</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">case</span> <span class="p">{</span><span class="s2">"op"</span><span class="p">:</span> <span class="s2">"pow"</span><span class="p">,</span> <span class="s2">"args"</span><span class="p">:</span> <span class="p">[</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span><span class="p">]}:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">base</span> <span class="o">**</span> <span class="n">exp</span>
+</span><span class="ln">        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot evaluate </span><span class="si">{</span><span class="n">expr</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="p">[[</span><span class="s2">"add"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="s2">"neg"</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="s2">"sum"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">{</span><span class="s2">"op"</span><span class="p">:</span> <span class="s2">"pow"</span><span class="p">,</span> <span class="s2">"args"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">]}]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">calc</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">calc</span><span class="p">([</span><span class="s2">"mul"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"error:"</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def calc(expr):
+    match expr:
+        case [&quot;add&quot;, int(a) | float(a), int(b) | float(b)]:
+            return a + b
+        case [&quot;neg&quot;, x]:
+            return -x
+        case [&quot;sum&quot;, *nums] if all(isinstance(v, (int, float)) for v in nums):
+            return sum(nums)
+        case {&quot;op&quot;: &quot;pow&quot;, &quot;args&quot;: [base, exp]}:
+            return base ** exp
+        case _:
+            raise ValueError(f&quot;cannot evaluate {expr!r}&quot;)
+
+for e in [[&quot;add&quot;, 2, 3], [&quot;neg&quot;, 5], [&quot;sum&quot;, 1, 2, 3, 4], {&quot;op&quot;: &quot;pow&quot;, &quot;args&quot;: [2, 10]}]:
+    print(e, &quot;=&quot;, calc(e))
+try:
+    calc([&quot;mul&quot;, 2, 3])
+except ValueError as err:
+    print(&quot;error:&quot;, err)</textarea></div>
+<ul>
+<li><strong>L3</strong> A sequence pattern with class patterns: <code>int(a) | float(a)</code> matches a number and binds it to <code>a</code> in either branch.</li>
+<li><strong>L5</strong> Matches any 2-element list starting with <code>"neg"</code>.</li>
+<li><strong>L7</strong> A star pattern collects the remaining elements into <code>nums</code>, and the guard validates their types.</li>
+<li><strong>L9</strong> A mapping pattern: the dict must have these keys with matching value shapes. Extra keys would still match.</li>
+<li><strong>L11–L12</strong> The wildcard catches everything else, and we raise a descriptive error.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="03-control-flow">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="02-values-types-operators.html">← 02. Values, Types and Operators</a><a class="next" href="04-functions-scope.html">04. Functions, Arguments and Scope →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

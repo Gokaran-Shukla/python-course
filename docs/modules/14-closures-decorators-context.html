@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closures, Decorators and Context Managers · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class="active"><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="14-closures-decorators-context">
+  <div class="module-hero">
+    <div class="kicker">Module 14 <span class="pill focus">★★ Core</span><span class="pill">⏱ 6 h</span><span class="pill">7 quizzes</span></div>
+    <h1>Closures, Decorators and Context Managers</h1>
+    <p class="lede">How closures capture variables (cells), late binding, writing decorators properly with functools.wraps, decorators with arguments and class decorators, caching with lru_cache, singledispatch, and resource management with context managers, contextlib and ExitStack.</p>
+    <div class="mod-score" data-mod="14-closures-decorators-context"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#14-1-closures-and-cells">14.1 Closures and cells</a></li><li><a href="#14-2-decorators-functions-that-wrap-functions">14.2 Decorators: functions that wrap functions</a></li><li><a href="#14-3-decorators-with-arguments-and-stateful-decorators">14.3 Decorators with arguments, and stateful decorators</a></li><li><a href="#14-4-caching-lru_cache-and-cache">14.4 Caching: lru_cache and cache</a></li><li><a href="#14-5-singledispatch-and-partial">14.5 singledispatch and partial</a></li><li><a href="#14-6-context-managers">14.6 Context managers</a></li><li><a href="#module-project-a-reproducible-experiment-toolkit">Module project: a reproducible-experiment toolkit</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Decorators and context managers are the two features that make Python code look clean: <code>@cache</code>, <code>@property</code>, <code>@dataclass</code>, <code>with open(...)</code>. Both rest on one idea, <strong>functions are objects</strong>, plus one mechanism: <strong>closures</strong>.</p>
+<h2 id="14-1-closures-and-cells"><a class="anchor" href="#14-1-closures-and-cells">#</a>14.1 Closures and cells</h2>
+<p>A <strong>closure</strong> is a function that remembers variables from the scope where it was defined, even after that scope has finished.</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">make_multiplier</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">multiply</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">k</span>            <span class="c1"># k is a "free variable", captured from the enclosing scope</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">multiply</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">double</span> <span class="o">=</span> <span class="n">make_multiplier</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="n">triple</span> <span class="o">=</span> <span class="n">make_multiplier</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">triple</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def make_multiplier(k):
+    def multiply(x):
+        return x * k            # k is a &quot;free variable&quot;, captured from the enclosing scope
+    return multiply
+
+double = make_multiplier(2)
+triple = make_multiplier(3)
+print(double(10), triple(10))</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">make_multiplier</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">multiply</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">k</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">multiply</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">double</span> <span class="o">=</span> <span class="n">make_multiplier</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="o">.</span><span class="vm">__code__</span><span class="o">.</span><span class="n">co_freevars</span><span class="p">,</span> <span class="n">double</span><span class="o">.</span><span class="vm">__closure__</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">cell_contents</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def make_multiplier(k):
+    def multiply(x):
+        return x * k
+    return multiply
+
+double = make_multiplier(2)
+print(double.__code__.co_freevars, double.__closure__[0].cell_contents)</textarea></div>
+<p>CPython stores captured variables in <strong>cell objects</strong>. The enclosing function and the inner function both refer to the same cell, so they see each other's updates. That is why <code>nonlocal</code> works (Module 4). It is also why closures capture <strong>variables, not values</strong>, which leads to the late-binding trap:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">make_all</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">fns</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">fns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">i</span><span class="p">)</span>     <span class="c1"># all three share ONE cell for i</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">fns</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">f</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">make_all</span><span class="p">()])</span>          <span class="c1"># [2, 2, 2]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">make_all_fixed</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>   <span class="c1"># default argument = value captured at definition time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">f</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">make_all_fixed</span><span class="p">()])</span>
+</span></code></pre><textarea class="raw" hidden>def make_all():
+    fns = []
+    for i in range(3):
+        fns.append(lambda: i)     # all three share ONE cell for i
+    return fns
+
+print([f() for f in make_all()])          # [2, 2, 2]
+
+def make_all_fixed():
+    return [lambda i=i: i for i in range(3)]   # default argument = value captured at definition time
+
+print([f() for f in make_all_fixed()])</textarea></div>
+<div class="quiz" data-qid="14-closures-decorators-context-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does a closure capture from its enclosing scope?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q1"><span class="opt-text">A copy of each variable's value at definition time</span></label><label class="opt" data-correct="1"><input type="radio" name="14-closures-decorators-context-q1"><span class="opt-text">References to the variables themselves (cells), so later rebindings are visible</span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q1"><span class="opt-text">Only global variables</span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q1"><span class="opt-text">Nothing; inner functions cannot see enclosing variables</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Captured variables live in shared cells. To freeze a value, bind it as a default argument or use <code>functools.partial</code>.</p></div></div>
+<h2 id="14-2-decorators-functions-that-wrap-functions"><a class="anchor" href="#14-2-decorators-functions-that-wrap-functions">#</a>14.2 Decorators: functions that wrap functions</h2>
+<p><code>@decorator</code> above a <code>def</code> is syntactic sugar for <code>func = decorator(func)</code>. A decorator takes a function and returns a replacement, usually a wrapper that adds behaviour before and/or after calling the original.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">timed</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+</span><span class="ln">    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>               <span class="c1"># copy __name__, __doc__, __wrapped__ ... to the wrapper</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">finally</span><span class="p">:</span>
+</span><span class="ln">            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> took </span><span class="si">{</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@timed</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">slow_sum</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Sum of squares below n."""</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">slow_sum</span><span class="p">(</span><span class="mi">200_000</span><span class="p">),</span> <span class="n">slow_sum</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">slow_sum</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">,</span> <span class="n">slow_sum</span><span class="o">.</span><span class="n">__wrapped__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import functools, time
+
+def timed(func):
+    @functools.wraps(func)               # copy __name__, __doc__, __wrapped__ ... to the wrapper
+    def wrapper(*args, **kwargs):
+        t0 = time.perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            print(f&quot;{func.__name__} took {(time.perf_counter() - t0) * 1e3:.2f} ms&quot;)
+    return wrapper
+
+@timed
+def slow_sum(n):
+    &quot;&quot;&quot;Sum of squares below n.&quot;&quot;&quot;
+    return sum(i * i for i in range(n))
+
+print(slow_sum(200_000), slow_sum.__name__, slow_sum.__doc__, slow_sum.__wrapped__)</textarea></div>
+<aside class="callout warn"><div class="callout-title">Always use `functools.wraps`</div><p>Without it, every decorated function would be called <code>wrapper</code>, lose its docstring and signature, and confuse debuggers, <code>help()</code>, pytest and documentation tools.</p></aside>
+<p><strong>Stacking:</strong> decorators apply bottom-up. <code>@a @b def f</code> means <code>f = a(b(f))</code>, so when called, <code>a</code>'s wrapper runs first (outermost).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">deco</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+</span><span class="ln">        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">w</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&gt;</span><span class="si">{</span><span class="n">f</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">**</span><span class="n">k</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&gt;"</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">w</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">deco</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+</span><span class="ln"><span class="nd">@tag</span><span class="p">(</span><span class="s2">"b"</span><span class="p">)</span>
+</span><span class="ln"><span class="nd">@tag</span><span class="p">(</span><span class="s2">"i"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">return</span> <span class="s2">"hi"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">hello</span><span class="p">())</span>    <span class="c1"># &lt;b&gt;&lt;i&gt;hi&lt;/i&gt;&lt;/b&gt;</span>
+</span></code></pre><textarea class="raw" hidden>def tag(name):
+    def deco(f):
+        @functools.wraps(f)
+        def w(*a, **k):
+            return f&quot;&lt;{name}&gt;{f(*a, **k)}&lt;/{name}&gt;&quot;
+        return w
+    return deco
+
+import functools
+@tag(&quot;b&quot;)
+@tag(&quot;i&quot;)
+def hello():
+    return &quot;hi&quot;
+
+print(hello())    # &lt;b&gt;&lt;i&gt;hi&lt;/i&gt;&lt;/b&gt;</textarea></div>
+<div class="quiz" data-qid="14-closures-decorators-context-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p><code>@d1</code> then <code>@d2</code> stacked above <code>def f</code> is equivalent to…</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q2"><span class="opt-text"><code>f = d2(d1(f))</code></span></label><label class="opt" data-correct="1"><input type="radio" name="14-closures-decorators-context-q2"><span class="opt-text"><code>f = d1(d2(f))</code></span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q2"><span class="opt-text"><code>f = d1(f); f = d1(f)</code></span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q2"><span class="opt-text"><code>f = (d1, d2)(f)</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The decorator nearest to the <code>def</code> is applied first, so it becomes the innermost wrapper.</p></div></div>
+<h2 id="14-3-decorators-with-arguments-and-stateful-decorators"><a class="anchor" href="#14-3-decorators-with-arguments-and-stateful-decorators">#</a>14.3 Decorators with arguments, and stateful decorators</h2>
+<p>A decorator <em>with arguments</em> is a <strong>decorator factory</strong>: a function that returns a decorator, which then returns the wrapper. That gives three levels of nesting.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">retry</span><span class="p">(</span><span class="n">times</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">exceptions</span><span class="o">=</span><span class="p">(</span><span class="ne">Exception</span><span class="p">,),</span> <span class="n">log</span><span class="o">=</span><span class="nb">print</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+</span><span class="ln">        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">times</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">                <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">                    <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span class="ln">                <span class="k">except</span> <span class="n">exceptions</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">                    <span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s2">"attempt </span><span class="si">{</span><span class="n">attempt</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">times</span><span class="si">}</span><span class="s2"> failed: </span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">                    <span class="k">if</span> <span class="n">attempt</span> <span class="o">==</span> <span class="n">times</span><span class="p">:</span>
+</span><span class="ln">                        <span class="k">raise</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">decorator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="nd">@retry</span><span class="p">(</span><span class="n">times</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">exceptions</span><span class="o">=</span><span class="p">(</span><span class="ne">ConnectionError</span><span class="p">,))</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">flaky_download</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.6</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ConnectionError</span><span class="p">(</span><span class="s2">"network glitch"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="s2">"data"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">flaky_download</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>import functools, random
+
+def retry(times=3, exceptions=(Exception,), log=print):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(1, times + 1):
+                try:
+                    return func(*args, **kwargs)
+                except exceptions as e:
+                    log(f&quot;attempt {attempt}/{times} failed: {e!r}&quot;)
+                    if attempt == times:
+                        raise
+        return wrapper
+    return decorator
+
+random.seed(3)
+@retry(times=5, exceptions=(ConnectionError,))
+def flaky_download():
+    if random.random() &lt; 0.6:
+        raise ConnectionError(&quot;network glitch&quot;)
+    return &quot;data&quot;
+
+print(flaky_download())</textarea></div>
+<p>A stateful decorator can store data as an attribute of the wrapper:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">count_calls</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+</span><span class="ln">    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">wrapper</span><span class="o">.</span><span class="n">calls</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">wrapper</span><span class="o">.</span><span class="n">calls</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@count_calls</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">ping</span><span class="p">():</span> <span class="k">return</span> <span class="s2">"pong"</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span> <span class="n">ping</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">ping</span><span class="o">.</span><span class="n">calls</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import functools
+def count_calls(func):
+    @functools.wraps(func)
+    def wrapper(*a, **k):
+        wrapper.calls += 1
+        return func(*a, **k)
+    wrapper.calls = 0
+    return wrapper
+
+@count_calls
+def ping(): return &quot;pong&quot;
+for _ in range(3): ping()
+print(ping.calls)</textarea></div>
+<p><strong>Class decorators</strong> receive a class and return it, modified or replaced. <code>@dataclass</code> is one. A registry pattern:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">REGISTRY</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">REGISTRY</span><span class="p">[</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span> <span class="o">=</span> <span class="bp">cls</span>
+</span><span class="ln">    <span class="k">return</span> <span class="bp">cls</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@register</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Euler</span><span class="p">:</span> <span class="o">...</span>
+</span><span class="ln"><span class="nd">@register</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">RungeKutta4</span><span class="p">:</span> <span class="o">...</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">REGISTRY</span><span class="p">)</span>            <span class="c1"># plug-in architecture: choose an integrator from a config string</span>
+</span></code></pre><textarea class="raw" hidden>REGISTRY = {}
+def register(cls):
+    REGISTRY[cls.__name__.lower()] = cls
+    return cls
+
+@register
+class Euler: ...
+@register
+class RungeKutta4: ...
+
+print(REGISTRY)            # plug-in architecture: choose an integrator from a config string</textarea></div>
+<div class="quiz" data-qid="14-closures-decorators-context-q3" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>@retry(times=3)</code> are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="14-closures-decorators-context-q3"><span class="opt-text"><code>retry(times=3)</code> is called first and returns the actual decorator</span></label><label class="opt" data-correct="1"><input type="checkbox" name="14-closures-decorators-context-q3"><span class="opt-text">The decorator is then called with the function and returns the wrapper</span></label><label class="opt" data-correct="0"><input type="checkbox" name="14-closures-decorators-context-q3"><span class="opt-text"><code>retry</code> receives the function as its first argument</span></label><label class="opt" data-correct="1"><input type="checkbox" name="14-closures-decorators-context-q3"><span class="opt-text">The wrapper runs on every call of the decorated function</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Parenthesised decorators are evaluated as expressions first. The result must be a callable that accepts the function.</p></div></div>
+<h2 id="14-4-caching-lru_cache-and-cache"><a class="anchor" href="#14-4-caching-lru_cache-and-cache">#</a>14.4 Caching: lru_cache and cache</h2>
+<p><code>functools.lru_cache(maxsize=N)</code> memoises a function on its arguments, which must be <strong>hashable</strong>, and evicts least-recently-used entries (Module 9's LRU). <code>functools.cache</code> is the unbounded version.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span><span class="p">,</span> <span class="n">cache</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">binom</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">binom</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">binom</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">binom</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="n">binom</span><span class="o">.</span><span class="n">cache_info</span><span class="p">())</span>
+</span><span class="ln"><span class="n">binom</span><span class="o">.</span><span class="n">cache_clear</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@cache</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">partitions</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">max_part</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Number of ways to write n as a sum of positive integers."""</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">max_part</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">max_part</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">partitions</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">max_part</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">partitions</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">)],</span> <span class="n">partitions</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from functools import lru_cache, cache
+
+@lru_cache(maxsize=128)
+def binom(n, k):
+    if k in (0, n):
+        return 1
+    return binom(n - 1, k - 1) + binom(n - 1, k)
+
+print(binom(60, 30), binom.cache_info())
+binom.cache_clear()
+
+@cache
+def partitions(n, max_part=None):
+    &quot;&quot;&quot;Number of ways to write n as a sum of positive integers.&quot;&quot;&quot;
+    if max_part is None:
+        max_part = n
+    if n == 0:
+        return 1
+    return sum(partitions(n - k, k) for k in range(1, min(n, max_part) + 1))
+
+print([partitions(n) for n in range(1, 15)], partitions(100))</textarea></div>
+<aside class="callout warn"><div class="callout-title">Caching pitfalls</div><ul>
+<li>The arguments must be hashable: pass tuples, not lists.</li>
+<li>An unbounded <code>@cache</code> on a long-running service is a <strong>memory leak</strong> (Module 17).</li>
+<li><code>lru_cache</code> on a <strong>method</strong> caches <code>self</code> as part of the key, which keeps every instance alive as long as the cache does. Use <code>functools.cached_property</code> for per-instance cached attributes instead.</li>
+<li>Never cache functions whose results depend on mutable state or time.</li>
+</ul></aside>
+<div class="quiz" data-qid="14-closures-decorators-context-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does <code>@lru_cache</code> on <code>def f(xs): ...</code> fail when called as <code>f([1, 2])</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q4"><span class="opt-text">lru_cache only works on integers</span></label><label class="opt" data-correct="1"><input type="radio" name="14-closures-decorators-context-q4"><span class="opt-text">The cache key is built from the arguments, and lists are unhashable</span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q4"><span class="opt-text">The list is too long</span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q4"><span class="opt-text">lru_cache requires keyword arguments</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Convert to a tuple first: <code>f(tuple(xs))</code>.</p></div></div>
+<h2 id="14-5-singledispatch-and-partial"><a class="anchor" href="#14-5-singledispatch-and-partial">#</a>14.5 singledispatch and partial</h2>
+<p><code>functools.singledispatch</code> gives <strong>function overloading by the type of the first argument</strong>: an open, extensible alternative to <code>if isinstance(...)</code> chains.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">singledispatch</span><span class="p">,</span> <span class="n">partial</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@singledispatch</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"object </span><span class="si">{</span><span class="n">x</span><span class="si">!r}</span><span class="s2">"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@describe</span><span class="o">.</span><span class="n">register</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">_</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"int with </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span><span class="si">}</span><span class="s2"> bits"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@describe</span><span class="o">.</span><span class="n">register</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">_</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">list</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"list of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">: ["</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">describe</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"]"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@describe</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+</span><span class="ln"><span class="nd">@describe</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">Fraction</span><span class="p">)</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">_</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"real number ≈ </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">describe</span><span class="p">(</span><span class="mi">255</span><span class="p">),</span> <span class="n">describe</span><span class="p">(</span><span class="mf">2.5</span><span class="p">),</span> <span class="n">describe</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="n">describe</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">]))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">base</span> <span class="o">**</span> <span class="n">exp</span>
+</span><span class="ln"><span class="n">cube</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">cube</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">cube</span><span class="o">.</span><span class="n">func</span><span class="p">,</span> <span class="n">cube</span><span class="o">.</span><span class="n">keywords</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from functools import singledispatch, partial
+from fractions import Fraction
+
+@singledispatch
+def describe(x):
+    return f&quot;object {x!r}&quot;
+
+@describe.register
+def _(x: int):
+    return f&quot;int with {x.bit_length()} bits&quot;
+
+@describe.register
+def _(x: list):
+    return f&quot;list of {len(x)}: [&quot; + &quot;, &quot;.join(describe(i) for i in x) + &quot;]&quot;
+
+@describe.register(float)
+@describe.register(Fraction)
+def _(x):
+    return f&quot;real number ≈ {float(x):.3g}&quot;
+
+print(describe(255), describe(2.5), describe(Fraction(1, 3)), describe([1, &quot;a&quot;]))
+
+def power(base, exp):
+    return base ** exp
+cube = partial(power, exp=3)
+print(cube(4), cube.func, cube.keywords)</textarea></div>
+<div class="quiz" data-qid="14-closures-decorators-context-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>With <code>@singledispatch</code>, how is the implementation chosen?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q5"><span class="opt-text">By the number of arguments</span></label><label class="opt" data-correct="1"><input type="radio" name="14-closures-decorators-context-q5"><span class="opt-text">By the type of the first argument (following the MRO for subclasses)</span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q5"><span class="opt-text">By the types of all arguments</span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q5"><span class="opt-text">Randomly among registered functions</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>For multiple-argument dispatch you need third-party libraries such as <code>multipledispatch</code> or <code>plum</code>.</p></div></div>
+<h2 id="14-6-context-managers"><a class="anchor" href="#14-6-context-managers">#</a>14.6 Context managers</h2>
+<p><code>with</code> guarantees setup and teardown, <strong>even if an exception occurs</strong>. It calls <code>__enter__</code> at the start (its return value is bound by <code>as</code>) and <code>__exit__(exc_type, exc, tb)</code> at the end. If <code>__exit__</code> returns True, the exception is suppressed.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Timer</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc</span><span class="p">,</span> <span class="n">tb</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">elapsed</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">t0</span>
+</span><span class="ln">        <span class="n">status</span> <span class="o">=</span> <span class="s2">"failed"</span> <span class="k">if</span> <span class="n">exc_type</span> <span class="k">else</span> <span class="s2">"ok"</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">elapsed</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">False</span>                 <span class="c1"># don't swallow exceptions</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="n">Timer</span><span class="p">(</span><span class="s2">"sum"</span><span class="p">)</span> <span class="k">as</span> <span class="n">t</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">elapsed</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">with</span> <span class="n">Timer</span><span class="p">(</span><span class="s2">"boom"</span><span class="p">):</span>
+</span><span class="ln">        <span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"exception propagated after __exit__ ran"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import time
+
+class Timer:
+    def __init__(self, label):
+        self.label = label
+    def __enter__(self):
+        self.t0 = time.perf_counter()
+        return self
+    def __exit__(self, exc_type, exc, tb):
+        self.elapsed = time.perf_counter() - self.t0
+        status = &quot;failed&quot; if exc_type else &quot;ok&quot;
+        print(f&quot;[{self.label}] {status} in {self.elapsed * 1e3:.2f} ms&quot;)
+        return False                 # don&#x27;t swallow exceptions
+
+with Timer(&quot;sum&quot;) as t:
+    total = sum(range(10**6))
+print(total, round(t.elapsed, 4) &gt;= 0)
+
+try:
+    with Timer(&quot;boom&quot;):
+        1 / 0
+except ZeroDivisionError:
+    print(&quot;exception propagated after __exit__ ran&quot;)</textarea></div>
+<p><strong>The generator shortcut with <code>contextlib.contextmanager</code>:</strong> code before <code>yield</code> is the setup, and code after it (in <code>finally</code>) is the teardown.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span><span class="p">,</span> <span class="n">suppress</span><span class="p">,</span> <span class="n">redirect_stdout</span><span class="p">,</span> <span class="n">ExitStack</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">io</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@contextmanager</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">working_directory</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">old</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="n">path</span>
+</span><span class="ln">    <span class="k">finally</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>                <span class="c1"># always restored</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">,</span> <span class="n">working_directory</span><span class="p">(</span><span class="n">tmp</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"out.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">"."</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span> <span class="o">!=</span> <span class="n">tmp</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">):</span>    <span class="c1"># ignore one specific, expected exception</span>
+</span><span class="ln">    <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"does-not-exist.txt"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+</span><span class="ln"><span class="k">with</span> <span class="n">redirect_stdout</span><span class="p">(</span><span class="n">buf</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"captured!"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"buffer has:"</span><span class="p">,</span> <span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="n">ExitStack</span><span class="p">()</span> <span class="k">as</span> <span class="n">stack</span><span class="p">:</span>           <span class="c1"># a dynamic number of context managers</span>
+</span><span class="ln">    <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">stack</span><span class="o">.</span><span class="n">enter_context</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryFile</span><span class="p">(</span><span class="s2">"w+"</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">),</span> <span class="s2">"files open; all closed together at the end"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from contextlib import contextmanager, suppress, redirect_stdout, ExitStack
+import io, os, tempfile
+
+@contextmanager
+def working_directory(path):
+    old = os.getcwd()
+    os.chdir(path)
+    try:
+        yield path
+    finally:
+        os.chdir(old)                # always restored
+
+with tempfile.TemporaryDirectory() as tmp, working_directory(tmp):
+    with open(&quot;out.txt&quot;, &quot;w&quot;) as f:
+        f.write(&quot;hello&quot;)
+    print(os.listdir(&quot;.&quot;))
+print(os.getcwd() != tmp)
+
+with suppress(FileNotFoundError):    # ignore one specific, expected exception
+    os.remove(&quot;does-not-exist.txt&quot;)
+
+buf = io.StringIO()
+with redirect_stdout(buf):
+    print(&quot;captured!&quot;)
+print(&quot;buffer has:&quot;, buf.getvalue().strip())
+
+with ExitStack() as stack:           # a dynamic number of context managers
+    files = [stack.enter_context(tempfile.TemporaryFile(&quot;w+&quot;)) for _ in range(3)]
+    for i, f in enumerate(files):
+        f.write(str(i))
+    print(len(files), &quot;files open; all closed together at the end&quot;)</textarea></div>
+<div class="quiz" data-qid="14-closures-decorators-context-q6" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about context managers are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="14-closures-decorators-context-q6"><span class="opt-text"><code>__exit__</code> runs even if the <code>with</code> body raises</span></label><label class="opt" data-correct="1"><input type="checkbox" name="14-closures-decorators-context-q6"><span class="opt-text">Returning True from <code>__exit__</code> suppresses the exception</span></label><label class="opt" data-correct="1"><input type="checkbox" name="14-closures-decorators-context-q6"><span class="opt-text">With <code>@contextmanager</code>, teardown code should be in a <code>finally</code> block after <code>yield</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="14-closures-decorators-context-q6"><span class="opt-text"><code>with open(f) as fh:</code> closes the file only if no exception occurs</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Without <code>finally</code>, an exception thrown into the generator at the <code>yield</code> would skip the cleanup.</p></div></div>
+<div class="quiz" data-qid="14-closures-decorators-context-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>ExitStack</code> solve?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q7"><span class="opt-text">It makes <code>with</code> blocks faster</span></label><label class="opt" data-correct="1"><input type="radio" name="14-closures-decorators-context-q7"><span class="opt-text">It manages a variable number of context managers (known only at run time) and unwinds them all correctly, in reverse order</span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q7"><span class="opt-text">It catches all exceptions</span></label><label class="opt" data-correct="0"><input type="radio" name="14-closures-decorators-context-q7"><span class="opt-text">It replaces try/finally entirely</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Nested <code>with</code> statements need the count at write time. ExitStack handles it dynamically.</p></div></div>
+<h2 id="module-project-a-reproducible-experiment-toolkit"><a class="anchor" href="#module-project-a-reproducible-experiment-toolkit">#</a>Module project: a reproducible-experiment toolkit</h2>
+<p><strong>Goal.</strong> Build three reusable tools for research scripts:</p>
+<ol>
+<li><code>@log_call(level="INFO")</code>: logs the arguments, return value and duration, and preserves the metadata.</li>
+<li><code>@memoize_to_disk(path)</code>: caches results in a JSON file keyed by the arguments, so expensive computations survive restarts.</li>
+<li><code>seeded(seed)</code>: a context manager that sets <code>random</code>'s seed and <strong>restores the previous RNG state</strong> afterwards, so code inside is reproducible without disturbing code outside.</li>
+</ol>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">log_call</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"INFO"</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+</span><span class="ln">        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">sig</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">repr</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">args</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">v</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+</span><span class="ln">            <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">            <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">dt</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e3</span>
+</span><span class="ln">            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">sig</span><span class="si">}</span><span class="s2">) -&gt; </span><span class="si">{</span><span class="n">result</span><span class="si">!r}</span><span class="s2"> (</span><span class="si">{</span><span class="n">dt</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ms)"</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">result</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">decorator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">memoize_to_disk</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">store</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">except</span> <span class="p">(</span><span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">store</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">key</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">store</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">store</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</span><span class="ln">                <span class="n">tmp</span> <span class="o">=</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">".tmp"</span>
+</span><span class="ln">                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span class="ln">                    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+</span><span class="ln">                <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">store</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">wrapper</span><span class="o">.</span><span class="n">store</span> <span class="o">=</span> <span class="n">store</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">decorator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@contextmanager</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">seeded</span><span class="p">(</span><span class="n">seed</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">state</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">getstate</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">yield</span>
+</span><span class="ln">    <span class="k">finally</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">random</span><span class="o">.</span><span class="n">setstate</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">cache_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(),</span> <span class="s2">"cache.json"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@log_call</span><span class="p">()</span>
+</span><span class="ln"><span class="nd">@memoize_to_disk</span><span class="p">(</span><span class="n">cache_file</span><span class="p">)</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">slow_square</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">slow_square</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+</span><span class="ln"><span class="n">slow_square</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">first</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span>
+</span><span class="ln"><span class="k">with</span> <span class="n">seeded</span><span class="p">(</span><span class="mi">42</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+</span><span class="ln"><span class="k">with</span> <span class="n">seeded</span><span class="p">(</span><span class="mi">42</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">second</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span>
+</span><span class="ln"><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">expected</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(),</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"| outer stream undisturbed:"</span><span class="p">,</span> <span class="p">[</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">]</span> <span class="o">==</span> <span class="n">expected</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">cache_file</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>import functools, json, os, random, tempfile, time
+from contextlib import contextmanager
+
+def log_call(level=&quot;INFO&quot;):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            sig = &quot;, &quot;.join([repr(a) for a in args] + [f&quot;{k}={v!r}&quot; for k, v in kwargs.items()])
+            t0 = time.perf_counter()
+            result = func(*args, **kwargs)
+            dt = (time.perf_counter() - t0) * 1e3
+            print(f&quot;[{level}] {func.__name__}({sig}) -&gt; {result!r} ({dt:.2f} ms)&quot;)
+            return result
+        return wrapper
+    return decorator
+
+def memoize_to_disk(path):
+    def decorator(func):
+        try:
+            with open(path) as f:
+                store = json.load(f)
+        except (FileNotFoundError, json.JSONDecodeError):
+            store = {}
+        @functools.wraps(func)
+        def wrapper(*args):
+            key = json.dumps(args)
+            if key not in store:
+                store[key] = func(*args)
+                tmp = path + &quot;.tmp&quot;
+                with open(tmp, &quot;w&quot;) as f:
+                    json.dump(store, f)
+                os.replace(tmp, path)
+            return store[key]
+        wrapper.store = store
+        return wrapper
+    return decorator
+
+@contextmanager
+def seeded(seed):
+    state = random.getstate()
+    random.seed(seed)
+    try:
+        yield
+    finally:
+        random.setstate(state)
+
+cache_file = os.path.join(tempfile.mkdtemp(), &quot;cache.json&quot;)
+
+@log_call()
+@memoize_to_disk(cache_file)
+def slow_square(x):
+    time.sleep(0.05)
+    return x * x
+
+slow_square(12)
+slow_square(12)
+
+random.seed(0)
+first = random.random()
+with seeded(42):
+    a = [random.randint(0, 9) for _ in range(5)]
+with seeded(42):
+    b = [random.randint(0, 9) for _ in range(5)]
+second = random.random()
+random.seed(0)
+expected = [random.random(), random.random()]
+print(a == b, a, &quot;| outer stream undisturbed:&quot;, [first, second] == expected)
+print(open(cache_file).read())</textarea></div>
+<ul>
+<li><strong>L4–L15</strong> A decorator factory (three levels). <code>functools.wraps</code> preserves <code>__name__</code>, so the log shows <code>slow_square</code>, not <code>wrapper</code>.</li>
+<li><strong>L8</strong> Format the call signature: positional reprs, then <code>key=value</code> pairs.</li>
+<li><strong>L17–L36</strong> The disk memoiser. It loads the existing cache once, at decoration time. A missing or corrupt file means starting empty.</li>
+<li><strong>L26</strong> JSON-encode the argument tuple to make a string key. That limits it to JSON-serialisable arguments, a deliberate and safe restriction.</li>
+<li><strong>L29–L32</strong> <strong>Atomic write</strong>: write to a temporary file, then <code>os.replace</code> it over the real one. A crash mid-write can never leave a half-written cache (Module 16).</li>
+<li><strong>L34</strong> Exposing <code>store</code> on the wrapper helps with testing and inspection.</li>
+<li><strong>L38–L45</strong> <code>seeded</code> saves the <strong>whole Mersenne Twister state</strong> (<code>getstate</code>), seeds, yields, and restores the state in <code>finally</code>, even if the block raises.</li>
+<li><strong>L49–L56</strong> Stacking: <code>log_call</code> is outermost, so it logs both calls. The first call takes about 50 ms (computed); the second takes about 0 ms (a disk-cache hit).</li>
+<li><strong>L58–L68</strong> Two <code>seeded(42)</code> blocks produce identical numbers, and the global stream continues exactly as if the blocks had never run: the two outer draws equal the first two numbers of a fresh <code>seed(0)</code> stream. The final print shows the JSON cache content: <code>{"[12]": 144}</code>.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: A type-checking decorator.</strong> Write <code>@enforce_types</code> that reads a function's annotations and raises <code>TypeError</code> if an argument (positional or keyword) doesn't match its annotated class. Use <code>inspect.signature</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span><span class="o">,</span><span class="w"> </span><span class="nn">inspect</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">enforce_types</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">hints</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">func</span><span class="o">.</span><span class="vm">__annotations__</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"return"</span><span class="p">}</span>
+</span><span class="ln">    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">bound</span> <span class="o">=</span> <span class="n">sig</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">bound</span><span class="o">.</span><span class="n">apply_defaults</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">bound</span><span class="o">.</span><span class="n">arguments</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">            <span class="n">expected</span> <span class="o">=</span> <span class="n">hints</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+</span><span class="ln">                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> is not </span><span class="si">{</span><span class="n">expected</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@enforce_types</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">scale</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">[</span><span class="n">v</span> <span class="o">*</span> <span class="n">factor</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">scale</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">factor</span><span class="o">=</span><span class="mf">2.5</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">scale</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">factor</span><span class="o">=</span><span class="s2">"2"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import functools, inspect
+
+def enforce_types(func):
+    sig = inspect.signature(func)
+    hints = {k: v for k, v in func.__annotations__.items() if k != &quot;return&quot;}
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        bound = sig.bind(*args, **kwargs)
+        bound.apply_defaults()
+        for name, value in bound.arguments.items():
+            expected = hints.get(name)
+            if isinstance(expected, type) and not isinstance(value, expected):
+                raise TypeError(f&quot;{name}={value!r} is not {expected.__name__}&quot;)
+        return func(*args, **kwargs)
+    return wrapper
+
+@enforce_types
+def scale(values: list, factor: float = 1.0) -&gt; list:
+    return [v * factor for v in values]
+
+print(scale([1, 2], factor=2.5))
+try:
+    scale([1, 2], factor=&quot;2&quot;)
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)</textarea></div>
+<ul>
+<li><strong>L4</strong> <code>inspect.signature</code> is computed <strong>once</strong> at decoration time, not on every call.</li>
+<li><strong>L5</strong> Collect the parameter annotations, ignoring the return annotation.</li>
+<li><strong>L8–L9</strong> <code>sig.bind</code> maps the actual call arguments to parameter names exactly as Python would, raising the normal errors for bad calls. <code>apply_defaults</code> fills in the omitted parameters too.</li>
+<li><strong>L10–L13</strong> Check each argument whose annotation is a plain class. Generic hints like <code>list[int]</code> aren't plain classes, so they are skipped (real libraries such as <code>beartype</code> or <code>typeguard</code> handle them).</li>
+<li><strong>L14</strong> All checks passed, so call through to the original function.</li>
+</ul></div></details>
+<p><strong>Challenge 2: A rate limiter.</strong> Write <code>@rate_limit(calls=3, period=1.0)</code> that allows at most <code>calls</code> invocations per sliding <code>period</code> seconds, sleeping when necessary. Test it by timing 7 calls.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">rate_limit</span><span class="p">(</span><span class="n">calls</span><span class="p">,</span> <span class="n">period</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">stamps</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
+</span><span class="ln">        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+</span><span class="ln">            <span class="k">while</span> <span class="n">stamps</span> <span class="ow">and</span> <span class="n">now</span> <span class="o">-</span> <span class="n">stamps</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">period</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">stamps</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stamps</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">calls</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">period</span> <span class="o">-</span> <span class="p">(</span><span class="n">now</span> <span class="o">-</span> <span class="n">stamps</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</span><span class="ln">                <span class="n">stamps</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">            <span class="n">stamps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">())</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">decorator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@rate_limit</span><span class="p">(</span><span class="n">calls</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">api</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">api</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)])</span>
+</span></code></pre><textarea class="raw" hidden>import functools, time
+from collections import deque
+
+def rate_limit(calls, period):
+    def decorator(func):
+        stamps = deque()
+        @functools.wraps(func)
+        def wrapper(*a, **k):
+            now = time.monotonic()
+            while stamps and now - stamps[0] &gt;= period:
+                stamps.popleft()
+            if len(stamps) &gt;= calls:
+                time.sleep(period - (now - stamps[0]))
+                stamps.popleft()
+            stamps.append(time.monotonic())
+            return func(*a, **k)
+        return wrapper
+    return decorator
+
+@rate_limit(calls=3, period=0.3)
+def api():
+    return round(time.monotonic() - t0, 2)
+
+t0 = time.monotonic()
+print([api() for _ in range(7)])</textarea></div>
+<ul>
+<li><strong>L6</strong> The closure's private deque of call timestamps. Each decorated function gets its own, because <code>decorator</code> runs once per function.</li>
+<li><strong>L9</strong> <code>time.monotonic()</code> never jumps backwards, unlike the wall clock, which matters for measuring intervals.</li>
+<li><strong>L10–L11</strong> Drop the timestamps that have slid out of the window.</li>
+<li><strong>L12–L14</strong> If the window is full, sleep until the oldest call expires, then drop it.</li>
+<li><strong>L15</strong> Record this call. The output shows bursts of 3 calls about 0.3 s apart, e.g. <code>[0.0, 0.0, 0.0, 0.3, 0.3, 0.3, 0.6]</code>.</li>
+</ul></div></details>
+<p><strong>Challenge 3: A transaction context manager.</strong> Write <code>transaction(d)</code>, a context manager over a dict: changes made inside the <code>with</code> are kept if the block succeeds, and <strong>rolled back</strong> completely if it raises.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@contextmanager</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">transaction</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">snapshot</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="n">d</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">d</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</span><span class="ln">        <span class="n">d</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">snapshot</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">raise</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">accounts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alice"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"bob"</span><span class="p">:</span> <span class="mi">50</span><span class="p">}</span>
+</span><span class="ln"><span class="k">with</span> <span class="n">transaction</span><span class="p">(</span><span class="n">accounts</span><span class="p">)</span> <span class="k">as</span> <span class="n">acc</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">acc</span><span class="p">[</span><span class="s2">"alice"</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">30</span><span class="p">;</span> <span class="n">acc</span><span class="p">[</span><span class="s2">"bob"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">30</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">accounts</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">with</span> <span class="n">transaction</span><span class="p">(</span><span class="n">accounts</span><span class="p">)</span> <span class="k">as</span> <span class="n">acc</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">acc</span><span class="p">[</span><span class="s2">"alice"</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">500</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">acc</span><span class="p">[</span><span class="s2">"alice"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"insufficient funds"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"rolled back:"</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">accounts</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from contextlib import contextmanager
+import copy
+
+@contextmanager
+def transaction(d):
+    snapshot = copy.deepcopy(d)
+    try:
+        yield d
+    except Exception:
+        d.clear()
+        d.update(snapshot)
+        raise
+
+accounts = {&quot;alice&quot;: 100, &quot;bob&quot;: 50}
+with transaction(accounts) as acc:
+    acc[&quot;alice&quot;] -= 30; acc[&quot;bob&quot;] += 30
+print(accounts)
+try:
+    with transaction(accounts) as acc:
+        acc[&quot;alice&quot;] -= 500
+        if acc[&quot;alice&quot;] &lt; 0:
+            raise ValueError(&quot;insufficient funds&quot;)
+except ValueError as e:
+    print(&quot;rolled back:&quot;, e, accounts)</textarea></div>
+<ul>
+<li><strong>L6</strong> Deep-copy a snapshot <strong>before</strong> the changes (Module 5). A shallow copy would share nested mutable values.</li>
+<li><strong>L8</strong> Yield the original dict, so the body mutates it directly.</li>
+<li><strong>L9–L12</strong> On an exception, restore <strong>in place</strong> (<code>clear</code> + <code>update</code>), so every reference to the dict sees the rollback. Rebinding a name wouldn't affect the caller's object. Then re-raise, so the caller knows it failed.</li>
+<li><strong>L15–L16</strong> A successful transfer is committed.</li>
+<li><strong>L18–L23</strong> A failed transfer leaves the accounts exactly as they were: prints <code>{'alice': 70, 'bob': 80}</code>.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="14-closures-decorators-context">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="13-oop-data-model.html">← 13. Object-Oriented Python and the Data Model</a><a class="next" href="15-errors-testing-typing.html">15. Exceptions, Testing, Debugging and Type Hints →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

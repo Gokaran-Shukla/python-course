@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dicts and Sets: Hash Tables in Depth · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class="active"><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="08-dicts-sets-hashing">
+  <div class="module-hero">
+    <div class="kicker">Module 08 <span class="pill focus">★★★ Core focus</span><span class="pill">⏱ 8 h</span><span class="pill">11 quizzes</span></div>
+    <h1>Dicts and Sets: Hash Tables in Depth</h1>
+    <p class="lede">The data structure that powers Python itself. Dict and set APIs, hashing and the __hash__/__eq__ contract, CPython&#x27;s compact open-addressing hash table, load factor and resizing, ordering, worst cases, hash randomisation, and the collections toolkit (defaultdict, Counter, ChainMap).</p>
+    <div class="mod-score" data-mod="08-dicts-sets-hashing"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#8-1-dictionary-essentials">8.1 Dictionary essentials</a></li><li><a href="#8-2-hashing-and-the-hasheq-contract">8.2 Hashing and the hash/eq contract</a></li><li><a href="#8-3-inside-cpythons-dict-a-compact-open-addressing-table">8.3 Inside CPython&#x27;s dict: a compact open-addressing table</a></li><li><a href="#8-4-complexity-and-when-o1-fails">8.4 Complexity, and when O(1) fails</a></li><li><a href="#8-5-sets-and-frozensets">8.5 Sets and frozensets</a></li><li><a href="#8-6-the-collections-toolkit">8.6 The collections toolkit</a></li><li><a href="#module-project-implement-a-hash-map-with-open-addressing">Module project: implement a hash map with open addressing</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Python runs on dictionaries: module namespaces, object attributes, keyword arguments and class bodies are all dicts. Knowing how a hash table works turns "magic O(1)" into something you can reason about, including the cases where it stops being O(1).</p>
+<h2 id="8-1-dictionary-essentials"><a class="anchor" href="#8-1-dictionary-essentials">#</a>8.1 Dictionary essentials</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Fe"</span><span class="p">:</span> <span class="mi">26</span><span class="p">,</span> <span class="s2">"Ni"</span><span class="p">:</span> <span class="mi">28</span><span class="p">}</span>
+</span><span class="ln"><span class="n">d</span><span class="p">[</span><span class="s2">"Co"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">27</span>                          <span class="c1"># insert or update</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"Fe"</span><span class="p">],</span> <span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Cu"</span><span class="p">),</span> <span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Cu"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>   <span class="c1"># [] raises KeyError; get returns a default</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"Ni"</span> <span class="ow">in</span> <span class="n">d</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>              <span class="c1"># membership tests KEYS</span>
+</span><span class="ln"><span class="n">d</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"Cu"</span><span class="p">,</span> <span class="mi">29</span><span class="p">)</span>                <span class="c1"># insert only if missing; return the value</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"Ni"</span><span class="p">),</span> <span class="n">d</span><span class="p">)</span>                 <span class="c1"># remove and return</span>
+</span><span class="ln"><span class="n">d</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"Zn"</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span> <span class="n">Mn</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>           <span class="c1"># merge (mapping and/or keywords)</span>
+</span><span class="ln"><span class="n">merged</span> <span class="o">=</span> <span class="n">d</span> <span class="o">|</span> <span class="p">{</span><span class="s2">"Fe"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>                <span class="c1"># 3.9+: new dict; the right side wins</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">sym</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">kv</span><span class="p">:</span> <span class="n">kv</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">sym</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"; "</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>d = {&quot;Fe&quot;: 26, &quot;Ni&quot;: 28}
+d[&quot;Co&quot;] = 27                          # insert or update
+print(d[&quot;Fe&quot;], d.get(&quot;Cu&quot;), d.get(&quot;Cu&quot;, 0))   # [] raises KeyError; get returns a default
+print(&quot;Ni&quot; in d, len(d))              # membership tests KEYS
+d.setdefault(&quot;Cu&quot;, 29)                # insert only if missing; return the value
+print(d.pop(&quot;Ni&quot;), d)                 # remove and return
+d.update({&quot;Zn&quot;: 30}, Mn=25)           # merge (mapping and/or keywords)
+merged = d | {&quot;Fe&quot;: 0}                # 3.9+: new dict; the right side wins
+print(merged)
+for sym, z in sorted(d.items(), key=lambda kv: kv[1]):
+    print(sym, z, end=&quot;; &quot;)</textarea></div>
+<p><strong>Views.</strong> <code>keys()</code>, <code>values()</code> and <code>items()</code> return <strong>live views</strong>, not copies. They reflect later changes, and the key and item views support set operations:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
+</span><span class="ln"><span class="n">keys</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+</span><span class="ln"><span class="n">a</span><span class="p">[</span><span class="s2">"q"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">9</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span>                       <span class="c1"># includes q: the view is live</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">b</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> <span class="n">a</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">-</span> <span class="n">b</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>a = {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 3}
+b = {&quot;y&quot;: 20, &quot;w&quot;: 4}
+keys = a.keys()
+a[&quot;q&quot;] = 9
+print(keys)                       # includes q: the view is live
+print(a.keys() &amp; b.keys(), a.keys() - b.keys())</textarea></div>
+<aside class="callout warn"><div class="callout-title">Don&#x27;t change a dict&#x27;s size while iterating over it</div><p><code>for k in d: del d[k]</code> raises <code>RuntimeError: dictionary changed size during iteration</code>. Iterate over a snapshot, <code>for k in list(d):</code>, or build a new dict with a comprehension.</p></aside>
+<p><strong>Insertion order</strong> is preserved and guaranteed since Python 3.7. It is a side effect of the compact layout in §8.3.</p>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>{"a": 1, "b": 2} | {"b": 3, "c": 4}</code> evaluate to?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="08-dicts-sets-hashing-q1"><span class="opt-text"><code>{'a': 1, 'b': 3, 'c': 4}</code></span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q1"><span class="opt-text"><code>{'a': 1, 'b': 2, 'c': 4}</code></span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q1"><span class="opt-text">TypeError</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q1"><span class="opt-text"><code>{'a': 1, 'b': [2, 3], 'c': 4}</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The merge operator keeps the right-hand value for duplicate keys, and the order follows first insertion.</p></div></div>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about dict views are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q2"><span class="opt-text"><code>d.keys()</code> reflects keys added after the view was created</span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q2"><span class="opt-text"><code>d.keys() &amp; other.keys()</code> works like a set intersection</span></label><label class="opt" data-correct="0"><input type="checkbox" name="08-dicts-sets-hashing-q2"><span class="opt-text"><code>d.values()</code> supports set operations like <code>&amp;</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="08-dicts-sets-hashing-q2"><span class="opt-text">Views are independent copies of the data</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Values may be unhashable and duplicated, so the values view does not support set operations.</p></div></div>
+<h2 id="8-2-hashing-and-the-hasheq-contract"><a class="anchor" href="#8-2-hashing-and-the-hasheq-contract">#</a>8.2 Hashing and the hash/eq contract</h2>
+<p>A <strong>hash function</strong> maps an object to an integer. Python's <code>hash(x)</code> calls <code>type(x).__hash__</code>. A hash table uses that number to decide <strong>where</strong> to store a key, so lookup can jump straight to the right place instead of scanning.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">hash</span><span class="p">(</span><span class="mi">42</span><span class="p">),</span> <span class="nb">hash</span><span class="p">(</span><span class="mf">42.0</span><span class="p">),</span> <span class="nb">hash</span><span class="p">(</span><span class="kc">True</span><span class="p">),</span> <span class="nb">hash</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>    <span class="c1"># equal numbers hash equally</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">hash</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">),</span> <span class="nb">hash</span><span class="p">((</span><span class="s2">"a"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">hash</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>print(hash(42), hash(42.0), hash(True), hash(1))    # equal numbers hash equally
+print(hash(&quot;abc&quot;), hash((&quot;a&quot;, 1)))
+try:
+    hash([1, 2])
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)</textarea></div>
+<p><strong>The contract</strong> that every hashable type must follow:</p>
+<ol>
+<li>If <code>a == b</code>, then <code>hash(a) == hash(b)</code>. (The converse need not hold: different objects may <em>collide</em>.)</li>
+<li>An object's hash must <strong>never change</strong> while it is in a set or dict.</li>
+</ol>
+<p>That is why mutable built-ins (list, dict, set) are unhashable: mutating them would change their equality, and therefore their required hash, and the object would get "lost" in the table.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">BadKey</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="n">v</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span> <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">BadKey</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">v</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)</span>        <span class="c1"># depends on mutable state!</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">k</span> <span class="o">=</span> <span class="n">BadKey</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="s2">"found"</span><span class="p">}</span>
+</span><span class="ln"><span class="n">k</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="mi">2</span>                       <span class="c1"># the hash changes: the entry sits in the wrong slot</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">k</span> <span class="ow">in</span> <span class="n">d</span><span class="p">,</span> <span class="n">BadKey</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="ow">in</span> <span class="n">d</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>   <span class="c1"># False False ['found']: lost!</span>
+</span></code></pre><textarea class="raw" hidden>class BadKey:
+    def __init__(self, v): self.v = v
+    def __eq__(self, other): return isinstance(other, BadKey) and self.v == other.v
+    def __hash__(self): return hash(self.v)        # depends on mutable state!
+
+k = BadKey(1)
+d = {k: &quot;found&quot;}
+k.v = 2                       # the hash changes: the entry sits in the wrong slot
+print(k in d, BadKey(1) in d, list(d.values()))   # False False [&#x27;found&#x27;]: lost!</textarea></div>
+<aside class="callout deep"><div class="callout-title">Hash randomisation (PYTHONHASHSEED)</div><p><code>hash()</code> of <code>str</code> and <code>bytes</code> is <strong>salted with a random seed per process</strong> (SipHash-1-3). This prevents "hash flooding" denial-of-service attacks, where an attacker sends many keys that collide. As a consequence, iterating over a <strong>set of strings</strong> can give a different order on every run. Set <code>PYTHONHASHSEED=0</code> for reproducibility in tests. (Dict order is insertion order, so dicts are not affected.)</p></aside>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why is <code>{[1, 2]: "x"}</code> a <code>TypeError</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q3"><span class="opt-text">Lists cannot be stored in dicts at all</span></label><label class="opt" data-correct="1"><input type="radio" name="08-dicts-sets-hashing-q3"><span class="opt-text">Lists are mutable, so they define no hash: a changing hash would corrupt the table</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q3"><span class="opt-text">Dict keys must be strings</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q3"><span class="opt-text">The list is too long</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Lists can be dict <em>values</em>, but not keys. Use a tuple, <code>(1, 2)</code>, as a key.</p></div></div>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which must hold for a correctly implemented hashable class?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q4"><span class="opt-text"><code>a == b</code> implies <code>hash(a) == hash(b)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="08-dicts-sets-hashing-q4"><span class="opt-text"><code>hash(a) == hash(b)</code> implies <code>a == b</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q4"><span class="opt-text">The hash must not change while the object is used as a key</span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q4"><span class="opt-text">If you define <code>__eq__</code> without <code>__hash__</code>, instances become unhashable</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Collisions (equal hashes for unequal objects) are allowed and expected. Python 3 sets <code>__hash__ = None</code> when a class defines <code>__eq__</code> alone, because the default identity hash would break rule 1.</p></div></div>
+<h2 id="8-3-inside-cpythons-dict-a-compact-open-addressing-table"><a class="anchor" href="#8-3-inside-cpythons-dict-a-compact-open-addressing-table">#</a>8.3 Inside CPython's dict: a compact open-addressing table</h2>
+<p>Since Python 3.6, a dict uses <strong>two arrays</strong>:</p>
+<ol>
+<li><strong><code>indices</code></strong>: a sparse hash table of small integers (1, 2, 4 or 8 bytes each). Each slot is EMPTY, DUMMY (deleted), or an index into the entries array.</li>
+<li><strong><code>entries</code></strong>: a dense array of <code>(hash, key, value)</code> records, in <strong>insertion order</strong>.</li>
+</ol>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln"> d = {"Fe": 26, "Ni": 28, "Co": 27}           table size 8, three entries
+</span><span class="ln">
+</span><span class="ln"> indices: [ - , 1 , - , - , 0 , - , 2 , - ]   &lt;- slot = hash(key) &amp; 7, then probing
+</span><span class="ln">              │           │       │
+</span><span class="ln"> entries: 0 → (h("Fe"), "Fe", 26)
+</span><span class="ln">          1 → (h("Ni"), "Ni", 28)
+</span><span class="ln">          2 → (h("Co"), "Co", 27)
+</span></code></pre><textarea class="raw" hidden> d = {&quot;Fe&quot;: 26, &quot;Ni&quot;: 28, &quot;Co&quot;: 27}           table size 8, three entries
+
+ indices: [ - , 1 , - , - , 0 , - , 2 , - ]   &lt;- slot = hash(key) &amp; 7, then probing
+              │           │       │
+ entries: 0 → (h(&quot;Fe&quot;), &quot;Fe&quot;, 26)
+          1 → (h(&quot;Ni&quot;), &quot;Ni&quot;, 28)
+          2 → (h(&quot;Co&quot;), &quot;Co&quot;, 27)</textarea></div>
+<p><strong>Lookup of key k:</strong></p>
+<ol>
+<li>Compute <code>h = hash(k)</code> once. Strings cache their hash inside the object.</li>
+<li>Start at slot <code>i = h &amp; (size − 1)</code>. The size is a power of 2, so this is a cheap modulo.</li>
+<li>If the slot is EMPTY, the key is absent. Otherwise, look at entry <code>indices[i]</code>. If its stored hash equals <code>h</code> <strong>and</strong> (the key <code>is</code> k <strong>or</strong> key <code>==</code> k), we have found it.</li>
+<li>On a mismatch, <strong>probe</strong> to the next slot with a perturbed sequence: <code>perturb &gt;&gt;= 5; i = (5*i + perturb + 1) &amp; mask</code>. This mixes in the high bits of the hash, so keys whose low bits collide spread out.</li>
+</ol>
+<p><strong>Why the compact layout?</strong> The old layout stored 24-byte entries directly in a sparse table, which was about one-third empty. Now only the small indices are sparse, which saves 20–30% memory. Iteration walks the dense entries, which is fast and gives <strong>insertion order for free</strong>.</p>
+<p><strong>Load factor and resizing.</strong> The table is kept at most ⅔ full. When it fills, CPython allocates a larger table (about 3× the number of used entries, rounded up to a power of 2) and <strong>re-inserts every key</strong>. Like list growth, this makes insertion <strong>O(1) amortised</strong>.</p>
+<p><strong>Deletion</strong> cannot simply empty a slot, because that would break the probe chains of keys inserted after it. The slot is marked DUMMY (a "tombstone"), and lookups continue past it. Tombstones are cleared at the next resize.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln"><span class="n">last</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">d</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">s</span> <span class="o">!=</span> <span class="n">last</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"resized at len=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2"> bytes"</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">last</span> <span class="o">=</span> <span class="n">s</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+d = {}
+last = sys.getsizeof(d)
+for i in range(100):
+    d[i] = i
+    s = sys.getsizeof(d)
+    if s != last:
+        print(f&quot;resized at len={len(d):3} -&gt; {s} bytes&quot;)
+        last = s</textarea></div>
+<aside class="callout deep"><div class="callout-title">Key-sharing dictionaries (PEP 412)</div><p>Instances of the same class usually have the same attribute names. CPython lets their <code>__dict__</code>s <strong>share one keys table</strong> and store only the values per instance. That is why creating a million objects with the same attributes is cheaper than a million independent dicts. Adding attributes in different orders, or deleting them, can break the sharing. (3.11+ goes further, with inline "values arrays" for many objects.)</p></aside>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why can a dict deletion not simply mark the slot EMPTY?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q5"><span class="opt-text">Because EMPTY slots waste memory</span></label><label class="opt" data-correct="1"><input type="radio" name="08-dicts-sets-hashing-q5"><span class="opt-text">Because other keys may have probed past that slot; an EMPTY marker would end their lookup early and "lose" them</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q5"><span class="opt-text">Because Python never deletes keys</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q5"><span class="opt-text">Because the hash function would change</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A lookup stops at the first EMPTY slot. A DUMMY (tombstone) marker says "keep probing".</p></div></div>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q6" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about CPython dicts are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q6"><span class="opt-text">The table size is a power of two, so <code>hash &amp; mask</code> replaces <code>%</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q6"><span class="opt-text">Lookups compare stored hashes before calling <code>__eq__</code>, which is a cheap filter</span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q6"><span class="opt-text">Insertion order is preserved because entries are stored densely in insertion order</span></label><label class="opt" data-correct="0"><input type="checkbox" name="08-dicts-sets-hashing-q6"><span class="opt-text">A dict never resizes after creation</span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q6"><span class="opt-text">Insertion is O(1) amortised</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Comparing the full stored hash first avoids most expensive <code>__eq__</code> calls. Resizes re-insert all keys geometrically rarely.</p></div></div>
+<h2 id="8-4-complexity-and-when-o1-fails"><a class="anchor" href="#8-4-complexity-and-when-o1-fails">#</a>8.4 Complexity, and when O(1) fails</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Average</th>
+<th>Worst case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d[k]</code>, <code>d[k] = v</code>, <code>k in d</code>, <code>del d[k]</code></td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>iteration</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><code>copy()</code></td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p>The worst case happens when <strong>many keys collide</strong>, for example because a bad <code>__hash__</code> returns a constant:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Same</span><span class="p">:</span>
+</span><span class="ln">    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"v"</span><span class="p">,)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="n">v</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="mi">42</span>                 <span class="c1"># every key collides</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">==</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Good</span><span class="p">(</span><span class="n">Same</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Good</span><span class="p">,</span> <span class="n">Same</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="p">{</span><span class="bp">cls</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">)}</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import time
+
+class Same:
+    __slots__ = (&quot;v&quot;,)
+    def __init__(self, v): self.v = v
+    def __hash__(self): return 42                 # every key collides
+    def __eq__(self, o): return self.v == o.v
+
+class Good(Same):
+    def __hash__(self): return hash(self.v)
+
+for cls in (Good, Same):
+    t = time.perf_counter()
+    s = {cls(i) for i in range(2000)}
+    print(f&quot;{cls.__name__}: {time.perf_counter() - t:.4f} s&quot;)</textarea></div>
+<p>With a constant hash, every insertion probes through all the previous keys, calling <code>__eq__</code> each time: O(n) per insertion and O(n²) overall.</p>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Inserting n keys into a set when <code>__hash__</code> always returns 0 costs…</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q7"><span class="opt-text">O(n)</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q7"><span class="opt-text">O(n log n)</span></label><label class="opt" data-correct="1"><input type="radio" name="08-dicts-sets-hashing-q7"><span class="opt-text">O(n²)</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q7"><span class="opt-text">It raises an error</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Every key lands in the same probe chain, so the i-th insertion compares against i−1 keys.</p></div></div>
+<h2 id="8-5-sets-and-frozensets"><a class="anchor" href="#8-5-sets-and-frozensets">#</a>8.5 Sets and frozensets</h2>
+<p>A <code>set</code> is a hash table of keys without values: unordered, unique, hashable elements, with O(1) membership. A <code>frozenset</code> is its immutable (and therefore hashable) twin.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">|</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">^</span> <span class="n">b</span><span class="p">)</span>           <span class="c1"># union, intersection, difference, symmetric difference</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">isdisjoint</span><span class="p">({</span><span class="mi">9</span><span class="p">}))</span>       <span class="c1"># subset, disjoint</span>
+</span><span class="ln"><span class="n">a</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span> <span class="n">a</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="mi">99</span><span class="p">);</span> <span class="n">a</span> <span class="o">-=</span> <span class="p">{</span><span class="mi">1</span><span class="p">}</span>          <span class="c1"># discard doesn't raise; remove does</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">set</span><span class="p">(),</span> <span class="nb">type</span><span class="p">({}))</span>                   <span class="c1"># {} is an EMPTY DICT, not a set!</span>
+</span><span class="ln"><span class="n">fs</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">})</span>
+</span><span class="ln"><span class="n">groups</span> <span class="o">=</span> <span class="p">{</span><span class="n">fs</span><span class="p">:</span> <span class="s2">"pair"</span><span class="p">}</span>                       <span class="c1"># frozensets can be keys</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">groups</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])])</span>
+</span></code></pre><textarea class="raw" hidden>a = {1, 2, 3, 4}
+b = {3, 4, 5}
+print(a | b, a &amp; b, a - b, a ^ b)           # union, intersection, difference, symmetric difference
+print({1, 2} &lt;= a, a.isdisjoint({9}))       # subset, disjoint
+a.add(10); a.discard(99); a -= {1}          # discard doesn&#x27;t raise; remove does
+print(a, set(), type({}))                   # {} is an EMPTY DICT, not a set!
+fs = frozenset({1, 2})
+groups = {fs: &quot;pair&quot;}                       # frozensets can be keys
+print(groups[frozenset([2, 1])])</textarea></div>
+<p>Practical patterns:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">words</span> <span class="o">=</span> <span class="s2">"the cat and the hat and the bat"</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">words</span><span class="p">)),</span> <span class="s2">"distinct words"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+</span><span class="ln"><span class="n">dupes</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">seen</span> <span class="ow">or</span> <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">w</span><span class="p">)}</span>   <span class="c1"># trick: add() returns None, which is falsy</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">dupes</span><span class="p">)</span>
+</span><span class="ln"><span class="n">allowed</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"json"</span><span class="p">,</span> <span class="s2">"h5"</span><span class="p">}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"xlsx"</span> <span class="ow">in</span> <span class="n">allowed</span><span class="p">)</span>                     <span class="c1"># O(1), versus O(n) for a list</span>
+</span></code></pre><textarea class="raw" hidden>words = &quot;the cat and the hat and the bat&quot;.split()
+print(len(set(words)), &quot;distinct words&quot;)
+seen = set()
+dupes = {w for w in words if w in seen or seen.add(w)}   # trick: add() returns None, which is falsy
+print(dupes)
+allowed = {&quot;csv&quot;, &quot;json&quot;, &quot;h5&quot;}
+print(&quot;xlsx&quot; in allowed)                     # O(1), versus O(n) for a list</textarea></div>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is <code>type({})</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q8"><span class="opt-text"><code>set</code></span></label><label class="opt" data-correct="1"><input type="radio" name="08-dicts-sets-hashing-q8"><span class="opt-text"><code>dict</code></span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q8"><span class="opt-text"><code>frozenset</code></span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q8"><span class="opt-text"><code>NoneType</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Curly braces with nothing inside make an empty <strong>dict</strong>. Use <code>set()</code> for an empty set.</p></div></div>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q9" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>With <code>a = {1, 2, 3}</code> and <code>b = {2, 3, 4}</code>, which are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q9"><span class="opt-text"><code>a ^ b == {1, 4}</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q9"><span class="opt-text"><code>a - b == {1}</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="08-dicts-sets-hashing-q9"><span class="opt-text"><code>a &amp; b == {1, 2, 3, 4}</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q9"><span class="opt-text"><code>(a | b) - (a &amp; b) == a ^ b</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The symmetric difference contains the elements in exactly one set, i.e. the union minus the intersection.</p></div></div>
+<h2 id="8-6-the-collections-toolkit"><a class="anchor" href="#8-6-the-collections-toolkit">#</a>8.6 The collections toolkit</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span><span class="p">,</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">ChainMap</span><span class="p">,</span> <span class="n">OrderedDict</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># defaultdict: missing keys are created by a factory</span>
+</span><span class="ln"><span class="n">by_len</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"ox"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"be"</span><span class="p">,</span> <span class="s2">"dog"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">by_len</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">by_len</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># Counter: a multiset / histogram</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="s2">"mississippi"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">c</span><span class="p">[</span><span class="s2">"s"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"z"</span><span class="p">])</span>     <span class="c1"># missing keys count as 0</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Counter</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">Counter</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># negative counts are dropped</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># ChainMap: layered lookup without copying (e.g. CLI args &gt; env &gt; defaults)</span>
+</span><span class="ln"><span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="s2">"maxit"</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
+</span><span class="ln"><span class="n">user</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-9</span><span class="p">}</span>
+</span><span class="ln"><span class="n">cfg</span> <span class="o">=</span> <span class="n">ChainMap</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">defaults</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"tol"</span><span class="p">],</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"maxit"</span><span class="p">])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># OrderedDict: still useful for move_to_end / popitem(last=False), e.g. an LRU cache</span>
+</span><span class="ln"><span class="n">od</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">od</span><span class="o">.</span><span class="n">move_to_end</span><span class="p">(</span><span class="s2">"a"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">od</span><span class="p">),</span> <span class="n">od</span><span class="o">.</span><span class="n">popitem</span><span class="p">(</span><span class="n">last</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from collections import defaultdict, Counter, ChainMap, OrderedDict
+
+# defaultdict: missing keys are created by a factory
+by_len = defaultdict(list)
+for w in [&quot;ox&quot;, &quot;cat&quot;, &quot;be&quot;, &quot;dog&quot;, &quot;a&quot;]:
+    by_len[len(w)].append(w)
+print(dict(by_len))
+
+# Counter: a multiset / histogram
+c = Counter(&quot;mississippi&quot;)
+print(c.most_common(2), c[&quot;s&quot;], c[&quot;z&quot;])     # missing keys count as 0
+print(Counter(a=3, b=1) - Counter(a=1, b=2))  # negative counts are dropped
+
+# ChainMap: layered lookup without copying (e.g. CLI args &gt; env &gt; defaults)
+defaults = {&quot;tol&quot;: 1e-6, &quot;maxit&quot;: 100}
+user = {&quot;tol&quot;: 1e-9}
+cfg = ChainMap(user, defaults)
+print(cfg[&quot;tol&quot;], cfg[&quot;maxit&quot;])
+
+# OrderedDict: still useful for move_to_end / popitem(last=False), e.g. an LRU cache
+od = OrderedDict.fromkeys(&quot;abc&quot;)
+od.move_to_end(&quot;a&quot;)
+print(list(od), od.popitem(last=False))</textarea></div>
+<aside class="callout warn"><div class="callout-title">defaultdict creates keys on read</div><p><code>if dd["missing"]:</code> <em>inserts</em> <code>"missing"</code> with an empty default. Use <code>"missing" in dd</code> or <code>dd.get("missing")</code> when you only want to check.</p></aside>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q10" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>from collections import defaultdict; d = defaultdict(int); x = d["k"]</code>, what is <code>len(d)</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q10"><span class="opt-text">0</span></label><label class="opt" data-correct="1"><input type="radio" name="08-dicts-sets-hashing-q10"><span class="opt-text">1</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q10"><span class="opt-text">KeyError</span></label><label class="opt" data-correct="0"><input type="radio" name="08-dicts-sets-hashing-q10"><span class="opt-text">None</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Accessing a missing key with <code>[]</code> calls the factory (<code>int()</code> gives 0) <strong>and stores</strong> the result.</p></div></div>
+<div class="quiz" data-qid="08-dicts-sets-hashing-q11" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which tools give O(1) average-time membership tests?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q11"><span class="opt-text"><code>set</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q11"><span class="opt-text"><code>dict</code> (on keys)</span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q11"><span class="opt-text"><code>collections.Counter</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="08-dicts-sets-hashing-q11"><span class="opt-text"><code>list</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="08-dicts-sets-hashing-q11"><span class="opt-text"><code>frozenset</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Counter is a dict subclass. Lists require a linear scan.</p></div></div>
+<h2 id="module-project-implement-a-hash-map-with-open-addressing"><a class="anchor" href="#module-project-implement-a-hash-map-with-open-addressing">#</a>Module project: implement a hash map with open addressing</h2>
+<p><strong>Goal.</strong> Build <code>HashMap</code> from scratch, with <code>__setitem__</code>, <code>__getitem__</code>, <code>__delitem__</code>, <code>__contains__</code>, <code>__len__</code> and <code>__iter__</code> (insertion order is not required). Use linear probing, tombstones for deletion, and resize to 2× when the load factor (live + tombstones) exceeds ⅔. Instrument it to count <strong>probes</strong>, and measure the average probes per lookup at load factors 0.25, 0.5, 0.66 and 0.9 (disable resizing for the experiment).</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">_EMPTY</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+</span><span class="ln"><span class="n">_TOMB</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">HashMap</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">capacity</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">max_load</span><span class="o">=</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span> <span class="o">=</span> <span class="p">[</span><span class="n">_EMPTY</span><span class="p">]</span> <span class="o">*</span> <span class="n">capacity</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_live</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_used</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">max_load</span> <span class="o">=</span> <span class="n">max_load</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">probes</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">_find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">mask</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">i</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">mask</span>
+</span><span class="ln">        <span class="n">first_tomb</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span class="ln">        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">probes</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="n">slot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="n">_EMPTY</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">return</span> <span class="p">(</span><span class="n">first_tomb</span> <span class="k">if</span> <span class="n">first_tomb</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">i</span><span class="p">),</span> <span class="kc">False</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="n">_TOMB</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">if</span> <span class="n">first_tomb</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">                    <span class="n">first_tomb</span> <span class="o">=</span> <span class="n">i</span>
+</span><span class="ln">            <span class="k">elif</span> <span class="n">slot</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">key</span> <span class="ow">or</span> <span class="n">slot</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">key</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">return</span> <span class="n">i</span><span class="p">,</span> <span class="kc">True</span>
+</span><span class="ln">            <span class="n">i</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">mask</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">i</span><span class="p">,</span> <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">is</span> <span class="n">_EMPTY</span><span class="p">:</span>
+</span><span class="ln">                <span class="bp">self</span><span class="o">.</span><span class="n">_used</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">_live</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_used</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_load</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">):</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">_resize</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">i</span><span class="p">,</span> <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__delitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">i</span><span class="p">,</span> <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">_TOMB</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_live</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_live</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_EMPTY</span> <span class="ow">and</span> <span class="n">s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_TOMB</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">yield</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">_resize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cap</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">old</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_slots</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_live</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_used</span> <span class="o">=</span> <span class="p">[</span><span class="n">_EMPTY</span><span class="p">]</span> <span class="o">*</span> <span class="n">cap</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">old</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_EMPTY</span> <span class="ow">and</span> <span class="n">s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_TOMB</span><span class="p">:</span>
+</span><span class="ln">                <span class="bp">self</span><span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">m</span> <span class="o">=</span> <span class="n">HashMap</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="s2">"alpha beta gamma delta epsilon"</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">m</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">m</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">),</span> <span class="s2">"gamma"</span> <span class="ow">in</span> <span class="n">m</span><span class="p">,</span> <span class="s2">"beta"</span> <span class="ow">in</span> <span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">[</span><span class="s2">"epsilon"</span><span class="p">],</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln"><span class="n">size</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">14</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">load</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.66</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">h</span> <span class="o">=</span> <span class="n">HashMap</span><span class="p">(</span><span class="n">capacity</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">max_load</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">keys</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">9</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">load</span> <span class="o">*</span> <span class="n">size</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">h</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">k</span>
+</span><span class="ln">    <span class="n">h</span><span class="o">.</span><span class="n">probes</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">h</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"load </span><span class="si">{</span><span class="n">load</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">h</span><span class="o">.</span><span class="n">probes</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> probes per successful lookup"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>_EMPTY = object()
+_TOMB = object()
+
+class HashMap:
+    def __init__(self, capacity=8, max_load=2 / 3):
+        self._slots = [_EMPTY] * capacity
+        self._live = 0
+        self._used = 0
+        self.max_load = max_load
+        self.probes = 0
+
+    def _find(self, key):
+        mask = len(self._slots) - 1
+        i = hash(key) &amp; mask
+        first_tomb = None
+        while True:
+            self.probes += 1
+            slot = self._slots[i]
+            if slot is _EMPTY:
+                return (first_tomb if first_tomb is not None else i), False
+            if slot is _TOMB:
+                if first_tomb is None:
+                    first_tomb = i
+            elif slot[0] is key or slot[0] == key:
+                return i, True
+            i = (i + 1) &amp; mask
+
+    def __setitem__(self, key, value):
+        i, found = self._find(key)
+        if not found:
+            if self._slots[i] is _EMPTY:
+                self._used += 1
+            self._live += 1
+        self._slots[i] = (key, value)
+        if self._used &gt; self.max_load * len(self._slots):
+            self._resize(2 * len(self._slots))
+
+    def __getitem__(self, key):
+        i, found = self._find(key)
+        if not found:
+            raise KeyError(key)
+        return self._slots[i][1]
+
+    def __delitem__(self, key):
+        i, found = self._find(key)
+        if not found:
+            raise KeyError(key)
+        self._slots[i] = _TOMB
+        self._live -= 1
+
+    def __contains__(self, key):
+        return self._find(key)[1]
+
+    def __len__(self):
+        return self._live
+
+    def __iter__(self):
+        for s in self._slots:
+            if s is not _EMPTY and s is not _TOMB:
+                yield s[0]
+
+    def _resize(self, cap):
+        old = self._slots
+        self._slots, self._live, self._used = [_EMPTY] * cap, 0, 0
+        for s in old:
+            if s is not _EMPTY and s is not _TOMB:
+                self[s[0]] = s[1]
+
+m = HashMap()
+for w in &quot;alpha beta gamma delta epsilon&quot;.split():
+    m[w] = len(w)
+del m[&quot;beta&quot;]
+print(len(m), &quot;gamma&quot; in m, &quot;beta&quot; in m, m[&quot;epsilon&quot;], sorted(m))
+
+import random
+size = 1 &lt;&lt; 14
+for load in [0.25, 0.5, 0.66, 0.9]:
+    h = HashMap(capacity=size, max_load=1.0)
+    keys = random.sample(range(10**9), int(load * size))
+    for k in keys:
+        h[k] = k
+    h.probes = 0
+    for k in keys:
+        h[k]
+    print(f&quot;load {load:.2f}: {h.probes / len(keys):.2f} probes per successful lookup&quot;)</textarea></div>
+<ul>
+<li><strong>L1–L2</strong> Two <strong>sentinel</strong> objects. They are unique by identity, so they can never be confused with user data (§5.2).</li>
+<li><strong>L6</strong> The slots array. Each slot is EMPTY, TOMB or a <code>(key, value)</code> tuple. The capacity must be a power of two for the mask trick.</li>
+<li><strong>L7–L8</strong> <code>_live</code> counts the real entries (what <code>len</code> returns). <code>_used</code> also counts tombstones, because they lengthen probe chains and therefore count towards the load.</li>
+<li><strong>L13–L14</strong> The start slot is <code>hash &amp; mask</code>, which equals <code>hash % capacity</code> for powers of two. Negative hashes work too, because <code>&amp;</code> on Python ints behaves as two's complement.</li>
+<li><strong>L15</strong> Remember the first tombstone we pass, so that an insertion can <strong>reuse</strong> it.</li>
+<li><strong>L19–L20</strong> An EMPTY slot means the key is absent. Return the best insertion position: the reused tombstone if there was one, else this slot.</li>
+<li><strong>L21–L23</strong> Tombstones don't stop the search; they only record a candidate position.</li>
+<li><strong>L24–L25</strong> We found the key. Check identity first (fast), then equality, just as CPython does.</li>
+<li><strong>L26</strong> Linear probing: the next slot, wrapping around. CPython uses a perturbed sequence to avoid <em>primary clustering</em>, where long runs of occupied slots form.</li>
+<li><strong>L28–L36</strong> Insert or update. Only a brand-new key increases <code>_live</code>, and only filling an EMPTY slot (not reusing a tombstone) increases <code>_used</code>. Resize when the load exceeds the limit.</li>
+<li><strong>L44–L49</strong> Deleting writes a tombstone and does <strong>not</strong> decrease <code>_used</code>. Lookups must still walk past it.</li>
+<li><strong>L62–L67</strong> A resize rebuilds into a clean table. Re-inserting through <code>self[...]</code> recomputes positions and drops all tombstones.</li>
+<li><strong>L69–L73</strong> A demo: insert, delete and query.</li>
+<li><strong>L75–L84</strong> The experiment. Theory for linear probing gives an expected ½(1 + 1/(1−α)) probes for a successful lookup at load α. That is ≈1.17 at 0.25, 1.5 at 0.5, ≈2 at 0.66 and <strong>5.5</strong> at 0.9. This is why real tables resize long before they are full.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Group anagrams in O(n·k).</strong> Group <code>["eat","tea","tan","ate","nat","bat"]</code> into lists of anagrams. Use a dict with a hashable signature key. Give two signatures and their complexity.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">group_anagrams</span><span class="p">(</span><span class="n">words</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">groups</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">counts</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">26</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">w</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">counts</span><span class="p">[</span><span class="nb">ord</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="o">-</span> <span class="nb">ord</span><span class="p">(</span><span class="s2">"a"</span><span class="p">)]</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">groups</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">counts</span><span class="p">)]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">group_anagrams</span><span class="p">([</span><span class="s2">"eat"</span><span class="p">,</span> <span class="s2">"tea"</span><span class="p">,</span> <span class="s2">"tan"</span><span class="p">,</span> <span class="s2">"ate"</span><span class="p">,</span> <span class="s2">"nat"</span><span class="p">,</span> <span class="s2">"bat"</span><span class="p">]))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">({</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">w</span><span class="p">))</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"eat"</span><span class="p">,</span> <span class="s2">"tea"</span><span class="p">,</span> <span class="s2">"tan"</span><span class="p">]})</span>
+</span></code></pre><textarea class="raw" hidden>from collections import defaultdict
+
+def group_anagrams(words):
+    groups = defaultdict(list)
+    for w in words:
+        counts = [0] * 26
+        for ch in w:
+            counts[ord(ch) - ord(&quot;a&quot;)] += 1
+        groups[tuple(counts)].append(w)
+    return list(groups.values())
+
+print(group_anagrams([&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;]))
+print({&quot;&quot;.join(sorted(w)) for w in [&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;]})</textarea></div>
+<ul>
+<li><strong>L4</strong> <code>defaultdict(list)</code> creates an empty bucket the first time each signature appears.</li>
+<li><strong>L6–L8</strong> A signature made of 26 letter counts costs O(k) per word of length k. Anagrams have identical counts.</li>
+<li><strong>L9</strong> Lists are unhashable, so the counts are converted to a <strong>tuple</strong>, which makes a valid dict key (§8.2).</li>
+<li><strong>L13</strong> The alternative signature <code>"".join(sorted(w))</code> costs O(k log k) per word. It is simpler, and fine for short words.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Two-sum in one pass.</strong> Return the indices of the two numbers in <code>nums</code> that add up to <code>target</code>, in O(n) time. Explain why checking <em>before</em> inserting handles <code>nums = [3, 3]</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">two_sum</span><span class="p">(</span><span class="n">nums</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">index_of</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nums</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">j</span> <span class="o">=</span> <span class="n">index_of</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">target</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">j</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span>
+</span><span class="ln">        <span class="n">index_of</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">two_sum</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span> <span class="mi">9</span><span class="p">),</span> <span class="n">two_sum</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">6</span><span class="p">),</span> <span class="n">two_sum</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">7</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def two_sum(nums, target):
+    index_of = {}
+    for i, x in enumerate(nums):
+        j = index_of.get(target - x)
+        if j is not None:
+            return j, i
+        index_of[x] = i
+    return None
+
+print(two_sum([2, 7, 11, 15], 9), two_sum([3, 3], 6), two_sum([1, 2], 7))</textarea></div>
+<ul>
+<li><strong>L2</strong> The dict maps each value seen so far to its index.</li>
+<li><strong>L4</strong> For each x, look up the complement in O(1) average time.</li>
+<li><strong>L5</strong> Compare with <code>is not None</code>, because the index 0 is falsy (§2.5)!</li>
+<li><strong>L6</strong> Found it: the earlier index and the current one.</li>
+<li><strong>L7</strong> Insert <strong>after</strong> checking. For <code>[3, 3]</code>, the first 3 doesn't find its complement (the dict is empty) and is stored. The second 3 finds the first. Inserting first would make an element pair with itself.</li>
+</ul></div></details>
+<p><strong>Challenge 3: A hashable, value-based Point.</strong> Write a class <code>Point(x, y)</code> that can be a dict key: equal coordinates must find the same entry, and coordinates must be read-only so the hash cannot change. Then show that <code>{Point(1, 2): "a"}[Point(1, 2)]</code> works.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
+</span><span class="ln">    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_x"</span><span class="p">,</span> <span class="s2">"_y"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_y</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">x</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_x</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">y</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_y</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Point</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">NotImplemented</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_y</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_x</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">_y</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">hash</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_y</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Point(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_y</span><span class="si">}</span><span class="s2">)"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span> <span class="s2">"a"</span><span class="p">}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)],</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">len</span><span class="p">({</span><span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)}))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"read-only:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Point:
+    __slots__ = (&quot;_x&quot;, &quot;_y&quot;)
+
+    def __init__(self, x, y):
+        self._x, self._y = x, y
+
+    @property
+    def x(self):
+        return self._x
+
+    @property
+    def y(self):
+        return self._y
+
+    def __eq__(self, other):
+        if not isinstance(other, Point):
+            return NotImplemented
+        return (self._x, self._y) == (other._x, other._y)
+
+    def __hash__(self):
+        return hash((self._x, self._y))
+
+    def __repr__(self):
+        return f&quot;Point({self._x}, {self._y})&quot;
+
+d = {Point(1, 2): &quot;a&quot;}
+print(d[Point(1, 2)], Point(1, 2) == Point(1, 2), len({Point(0, 0), Point(0, 0)}))
+try:
+    Point(1, 2).x = 5
+except AttributeError as e:
+    print(&quot;read-only:&quot;, e)</textarea></div>
+<ul>
+<li><strong>L2</strong> <code>__slots__</code> stops arbitrary new attributes and saves memory (Module 17).</li>
+<li><strong>L7–L13</strong> Read-only <strong>properties</strong>: there is a getter and no setter, so <code>p.x = 5</code> raises <code>AttributeError</code> (Module 13).</li>
+<li><strong>L15–L18</strong> Value equality. Return <code>NotImplemented</code> for foreign types so Python can try the other operand's <code>__eq__</code>.</li>
+<li><strong>L20–L21</strong> Hash the same tuple that <code>__eq__</code> compares. This guarantees the contract "equal implies equal hash", and the hash combines both fields well.</li>
+<li><strong>L26</strong> A new but equal <code>Point</code> finds the entry, and the set contains one element.</li>
+<li>In practice, <code>@dataclass(frozen=True)</code> generates all of this automatically (Module 13).</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="08-dicts-sets-hashing">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="07-lists-tuples-internals.html">← 07. Lists and Tuples: Dynamic Arrays from the Inside</a><a class="next" href="09-data-structures-linear.html">09. Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

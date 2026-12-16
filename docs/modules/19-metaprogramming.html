@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metaprogramming: Descriptors, Metaclasses and AST · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class="active"><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="19-metaprogramming">
+  <div class="module-hero">
+    <div class="kicker">Module 19 <span class="pill focus">★★ Expert</span><span class="pill">⏱ 6 h</span><span class="pill">6 quizzes</span></div>
+    <h1>Metaprogramming: Descriptors, Metaclasses and AST</h1>
+    <p class="lede">The full attribute-lookup algorithm, the descriptor protocol (how property, methods, classmethod and __slots__ really work), __set_name__, __getattr__ vs __getattribute__, __init_subclass__, how classes are created (type, __prepare__, metaclasses), and transforming code with the ast module.</p>
+    <div class="mod-score" data-mod="19-metaprogramming"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#19-1-the-descriptor-protocol">19.1 The descriptor protocol</a></li><li><a href="#19-2-__getattr__-__getattribute__-__setattr__">19.2 __getattr__, __getattribute__, __setattr__</a></li><li><a href="#19-3-__init_subclass__-and-class-decorators">19.3 __init_subclass__ and class decorators</a></li><li><a href="#19-4-how-a-class-is-created-metaclasses">19.4 How a class is created; metaclasses</a></li><li><a href="#19-5-transforming-code-with-the-ast-module">19.5 Transforming code with the ast module</a></li><li><a href="#module-project-a-declarative-validated-unit-aware-configuration-model">Module project: a declarative, validated, unit-aware configuration model</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Metaprogramming is code that manipulates code: classes that customise attribute access, classes that build other classes, functions that rewrite syntax trees. Frameworks such as Django, SQLAlchemy, pydantic, dataclasses and pytest are built on the tools in this module. Use them sparingly in application code, but understand them completely.</p>
+<h2 id="19-1-the-descriptor-protocol"><a class="anchor" href="#19-1-the-descriptor-protocol">#</a>19.1 The descriptor protocol</h2>
+<p>A <strong>descriptor</strong> is any object whose class defines <code>__get__</code>, and optionally <code>__set__</code> and/or <code>__delete__</code>, and which is stored as a <strong>class attribute</strong>. When you access <code>obj.attr</code>, Python finds <code>attr</code> on the class and, if it is a descriptor, calls its <code>__get__(obj, type(obj))</code> instead of returning it.</p>
+<ul>
+<li>A <strong>data descriptor</strong> defines <code>__set__</code> or <code>__delete__</code>. It takes priority over the instance <code>__dict__</code>.</li>
+<li>A <strong>non-data descriptor</strong> defines only <code>__get__</code> (functions are the example). The instance <code>__dict__</code> wins over it.</li>
+</ul>
+<p><strong>The full lookup algorithm for <code>obj.name</code></strong> (<code>object.__getattribute__</code>):</p>
+<ol>
+<li>Find <code>name</code> on <code>type(obj)</code>, following its MRO, and call the result <code>attr</code>.</li>
+<li>If <code>attr</code> is a <strong>data descriptor</strong>, return <code>attr.__get__(obj, type(obj))</code>.</li>
+<li>Else, if <code>name</code> is in <code>obj.__dict__</code>, return that.</li>
+<li>Else, if <code>attr</code> is a non-data descriptor, return <code>attr.__get__(obj, type(obj))</code>.</li>
+<li>Else, if <code>attr</code> was found, return it as is.</li>
+<li>Else, call <code>type(obj).__getattr__(obj, name)</code> if it is defined, otherwise raise <code>AttributeError</code>.</li>
+</ol>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Positive</span><span class="p">:</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""A reusable validated attribute: the core idea behind ORMs and pydantic."""</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">__set_name__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>          <span class="c1"># called at class creation with the attribute name</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">public</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">private</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"_"</span> <span class="o">+</span> <span class="n">name</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">self</span>                           <span class="c1"># accessed on the class itself</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">private</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__set__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">public</span><span class="si">}</span><span class="s2"> must be a positive number, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="nb">setattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">private</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Cell</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">a</span> <span class="o">=</span> <span class="n">Positive</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">b</span> <span class="o">=</span> <span class="n">Positive</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">c</span> <span class="o">=</span> <span class="n">Positive</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span> <span class="o">=</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span>          <span class="c1"># each assignment goes through Positive.__set__</span>
+</span><span class="ln">    <span class="nd">@property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">volume</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">c</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">cell</span> <span class="o">=</span> <span class="n">Cell</span><span class="p">(</span><span class="mf">5.43</span><span class="p">,</span> <span class="mf">5.43</span><span class="p">,</span> <span class="mf">5.43</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">cell</span><span class="o">.</span><span class="n">volume</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">vars</span><span class="p">(</span><span class="n">cell</span><span class="p">),</span> <span class="n">Cell</span><span class="o">.</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">cell</span><span class="o">.</span><span class="n">b</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Positive:
+    &quot;&quot;&quot;A reusable validated attribute: the core idea behind ORMs and pydantic.&quot;&quot;&quot;
+    def __set_name__(self, owner, name):          # called at class creation with the attribute name
+        self.public, self.private = name, &quot;_&quot; + name
+    def __get__(self, obj, objtype=None):
+        if obj is None:
+            return self                           # accessed on the class itself
+        return getattr(obj, self.private)
+    def __set__(self, obj, value):
+        if not (isinstance(value, (int, float)) and value &gt; 0):
+            raise ValueError(f&quot;{self.public} must be a positive number, got {value!r}&quot;)
+        setattr(obj, self.private, value)
+
+class Cell:
+    a = Positive()
+    b = Positive()
+    c = Positive()
+    def __init__(self, a, b, c):
+        self.a, self.b, self.c = a, b, c          # each assignment goes through Positive.__set__
+    @property
+    def volume(self):
+        return self.a * self.b * self.c
+
+cell = Cell(5.43, 5.43, 5.43)
+print(round(cell.volume, 3), vars(cell), Cell.a)
+try:
+    cell.b = -1
+except ValueError as e:
+    print(e)</textarea></div>
+<p><strong>Functions are descriptors.</strong> That is how methods get bound:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">K</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">"called with self"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">k</span> <span class="o">=</span> <span class="n">K</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"f"</span><span class="p">])</span>                       <span class="c1"># a plain function stored on the class</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"f"</span><span class="p">]</span><span class="o">.</span><span class="fm">__get__</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">K</span><span class="p">))</span>         <span class="c1"># __get__ produces a bound method</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">f</span><span class="p">()</span> <span class="o">==</span> <span class="n">K</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"f"</span><span class="p">]</span><span class="o">.</span><span class="fm">__get__</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">K</span><span class="p">)())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">K</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"f"</span><span class="p">])</span><span class="o">.</span><span class="fm">__get__</span><span class="p">,</span> <span class="nb">hasattr</span><span class="p">(</span><span class="nb">property</span><span class="p">,</span> <span class="s2">"__set__"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>class K:
+    def f(self): return &quot;called with self&quot;
+
+k = K()
+print(K.__dict__[&quot;f&quot;])                       # a plain function stored on the class
+print(K.__dict__[&quot;f&quot;].__get__(k, K))         # __get__ produces a bound method
+print(k.f() == K.__dict__[&quot;f&quot;].__get__(k, K)())
+print(type(K.__dict__[&quot;f&quot;]).__get__, hasattr(property, &quot;__set__&quot;))</textarea></div>
+<p><code>property</code>, <code>classmethod</code>, <code>staticmethod</code>, <code>functools.cached_property</code> and <code>__slots__</code> members are <strong>all descriptors</strong>.</p>
+<div class="quiz" data-qid="19-metaprogramming-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does a <code>property</code> take priority over an instance attribute with the same name, while a method can be shadowed by one?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="19-metaprogramming-q1"><span class="opt-text"><code>property</code> is a data descriptor (it defines <code>__set__</code>), which beats the instance <code>__dict__</code>; functions are non-data descriptors, which lose to it</span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q1"><span class="opt-text">Properties are stored in the instance dict</span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q1"><span class="opt-text">Methods are not descriptors</span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q1"><span class="opt-text">Python checks properties last</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>This precedence rule is the heart of the lookup algorithm.</p></div></div>
+<div class="quiz" data-qid="19-metaprogramming-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which are descriptors?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="19-metaprogramming-q2"><span class="opt-text"><code>property(...)</code> objects</span></label><label class="opt" data-correct="1"><input type="checkbox" name="19-metaprogramming-q2"><span class="opt-text">Plain functions defined in a class body</span></label><label class="opt" data-correct="1"><input type="checkbox" name="19-metaprogramming-q2"><span class="opt-text"><code>classmethod</code> objects</span></label><label class="opt" data-correct="0"><input type="checkbox" name="19-metaprogramming-q2"><span class="opt-text">An <code>int</code> stored as a class attribute</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Any object with <code>__get__</code> stored on a class is a descriptor. An int has no <code>__get__</code>.</p></div></div>
+<h2 id="19-2-__getattr__-__getattribute__-__setattr__"><a class="anchor" href="#19-2-__getattr__-__getattribute__-__setattr__">#</a>19.2 <code>__getattr__</code>, <code>__getattribute__</code>, <code>__setattr__</code></h2>
+<ul>
+<li><code>__getattr__(self, name)</code> is called <strong>only when normal lookup fails</strong>. It is safe and common: proxies, lazy loading, delegation.</li>
+<li><code>__getattribute__(self, name)</code> is called for <strong>every</strong> attribute access. It is powerful but easy to make recursive; always use <code>super().__getattribute__</code>.</li>
+<li><code>__setattr__(self, name, value)</code> intercepts <strong>all</strong> assignments, including those in <code>__init__</code>.</li>
+</ul>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">LazyRecord</span><span class="p">:</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Loads expensive fields only when first accessed, then caches them as normal attributes."""</span>
+</span><span class="ln">    <span class="n">_loaders</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"spectrum"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span> <span class="s2">"metadata"</span><span class="p">:</span> <span class="k">lambda</span><span class="p">:</span> <span class="p">{</span><span class="s2">"source"</span><span class="p">:</span> <span class="s2">"sim"</span><span class="p">}}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">loader</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">_loaders</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">loader</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  loading </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">value</span> <span class="o">=</span> <span class="n">loader</span><span class="p">()</span>
+</span><span class="ln">        <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>          <span class="c1"># next access finds it in __dict__: __getattr__ isn't called again</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Frozen</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kw</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>  <span class="c1"># bypass our own guard during construction</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> is immutable"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">LazyRecord</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">spectrum</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">spectrum</span><span class="p">)</span>
+</span><span class="ln"><span class="n">f</span> <span class="o">=</span> <span class="n">Frozen</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">f</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">2</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class LazyRecord:
+    &quot;&quot;&quot;Loads expensive fields only when first accessed, then caches them as normal attributes.&quot;&quot;&quot;
+    _loaders = {&quot;spectrum&quot;: lambda: [i * i for i in range(5)], &quot;metadata&quot;: lambda: {&quot;source&quot;: &quot;sim&quot;}}
+
+    def __getattr__(self, name):
+        loader = type(self)._loaders.get(name)
+        if loader is None:
+            raise AttributeError(f&quot;{type(self).__name__!r} has no attribute {name!r}&quot;)
+        print(f&quot;  loading {name}...&quot;)
+        value = loader()
+        setattr(self, name, value)          # next access finds it in __dict__: __getattr__ isn&#x27;t called again
+        return value
+
+class Frozen:
+    def __init__(self, **kw):
+        for k, v in kw.items():
+            object.__setattr__(self, k, v)  # bypass our own guard during construction
+    def __setattr__(self, name, value):
+        raise AttributeError(f&quot;{type(self).__name__} is immutable&quot;)
+
+r = LazyRecord()
+print(r.spectrum, r.spectrum)
+f = Frozen(x=1)
+try:
+    f.x = 2
+except AttributeError as e:
+    print(e, f.x)</textarea></div>
+<div class="quiz" data-qid="19-metaprogramming-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>When is <code>__getattr__</code> invoked?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q3"><span class="opt-text">On every attribute access</span></label><label class="opt" data-correct="1"><input type="radio" name="19-metaprogramming-q3"><span class="opt-text">Only after normal attribute lookup fails to find the name</span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q3"><span class="opt-text">Only for private attributes</span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q3"><span class="opt-text">When an attribute is assigned</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>That makes it cheap and safe for fallbacks. <code>__getattribute__</code> is the one that intercepts every access.</p></div></div>
+<h2 id="19-3-__init_subclass__-and-class-decorators"><a class="anchor" href="#19-3-__init_subclass__-and-class-decorators">#</a>19.3 <code>__init_subclass__</code> and class decorators</h2>
+<p><code>__init_subclass__</code> lets a base class run code whenever it is <strong>subclassed</strong>. It covers most of the plugin-registration and validation use cases that once needed metaclasses:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Potential</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">registry</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">key</span> <span class="o">=</span> <span class="n">name</span> <span class="ow">or</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="s2">"energy"</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> must define energy(r)"</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">Potential</span><span class="o">.</span><span class="n">registry</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">LennardJones</span><span class="p">(</span><span class="n">Potential</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"lj"</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span> <span class="o">=</span> <span class="n">eps</span><span class="p">,</span> <span class="n">sigma</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">energy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">sr6</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sigma</span> <span class="o">/</span> <span class="n">r</span><span class="p">)</span> <span class="o">**</span> <span class="mi">6</span>
+</span><span class="ln">        <span class="k">return</span> <span class="mi">4</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span> <span class="o">*</span> <span class="p">(</span><span class="n">sr6</span> <span class="o">*</span> <span class="n">sr6</span> <span class="o">-</span> <span class="n">sr6</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Morse</span><span class="p">(</span><span class="n">Potential</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">D</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">r0</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">D</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">r0</span> <span class="o">=</span> <span class="n">D</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">r0</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">energy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+</span><span class="ln">        <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">D</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">a</span> <span class="o">*</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">r0</span><span class="p">)))</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">D</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">Potential</span><span class="o">.</span><span class="n">registry</span><span class="p">))</span>
+</span><span class="ln"><span class="n">pot</span> <span class="o">=</span> <span class="n">Potential</span><span class="o">.</span><span class="n">registry</span><span class="p">[</span><span class="s2">"lj"</span><span class="p">]()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">pot</span><span class="o">.</span><span class="n">energy</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">)),</span> <span class="mi">6</span><span class="p">))</span>     <span class="c1"># the minimum of LJ is -eps at r = 2^(1/6) sigma</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">class</span><span class="w"> </span><span class="nc">Broken</span><span class="p">(</span><span class="n">Potential</span><span class="p">):</span> <span class="k">pass</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Potential:
+    registry = {}
+    def __init_subclass__(cls, /, name=None, **kwargs):
+        super().__init_subclass__(**kwargs)
+        key = name or cls.__name__.lower()
+        if not hasattr(cls, &quot;energy&quot;):
+            raise TypeError(f&quot;{cls.__name__} must define energy(r)&quot;)
+        Potential.registry[key] = cls
+
+class LennardJones(Potential, name=&quot;lj&quot;):
+    def __init__(self, eps=1.0, sigma=1.0): self.eps, self.sigma = eps, sigma
+    def energy(self, r):
+        sr6 = (self.sigma / r) ** 6
+        return 4 * self.eps * (sr6 * sr6 - sr6)
+
+class Morse(Potential):
+    def __init__(self, D=1.0, a=1.0, r0=1.0): self.D, self.a, self.r0 = D, a, r0
+    def energy(self, r):
+        import math
+        return self.D * (1 - math.exp(-self.a * (r - self.r0))) ** 2 - self.D
+
+print(sorted(Potential.registry))
+pot = Potential.registry[&quot;lj&quot;]()
+print(round(pot.energy(2 ** (1 / 6)), 6))     # the minimum of LJ is -eps at r = 2^(1/6) sigma
+try:
+    class Broken(Potential): pass
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)</textarea></div>
+<div class="quiz" data-qid="19-metaprogramming-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p><code>class LennardJones(Potential, name="lj")</code>: where does <code>name="lj"</code> go?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q4"><span class="opt-text">To <code>LennardJones.__init__</code></span></label><label class="opt" data-correct="1"><input type="radio" name="19-metaprogramming-q4"><span class="opt-text">To <code>Potential.__init_subclass__</code> (or the metaclass), as a class keyword argument</span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q4"><span class="opt-text">It sets <code>LennardJones.__name__</code></span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q4"><span class="opt-text">It is a syntax error</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Keyword arguments in a class statement are passed to <code>__init_subclass__</code> (and to the metaclass).</p></div></div>
+<h2 id="19-4-how-a-class-is-created-metaclasses"><a class="anchor" href="#19-4-how-a-class-is-created-metaclasses">#</a>19.4 How a class is created; metaclasses</h2>
+<p>The <code>class</code> statement is executed at run time:</p>
+<ol>
+<li>Determine the <strong>metaclass</strong>: the explicit <code>metaclass=</code>, or else the most derived metaclass of the bases (normally <code>type</code>).</li>
+<li><code>namespace = metaclass.__prepare__(name, bases)</code>, a dict (or a custom mapping).</li>
+<li>Execute the <strong>class body</strong> in that namespace.</li>
+<li><code>cls = metaclass(name, bases, namespace)</code>, which calls <code>type.__new__</code> and <code>type.__init__</code>.</li>
+<li>Call <code>__set_name__</code> on the descriptors and <code>__init_subclass__</code> on the parent, then apply the class decorators.</li>
+</ol>
+<p><code>type</code> itself can create classes dynamically:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">h</span>
+</span><span class="ln"><span class="n">Rect</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="s2">"Rect"</span><span class="p">,</span> <span class="p">(</span><span class="nb">object</span><span class="p">,),</span> <span class="p">{</span><span class="s2">"__init__"</span><span class="p">:</span> <span class="k">lambda</span> <span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"h"</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="s2">"area"</span><span class="p">:</span> <span class="n">area</span><span class="p">})</span>
+</span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">Rect</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">area</span><span class="p">(),</span> <span class="nb">type</span><span class="p">(</span><span class="n">Rect</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="nb">type</span><span class="p">))</span>      <span class="c1"># classes are instances of type; type is an instance of itself</span>
+</span></code></pre><textarea class="raw" hidden>def area(self): return self.w * self.h
+Rect = type(&quot;Rect&quot;, (object,), {&quot;__init__&quot;: lambda self, w, h: setattr(self, &quot;w&quot;, w) or setattr(self, &quot;h&quot;, h), &quot;area&quot;: area})
+r = Rect(3, 4)
+print(r.area(), type(Rect), type(type))      # classes are instances of type; type is an instance of itself</textarea></div>
+<p>A <strong>metaclass</strong> is the class of a class. It customises class creation and the behaviour of the class object itself:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">UnitsMeta</span><span class="p">(</span><span class="nb">type</span><span class="p">):</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Records field order and enforces lower-case unit annotations on every model class."""</span>
+</span><span class="ln">    <span class="nd">@classmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__prepare__</span><span class="p">(</span><span class="n">mcls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">{}</span>                              <span class="c1"># an ordinary (ordered) dict namespace</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="n">mcls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="n">ns</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">units</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ns</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"__annotations__"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">unit</span> <span class="ow">in</span> <span class="n">units</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">unit</span> <span class="o">!=</span> <span class="n">unit</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+</span><span class="ln">                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">: unit must be a lower-case string, got </span><span class="si">{</span><span class="n">unit</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">cls</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="n">mcls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="n">ns</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">cls</span><span class="o">.</span><span class="n">_units</span> <span class="o">=</span> <span class="n">units</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">cls</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>                         <span class="c1"># customises how the CLASS object prints</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;model </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">_units</span><span class="si">}</span><span class="s2">&gt;"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Measurement</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">UnitsMeta</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">temperature</span><span class="p">:</span> <span class="s2">"kelvin"</span>
+</span><span class="ln">    <span class="n">pressure</span><span class="p">:</span> <span class="s2">"pascal"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Measurement</span><span class="p">,</span> <span class="n">Measurement</span><span class="o">.</span><span class="n">_units</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">class</span><span class="w"> </span><span class="nc">Bad</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">UnitsMeta</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">length</span><span class="p">:</span> <span class="s2">"Metre"</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class UnitsMeta(type):
+    &quot;&quot;&quot;Records field order and enforces lower-case unit annotations on every model class.&quot;&quot;&quot;
+    @classmethod
+    def __prepare__(mcls, name, bases, **kw):
+        return {}                              # an ordinary (ordered) dict namespace
+    def __new__(mcls, name, bases, ns, **kw):
+        units = {k: v for k, v in ns.get(&quot;__annotations__&quot;, {}).items()}
+        for field, unit in units.items():
+            if not isinstance(unit, str) or unit != unit.lower():
+                raise TypeError(f&quot;{name}.{field}: unit must be a lower-case string, got {unit!r}&quot;)
+        cls = super().__new__(mcls, name, bases, ns)
+        cls._units = units
+        return cls
+    def __repr__(cls):                         # customises how the CLASS object prints
+        return f&quot;&lt;model {cls.__name__} {cls._units}&gt;&quot;
+
+class Measurement(metaclass=UnitsMeta):
+    temperature: &quot;kelvin&quot;
+    pressure: &quot;pascal&quot;
+
+print(Measurement, Measurement._units)
+try:
+    class Bad(metaclass=UnitsMeta):
+        length: &quot;Metre&quot;
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)</textarea></div>
+<aside class="callout tip"><div class="callout-title">&quot;Metaclasses are deeper magic than 99% of users should ever worry about.&quot; (Tim Peters)</div><p>Reach for, in order: plain functions → class decorators → <code>__init_subclass__</code> → descriptors → metaclasses. Metaclasses also complicate multiple inheritance (metaclass conflicts).</p></aside>
+<div class="quiz" data-qid="19-metaprogramming-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about Python classes and metaclasses are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="19-metaprogramming-q5"><span class="opt-text"><code>type(int)</code> is <code>type</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="19-metaprogramming-q5"><span class="opt-text">A class body is executed like a function body to fill a namespace</span></label><label class="opt" data-correct="1"><input type="checkbox" name="19-metaprogramming-q5"><span class="opt-text"><code>type(name, bases, ns)</code> creates a class dynamically</span></label><label class="opt" data-correct="0"><input type="checkbox" name="19-metaprogramming-q5"><span class="opt-text">A metaclass is the same as a base class</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A base class is in the class's MRO. A metaclass is the class's <strong>type</strong>, and controls how the class object is built and behaves.</p></div></div>
+<h2 id="19-5-transforming-code-with-the-ast-module"><a class="anchor" href="#19-5-transforming-code-with-the-ast-module">#</a>19.5 Transforming code with the <code>ast</code> module</h2>
+<p>You can parse source into a tree, <strong>transform</strong> it with <code>ast.NodeTransformer</code>, and compile the result. Uses include instrumentation, domain-specific languages, linters (ruff and flake8 work on the AST), and pytest's assert rewriting (which is how pytest shows the values of the sub-expressions in failed asserts).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">SafeDivide</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">NodeTransformer</span><span class="p">):</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Rewrite every a / b into _safe_div(a, b), returning nan on division by zero."""</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_BinOp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">generic_visit</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>                       <span class="c1"># transform the children first</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Div</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">ast</span><span class="o">.</span><span class="n">copy_location</span><span class="p">(</span>
+</span><span class="ln">                <span class="n">ast</span><span class="o">.</span><span class="n">Call</span><span class="p">(</span><span class="n">func</span><span class="o">=</span><span class="n">ast</span><span class="o">.</span><span class="n">Name</span><span class="p">(</span><span class="s2">"_safe_div"</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Load</span><span class="p">()),</span> <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">],</span> <span class="n">keywords</span><span class="o">=</span><span class="p">[]),</span>
+</span><span class="ln">                <span class="n">node</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">node</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">_safe_div</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span> <span class="k">if</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">src</span> <span class="o">=</span> <span class="s2">"ratios = [x / y for x, y in [(1, 2), (3, 0), (5, 4)]]"</span>
+</span><span class="ln"><span class="n">tree</span> <span class="o">=</span> <span class="n">SafeDivide</span><span class="p">()</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">src</span><span class="p">))</span>
+</span><span class="ln"><span class="n">ast</span><span class="o">.</span><span class="n">fix_missing_locations</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">unparse</span><span class="p">(</span><span class="n">tree</span><span class="p">))</span>
+</span><span class="ln"><span class="n">ns</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"_safe_div"</span><span class="p">:</span> <span class="n">_safe_div</span><span class="p">}</span>
+</span><span class="ln"><span class="n">exec</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="s2">"&lt;transformed&gt;"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">),</span> <span class="n">ns</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">ns</span><span class="p">[</span><span class="s2">"ratios"</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>import ast
+
+class SafeDivide(ast.NodeTransformer):
+    &quot;&quot;&quot;Rewrite every a / b into _safe_div(a, b), returning nan on division by zero.&quot;&quot;&quot;
+    def visit_BinOp(self, node):
+        self.generic_visit(node)                       # transform the children first
+        if isinstance(node.op, ast.Div):
+            return ast.copy_location(
+                ast.Call(func=ast.Name(&quot;_safe_div&quot;, ast.Load()), args=[node.left, node.right], keywords=[]),
+                node)
+        return node
+
+def _safe_div(a, b):
+    return a / b if b != 0 else float(&quot;nan&quot;)
+
+src = &quot;ratios = [x / y for x, y in [(1, 2), (3, 0), (5, 4)]]&quot;
+tree = SafeDivide().visit(ast.parse(src))
+ast.fix_missing_locations(tree)
+print(ast.unparse(tree))
+ns = {&quot;_safe_div&quot;: _safe_div}
+exec(compile(tree, &quot;&lt;transformed&gt;&quot;, &quot;exec&quot;), ns)
+print(ns[&quot;ratios&quot;])</textarea></div>
+<aside class="callout warn"><div class="callout-title">eval/exec and security</div><p>Never <code>eval</code> or <code>exec</code> untrusted strings. They can run arbitrary code. For safely parsing literals, use <code>ast.literal_eval("[1, 2, {'a': 3}]")</code>, which accepts only literal syntax.</p></aside>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="s2">"{'dt': 1e-3, 'steps': [10, 20]}"</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="s2">"__import__('os').system('echo hacked')"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"refused:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import ast
+print(ast.literal_eval(&quot;{&#x27;dt&#x27;: 1e-3, &#x27;steps&#x27;: [10, 20]}&quot;))
+try:
+    ast.literal_eval(&quot;__import__(&#x27;os&#x27;).system(&#x27;echo hacked&#x27;)&quot;)
+except ValueError as e:
+    print(&quot;refused:&quot;, type(e).__name__)</textarea></div>
+<div class="quiz" data-qid="19-metaprogramming-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which function safely converts the string <code>"[1, 2.5, 'x']"</code> from an untrusted file into a list?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q6"><span class="opt-text"><code>eval</code></span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q6"><span class="opt-text"><code>exec</code></span></label><label class="opt" data-correct="1"><input type="radio" name="19-metaprogramming-q6"><span class="opt-text"><code>ast.literal_eval</code></span></label><label class="opt" data-correct="0"><input type="radio" name="19-metaprogramming-q6"><span class="opt-text"><code>compile</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>literal_eval</code> accepts only literals: strings, numbers, tuples, lists, dicts, sets, booleans and None.</p></div></div>
+<h2 id="module-project-a-declarative-validated-unit-aware-configuration-model"><a class="anchor" href="#module-project-a-declarative-validated-unit-aware-configuration-model">#</a>Module project: a declarative, validated, unit-aware configuration model</h2>
+<p><strong>Goal.</strong> Build a tiny pydantic-like framework with descriptors, <code>__set_name__</code> and <code>__init_subclass__</code>:</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">MDConfig</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">temperature</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"K"</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">timestep</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"fs"</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">steps</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">ensemble</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">{</span><span class="s2">"NVE"</span><span class="p">,</span> <span class="s2">"NVT"</span><span class="p">,</span> <span class="s2">"NPT"</span><span class="p">},</span> <span class="n">default</span><span class="o">=</span><span class="s2">"NVT"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class MDConfig(Model):
+    temperature = Field(float, unit=&quot;K&quot;, ge=0)
+    timestep = Field(float, unit=&quot;fs&quot;, gt=0, le=10, default=1.0)
+    steps = Field(int, ge=1)
+    ensemble = Field(str, choices={&quot;NVE&quot;, &quot;NVT&quot;, &quot;NPT&quot;}, default=&quot;NVT&quot;)</textarea></div>
+<p><code>Model</code> must provide a generated <code>__init__(**kwargs)</code> (with required and optional fields), validation on assignment, <code>__repr__</code>, <code>to_dict()</code>, <code>from_dict()</code> (rejecting unknown keys), and a <code>describe()</code> class method that prints the schema.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">_MISSING</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Field</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">typ</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_MISSING</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">default</span> <span class="o">=</span> <span class="n">typ</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">default</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">ge</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">le</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">choices</span> <span class="o">=</span> <span class="n">ge</span><span class="p">,</span> <span class="n">gt</span><span class="p">,</span> <span class="n">le</span><span class="p">,</span> <span class="n">choices</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">__set_name__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">slot</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"_f_"</span> <span class="o">+</span> <span class="n">name</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">self</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">slot</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__set__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span> <span class="ow">is</span> <span class="nb">float</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: expected </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">typ</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">checks</span> <span class="o">=</span> <span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">ge</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ge</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">),</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gt</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">gt</span><span class="p">,</span> <span class="s2">"&gt;"</span><span class="p">),</span>
+</span><span class="ln">                  <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">le</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">le</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">)]</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">bound</span><span class="p">,</span> <span class="n">ok</span><span class="p">,</span> <span class="n">sym</span> <span class="ow">in</span> <span class="n">checks</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">bound</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+</span><span class="ln">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2"> violates </span><span class="si">{</span><span class="n">sym</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">bound</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">choices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">choices</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2"> not in </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">choices</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="nb">setattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">slot</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Model</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">_fields</span><span class="p">:</span> <span class="nb">dict</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">cls</span><span class="o">.</span><span class="n">_fields</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">klass</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">):</span>
+</span><span class="ln">            <span class="bp">cls</span><span class="o">.</span><span class="n">_fields</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">klass</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">Field</span><span class="p">)})</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown field(s): </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+</span><span class="ln">                <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+</span><span class="ln">            <span class="k">elif</span> <span class="n">f</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_MISSING</span><span class="p">:</span>
+</span><span class="ln">                <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">default</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"missing required field </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@classmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="o">**</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">body</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">v</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">)"</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@classmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_fields</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">            <span class="n">req</span> <span class="o">=</span> <span class="s2">"required"</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="n">_MISSING</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"default=</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">default</span><span class="si">!r}</span><span class="s2">"</span>
+</span><span class="ln">            <span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="si">}{</span><span class="n">b</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">((</span><span class="n">f</span><span class="o">.</span><span class="n">ge</span><span class="p">,</span> <span class="s2">"&gt;="</span><span class="p">),</span> <span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">gt</span><span class="p">,</span> <span class="s2">"&gt;"</span><span class="p">),</span> <span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">le</span><span class="p">,</span> <span class="s2">"&lt;="</span><span class="p">))</span> <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">choices</span><span class="p">:</span> <span class="n">rules</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"in </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">choices</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">typ</span><span class="o">.</span><span class="vm">__name__</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">unit</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'-'</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">req</span><span class="si">:</span><span class="s2">16</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">MDConfig</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">temperature</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"K"</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">timestep</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"fs"</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">steps</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">ensemble</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">{</span><span class="s2">"NVE"</span><span class="p">,</span> <span class="s2">"NVT"</span><span class="p">,</span> <span class="s2">"NPT"</span><span class="p">},</span> <span class="n">default</span><span class="o">=</span><span class="s2">"NVT"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">MDConfig</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</span><span class="ln"><span class="n">cfg</span> <span class="o">=</span> <span class="n">MDConfig</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">10_000</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+</span><span class="ln"><span class="n">cfg</span><span class="o">.</span><span class="n">timestep</span> <span class="o">=</span> <span class="mf">0.5</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">MDConfig</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="n">cfg</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">bad</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">temperature</span><span class="o">=-</span><span class="mi">5</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="mi">300</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ensemble</span><span class="o">=</span><span class="s2">"NPH"</span><span class="p">),</span>
+</span><span class="ln">            <span class="nb">dict</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="s2">"hot"</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">timestp</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)]:</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">MDConfig</span><span class="p">(</span><span class="o">**</span><span class="n">bad</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>_MISSING = object()
+
+class Field:
+    def __init__(self, typ, *, unit=&quot;&quot;, default=_MISSING, ge=None, gt=None, le=None, choices=None):
+        self.typ, self.unit, self.default = typ, unit, default
+        self.ge, self.gt, self.le, self.choices = ge, gt, le, choices
+
+    def __set_name__(self, owner, name):
+        self.name, self.slot = name, &quot;_f_&quot; + name
+
+    def __get__(self, obj, objtype=None):
+        if obj is None:
+            return self
+        return getattr(obj, self.slot)
+
+    def __set__(self, obj, value):
+        if self.typ is float and isinstance(value, int) and not isinstance(value, bool):
+            value = float(value)
+        if not isinstance(value, self.typ):
+            raise TypeError(f&quot;{self.name}: expected {self.typ.__name__}, got {type(value).__name__}&quot;)
+        checks = [(self.ge, lambda v: v &gt;= self.ge, &quot;&gt;=&quot;), (self.gt, lambda v: v &gt; self.gt, &quot;&gt;&quot;),
+                  (self.le, lambda v: v &lt;= self.le, &quot;&lt;=&quot;)]
+        for bound, ok, sym in checks:
+            if bound is not None and not ok(value):
+                raise ValueError(f&quot;{self.name}={value} violates {sym} {bound} {self.unit}&quot;.rstrip())
+        if self.choices is not None and value not in self.choices:
+            raise ValueError(f&quot;{self.name}={value!r} not in {sorted(self.choices)}&quot;)
+        setattr(obj, self.slot, value)
+
+class Model:
+    _fields: dict
+
+    def __init_subclass__(cls, **kw):
+        super().__init_subclass__(**kw)
+        cls._fields = {}
+        for klass in reversed(cls.__mro__):
+            cls._fields.update({k: v for k, v in vars(klass).items() if isinstance(v, Field)})
+
+    def __init__(self, **kwargs):
+        unknown = set(kwargs) - set(self._fields)
+        if unknown:
+            raise TypeError(f&quot;unknown field(s): {sorted(unknown)}&quot;)
+        for name, f in self._fields.items():
+            if name in kwargs:
+                setattr(self, name, kwargs[name])
+            elif f.default is not _MISSING:
+                setattr(self, name, f.default)
+            else:
+                raise TypeError(f&quot;missing required field {name!r}&quot;)
+
+    def to_dict(self):
+        return {name: getattr(self, name) for name in self._fields}
+
+    @classmethod
+    def from_dict(cls, d):
+        return cls(**d)
+
+    def __repr__(self):
+        body = &quot;, &quot;.join(f&quot;{k}={v!r}&quot; for k, v in self.to_dict().items())
+        return f&quot;{type(self).__name__}({body})&quot;
+
+    @classmethod
+    def describe(cls):
+        for name, f in cls._fields.items():
+            req = &quot;required&quot; if f.default is _MISSING else f&quot;default={f.default!r}&quot;
+            rules = [f&quot;{s}{b}&quot; for b, s in ((f.ge, &quot;&gt;=&quot;), (f.gt, &quot;&gt;&quot;), (f.le, &quot;&lt;=&quot;)) if b is not None]
+            if f.choices: rules.append(f&quot;in {sorted(f.choices)}&quot;)
+            print(f&quot;  {name:12} {f.typ.__name__:6} [{f.unit or &#x27;-&#x27;:&gt;2}] {req:16} {&#x27; &#x27;.join(rules)}&quot;)
+
+class MDConfig(Model):
+    temperature = Field(float, unit=&quot;K&quot;, ge=0)
+    timestep = Field(float, unit=&quot;fs&quot;, gt=0, le=10, default=1.0)
+    steps = Field(int, ge=1)
+    ensemble = Field(str, choices={&quot;NVE&quot;, &quot;NVT&quot;, &quot;NPT&quot;}, default=&quot;NVT&quot;)
+
+MDConfig.describe()
+cfg = MDConfig(temperature=300, steps=10_000)
+print(cfg)
+cfg.timestep = 0.5
+print(MDConfig.from_dict(cfg.to_dict()).to_dict() == cfg.to_dict())
+for bad in [dict(temperature=-5, steps=1), dict(temperature=300), dict(temperature=300, steps=1, ensemble=&quot;NPH&quot;),
+            dict(temperature=&quot;hot&quot;, steps=1), dict(temperature=1, steps=1, timestp=2.0)]:
+    try:
+        MDConfig(**bad)
+    except (TypeError, ValueError) as e:
+        print(f&quot;{type(e).__name__}: {e}&quot;)</textarea></div>
+<ul>
+<li><strong>L1</strong> A sentinel to distinguish "no default" from <code>default=None</code> (Module 5).</li>
+<li><strong>L3–L6</strong> A <code>Field</code> is a <strong>data descriptor</strong> storing its type, unit, default and constraints.</li>
+<li><strong>L8–L9</strong> <code>__set_name__</code> receives the attribute name automatically when the class is created. No need to repeat <code>"temperature"</code> as a string.</li>
+<li><strong>L11–L14</strong> Reading on the class returns the Field itself, which <code>describe()</code> and introspection use. Reading on an instance returns the stored value from a private slot.</li>
+<li><strong>L16–L18</strong> A friendly coercion: an int is accepted for a float field (but bool is excluded, even though it is a subclass of int).</li>
+<li><strong>L19–L20</strong> The type check.</li>
+<li><strong>L21–L25</strong> Each bound is a (bound value, predicate, symbol) triple. This table-driven approach avoids repeated if-blocks, and the error messages include the units.</li>
+<li><strong>L26–L27</strong> Validate the allowed choices.</li>
+<li><strong>L28</strong> Store the validated value. Because <code>Field</code> defines <code>__set__</code>, <strong>every</strong> assignment, in <code>__init__</code> or later, is validated.</li>
+<li><strong>L33–L37</strong> <code>__init_subclass__</code> runs once per model class and collects the fields from the whole MRO (base classes first), so model inheritance works.</li>
+<li><strong>L39–L49</strong> The generated-style <code>__init__</code>: reject unknown keys (catching typos like <code>timestp</code>), then set each field from the kwargs or its default, or raise for missing required fields.</li>
+<li><strong>L51–L56</strong> Serialisation round trip. <code>from_dict</code> reuses the validating constructor.</li>
+<li><strong>L62–L68</strong> <code>describe</code> prints the schema by introspecting the Field descriptors on the class.</li>
+<li><strong>L70–L74</strong> The user-facing declaration is pure, readable data.</li>
+<li><strong>L76–L86</strong> The demo shows the schema, a valid config, validation on later assignment, a lossless round trip, and five distinct, precise error messages.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Implement <code>property</code> yourself.</strong> Write a descriptor class <code>my_property</code> supporting <code>@my_property</code> and <code>@x.setter</code>, so that it is a drop-in replacement for the built-in in simple cases.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">my_property</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fget</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fset</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">fget</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fset</span> <span class="o">=</span> <span class="n">fget</span><span class="p">,</span> <span class="n">fset</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="vm">__doc__</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">fget</span><span class="p">,</span> <span class="s2">"__doc__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">self</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">fget</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__set__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fset</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="s2">"can't set attribute"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">fset</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">setter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fset</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">fget</span><span class="p">,</span> <span class="n">fset</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Circle</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">_r</span> <span class="o">=</span> <span class="n">r</span>
+</span><span class="ln">    <span class="nd">@my_property</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="s2">"The radius."</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_r</span>
+</span><span class="ln">    <span class="nd">@radius</span><span class="o">.</span><span class="n">setter</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"negative radius"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_r</span> <span class="o">=</span> <span class="n">v</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="n">c</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="mi">3</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span> <span class="n">Circle</span><span class="o">.</span><span class="n">radius</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">c</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class my_property:
+    def __init__(self, fget=None, fset=None):
+        self.fget, self.fset = fget, fset
+        self.__doc__ = getattr(fget, &quot;__doc__&quot;, None)
+
+    def __get__(self, obj, objtype=None):
+        if obj is None:
+            return self
+        return self.fget(obj)
+
+    def __set__(self, obj, value):
+        if self.fset is None:
+            raise AttributeError(&quot;can&#x27;t set attribute&quot;)
+        self.fset(obj, value)
+
+    def setter(self, fset):
+        return type(self)(self.fget, fset)
+
+class Circle:
+    def __init__(self, r): self._r = r
+    @my_property
+    def radius(self):
+        &quot;The radius.&quot;
+        return self._r
+    @radius.setter
+    def radius(self, v):
+        if v &lt; 0: raise ValueError(&quot;negative radius&quot;)
+        self._r = v
+
+c = Circle(2)
+c.radius = 3
+print(c.radius, Circle.radius.__doc__)
+try:
+    c.radius = -1
+except ValueError as e:
+    print(e)</textarea></div>
+<ul>
+<li><strong>L2–L4</strong> Store the getter and setter. Copy the docstring so <code>help()</code> works.</li>
+<li><strong>L6–L9</strong> Accessed on the class, return the descriptor itself. On an instance, call the getter.</li>
+<li><strong>L11–L14</strong> Defining <code>__set__</code> makes this a <strong>data descriptor</strong>, so it overrides the instance <code>__dict__</code>, just like the real property. A read-only property raises on assignment.</li>
+<li><strong>L16–L17</strong> <code>setter</code> returns a <strong>new</strong> descriptor with both functions. The decorated <code>def radius</code> then rebinds the class attribute <code>radius</code> to it. That is why the setter function must reuse the same name.</li>
+</ul></div></details>
+<p><strong>Challenge 2: <code>cached_property</code> and why it is a <em>non-data</em> descriptor.</strong> Implement <code>cached</code> that computes on the first access and stores the result in the instance <code>__dict__</code>, so later accesses bypass the descriptor entirely.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">cached</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">func</span> <span class="o">=</span> <span class="n">func</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">__set_name__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__get__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">,</span> <span class="n">objtype</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="bp">self</span>
+</span><span class="ln">        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">obj</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Crystal</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">    <span class="nd">@cached</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">neighbour_list</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"  computing neighbour list..."</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="n">Crystal</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">neighbour_list</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">neighbour_list</span><span class="p">),</span> <span class="s2">"neighbour_list"</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">x</span><span class="o">.</span><span class="n">neighbour_list</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">neighbour_list</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>class cached:
+    def __init__(self, func):
+        self.func = func
+
+    def __set_name__(self, owner, name):
+        self.name = name
+
+    def __get__(self, obj, objtype=None):
+        if obj is None:
+            return self
+        value = self.func(obj)
+        obj.__dict__[self.name] = value
+        return value
+
+class Crystal:
+    def __init__(self, n): self.n = n
+    @cached
+    def neighbour_list(self):
+        print(&quot;  computing neighbour list...&quot;)
+        return [(i, (i + 1) % self.n) for i in range(self.n)]
+
+x = Crystal(4)
+print(len(x.neighbour_list), len(x.neighbour_list), &quot;neighbour_list&quot; in vars(x))
+del x.neighbour_list
+print(len(x.neighbour_list))</textarea></div>
+<ul>
+<li><strong>L5–L6</strong> Remember the attribute name. It is used as the instance dict key.</li>
+<li><strong>L8–L13</strong> Only <code>__get__</code> is defined, so this is a <strong>non-data descriptor</strong>. On the first access the instance dict is empty for this name, so the descriptor runs, computes the value, and stores it under the <strong>same name</strong> in <code>obj.__dict__</code>.</li>
+<li><strong>L23</strong> The second access finds the name in the instance <code>__dict__</code> <strong>first</strong> (step 3 of the lookup beats a non-data descriptor), so there is no call overhead at all. "computing" prints once.</li>
+<li><strong>L24–L25</strong> Deleting the instance attribute invalidates the cache, and the next access recomputes. This is exactly how <code>functools.cached_property</code> works.</li>
+</ul></div></details>
+<p><strong>Challenge 3: An AST instrumenter.</strong> Write a <code>NodeTransformer</code> that inserts <code>print("enter &lt;name&gt;")</code> as the first statement of every function definition in a source string, then run the transformed code.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">TraceCalls</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">NodeTransformer</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_FunctionDef</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">generic_visit</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">log</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="sa">f</span><span class="s1">'print("enter </span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">")'</span><span class="p">)</span><span class="o">.</span><span class="n">body</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">log</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">node</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">src</span> <span class="o">=</span> <span class="s1">'''</span>
+</span><span class="ln"><span class="s1">def area(r):</span>
+</span><span class="ln"><span class="s1">    return 3.14159 * r * r</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s1">def ring(r1, r2):</span>
+</span><span class="ln"><span class="s1">    return area(r2) - area(r1)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s1">print(round(ring(1, 2), 3))</span>
+</span><span class="ln"><span class="s1">'''</span>
+</span><span class="ln"><span class="n">tree</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">fix_missing_locations</span><span class="p">(</span><span class="n">TraceCalls</span><span class="p">()</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">src</span><span class="p">)))</span>
+</span><span class="ln"><span class="n">exec</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="s2">"&lt;traced&gt;"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">),</span> <span class="p">{})</span>
+</span></code></pre><textarea class="raw" hidden>import ast
+
+class TraceCalls(ast.NodeTransformer):
+    def visit_FunctionDef(self, node):
+        self.generic_visit(node)
+        log = ast.parse(f&#x27;print(&quot;enter {node.name}&quot;)&#x27;).body[0]
+        node.body.insert(0, log)
+        return node
+
+src = &#x27;&#x27;&#x27;
+def area(r):
+    return 3.14159 * r * r
+
+def ring(r1, r2):
+    return area(r2) - area(r1)
+
+print(round(ring(1, 2), 3))
+&#x27;&#x27;&#x27;
+tree = ast.fix_missing_locations(TraceCalls().visit(ast.parse(src)))
+exec(compile(tree, &quot;&lt;traced&gt;&quot;, &quot;exec&quot;), {})</textarea></div>
+<ul>
+<li><strong>L4</strong> The visitor method for every <code>def</code> (<code>AsyncFunctionDef</code> would need its own method).</li>
+<li><strong>L5</strong> Visit the children first, so nested functions are instrumented too.</li>
+<li><strong>L6</strong> The easiest way to build a statement node is to <strong>parse a snippet</strong> and take its first statement.</li>
+<li><strong>L7</strong> Insert it at the top of the function body.</li>
+<li><strong>L19</strong> <code>fix_missing_locations</code> fills in the line numbers for the new nodes, which <code>compile</code> requires.</li>
+<li><strong>L20</strong> Running it prints <code>enter ring</code>, <code>enter area</code>, <code>enter area</code>, then <code>9.425</code>.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="19-metaprogramming">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="18-cpython-internals.html">← 18. CPython Internals: Bytecode, Frames and the C Layer</a><a class="next" href="20-concurrency-parallelism.html">20. Concurrency and Parallelism: Threads, Processes, asyncio, the GIL →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

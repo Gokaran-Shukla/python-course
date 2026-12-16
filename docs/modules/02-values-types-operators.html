@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Values, Types and Operators · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class="active"><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="02-values-types-operators">
+  <div class="module-hero">
+    <div class="kicker">Module 02 <span class="pill focus">Foundation</span><span class="pill">⏱ 5 h</span><span class="pill">10 quizzes</span></div>
+    <h1>Values, Types and Operators</h1>
+    <p class="lede">Numbers (arbitrary-precision ints, IEEE-754 floats, Decimal, Fraction), booleans and truthiness, None, operators and precedence, and the float pitfalls every scientist must know.</p>
+    <div class="mod-score" data-mod="02-values-types-operators"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#2-1-objects-types-and-type">2.1 Objects, types and type()</a></li><li><a href="#2-2-integers-unlimited-precision">2.2 Integers: unlimited precision</a></li><li><a href="#2-3-floats-ieee-754-and-why-0-1-0-2-0-3">2.3 Floats: IEEE-754 and why 0.1 + 0.2 ≠ 0.3</a></li><li><a href="#2-4-exact-alternatives-decimal-and-fraction">2.4 Exact alternatives: Decimal and Fraction</a></li><li><a href="#2-5-booleans-truthiness-and-none">2.5 Booleans, truthiness and None</a></li><li><a href="#2-6-operators-precedence-and-comparison-chains">2.6 Operators, precedence and comparison chains</a></li><li><a href="#module-project-a-numerically-careful-statistics-calculator">Module project: a numerically careful statistics calculator</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Every value in Python is an <strong>object</strong>, and every object has a <strong>type</strong> that decides what it can do. This module covers the built-in scalar types and the operators that combine them. We are careful about the details that bite scientists: float rounding, integer division, and comparison chains.</p>
+<h2 id="2-1-objects-types-and-type"><a class="anchor" href="#2-1-objects-types-and-type">#</a>2.1 Objects, types and <code>type()</code></h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">42</span><span class="p">,</span> <span class="mf">3.14</span><span class="p">,</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="n">j</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"hi"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"hi"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>for value in [42, 3.14, 2 + 3j, True, None, &quot;hi&quot;, b&quot;hi&quot;]:
+    print(repr(value).ljust(8), type(value).__name__)</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Literal examples</th>
+<th>Mutable?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td><code>0</code>, <code>-7</code>, <code>1_000_000</code>, <code>0xFF</code>, <code>0b1010</code>, <code>0o17</code></td>
+<td>no</td>
+<td>unlimited precision</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td><code>3.14</code>, <code>1e-9</code>, <code>float("inf")</code>, <code>float("nan")</code></td>
+<td>no</td>
+<td>64-bit IEEE-754 double</td>
+</tr>
+<tr>
+<td><code>complex</code></td>
+<td><code>2+3j</code>, <code>1j</code></td>
+<td>no</td>
+<td>pair of floats</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>True</code>, <code>False</code></td>
+<td>no</td>
+<td>subclass of <code>int</code></td>
+</tr>
+<tr>
+<td><code>NoneType</code></td>
+<td><code>None</code></td>
+<td>no</td>
+<td>the single "no value" object</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>"abc"</code>, <code>'abc'</code></td>
+<td>no</td>
+<td>Unicode text (Module 6)</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>isinstance(x, T)</code> to test types. It respects inheritance, which is why <code>isinstance(True, int)</code> is <code>True</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="nb">int</span><span class="p">),</span> <span class="kc">True</span> <span class="o">+</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>   <span class="c1"># bool IS an int: True == 1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)))</span>                     <span class="c1"># a tuple of types = "any of"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span><span class="p">)</span>               <span class="c1"># exact type check</span>
+</span></code></pre><textarea class="raw" hidden>print(isinstance(True, int), True + True, True * 10)   # bool IS an int: True == 1
+print(isinstance(3, (int, float)))                     # a tuple of types = &quot;any of&quot;
+print(type(3) is int, type(True) is int)               # exact type check</textarea></div>
+<div class="quiz" data-qid="02-values-types-operators-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>True + True + False</code> evaluate to?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q1"><span class="opt-text"><code>True</code></span></label><label class="opt" data-correct="1"><input type="radio" name="02-values-types-operators-q1"><span class="opt-text"><code>2</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q1"><span class="opt-text"><code>TypeError</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q1"><span class="opt-text"><code>"TrueTrueFalse"</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>bool</code> is a subclass of <code>int</code>, with <code>True == 1</code> and <code>False == 0</code>. So the sum is the integer 2. This is handy: <code>sum(x &gt; 0 for x in data)</code> counts the positive values.</p></div></div>
+<h2 id="2-2-integers-unlimited-precision"><a class="anchor" href="#2-2-integers-unlimited-precision">#</a>2.2 Integers: unlimited precision</h2>
+<p>Python integers never overflow. They grow to use as many machine words as needed:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">big</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">200</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">big</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">big</span><span class="o">.</span><span class="n">bit_length</span><span class="p">(),</span> <span class="s2">"bits"</span><span class="p">)</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="mi">18</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="mi">10</span> <span class="o">**</span> <span class="mi">18</span><span class="p">)</span>     <span class="c1"># exact; no rounding ever</span>
+</span></code></pre><textarea class="raw" hidden>big = 2 ** 200
+print(big)
+print(big.bit_length(), &quot;bits&quot;)
+import math
+print(math.factorial(30))
+print(10 ** 18 + 1 - 10 ** 18)     # exact; no rounding ever</textarea></div>
+<aside class="callout deep"><div class="callout-title">How does CPython store a big int?</div><p>An <code>int</code> object holds an array of 30-bit "digits" (on 64-bit builds) plus a sign and size. Arithmetic on big numbers is grade-school arithmetic on those digits. Multiplication switches to the Karatsuba algorithm for very large operands. So a bigger number means a bigger object and slower operations. Module 17 measures this with <code>sys.getsizeof</code>.</p></aside>
+<p><strong>Division has three flavours:</strong></p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">7</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>     <span class="c1"># true division  -&gt; 3.5 (always a float)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">7</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>    <span class="c1"># floor division -&gt; 3</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">7</span> <span class="o">%</span> <span class="mi">2</span><span class="p">)</span>     <span class="c1"># modulo         -&gt; 1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>   <span class="c1"># floors toward -infinity -&gt; -4 (NOT -3 like C)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span> <span class="o">%</span> <span class="mi">2</span><span class="p">)</span>    <span class="c1"># result takes the sign of the divisor -&gt; 1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">divmod</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>   <span class="c1"># both at once: (-4, 1)</span>
+</span></code></pre><textarea class="raw" hidden>print(7 / 2)     # true division  -&gt; 3.5 (always a float)
+print(7 // 2)    # floor division -&gt; 3
+print(7 % 2)     # modulo         -&gt; 1
+print(-7 // 2)   # floors toward -infinity -&gt; -4 (NOT -3 like C)
+print(-7 % 2)    # result takes the sign of the divisor -&gt; 1
+print(divmod(-7, 2))   # both at once: (-4, 1)</textarea></div>
+<p>Python guarantees the identity <code>a == (a // b) * b + a % b</code>. Because <code>//</code> rounds toward −∞, <code>%</code> has the sign of <code>b</code>. That makes <code>i % n</code> always a valid index in <code>range(n)</code>, even for negative <code>i</code>. It is very useful for periodic boundary conditions in simulations.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">N</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">i</span> <span class="o">%</span> <span class="n">N</span><span class="p">)</span>     <span class="c1"># wraps onto 0..4: periodic lattice indexing</span>
+</span></code></pre><textarea class="raw" hidden>N = 5
+for i in [-2, -1, 0, 4, 5, 6]:
+    print(i, &quot;-&gt;&quot;, i % N)     # wraps onto 0..4: periodic lattice indexing</textarea></div>
+<p>Other operators: <code>**</code> (power), <code>abs()</code>, <code>round()</code>, <code>pow(a, b, m)</code> (fast modular exponentiation), and the bitwise operators <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1_000_007</span><span class="p">))</span>   <span class="c1"># instant even with a huge exponent</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mb">0b1100</span> <span class="o">&amp;</span> <span class="mb">0b1010</span><span class="p">,</span> <span class="mb">0b1100</span> <span class="o">|</span> <span class="mb">0b1010</span><span class="p">,</span> <span class="mb">0b1100</span> <span class="o">^</span> <span class="mb">0b1010</span><span class="p">,</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">10</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>print(pow(3, 10**6, 1_000_007))   # instant even with a huge exponent
+print(0b1100 &amp; 0b1010, 0b1100 | 0b1010, 0b1100 ^ 0b1010, 1 &lt;&lt; 10)</textarea></div>
+<div class="quiz" data-qid="02-values-types-operators-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is <code>-7 // 2</code> in Python?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q2"><span class="opt-text"><code>-3</code></span></label><label class="opt" data-correct="1"><input type="radio" name="02-values-types-operators-q2"><span class="opt-text"><code>-4</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q2"><span class="opt-text"><code>-3.5</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q2"><span class="opt-text"><code>3</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>//</code> is <em>floor</em> division: it rounds toward negative infinity, so −3.5 becomes −4. C and Java truncate toward zero and give −3. Remember this when porting numerical code.</p></div></div>
+<div class="quiz" data-qid="02-values-types-operators-q3" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which expressions are guaranteed to be <code>True</code> for any ints <code>a</code> and non-zero <code>b</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q3"><span class="opt-text"><code>a == (a // b) * b + a % b</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q3"><span class="opt-text"><code>0 &lt;= a % b &lt; b</code> when <code>b &gt; 0</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-values-types-operators-q3"><span class="opt-text"><code>a // b == int(a / b)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-values-types-operators-q3"><span class="opt-text"><code>a % b &gt;= 0</code> for every non-zero <code>b</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The first is the defining identity. With a positive divisor, the remainder is in <code>[0, b)</code>. <code>int(a / b)</code> truncates toward zero (and goes through a float, which can lose precision for huge ints), so it differs for negatives. With a negative <code>b</code>, <code>a % b</code> is ≤ 0.</p></div></div>
+<h2 id="2-3-floats-ieee-754-and-why-0-1-0-2-0-3"><a class="anchor" href="#2-3-floats-ieee-754-and-why-0-1-0-2-0-3">#</a>2.3 Floats: IEEE-754 and why 0.1 + 0.2 ≠ 0.3</h2>
+<p>A <code>float</code> is a 64-bit binary floating-point number: 1 sign bit, 11 exponent bits and 52 fraction bits. That gives about <strong>15–17 significant decimal digits</strong>. Most decimal fractions such as 0.1 <strong>cannot be represented exactly in binary</strong>, just as 1/3 cannot be written exactly in decimal.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">==</span> <span class="mf">0.3</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mf">0.1</span><span class="si">:</span><span class="s2">.20f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                 <span class="c1"># what is actually stored</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">float_info</span><span class="o">.</span><span class="n">epsilon</span><span class="p">)</span>        <span class="c1"># gap between 1.0 and the next float</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">float_info</span><span class="o">.</span><span class="n">max</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">float_info</span><span class="o">.</span><span class="n">min</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+print(f&quot;{0.1:.20f}&quot;)                 # what is actually stored
+import sys
+print(sys.float_info.epsilon)        # gap between 1.0 and the next float
+print(sys.float_info.max, sys.float_info.min)</textarea></div>
+<p><strong>Never compare floats with <code>==</code></strong> after arithmetic. Use a tolerance:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>                          <span class="c1"># relative tolerance 1e-9 by default</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="mf">1e-12</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>                    <span class="c1"># False! relative tol fails near zero</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="mf">1e-12</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">))</span>      <span class="c1"># True: add an absolute tolerance</span>
+</span></code></pre><textarea class="raw" hidden>import math
+a, b = 0.1 + 0.2, 0.3
+print(math.isclose(a, b))                          # relative tolerance 1e-9 by default
+print(math.isclose(1e-12, 0.0))                    # False! relative tol fails near zero
+print(math.isclose(1e-12, 0.0, abs_tol=1e-9))      # True: add an absolute tolerance</textarea></div>
+<p><strong>Special values:</strong></p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="n">inf</span><span class="p">,</span> <span class="n">nan</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">inf</span> <span class="o">&gt;</span> <span class="mf">1e308</span><span class="p">,</span> <span class="o">-</span><span class="n">inf</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">inf</span> <span class="o">-</span> <span class="n">inf</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">nan</span> <span class="o">==</span> <span class="n">nan</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">nan</span><span class="p">))</span>     <span class="c1"># NaN is not equal to anything, even itself</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mf">1e308</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>                      <span class="c1"># overflow -&gt; inf (no exception)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mf">5e-324</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>                      <span class="c1"># underflow -&gt; 0.0</span>
+</span></code></pre><textarea class="raw" hidden>import math
+inf, nan = float(&quot;inf&quot;), float(&quot;nan&quot;)
+print(inf &gt; 1e308, -inf &lt; 0, inf - inf)
+print(nan == nan, math.isnan(nan))     # NaN is not equal to anything, even itself
+print(1e308 * 10)                      # overflow -&gt; inf (no exception)
+print(5e-324 / 2)                      # underflow -&gt; 0.0</textarea></div>
+<p><strong>Catastrophic cancellation.</strong> Subtracting two nearly equal floats destroys significant digits. Compare two ways of computing <code>1 - cos(x)</code> for small <code>x</code>:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="mf">1e-8</span>
+</span><span class="ln"><span class="n">naive</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                 <span class="c1"># cos(x) is so close to 1 that the difference is lost</span>
+</span><span class="ln"><span class="n">stable</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>       <span class="c1"># algebraically identical, numerically stable</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">naive</span><span class="p">,</span> <span class="n">stable</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>          <span class="c1"># true value is about x^2/2 = 5e-17</span>
+</span></code></pre><textarea class="raw" hidden>import math
+x = 1e-8
+naive = 1 - math.cos(x)                 # cos(x) is so close to 1 that the difference is lost
+stable = 2 * math.sin(x / 2) ** 2       # algebraically identical, numerically stable
+print(naive, stable, x**2 / 2)          # true value is about x^2/2 = 5e-17</textarea></div>
+<p><strong>Summing many floats.</strong> Rounding errors accumulate. Use <code>math.fsum</code> for an exactly rounded sum:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="n">vals</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">fsum</span><span class="p">(</span><span class="n">vals</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">([</span><span class="mf">1e16</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1e16</span><span class="p">]),</span> <span class="n">math</span><span class="o">.</span><span class="n">fsum</span><span class="p">([</span><span class="mf">1e16</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1e16</span><span class="p">]))</span>
+</span></code></pre><textarea class="raw" hidden>import math
+vals = [0.1] * 10
+print(sum(vals), math.fsum(vals))
+print(sum([1e16, 1.0, -1e16]), math.fsum([1e16, 1.0, -1e16]))</textarea></div>
+<aside class="callout warn"><div class="callout-title">Research hazard</div><p>Order of summation changes floating-point results. Parallel reductions with MPI, OpenMP or GPUs can therefore give slightly different answers from run to run. Compare results with tolerances, and use <code>fsum</code> or Kahan summation when accuracy matters (Module 21).</p></aside>
+<div class="quiz" data-qid="02-values-types-operators-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why is <code>0.1 + 0.2 == 0.3</code> <code>False</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q4"><span class="opt-text">Python has a bug in float addition</span></label><label class="opt" data-correct="1"><input type="radio" name="02-values-types-operators-q4"><span class="opt-text">0.1, 0.2 and 0.3 have no exact binary representation, so the rounded sum differs from the rounded 0.3</span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q4"><span class="opt-text">Floats only keep 2 decimal digits</span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q4"><span class="opt-text"><code>==</code> compares object identity for floats</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Binary floating point stores the nearest representable value. The tiny representation errors do not cancel out. Every IEEE-754 language (C, Java, JavaScript…) behaves the same way.</p></div></div>
+<div class="quiz" data-qid="02-values-types-operators-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>nan = float("nan")</code> are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q5"><span class="opt-text"><code>nan == nan</code> is <code>False</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q5"><span class="opt-text"><code>math.isnan(nan)</code> is <code>True</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-values-types-operators-q5"><span class="opt-text"><code>nan is nan</code> is <code>False</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q5"><span class="opt-text"><code>nan != nan</code> is <code>True</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>IEEE-754 says NaN compares unequal to everything, itself included. But <code>is</code> checks <em>identity</em>: the same object is identical to itself, so <code>nan is nan</code> is <code>True</code>. Containers check identity before equality, which is why <code>nan in [nan]</code> is <code>True</code> (Module 5).</p></div></div>
+<h2 id="2-4-exact-alternatives-decimal-and-fraction"><a class="anchor" href="#2-4-exact-alternatives-decimal-and-fraction">#</a>2.4 Exact alternatives: Decimal and Fraction</h2>
+<p>For money, use <code>decimal.Decimal</code>, which does base-10 arithmetic with configurable precision. For exact rational arithmetic, use <code>fractions.Fraction</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span><span class="p">,</span> <span class="n">getcontext</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.1"</span><span class="p">)</span> <span class="o">+</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.2"</span><span class="p">)</span> <span class="o">==</span> <span class="n">Decimal</span><span class="p">(</span><span class="s2">"0.3"</span><span class="p">))</span>   <span class="c1"># True</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mf">0.1</span><span class="p">))</span>              <span class="c1"># built from a float: inherits the float's error!</span>
+</span><span class="ln"><span class="n">getcontext</span><span class="p">()</span><span class="o">.</span><span class="n">prec</span> <span class="o">=</span> <span class="mi">50</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">Decimal</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>   <span class="c1"># 50 significant digits</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>     <span class="c1"># exact: 1/2</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mf">0.1</span><span class="p">))</span>                       <span class="c1"># the exact value of the float 0.1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="s2">"0.1"</span><span class="p">))</span>                     <span class="c1"># exactly 1/10</span>
+</span></code></pre><textarea class="raw" hidden>from decimal import Decimal, getcontext
+from fractions import Fraction
+
+print(Decimal(&quot;0.1&quot;) + Decimal(&quot;0.2&quot;) == Decimal(&quot;0.3&quot;))   # True
+print(Decimal(0.1))              # built from a float: inherits the float&#x27;s error!
+getcontext().prec = 50
+print(Decimal(1) / Decimal(7))   # 50 significant digits
+
+print(Fraction(1, 3) + Fraction(1, 6))     # exact: 1/2
+print(Fraction(0.1))                       # the exact value of the float 0.1
+print(Fraction(&quot;0.1&quot;))                     # exactly 1/10</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Speed</th>
+<th>Exact for</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>float</code></td>
+<td>fastest (hardware)</td>
+<td>dyadic rationals only</td>
+<td>science, engineering, ML</td>
+</tr>
+<tr>
+<td><code>Decimal</code></td>
+<td>~10–100× slower</td>
+<td>decimal fractions</td>
+<td>money, accounting</td>
+</tr>
+<tr>
+<td><code>Fraction</code></td>
+<td>slow, and grows</td>
+<td>all rationals</td>
+<td>symbolic or exact maths</td>
+</tr>
+</tbody>
+</table>
+<div class="quiz" data-qid="02-values-types-operators-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which expression gives exactly the decimal value 0.1?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q6"><span class="opt-text"><code>Decimal(0.1)</code></span></label><label class="opt" data-correct="1"><input type="radio" name="02-values-types-operators-q6"><span class="opt-text"><code>Decimal("0.1")</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q6"><span class="opt-text"><code>float("0.1")</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q6"><span class="opt-text"><code>round(0.1, 1)</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Constructing from a float captures the float's binary error (<code>0.1000000000000000055…</code>). Construct a <code>Decimal</code> from a string to get the exact decimal value.</p></div></div>
+<h2 id="2-5-booleans-truthiness-and-none"><a class="anchor" href="#2-5-booleans-truthiness-and-none">#</a>2.5 Booleans, truthiness and None</h2>
+<p>Every object has a <strong>truth value</strong>. These are <em>falsy</em>: <code>False</code>, <code>None</code>, <code>0</code>, <code>0.0</code>, <code>0j</code>, <code>""</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code>, <code>range(0)</code>, and objects whose <code>__bool__</code> returns False or whose <code>__len__</code> returns 0. <strong>Everything else is truthy.</strong></p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="p">[],</span> <span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>for v in [0, 1, -1, &quot;&quot;, &quot;0&quot;, [], [0], None, 0.0, float(&quot;nan&quot;)]:
+    print(repr(v).ljust(6), bool(v))</textarea></div>
+<p><strong><code>and</code> / <code>or</code> return one of their operands, not necessarily a bool</strong>, and they <em>short-circuit</em>:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">0</span> <span class="ow">or</span> <span class="s2">"default"</span><span class="p">)</span>        <span class="c1"># 'default': or returns the first truthy operand</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"x"</span> <span class="ow">and</span> <span class="s2">"y"</span><span class="p">)</span>           <span class="c1"># 'y': and returns the first falsy operand, else the last</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="kc">None</span> <span class="ow">and</span> <span class="mi">1</span><span class="o">/</span><span class="mi">0</span><span class="p">)</span>          <span class="c1"># None: right side never evaluated (no ZeroDivisionError)</span>
+</span><span class="ln"><span class="n">name</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span class="ln"><span class="n">display</span> <span class="o">=</span> <span class="n">name</span> <span class="ow">or</span> <span class="s2">"anonymous"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">display</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>print(0 or &quot;default&quot;)        # &#x27;default&#x27;: or returns the first truthy operand
+print(&quot;x&quot; and &quot;y&quot;)           # &#x27;y&#x27;: and returns the first falsy operand, else the last
+print(None and 1/0)          # None: right side never evaluated (no ZeroDivisionError)
+name = &quot;&quot;
+display = name or &quot;anonymous&quot;
+print(display)</textarea></div>
+<p><strong><code>None</code></strong> is the single object meaning "no value". It is what a function returns if it has no <code>return</code> statement. Test it with <strong><code>is None</code></strong>, never <code>== None</code>: a class can override <code>==</code>, but <code>is</code> checks identity and <code>None</code> is a singleton.</p>
+<aside class="callout warn"><div class="callout-title">The `or` default trap</div><p><code>count = user_count or 10</code> silently replaces a legitimate <code>0</code> with 10, because 0 is falsy. When 0 or <code>""</code> are valid values, write <code>count = 10 if user_count is None else user_count</code>.</p></aside>
+<div class="quiz" data-qid="02-values-types-operators-q7" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which values are <em>falsy</em>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q7"><span class="opt-text"><code>0.0</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-values-types-operators-q7"><span class="opt-text"><code>"0"</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-values-types-operators-q7"><span class="opt-text"><code>[0]</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q7"><span class="opt-text"><code>{}</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-values-types-operators-q7"><span class="opt-text"><code>float("nan")</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>"0"</code> is a non-empty string, and <code>[0]</code> is a non-empty list. NaN is a non-zero float, so it is truthy. Empty containers and numeric zeros are falsy.</p></div></div>
+<div class="quiz" data-qid="02-values-types-operators-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is the value of <code>[] or 0 or "" or None</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q8"><span class="opt-text"><code>[]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q8"><span class="opt-text"><code>False</code></span></label><label class="opt" data-correct="1"><input type="radio" name="02-values-types-operators-q8"><span class="opt-text"><code>None</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q8"><span class="opt-text"><code>""</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>or</code> returns the first truthy operand. If none exists, it returns the <strong>last</strong> operand, here <code>None</code>.</p></div></div>
+<h2 id="2-6-operators-precedence-and-comparison-chains"><a class="anchor" href="#2-6-operators-precedence-and-comparison-chains">#</a>2.6 Operators, precedence and comparison chains</h2>
+<p>From highest to lowest precedence (abridged): <code>**</code> → unary <code>-x</code>, <code>~x</code> → <code>* / // %</code> → <code>+ -</code> → <code>&lt;&lt; &gt;&gt;</code> → <code>&amp;</code> → <code>^</code> → <code>|</code> → comparisons (<code>&lt; &lt;= == != &gt; &gt;= is in</code>) → <code>not</code> → <code>and</code> → <code>or</code> → conditional expression <code>a if c else b</code> → <code>lambda</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>          <span class="c1"># -4: ** binds tighter than unary minus</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">((</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>        <span class="c1"># 4</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="mi">3</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>      <span class="c1"># 512: ** is right-associative, i.e. 2 ** 9</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="ow">not</span> <span class="mi">1</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>       <span class="c1"># True: == happens before not</span>
+</span></code></pre><textarea class="raw" hidden>print(-2 ** 2)          # -4: ** binds tighter than unary minus
+print((-2) ** 2)        # 4
+print(2 ** 3 ** 2)      # 512: ** is right-associative, i.e. 2 ** 9
+print(not 1 == 2)       # True: == happens before not</textarea></div>
+<p><strong>Comparison chaining:</strong> <code>a &lt; b &lt; c</code> means <code>a &lt; b and b &lt; c</code>, with <code>b</code> evaluated only once.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">)</span>               <span class="c1"># True</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">)</span>                <span class="c1"># legal: (1 &lt; x) and (x &gt; 3)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">==</span> <span class="mf">1.0</span> <span class="o">==</span> <span class="kc">True</span><span class="p">)</span>         <span class="c1"># True: numeric equality across int/float/bool</span>
+</span></code></pre><textarea class="raw" hidden>x = 5
+print(1 &lt; x &lt; 10)               # True
+print(1 &lt; x &gt; 3)                # legal: (1 &lt; x) and (x &gt; 3)
+print(1 == 1.0 == True)         # True: numeric equality across int/float/bool</textarea></div>
+<p><strong>Augmented assignment</strong> (<code>+=</code>, <code>*=</code>, …) is covered properly in Module 5, because for mutable objects it modifies <em>in place</em>, which has surprising aliasing effects.</p>
+<p><strong>Conditional expression</strong> (ternary): <code>value_if_true if condition else value_if_false</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">temp</span> <span class="o">=</span> <span class="mi">300</span>
+</span><span class="ln"><span class="n">phase</span> <span class="o">=</span> <span class="s2">"gas"</span> <span class="k">if</span> <span class="n">temp</span> <span class="o">&gt;</span> <span class="mi">373</span> <span class="k">else</span> <span class="s2">"liquid"</span> <span class="k">if</span> <span class="n">temp</span> <span class="o">&gt;</span> <span class="mi">273</span> <span class="k">else</span> <span class="s2">"solid"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">phase</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>temp = 300
+phase = &quot;gas&quot; if temp &gt; 373 else &quot;liquid&quot; if temp &gt; 273 else &quot;solid&quot;
+print(phase)</textarea></div>
+<aside class="callout tip"><div class="callout-title">When unsure, add parentheses</div><p>Readability beats memorising the precedence table. <code>(a and b) or c</code> is clearer than <code>a and b or c</code>, even though they are identical.</p></aside>
+<div class="quiz" data-qid="02-values-types-operators-q9" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>2 ** -1 ** 2</code> evaluate to?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q9"><span class="opt-text"><code>0.25</code></span></label><label class="opt" data-correct="1"><input type="radio" name="02-values-types-operators-q9"><span class="opt-text"><code>0.5</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q9"><span class="opt-text"><code>4</code></span></label><label class="opt" data-correct="0"><input type="radio" name="02-values-types-operators-q9"><span class="opt-text"><code>-0.5</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>**</code> is right-associative and binds tighter than unary minus on its left, but a unary minus on its <em>right</em> applies to the exponent. So we have <code>2 ** (-(1 ** 2))</code>, which is <code>2 ** -1</code>, which is <code>0.5</code>.</p></div></div>
+<div class="quiz" data-qid="02-values-types-operators-q10" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which expressions evaluate to <code>True</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q10"><span class="opt-text"><code>1 &lt; 2 &lt; 3</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q10"><span class="opt-text"><code>3 &gt; 2 == 2</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="02-values-types-operators-q10"><span class="opt-text"><code>1 &lt; 3 &lt; 2</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="02-values-types-operators-q10"><span class="opt-text"><code>(1 &lt; 3) &lt; 2</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>(1 &lt; 3) &lt; 2</code> is <code>True &lt; 2</code>, which is <code>1 &lt; 2</code>, which is <code>True</code>. Without the parentheses, <code>1 &lt; 3 &lt; 2</code> is a chain: <code>1&lt;3 and 3&lt;2</code>, which is <code>False</code>. <code>3 &gt; 2 == 2</code> chains to <code>3&gt;2 and 2==2</code>, which is <code>True</code>.</p></div></div>
+<h2 id="module-project-a-numerically-careful-statistics-calculator"><a class="anchor" href="#module-project-a-numerically-careful-statistics-calculator">#</a>Module project: a numerically careful statistics calculator</h2>
+<p><strong>Goal.</strong> Implement <code>stats(values)</code> without libraries. It returns the count, mean, sample variance, standard deviation, minimum and maximum, and it must stay accurate for data with a huge offset, such as <code>[1e9 + 4, 1e9 + 7, 1e9 + 13, 1e9 + 16]</code>.</p>
+<p><strong>Why it is hard.</strong> The textbook formula <code>var = (Σx² − (Σx)²/n)/(n−1)</code> subtracts two huge, nearly equal numbers: catastrophic cancellation (§2.3). Use <strong>Welford's online algorithm</strong> instead. It is stable and single-pass.</p>
+<p><strong>Steps:</strong> (1) Implement the naive formula and show that it fails. (2) Implement Welford. (3) Compare both with <code>statistics.variance</code> from the standard library.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">statistics</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">naive_var</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">s</span><span class="p">,</span> <span class="n">s2</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">(</span><span class="n">s2</span> <span class="o">-</span> <span class="n">s</span> <span class="o">*</span> <span class="n">s</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">welford</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">delta</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">mean</span>
+</span><span class="ln">        <span class="n">mean</span> <span class="o">+=</span> <span class="n">delta</span> <span class="o">/</span> <span class="n">n</span>
+</span><span class="ln">        <span class="n">m2</span> <span class="o">+=</span> <span class="n">delta</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">mean</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">var</span> <span class="o">=</span> <span class="n">m2</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">:</span> <span class="n">mean</span><span class="p">,</span> <span class="s2">"var"</span><span class="p">:</span> <span class="n">var</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">var</span><span class="p">),</span>
+</span><span class="ln">            <span class="s2">"min"</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="s2">"max"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">xs</span><span class="p">)}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1e9</span> <span class="o">+</span> <span class="mi">4</span><span class="p">,</span> <span class="mf">1e9</span> <span class="o">+</span> <span class="mi">7</span><span class="p">,</span> <span class="mf">1e9</span> <span class="o">+</span> <span class="mi">13</span><span class="p">,</span> <span class="mf">1e9</span> <span class="o">+</span> <span class="mi">16</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"naive    :"</span><span class="p">,</span> <span class="n">naive_var</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"welford  :"</span><span class="p">,</span> <span class="n">welford</span><span class="p">(</span><span class="n">data</span><span class="p">)[</span><span class="s2">"var"</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"reference:"</span><span class="p">,</span> <span class="n">statistics</span><span class="o">.</span><span class="n">variance</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import math, statistics
+
+def naive_var(xs):
+    n = len(xs)
+    s, s2 = sum(xs), sum(x * x for x in xs)
+    return (s2 - s * s / n) / (n - 1)
+
+def welford(xs):
+    n, mean, m2 = 0, 0.0, 0.0
+    for x in xs:
+        n += 1
+        delta = x - mean
+        mean += delta / n
+        m2 += delta * (x - mean)
+    var = m2 / (n - 1) if n &gt; 1 else float(&quot;nan&quot;)
+    return {&quot;n&quot;: n, &quot;mean&quot;: mean, &quot;var&quot;: var, &quot;std&quot;: math.sqrt(var),
+            &quot;min&quot;: min(xs), &quot;max&quot;: max(xs)}
+
+data = [1e9 + 4, 1e9 + 7, 1e9 + 13, 1e9 + 16]
+print(&quot;naive    :&quot;, naive_var(data))
+print(&quot;welford  :&quot;, welford(data)[&quot;var&quot;])
+print(&quot;reference:&quot;, statistics.variance(data))</textarea></div>
+<ul>
+<li><strong>L3–L6</strong> The naive formula. With values around 1e9, <code>x*x</code> is about 1e18. Float spacing near 1e18 is 128, so the true difference (≈90) is drowned in rounding error. You may even get a negative variance.</li>
+<li><strong>L9</strong> Welford keeps three running quantities: the count <code>n</code>, the current <code>mean</code>, and <code>m2</code>, the sum of squared deviations from the current mean.</li>
+<li><strong>L11</strong> Increment the count first, because the update formulas use the new <code>n</code>.</li>
+<li><strong>L12</strong> <code>delta</code> is the deviation from the <em>old</em> mean. It is a small number, so there is no cancellation.</li>
+<li><strong>L13</strong> Update the mean incrementally: new mean = old mean + delta/n.</li>
+<li><strong>L14</strong> <code>delta * (x - mean)</code> multiplies the deviation from the old mean by the deviation from the new mean. This is the exact incremental update of the sum of squares.</li>
+<li><strong>L15</strong> The sample variance divides by <code>n − 1</code> (Bessel's correction). We guard <code>n ≤ 1</code>, where the variance is undefined.</li>
+<li><strong>L16–L17</strong> Return a dict of results. <code>min</code>/<code>max</code> are separate passes for clarity; you could track them in the loop too.</li>
+<li><strong>L19–L22</strong> The naive answer is badly wrong, while Welford matches <code>statistics.variance</code> (which uses exact fractions internally) to full precision. Expect a variance of 30.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Machine epsilon by experiment.</strong> Without <code>sys.float_info</code>, find the smallest power of two <code>eps</code> such that <code>1.0 + eps != 1.0</code>. Explain why the answer is 2⁻⁵².</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">eps</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span class="ln"><span class="k">while</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">eps</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">!=</span> <span class="mf">1.0</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">eps</span> <span class="o">/=</span> <span class="mi">2</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">eps</span><span class="p">,</span> <span class="n">eps</span> <span class="o">==</span> <span class="mi">2</span> <span class="o">**</span> <span class="o">-</span><span class="mi">52</span><span class="p">)</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">eps</span> <span class="o">==</span> <span class="n">sys</span><span class="o">.</span><span class="n">float_info</span><span class="o">.</span><span class="n">epsilon</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>eps = 1.0
+while 1.0 + eps / 2 != 1.0:
+    eps /= 2
+print(eps, eps == 2 ** -52)
+import sys
+print(eps == sys.float_info.epsilon)</textarea></div>
+<ul>
+<li><strong>L1</strong> Start with <code>eps = 1</code>.</li>
+<li><strong>L2</strong> Keep halving while adding <em>half</em> of eps still changes 1.0. We test <code>eps/2</code> so the loop stops at the last eps that still makes a difference.</li>
+<li><strong>L3</strong> Halving a float is exact (it only decrements the exponent), so no rounding error enters the loop itself.</li>
+<li><strong>L4</strong> Prints <code>2.220446049250313e-16</code>, which is <code>2**-52</code>.</li>
+<li><strong>Why:</strong> a double has 52 explicit fraction bits. Near 1.0, the next representable number is <code>1 + 2**-52</code>. Adding anything below half of that rounds back to 1.0 (round-half-to-even).</li>
+</ul></div></details>
+<p><strong>Challenge 2: Integer square root without floats.</strong> <code>int(math.sqrt(n))</code> is wrong for huge <code>n</code> (try <code>n = (10**20 + 1)**2</code>). Write <code>isqrt(n)</code> using Newton's method on integers and check it against <code>math.isqrt</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"negative"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">n</span>
+</span><span class="ln">    <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">((</span><span class="n">n</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">n</span> <span class="o">//</span> <span class="n">x</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">y</span> <span class="o">&gt;=</span> <span class="n">x</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">x</span>
+</span><span class="ln">        <span class="n">x</span> <span class="o">=</span> <span class="n">y</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">n</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">==</span> <span class="mi">10</span><span class="o">**</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">10</span><span class="o">**</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">==</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import math
+
+def isqrt(n):
+    if n &lt; 0:
+        raise ValueError(&quot;negative&quot;)
+    if n &lt; 2:
+        return n
+    x = 1 &lt;&lt; ((n.bit_length() + 1) // 2)
+    while True:
+        y = (x + n // x) // 2
+        if y &gt;= x:
+            return x
+        x = y
+
+n = (10**20 + 1) ** 2
+print(int(math.sqrt(n)) == 10**20 + 1)
+print(isqrt(n) == 10**20 + 1 == math.isqrt(n))</textarea></div>
+<ul>
+<li><strong>L4–L7</strong> Handle the edge cases: negative input is invalid, and 0 and 1 are their own roots.</li>
+<li><strong>L8</strong> Initial guess: <code>2**ceil(bits/2)</code>, which is guaranteed to be ≥ √n. Newton's method then decreases monotonically.</li>
+<li><strong>L10</strong> The integer Newton step <code>x ← (x + n//x)//2</code>. It uses only exact integer arithmetic, so it has no float rounding.</li>
+<li><strong>L11–L12</strong> Once the sequence stops decreasing, <code>x</code> is ⌊√n⌋. This is the standard convergence proof for integer Newton iteration.</li>
+<li><strong>L16</strong> Converting a 140-bit integer to a 53-bit float loses digits, so the float <code>sqrt</code> is off. Prints <code>False</code>.</li>
+<li><strong>L17</strong> Our exact version agrees with <code>math.isqrt</code>. Prints <code>True</code>.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Truthiness puzzle.</strong> Predict the output, then explain each result: <code>print([] == False, bool([]) == False, None == 0, 0 == False, "" is "")</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">([]</span> <span class="o">==</span> <span class="kc">False</span><span class="p">)</span>        <span class="c1"># False</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">bool</span><span class="p">([])</span> <span class="o">==</span> <span class="kc">False</span><span class="p">)</span>  <span class="c1"># True</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="kc">None</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>          <span class="c1"># False</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">0</span> <span class="o">==</span> <span class="kc">False</span><span class="p">)</span>         <span class="c1"># True</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">)</span>             <span class="c1"># True in CPython (implementation detail)</span>
+</span></code></pre><textarea class="raw" hidden>print([] == False)        # False
+print(bool([]) == False)  # True
+print(None == 0)          # False
+print(0 == False)         # True
+a = &quot;&quot;
+b = &quot;&quot;
+print(a is b)             # True in CPython (implementation detail)</textarea></div>
+<ul>
+<li><strong>L1</strong> <code>==</code> does not convert to bool. A list is never equal to a bool, so <code>False</code>. <em>Falsy</em> does not mean <em>equal to False</em>.</li>
+<li><strong>L2</strong> After an explicit <code>bool()</code>, we compare <code>False == False</code>, which is <code>True</code>.</li>
+<li><strong>L3</strong> <code>None</code> equals only itself.</li>
+<li><strong>L4</strong> <code>False</code> <em>is</em> the integer 0 (bool subclasses int), so they are equal.</li>
+<li><strong>L5–L7</strong> CPython caches the empty string as a singleton, so both names refer to one object. This is an <strong>implementation detail</strong>: never rely on <code>is</code> for strings or numbers. Module 5 explains interning.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="02-values-types-operators">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="01-getting-started.html">← 01. Getting Started: How Python Runs Your Code</a><a class="next" href="03-control-flow.html">03. Control Flow: Decisions, Loops and Patterns →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

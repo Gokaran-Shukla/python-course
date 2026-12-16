@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists and Tuples: Dynamic Arrays from the Inside · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class="active"><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="07-lists-tuples-internals">
+  <div class="module-hero">
+    <div class="kicker">Module 07 <span class="pill focus">★★★ Core focus</span><span class="pill">⏱ 8 h</span><span class="pill">11 quizzes</span></div>
+    <h1>Lists and Tuples: Dynamic Arrays from the Inside</h1>
+    <p class="lede">How a list really lives in memory (a dynamic array of pointers), over-allocation and amortised O(1) append, the cost of every operation, slicing semantics, sorting with Timsort and keys, tuples, packing/unpacking, namedtuple, and when to use array.array or NumPy instead.</p>
+    <div class="mod-score" data-mod="07-lists-tuples-internals"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#7-1-memory-layout-a-dynamic-array-of-pointers">7.1 Memory layout: a dynamic array of pointers</a></li><li><a href="#7-2-over-allocation-and-amortised-o1-append">7.2 Over-allocation and amortised O(1) append</a></li><li><a href="#7-3-the-cost-of-every-list-operation">7.3 The cost of every list operation</a></li><li><a href="#7-4-slicing-in-depth">7.4 Slicing in depth</a></li><li><a href="#7-5-sorting-timsort-stability-and-keys">7.5 Sorting: Timsort, stability and keys</a></li><li><a href="#7-6-tuples-immutable-sequences-packing-and-unpacking">7.6 Tuples: immutable sequences, packing and unpacking</a></li><li><a href="#7-7-lists-of-numbers-boxing-array-array-and-numpy">7.7 Lists of numbers: boxing, array.array and NumPy</a></li><li><a href="#module-project-build-your-own-dynamicarray">Module project: build your own DynamicArray</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p><code>list</code> is the workhorse of Python. To use it like an expert you need its <strong>memory layout</strong>, because that layout explains every performance characteristic: why <code>append</code> is fast, why <code>insert(0, x)</code> is slow, why a list of a million floats takes ~32 MB, and why NumPy exists.</p>
+<h2 id="7-1-memory-layout-a-dynamic-array-of-pointers"><a class="anchor" href="#7-1-memory-layout-a-dynamic-array-of-pointers">#</a>7.1 Memory layout: a dynamic array of pointers</h2>
+<p>A CPython list object (<code>PyListObject</code>) contains:</p>
+<ul>
+<li><code>ob_refcnt</code>, <code>ob_type</code>: the standard object header;</li>
+<li><code>ob_size</code>: the number of elements currently in use (<code>len</code>);</li>
+<li><code>ob_item</code>: a pointer to a separately allocated <strong>C array of pointers</strong> (<code>PyObject **</code>);</li>
+<li><code>allocated</code>: the capacity of that array (≥ <code>ob_size</code>).</li>
+</ul>
+<p>The list <strong>does not contain its elements</strong>. It contains <em>pointers</em> to element objects that live elsewhere on the heap. That is why a list can hold mixed types, why <code>lst[i]</code> is O(1) (pointer arithmetic: <code>ob_item + i</code>), and why copying a list copies pointers, not objects.</p>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln"> list object                      pointer array (capacity 8)          heap objects
+</span><span class="ln">┌──────────────┐                 ┌────┬────┬────┬────┬────┬───┬───┬───┐
+</span><span class="ln">│ refcnt, type │                 │ ●  │ ●  │ ●  │ ●  │ ●  │   │   │   │
+</span><span class="ln">│ ob_size = 5  │  ob_item ─────▶ └─┼──┴─┼──┴─┼──┴─┼──┴─┼──┴───┴───┴───┘
+</span><span class="ln">│ allocated = 8│                   ▼    ▼    ▼    ▼    ▼
+</span><span class="ln">└──────────────┘                  int  str  float list None ...
+</span></code></pre><textarea class="raw" hidden> list object                      pointer array (capacity 8)          heap objects
+┌──────────────┐                 ┌────┬────┬────┬────┬────┬───┬───┬───┐
+│ refcnt, type │                 │ ●  │ ●  │ ●  │ ●  │ ●  │   │   │   │
+│ ob_size = 5  │  ob_item ─────▶ └─┼──┴─┼──┴─┼──┴─┼──┴─┼──┴───┴───┴───┘
+│ allocated = 8│                   ▼    ▼    ▼    ▼    ▼
+└──────────────┘                  int  str  float list None ...</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>           <span class="c1"># header only (56 bytes on 64-bit CPython)</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>           <span class="c1"># header + 4 pointers * 8 bytes</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">),</span> <span class="s2">"bytes for 1000 slots"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+a = []
+print(sys.getsizeof(a))           # header only (56 bytes on 64-bit CPython)
+b = [1, 2, 3, 4]
+print(sys.getsizeof(b))           # header + 4 pointers * 8 bytes
+print(sys.getsizeof([None] * 1000), &quot;bytes for 1000 slots&quot;)</textarea></div>
+<aside class="callout warn"><div class="callout-title">`sys.getsizeof` is shallow</div><p>It measures the list object and its pointer array, <strong>not</strong> the elements. A list of 1 000 000 distinct floats uses about 8 MB of pointers <strong>plus</strong> 24 MB of float objects (24 bytes each). Module 17 shows how to measure deep sizes.</p></aside>
+<div class="quiz" data-qid="07-lists-tuples-internals-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does a CPython list store in its internal array?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q1"><span class="opt-text">The element values themselves, packed contiguously</span></label><label class="opt" data-correct="1"><input type="radio" name="07-lists-tuples-internals-q1"><span class="opt-text">Pointers (references) to element objects stored elsewhere on the heap</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q1"><span class="opt-text">A linked list of nodes</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q1"><span class="opt-text">A hash table of the elements</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>That is why indexing is O(1), why lists hold mixed types, and why a list of numbers is far bigger than a C or NumPy array of the same numbers.</p></div></div>
+<h2 id="7-2-over-allocation-and-amortised-o1-append"><a class="anchor" href="#7-2-over-allocation-and-amortised-o1-append">#</a>7.2 Over-allocation and amortised O(1) append</h2>
+<p>If <code>append</code> resized the pointer array by exactly one slot every time, each append would copy all n pointers: O(n) per append and O(n²) for n appends. Instead CPython <strong>over-allocates</strong>: when full, it grows the capacity by about 1.125× plus a small constant. Most appends just write into a spare slot.</p>
+<p>Watch the capacity jump:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">lst</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="p">[],</span> <span class="kc">None</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">40</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">size</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">lst</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">size</span> <span class="o">!=</span> <span class="n">last</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">cap</span> <span class="o">=</span> <span class="p">(</span><span class="n">size</span> <span class="o">-</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">([]))</span> <span class="o">//</span> <span class="mi">8</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"len=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lst</span><span class="p">)</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2">  bytes=</span><span class="si">{</span><span class="n">size</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">  capacity≈</span><span class="si">{</span><span class="n">cap</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">last</span> <span class="o">=</span> <span class="n">size</span>
+</span><span class="ln">    <span class="n">lst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+lst, last = [], None
+for i in range(40):
+    size = sys.getsizeof(lst)
+    if size != last:
+        cap = (size - sys.getsizeof([])) // 8
+        print(f&quot;len={len(lst):3}  bytes={size:4}  capacity≈{cap}&quot;)
+        last = size
+    lst.append(i)</textarea></div>
+<p><strong>Amortised analysis.</strong> With a geometric growth factor <em>g</em> &gt; 1, the total copying work for <em>n</em> appends is bounded by n·(1 + 1/(g−1)), which is O(n). So each append costs <strong>O(1) amortised</strong>, even though an individual append that triggers a resize costs O(n).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">lst</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">lst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">dt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n=</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">dt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2"> ns per append"</span><span class="p">)</span>   <span class="c1"># roughly constant</span>
+</span></code></pre><textarea class="raw" hidden>import time
+for n in [10**5, 10**6, 4 * 10**6]:
+    t = time.perf_counter()
+    lst = []
+    for i in range(n):
+        lst.append(i)
+    dt = time.perf_counter() - t
+    print(f&quot;n={n:&gt;8}: {dt / n * 1e9:6.1f} ns per append&quot;)   # roughly constant</textarea></div>
+<aside class="callout deep"><div class="callout-title">Why 1.125× and not 2×?</div><p>A factor of 2 wastes up to 50% of memory. CPython's smaller factor trades a few more resizes for less waste, and <code>realloc</code> can often grow the block in place. If you know the final size, preallocating (<code>[None] * n</code>) or using a comprehension avoids resizes entirely.</p></aside>
+<div class="quiz" data-qid="07-lists-tuples-internals-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is the amortised time complexity of <code>list.append</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="07-lists-tuples-internals-q2"><span class="opt-text">O(1)</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q2"><span class="opt-text">O(log n)</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q2"><span class="opt-text">O(n)</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q2"><span class="opt-text">O(n²)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Over-allocation means resizes, each costing O(n), happen geometrically rarely. Averaged over many appends, each costs O(1).</p></div></div>
+<div class="quiz" data-qid="07-lists-tuples-internals-q3" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about list growth are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q3"><span class="opt-text">Individual appends that trigger a resize cost O(n)</span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q3"><span class="opt-text"><code>len(lst)</code> can be smaller than the allocated capacity</span></label><label class="opt" data-correct="0"><input type="checkbox" name="07-lists-tuples-internals-q3"><span class="opt-text">Capacity grows by exactly one slot per append</span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q3"><span class="opt-text">Removing elements can later shrink the allocation</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The capacity grows geometrically. CPython also shrinks the array when the size falls below half the capacity.</p></div></div>
+<h2 id="7-3-the-cost-of-every-list-operation"><a class="anchor" href="#7-3-the-cost-of-every-list-operation">#</a>7.3 The cost of every list operation</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Complexity</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lst[i]</code>, <code>lst[i] = x</code></td>
+<td>O(1)</td>
+<td>pointer arithmetic</td>
+</tr>
+<tr>
+<td><code>len(lst)</code></td>
+<td>O(1)</td>
+<td>stored in <code>ob_size</code></td>
+</tr>
+<tr>
+<td><code>append(x)</code>, <code>pop()</code></td>
+<td>O(1) amortised</td>
+<td>at the end, no shifting</td>
+</tr>
+<tr>
+<td><code>insert(0, x)</code>, <code>pop(0)</code></td>
+<td><strong>O(n)</strong></td>
+<td>every pointer shifts by one slot (memmove)</td>
+</tr>
+<tr>
+<td><code>insert(i, x)</code>, <code>pop(i)</code>, <code>del lst[i]</code></td>
+<td>O(n − i)</td>
+<td>shift the tail</td>
+</tr>
+<tr>
+<td><code>x in lst</code>, <code>index</code>, <code>count</code>, <code>remove</code></td>
+<td><strong>O(n)</strong></td>
+<td>linear scan with <code>==</code></td>
+</tr>
+<tr>
+<td><code>lst[a:b]</code></td>
+<td>O(b − a)</td>
+<td>copies pointers (a shallow copy)</td>
+</tr>
+<tr>
+<td><code>extend(k items)</code> / <code>+=</code></td>
+<td>O(k)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lst + other</code></td>
+<td>O(n + k)</td>
+<td>new list</td>
+</tr>
+<tr>
+<td><code>sort()</code></td>
+<td>O(n log n)</td>
+<td>Timsort; O(n) if already sorted</td>
+</tr>
+<tr>
+<td><code>reverse()</code></td>
+<td>O(n)</td>
+<td>in place</td>
+</tr>
+<tr>
+<td><code>min</code>, <code>max</code>, <code>sum</code></td>
+<td>O(n)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln"><span class="n">n</span> <span class="o">=</span> <span class="mi">50_000</span>
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">lst</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span> <span class="n">lst</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>          <span class="c1"># O(n) each -&gt; O(n^2) total</span>
+</span><span class="ln"><span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">dq</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span> <span class="n">dq</span><span class="o">.</span><span class="n">appendleft</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>          <span class="c1"># O(1) each</span>
+</span><span class="ln"><span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"list.insert(0): </span><span class="si">{</span><span class="n">t1</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> ms   deque.appendleft: </span><span class="si">{</span><span class="n">t2</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import time
+from collections import deque
+n = 50_000
+t = time.perf_counter(); lst = []
+for i in range(n): lst.insert(0, i)          # O(n) each -&gt; O(n^2) total
+t1 = time.perf_counter() - t
+t = time.perf_counter(); dq = deque()
+for i in range(n): dq.appendleft(i)          # O(1) each
+t2 = time.perf_counter() - t
+print(f&quot;list.insert(0): {t1*1e3:.0f} ms   deque.appendleft: {t2*1e3:.1f} ms&quot;)</textarea></div>
+<aside class="callout tip"><div class="callout-title">Choosing the right structure</div><ul>
+<li>Need fast removal or insertion at <strong>both ends</strong>? Use <code>collections.deque</code> (Module 9).</li>
+<li>Need <strong>membership</strong> tests? Use a <code>set</code> (O(1), Module 8), not <code>x in list</code> (O(n)).</li>
+<li>Need a <strong>sorted</strong> list with inserts? Use <code>bisect.insort</code> (O(log n) search + O(n) shift), or a heap or tree for the real thing.</li>
+</ul></aside>
+<div class="quiz" data-qid="07-lists-tuples-internals-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>You process a queue by repeatedly calling <code>lst.pop(0)</code> on a list of 1 000 000 items. What is the total cost?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q4"><span class="opt-text">O(n)</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q4"><span class="opt-text">O(n log n)</span></label><label class="opt" data-correct="1"><input type="radio" name="07-lists-tuples-internals-q4"><span class="opt-text">O(n²)</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q4"><span class="opt-text">O(1)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Each <code>pop(0)</code> shifts all remaining pointers, which is O(n). Doing that n times is O(n²). Use <code>deque.popleft()</code>, which is O(1).</p></div></div>
+<div class="quiz" data-qid="07-lists-tuples-internals-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which of these are O(1) (amortised) for a Python list of length n?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q5"><span class="opt-text"><code>lst[-1]</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q5"><span class="opt-text"><code>lst.append(x)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="07-lists-tuples-internals-q5"><span class="opt-text"><code>x in lst</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q5"><span class="opt-text"><code>lst.pop()</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="07-lists-tuples-internals-q5"><span class="opt-text"><code>lst.pop(0)</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Operations at the end and random access are O(1). Searching and front operations are O(n).</p></div></div>
+<h2 id="7-4-slicing-in-depth"><a class="anchor" href="#7-4-slicing-in-depth">#</a>7.4 Slicing in depth</h2>
+<p>A slice <code>lst[a:b:c]</code> <strong>creates a new list</strong> holding the same element references (a shallow copy). <strong>Slice assignment</strong> mutates in place and can even change the length:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">8</span><span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">a</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:])</span>
+</span><span class="ln"><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">]</span>                 <span class="c1"># replace 3 items with 1: the list shrinks</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">]</span>            <span class="c1"># insert without removing</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">a</span><span class="p">[::</span><span class="mi">2</span><span class="p">]</span>                     <span class="c1"># delete every other element</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln"><span class="n">a</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">[]</span>                      <span class="c1"># clear in place (same object; aliases see it)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>a = list(range(10))
+print(a[2:8:2], a[::-1], a[-3:])
+a[2:5] = [&quot;x&quot;]                 # replace 3 items with 1: the list shrinks
+print(a)
+a[1:1] = [100, 200]            # insert without removing
+print(a)
+del a[::2]                     # delete every other element
+print(a)
+a[:] = []                      # clear in place (same object; aliases see it)
+print(a)</textarea></div>
+<p><code>slice</code> objects let you name slices, which is useful for fixed-width records:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">record</span> <span class="o">=</span> <span class="s2">"2024-07-13 Fe   7.874"</span>
+</span><span class="ln"><span class="n">DATE</span><span class="p">,</span> <span class="n">SYMBOL</span><span class="p">,</span> <span class="n">DENSITY</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="n">DATE</span><span class="p">],</span> <span class="n">record</span><span class="p">[</span><span class="n">SYMBOL</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="nb">float</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="n">DENSITY</span><span class="p">]))</span>
+</span></code></pre><textarea class="raw" hidden>record = &quot;2024-07-13 Fe   7.874&quot;
+DATE, SYMBOL, DENSITY = slice(0, 10), slice(11, 15), slice(15, None)
+print(record[DATE], record[SYMBOL].strip(), float(record[DENSITY]))</textarea></div>
+<div class="quiz" data-qid="07-lists-tuples-internals-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>a = [1, 2, 3, 4, 5]; a[1:3] = []</code>, what is <code>a</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q6"><span class="opt-text"><code>[1, 2, 3, 4, 5]</code></span></label><label class="opt" data-correct="1"><input type="radio" name="07-lists-tuples-internals-q6"><span class="opt-text"><code>[1, 4, 5]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q6"><span class="opt-text"><code>[1, [], 4, 5]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q6"><span class="opt-text"><code>[1, 2, 4, 5]</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Assigning an empty sequence to a slice deletes that slice (indices 1 and 2).</p></div></div>
+<h2 id="7-5-sorting-timsort-stability-and-keys"><a class="anchor" href="#7-5-sorting-timsort-stability-and-keys">#</a>7.5 Sorting: Timsort, stability and keys</h2>
+<p><code>list.sort()</code> sorts <strong>in place</strong> and returns <code>None</code>. <code>sorted(iterable)</code> returns a <strong>new</strong> list. Both use <strong>Timsort</strong>:</p>
+<ul>
+<li>O(n log n) in the worst case, <strong>O(n)</strong> on already sorted or reversed runs. Real data often has runs, and Timsort detects and merges them.</li>
+<li><strong>Stable</strong>: equal keys keep their original order. That lets you sort by several keys in multiple passes.</li>
+</ul>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">students</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"ana"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span> <span class="p">(</span><span class="s2">"bo"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="p">(</span><span class="s2">"cy"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="s2">"di"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="mi">22</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">by_grade_then_age</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span>   <span class="c1"># tuple key: lexicographic</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">by_grade_then_age</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">itemgetter</span>
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">itemgetter</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>                 <span class="c1"># sort by age</span>
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">itemgetter</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>                        <span class="c1"># then by grade: stability keeps the age order</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">itemgetter</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="mi">2</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">([</span><span class="s2">"b"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">]),</span> <span class="nb">sorted</span><span class="p">([</span><span class="s2">"b"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="nb">str</span><span class="o">.</span><span class="n">casefold</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>students = [(&quot;ana&quot;, &quot;B&quot;, 22), (&quot;bo&quot;, &quot;A&quot;, 25), (&quot;cy&quot;, &quot;B&quot;, 20), (&quot;di&quot;, &quot;A&quot;, 22)]
+by_grade_then_age = sorted(students, key=lambda s: (s[1], s[2]))   # tuple key: lexicographic
+print(by_grade_then_age)
+
+from operator import itemgetter
+s = sorted(students, key=itemgetter(2))                 # sort by age
+s = sorted(s, key=itemgetter(1))                        # then by grade: stability keeps the age order
+print(s)
+print(sorted(students, key=itemgetter(2), reverse=True)[:2])
+print(sorted([&quot;b&quot;, &quot;A&quot;, &quot;c&quot;, &quot;B&quot;]), sorted([&quot;b&quot;, &quot;A&quot;, &quot;c&quot;, &quot;B&quot;], key=str.casefold))</textarea></div>
+<p><code>key</code> is called <strong>once per element</strong> (decorate–sort–undecorate), so even an expensive key is fine. To sort by "descending numeric, ascending string", negate the number: <code>key=lambda r: (-r.score, r.name)</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span><span class="ln"><span class="n">result</span> <span class="o">=</span> <span class="n">lst</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">lst</span><span class="p">)</span>       <span class="c1"># None [1, 2, 3]: a classic bug is x = x.sort()</span>
+</span></code></pre><textarea class="raw" hidden>lst = [3, 1, 2]
+result = lst.sort()
+print(result, lst)       # None [1, 2, 3]: a classic bug is x = x.sort()</textarea></div>
+<div class="quiz" data-qid="07-lists-tuples-internals-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>sorted([("b", 2), ("a", 2), ("c", 1)], key=lambda t: t[1])</code> return?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="07-lists-tuples-internals-q7"><span class="opt-text"><code>[('c', 1), ('b', 2), ('a', 2)]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q7"><span class="opt-text"><code>[('c', 1), ('a', 2), ('b', 2)]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q7"><span class="opt-text"><code>[('a', 2), ('b', 2), ('c', 1)]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q7"><span class="opt-text">TypeError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The sort is by the second element only. <code>('b', 2)</code> and <code>('a', 2)</code> tie, and stability keeps their original order (b before a).</p></div></div>
+<div class="quiz" data-qid="07-lists-tuples-internals-q8" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about Python sorting are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q8"><span class="opt-text"><code>list.sort()</code> returns <code>None</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q8"><span class="opt-text">Timsort is stable</span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q8"><span class="opt-text">Sorting already sorted data is O(n)</span></label><label class="opt" data-correct="0"><input type="checkbox" name="07-lists-tuples-internals-q8"><span class="opt-text"><code>key</code> is called O(n log n) times</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The key is computed exactly once per element and cached during the sort.</p></div></div>
+<h2 id="7-6-tuples-immutable-sequences-packing-and-unpacking"><a class="anchor" href="#7-6-tuples-immutable-sequences-packing-and-unpacking">#</a>7.6 Tuples: immutable sequences, packing and unpacking</h2>
+<p>A tuple is a fixed-size, immutable sequence. The <strong>comma</strong> makes a tuple, not the parentheses: <code>t = 1, 2</code>. A one-element tuple needs a trailing comma: <code>(5,)</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">point</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span>                 <span class="c1"># packing</span>
+</span><span class="ln"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">point</span>                 <span class="c1"># unpacking</span>
+</span><span class="ln"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span>                  <span class="c1"># swap: right side packed first, then unpacked</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">point</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,))</span>
+</span><span class="ln"><span class="n">head</span><span class="p">,</span> <span class="o">*</span><span class="n">tail</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+</span><span class="ln"><span class="o">*</span><span class="n">init</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="s2">"abcd"</span>
+</span><span class="ln"><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">3</span>        <span class="c1"># nested unpacking</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">tail</span><span class="p">,</span> <span class="n">init</span><span class="p">,</span> <span class="n">last</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="s2">"ana"</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="s2">"bo"</span><span class="p">,</span> <span class="mi">85</span><span class="p">)]):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>point = 3, 4                 # packing
+x, y = point                 # unpacking
+x, y = y, x                  # swap: right side packed first, then unpacked
+print(x, y, type(point), (5), (5,))
+head, *tail = [1, 2, 3, 4]
+*init, last = &quot;abcd&quot;
+(a, b), c = (1, 2), 3        # nested unpacking
+print(head, tail, init, last, a, b, c)
+for i, (name, score) in enumerate([(&quot;ana&quot;, 90), (&quot;bo&quot;, 85)]):
+    print(i, name, score)</textarea></div>
+<p><strong>Why use tuples?</strong></p>
+<ol>
+<li><strong>Hashable</strong> when all their elements are, so they can be dict keys or set members (<code>grid[(i, j)]</code>).</li>
+<li><strong>Smaller and faster to create</strong>: a tuple has no over-allocated capacity, and CPython caches small tuples on a free list.</li>
+<li><strong>Intent</strong>: immutability signals "a fixed record", which prevents accidental modification.</li>
+<li><strong>Constant folding</strong>: tuple literals of constants are built once at compile time.</li>
+</ol>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">timeit</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">timeit</span><span class="o">.</span><span class="n">timeit</span><span class="p">(</span><span class="s2">"[1, 2, 3]"</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">),</span> <span class="n">timeit</span><span class="o">.</span><span class="n">timeit</span><span class="p">(</span><span class="s2">"(1, 2, 3)"</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import sys, timeit
+print(sys.getsizeof([1, 2, 3]), sys.getsizeof((1, 2, 3)))
+print(timeit.timeit(&quot;[1, 2, 3]&quot;, number=10**6), timeit.timeit(&quot;(1, 2, 3)&quot;, number=10**6))</textarea></div>
+<p><strong>Named tuples</strong> give readable field access with tuple efficiency:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">namedtuple</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">Atom</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"Atom"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"symbol"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">])</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="n">Atom</span><span class="p">(</span><span class="s2">"Fe"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">symbol</span><span class="p">,</span> <span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">a</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">a</span><span class="o">.</span><span class="n">_asdict</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Vec</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>            <span class="c1"># typed version with defaults and methods</span>
+</span><span class="ln">    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
+</span><span class="ln">    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">norm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mf">0.5</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Vec</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">(),</span> <span class="n">Vec</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from collections import namedtuple
+from typing import NamedTuple
+
+Atom = namedtuple(&quot;Atom&quot;, [&quot;symbol&quot;, &quot;x&quot;, &quot;y&quot;, &quot;z&quot;])
+a = Atom(&quot;Fe&quot;, 0.0, 0.5, 0.5)
+print(a.symbol, a[1], a._replace(x=1.0), a._asdict())
+
+class Vec(NamedTuple):            # typed version with defaults and methods
+    x: float
+    y: float = 0.0
+    def norm(self) -&gt; float:
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+
+print(Vec(3, 4).norm(), Vec(1))</textarea></div>
+<div class="quiz" data-qid="07-lists-tuples-internals-q9" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is <code>type((5))</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="07-lists-tuples-internals-q9"><span class="opt-text"><code>&lt;class 'int'&gt;</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q9"><span class="opt-text"><code>&lt;class 'tuple'&gt;</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q9"><span class="opt-text"><code>&lt;class 'list'&gt;</code></span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q9"><span class="opt-text">SyntaxError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Parentheses alone just group an expression. <code>(5,)</code> is a one-element tuple.</p></div></div>
+<div class="quiz" data-qid="07-lists-tuples-internals-q10" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which can be used as a dictionary key?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q10"><span class="opt-text"><code>(1, 2)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="07-lists-tuples-internals-q10"><span class="opt-text"><code>(1, [2])</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="07-lists-tuples-internals-q10"><span class="opt-text"><code>("a", (1, 2))</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="07-lists-tuples-internals-q10"><span class="opt-text"><code>[1, 2]</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A tuple is hashable only if every element is hashable. Lists are never hashable.</p></div></div>
+<h2 id="7-7-lists-of-numbers-boxing-array-array-and-numpy"><a class="anchor" href="#7-7-lists-of-numbers-boxing-array-array-and-numpy">#</a>7.7 Lists of numbers: boxing, array.array and NumPy</h2>
+<p>Each Python <code>float</code> is a full object of 24 bytes (refcount, type pointer, 8-byte double), and the list adds an 8-byte pointer per element. That is about <strong>32 bytes per number</strong>, scattered across the heap. Iterating means chasing pointers and <strong>unboxing</strong> each value.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">array</span>
+</span><span class="ln"><span class="n">n</span> <span class="o">=</span> <span class="mi">100_000</span>
+</span><span class="ln"><span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">arr</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="n">lst</span><span class="p">)</span>            <span class="c1"># packed C doubles, 8 bytes each</span>
+</span><span class="ln"><span class="n">deep_list</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">lst</span><span class="p">)</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"list : </span><span class="si">{</span><span class="n">deep_list</span><span class="o">/</span><span class="n">n</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> bytes/number"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"array: </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span><span class="o">/</span><span class="n">n</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> bytes/number"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import sys, array
+n = 100_000
+lst = [float(i) for i in range(n)]
+arr = array.array(&quot;d&quot;, lst)            # packed C doubles, 8 bytes each
+deep_list = sys.getsizeof(lst) + sum(sys.getsizeof(x) for x in lst)
+print(f&quot;list : {deep_list/n:.1f} bytes/number&quot;)
+print(f&quot;array: {sys.getsizeof(arr)/n:.1f} bytes/number&quot;)</textarea></div>
+<p><code>array.array</code> stores raw machine values contiguously, but Python-level loops over it are still slow because every access re-boxes the value. <strong>NumPy</strong> combines contiguous storage with vectorised C loops. That is the real answer for numerical work (Module 21).</p>
+<div class="quiz" data-qid="07-lists-tuples-internals-q11" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Roughly how much memory does a Python list of 1 million <em>distinct</em> floats use (64-bit CPython)?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q11"><span class="opt-text">8 MB</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q11"><span class="opt-text">16 MB</span></label><label class="opt" data-correct="1"><input type="radio" name="07-lists-tuples-internals-q11"><span class="opt-text">32 MB</span></label><label class="opt" data-correct="0"><input type="radio" name="07-lists-tuples-internals-q11"><span class="opt-text">1 MB</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>8 MB of pointers plus 1 M × 24-byte float objects. A NumPy float64 array needs 8 MB.</p></div></div>
+<h2 id="module-project-build-your-own-dynamicarray"><a class="anchor" href="#module-project-build-your-own-dynamicarray">#</a>Module project: build your own DynamicArray</h2>
+<p><strong>Goal.</strong> Implement <code>DynamicArray</code>, a list-like container on top of a fixed-capacity storage block (simulate the C array with <code>[None] * capacity</code>). It needs <code>append</code>, <code>pop</code>, <code>__getitem__</code>, <code>__setitem__</code>, <code>__len__</code>, <code>insert</code> and <code>__iter__</code>. Then:</p>
+<ol>
+<li>Count the element copies made during n appends for growth factors 2.0, 1.5, 1.125 and "+1 slot". Show that the copies per append are constant for geometric growth and linear for +1.</li>
+<li>Add shrinking when the size drops below a quarter of the capacity. Explain why the threshold is ¼ and not ½ (hint: thrashing).</li>
+</ol>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">DynamicArray</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">growth</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_cap</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_n</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cap</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">growth</span> <span class="o">=</span> <span class="n">growth</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">copies</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">_resize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_cap</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">new</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">new_cap</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_n</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">new</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">copies</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cap</span> <span class="o">=</span> <span class="n">new</span><span class="p">,</span> <span class="n">new_cap</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cap</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">growth</span> <span class="o">==</span> <span class="s2">"+1"</span><span class="p">:</span>
+</span><span class="ln">                <span class="bp">self</span><span class="o">.</span><span class="n">_resize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cap</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">                <span class="bp">self</span><span class="o">.</span><span class="n">_resize</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cap</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cap</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">growth</span><span class="p">)))</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_n</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_n</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="s2">"pop from empty DynamicArray"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_n</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_n</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_n</span><span class="p">],</span> <span class="kc">None</span>
+</span><span class="ln">        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cap</span> <span class="o">//</span> <span class="mi">4</span><span class="p">:</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">_resize</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cap</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">_check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">i</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="s2">"index out of range"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">i</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_check</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__setitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_check</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_n</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_n</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">yield</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"DynamicArray(</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="si">}</span><span class="s2">, cap=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_cap</span><span class="si">}</span><span class="s2">)"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">n</span> <span class="o">=</span> <span class="mi">20_000</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.125</span><span class="p">,</span> <span class="s2">"+1"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">d</span> <span class="o">=</span> <span class="n">DynamicArray</span><span class="p">(</span><span class="n">growth</span><span class="o">=</span><span class="n">g</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">d</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"growth </span><span class="si">{</span><span class="n">g</span><span class="si">!s:</span><span class="s2">&gt;5</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">copies</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="si">:</span><span class="s2">8.2f</span><span class="si">}</span><span class="s2"> copies per append"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="n">DynamicArray</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">d</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln"><span class="n">d</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
+</span><span class="ln"><span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">d</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class DynamicArray:
+    def __init__(self, growth=2.0):
+        self._cap = 1
+        self._n = 0
+        self._data = [None] * self._cap
+        self.growth = growth
+        self.copies = 0
+
+    def _resize(self, new_cap):
+        new = [None] * new_cap
+        for i in range(self._n):
+            new[i] = self._data[i]
+        self.copies += self._n
+        self._data, self._cap = new, new_cap
+
+    def append(self, x):
+        if self._n == self._cap:
+            if self.growth == &quot;+1&quot;:
+                self._resize(self._cap + 1)
+            else:
+                self._resize(max(self._cap + 1, int(self._cap * self.growth)))
+        self._data[self._n] = x
+        self._n += 1
+
+    def pop(self):
+        if self._n == 0:
+            raise IndexError(&quot;pop from empty DynamicArray&quot;)
+        self._n -= 1
+        x, self._data[self._n] = self._data[self._n], None
+        if 0 &lt; self._n &lt;= self._cap // 4:
+            self._resize(self._cap // 2)
+        return x
+
+    def insert(self, i, x):
+        self.append(None)
+        for k in range(self._n - 1, i, -1):
+            self._data[k] = self._data[k - 1]
+        self._data[i] = x
+
+    def _check(self, i):
+        if i &lt; 0:
+            i += self._n
+        if not 0 &lt;= i &lt; self._n:
+            raise IndexError(&quot;index out of range&quot;)
+        return i
+
+    def __getitem__(self, i):
+        return self._data[self._check(i)]
+
+    def __setitem__(self, i, x):
+        self._data[self._check(i)] = x
+
+    def __len__(self):
+        return self._n
+
+    def __iter__(self):
+        for i in range(self._n):
+            yield self._data[i]
+
+    def __repr__(self):
+        return f&quot;DynamicArray({list(self)}, cap={self._cap})&quot;
+
+n = 20_000
+for g in [2.0, 1.5, 1.125, &quot;+1&quot;]:
+    d = DynamicArray(growth=g)
+    for i in range(n):
+        d.append(i)
+    print(f&quot;growth {g!s:&gt;5}: {d.copies / n:8.2f} copies per append&quot;)
+
+d = DynamicArray()
+for i in range(5):
+    d.append(i)
+d.insert(0, -1)
+print(d, d[-1], len(d))
+while len(d) &gt; 1:
+    d.pop()
+print(d)</textarea></div>
+<ul>
+<li><strong>L3–L7</strong> The internal state: capacity, logical size, the storage block, the growth policy, and a copy counter for the experiment.</li>
+<li><strong>L9–L14</strong> <code>_resize</code> allocates a new block and copies the <code>n</code> live references. This is exactly what CPython's <code>list_resize</code> does with <code>realloc</code>/<code>memcpy</code>. We count the copies.</li>
+<li><strong>L16–L23</strong> <code>append</code>: when full, grow. A geometric policy multiplies the capacity, while "+1" adds a single slot. <code>max(cap+1, …)</code> guarantees progress when <code>int(1*1.125) == 1</code>.</li>
+<li><strong>L25–L32</strong> <code>pop</code> removes from the end in O(1) and <strong>clears the slot</strong> (L29). Without that, the storage would keep the object alive, which is a memory leak CPython also avoids.</li>
+<li><strong>L30–L31</strong> Shrink to half when the size falls to a quarter of the capacity. With a ½ threshold, a sequence of append/pop exactly at the boundary would grow and shrink on every operation (<strong>thrashing</strong>, O(n) each). The ¼ threshold leaves a buffer, keeping both operations amortised O(1).</li>
+<li><strong>L34–L38</strong> <code>insert</code> appends a placeholder, then shifts the tail right by one. That is the O(n − i) cost from §7.3.</li>
+<li><strong>L40–L45</strong> Normalise negative indices like a real list, and bounds-check.</li>
+<li><strong>L47–L51</strong> Implementing <code>__getitem__</code> and <code>__setitem__</code> makes <code>d[i]</code> syntax work (the data model, Module 13).</li>
+<li><strong>L56–L58</strong> <code>__iter__</code> as a generator lets <code>for x in d</code> and <code>list(d)</code> work.</li>
+<li><strong>L63–L68</strong> The experiment prints about 1.6 copies per append for factor 2, 2.7 for 1.5 and 8.9 for 1.125. Theory predicts roughly 1/(g−1), i.e. 1, 2 and 8. The excess comes from rounding the capacity down to an integer at small sizes, and from where n happens to fall within the last growth cycle. For "+1" it prints about 10 000 = n/2 copies per append, which grows linearly with n: this is the O(n²) disaster.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Rotate in place in O(n) time, O(1) extra space.</strong> Rotate a list right by k positions without creating another list (<code>[1,2,3,4,5]</code>, k=2 → <code>[4,5,1,2,3]</code>). Hint: three reversals.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">reverse</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">j</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">-</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">rotate_right</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span>
+</span><span class="ln">    <span class="n">k</span> <span class="o">%=</span> <span class="n">n</span>
+</span><span class="ln">    <span class="n">reverse</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">reverse</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">reverse</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">nums</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span>
+</span><span class="ln"><span class="n">rotate_right</span><span class="p">(</span><span class="n">nums</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def reverse(a, i, j):
+    while i &lt; j:
+        a[i], a[j] = a[j], a[i]
+        i, j = i + 1, j - 1
+
+def rotate_right(a, k):
+    n = len(a)
+    if n == 0:
+        return
+    k %= n
+    reverse(a, 0, n - 1)
+    reverse(a, 0, k - 1)
+    reverse(a, k, n - 1)
+
+nums = [1, 2, 3, 4, 5, 6, 7]
+rotate_right(nums, 3)
+print(nums)</textarea></div>
+<ul>
+<li><strong>L1–L4</strong> Reverse <code>a[i..j]</code> in place by swapping the ends inward. The tuple swap needs no temporary variable.</li>
+<li><strong>L10</strong> <code>k %= n</code> handles k &gt; n and negative k (the modulo always has the sign of n, §2.2).</li>
+<li><strong>L11</strong> Reverse everything: <code>[7,6,5,4,3,2,1]</code>.</li>
+<li><strong>L12</strong> Reverse the first k: <code>[5,6,7,4,3,2,1]</code>.</li>
+<li><strong>L13</strong> Reverse the rest: <code>[5,6,7,1,2,3,4]</code>. Each element moves O(1) times in total, so the time is O(n) and the extra memory O(1).</li>
+<li><strong>Why it works:</strong> rotating is moving the block B in front of A, i.e. turning AB into BA. Reversing everything gives (AB)ᴿ = BᴿAᴿ, and reversing each block again gives BA.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Deduplicate preserving order, three ways.</strong> Remove duplicates from <code>[3, 1, 3, 2, 1, 5]</code> keeping the first occurrences. Compare an O(n²) list approach, an O(n) set approach, and the <code>dict.fromkeys</code> one-liner. Explain why the last one works.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">dedup_quadratic</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">out</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">dedup_linear</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">seen</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">dedup_quadratic</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">dedup_linear</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">data</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>def dedup_quadratic(xs):
+    out = []
+    for x in xs:
+        if x not in out:
+            out.append(x)
+    return out
+
+def dedup_linear(xs):
+    seen, out = set(), []
+    for x in xs:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+data = [3, 1, 3, 2, 1, 5]
+print(dedup_quadratic(data), dedup_linear(data), list(dict.fromkeys(data)))</textarea></div>
+<ul>
+<li><strong>L4</strong> <code>x not in out</code> scans the list, which is O(len(out)). Over n elements that is O(n²).</li>
+<li><strong>L9</strong> A set gives O(1) average membership (a hash table, Module 8).</li>
+<li><strong>L11–L13</strong> Record the element in both the set (for lookup) and the list (for order).</li>
+<li><strong>L17</strong> <code>dict.fromkeys(data)</code> builds a dict whose keys are the elements. Dicts keep <strong>insertion order</strong> (guaranteed since Python 3.7) and ignore repeated keys, so the keys are the deduplicated sequence in first-seen order. All three need hashable elements except the quadratic one.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Transpose and flatten with zip.</strong> Given <code>m = [[1,2,3],[4,5,6]]</code>, produce the transpose using <code>zip</code> and unpacking, flatten the matrix with a comprehension, and explain the memory difference between <code>zip(*m)</code> and <code>list(zip(*m))</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">m</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]</span>
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">col</span><span class="p">)</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">m</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">flat</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">m</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span>
+</span><span class="ln"><span class="n">lazy</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">m</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">flat</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">lazy</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">lazy</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>m = [[1, 2, 3], [4, 5, 6]]
+t = [list(col) for col in zip(*m)]
+flat = [x for row in m for x in row]
+lazy = zip(*m)
+print(t, flat)
+print(next(lazy), list(lazy))</textarea></div>
+<ul>
+<li><strong>L2</strong> <code>zip(*m)</code> unpacks the rows as separate arguments: <code>zip([1,2,3], [4,5,6])</code>. It yields the column tuples <code>(1,4)</code>, <code>(2,5)</code>, <code>(3,6)</code>, which we convert to lists.</li>
+<li><strong>L3</strong> Nested comprehension in loop order: for each row, for each x in it.</li>
+<li><strong>L4</strong> <code>zip</code> returns a <strong>lazy iterator</strong>. It holds only references to the input iterators and builds one tuple at a time, so its memory is O(1) regardless of the number of columns.</li>
+<li><strong>L6</strong> After taking one column with <code>next</code>, the iterator continues from where it stopped. <code>list(...)</code> materialises the rest. An iterator can be consumed <strong>once</strong> (Module 12).</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="07-lists-tuples-internals">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="06-strings-bytes-unicode.html">← 06. Strings, Bytes and Unicode</a><a class="next" href="08-dicts-sets-hashing.html">08. Dicts and Sets: Hash Tables in Depth →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

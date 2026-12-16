@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions, Arguments and Scope · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class="active"><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="04-functions-scope">
+  <div class="module-hero">
+    <div class="kicker">Module 04 <span class="pill focus">Foundation ★★</span><span class="pill">⏱ 6 h</span><span class="pill">12 quizzes</span></div>
+    <h1>Functions, Arguments and Scope</h1>
+    <p class="lede">Defining functions, every kind of parameter (positional-only, keyword-only, *args, **kwargs), the mutable-default trap, LEGB scope, global/nonlocal, first-class functions, lambdas, recursion and the call stack.</p>
+    <div class="mod-score" data-mod="04-functions-scope"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#4-1-defining-and-calling-functions">4.1 Defining and calling functions</a></li><li><a href="#4-2-parameters-positional-keyword-defaults">4.2 Parameters: positional, keyword, defaults</a></li><li><a href="#4-3-the-mutable-default-argument-trap">4.3 The mutable default argument trap</a></li><li><a href="#4-4-args-kwargs-keyword-only-and-positional-only-parameters">4.4 args, *kwargs, keyword-only and positional-only parameters</a></li><li><a href="#4-5-scope-the-legb-rule">4.5 Scope: the LEGB rule</a></li><li><a href="#4-6-functions-are-first-class-objects-lambda">4.6 Functions are first-class objects; lambda</a></li><li><a href="#4-7-recursion-and-the-call-stack">4.7 Recursion and the call stack</a></li><li><a href="#4-8-type-hints-and-good-function-design-preview">4.8 Type hints and good function design (preview)</a></li><li><a href="#module-project-a-numerical-integration-toolkit">Module project: a numerical-integration toolkit</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Functions are the unit of reuse, testing and abstraction. In Python they are also <strong>objects</strong>: you can store them, pass them around and create them at run time. This module explains how arguments are bound and how names are resolved, which are the two places where most intermediate bugs live.</p>
+<h2 id="4-1-defining-and-calling-functions"><a class="anchor" href="#4-1-defining-and-calling-functions">#</a>4.1 Defining and calling functions</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">kinetic_energy</span><span class="p">(</span><span class="n">mass</span><span class="p">,</span> <span class="n">velocity</span><span class="p">):</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Return the kinetic energy (J) of a body with `mass` kg and `velocity` m/s."""</span>
+</span><span class="ln">    <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">mass</span> <span class="o">*</span> <span class="n">velocity</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">kinetic_energy</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">kinetic_energy</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>
+</span><span class="ln"><span class="n">help</span><span class="p">(</span><span class="n">kinetic_energy</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def kinetic_energy(mass, velocity):
+    &quot;&quot;&quot;Return the kinetic energy (J) of a body with `mass` kg and `velocity` m/s.&quot;&quot;&quot;
+    return 0.5 * mass * velocity ** 2
+
+print(kinetic_energy(2.0, 3.0))
+print(kinetic_energy.__doc__)
+help(kinetic_energy)</textarea></div>
+<ul>
+<li><code>def</code> creates a <strong>function object</strong> and binds it to a name. Executing a <code>def</code> statement does not run the body.</li>
+<li>The first string literal in the body is the <strong>docstring</strong>, available as <code>__doc__</code> and shown by <code>help()</code>.</li>
+<li><code>return</code> ends the function and hands back a value. No <code>return</code>, or a bare <code>return</code>, gives back <code>None</code>.</li>
+<li>Return several values by returning a <strong>tuple</strong>: <code>return mean, std</code>, unpacked with <code>m, s = f()</code>.</li>
+</ul>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">min_max</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>   <span class="c1"># a tuple</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">min_max</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">no_return</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">no_return</span><span class="p">())</span>                    <span class="c1"># None</span>
+</span></code></pre><textarea class="raw" hidden>def min_max(values):
+    return min(values), max(values)   # a tuple
+
+lo, hi = min_max([4, 1, 9, 3])
+print(lo, hi)
+
+def no_return():
+    x = 1
+
+print(no_return())                    # None</textarea></div>
+<div class="quiz" data-qid="04-functions-scope-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does a function without a <code>return</code> statement return?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q1"><span class="opt-text"><code>0</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q1"><span class="opt-text">Nothing; calling it in an expression raises an error</span></label><label class="opt" data-correct="1"><input type="radio" name="04-functions-scope-q1"><span class="opt-text"><code>None</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q1"><span class="opt-text">The value of its last expression</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Every call evaluates to an object. Without an explicit <code>return</code>, that object is <code>None</code>. (Unlike Ruby or Lisp, Python does not return the last expression.)</p></div></div>
+<h2 id="4-2-parameters-positional-keyword-defaults"><a class="anchor" href="#4-2-parameters-positional-keyword-defaults">#</a>4.2 Parameters: positional, keyword, defaults</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">base</span> <span class="o">**</span> <span class="n">exp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">power</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>            <span class="c1"># positional, default exp</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">power</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>         <span class="c1"># both positional</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">power</span><span class="p">(</span><span class="n">exp</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># keywords: order doesn't matter</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">power</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>    <span class="c1"># mix: positional first, then keywords</span>
+</span></code></pre><textarea class="raw" hidden>def power(base, exp=2):
+    return base ** exp
+
+print(power(3))            # positional, default exp
+print(power(3, 3))         # both positional
+print(power(exp=3, base=2))   # keywords: order doesn&#x27;t matter
+print(power(2, exp=10))    # mix: positional first, then keywords</textarea></div>
+<p>Rules:
+- In the definition, parameters with defaults must come <strong>after</strong> those without.
+- In a call, positional arguments must come before keyword arguments, and each parameter is bound <strong>once</strong>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python · raises on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">base</span> <span class="o">**</span> <span class="n">exp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">power</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>          <span class="c1"># TypeError: got multiple values for argument 'base'</span>
+</span></code></pre><textarea class="raw" hidden>def power(base, exp=2):
+    return base ** exp
+
+power(2, base=3)          # TypeError: got multiple values for argument &#x27;base&#x27;</textarea></div>
+<div class="quiz" data-qid="04-functions-scope-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Given <code>def f(a, b=5, c=10)</code>, what does <code>f(1, c=3)</code> bind?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="04-functions-scope-q2"><span class="opt-text"><code>a=1, b=5, c=3</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q2"><span class="opt-text"><code>a=1, b=3, c=10</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q2"><span class="opt-text">TypeError</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q2"><span class="opt-text"><code>a=1, b=None, c=3</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>1</code> fills <code>a</code> by position. <code>c</code> is set by keyword, and <code>b</code> keeps its default.</p></div></div>
+<h2 id="4-3-the-mutable-default-argument-trap"><a class="anchor" href="#4-3-the-mutable-default-argument-trap">#</a>4.3 The mutable default argument trap</h2>
+<p>This is the most famous Python gotcha. <strong>Default values are evaluated once, when the <code>def</code> statement runs</strong>, not on every call. If the default is a mutable object, every call that uses the default <strong>shares the same object</strong>.</p>
+<p>Press <strong>🧠 Visualize memory</strong> and step through it. Watch both <code>x</code> and <code>y</code> point at the <em>same</em> list.</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">add_item</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">bucket</span><span class="o">=</span><span class="p">[]):</span>
+</span><span class="ln">    <span class="n">bucket</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">bucket</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="n">add_item</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">y</span> <span class="o">=</span> <span class="n">add_item</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="ow">is</span> <span class="n">y</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def add_item(item, bucket=[]):
+    bucket.append(item)
+    return bucket
+
+x = add_item(1)
+y = add_item(2)
+print(x, y, x is y)</textarea></div>
+<p>The fix is the <code>None</code> sentinel idiom:</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">add_item</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">bucket</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">bucket</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">bucket</span> <span class="o">=</span> <span class="p">[]</span>          <span class="c1"># a NEW list on every call</span>
+</span><span class="ln">    <span class="n">bucket</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">bucket</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="n">add_item</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">y</span> <span class="o">=</span> <span class="n">add_item</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="ow">is</span> <span class="n">y</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def add_item(item, bucket=None):
+    if bucket is None:
+        bucket = []          # a NEW list on every call
+    bucket.append(item)
+    return bucket
+
+x = add_item(1)
+y = add_item(2)
+print(x, y, x is y)</textarea></div>
+<p>You can see the stored default on the function object:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="p">[]):</span>
+</span><span class="ln">    <span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">a</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">f</span><span class="p">();</span> <span class="n">f</span><span class="p">();</span> <span class="n">f</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="vm">__defaults__</span><span class="p">)</span>      <span class="c1"># the single shared list lives here</span>
+</span></code></pre><textarea class="raw" hidden>def f(a=[]):
+    a.append(len(a))
+    return a
+
+f(); f(); f()
+print(f.__defaults__)      # the single shared list lives here</textarea></div>
+<aside class="callout deep"><div class="callout-title">Is this ever useful?</div><p>Occasionally a shared default is used deliberately as a cache, e.g. <code>def fib(n, _memo={})</code>. It works, but <code>functools.lru_cache</code> (Module 14) is clearer and thread-safe. Treat any mutable default as a red flag during code review.</p></aside>
+<div class="quiz" data-qid="04-functions-scope-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is printed?</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">acc</span><span class="o">=</span><span class="p">[]):</span>
+</span><span class="ln">    <span class="n">acc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">acc</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def f(x, acc=[]):
+    acc.append(x)
+    return len(acc)
+
+print(f(1), f(2), f(3))</textarea></div></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q3"><span class="opt-text"><code>1 1 1</code></span></label><label class="opt" data-correct="1"><input type="radio" name="04-functions-scope-q3"><span class="opt-text"><code>1 2 3</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q3"><span class="opt-text"><code>3 3 3</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q3"><span class="opt-text"><code>1 2 3</code> but only in Python 2</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>All three calls share one list, created when <code>def</code> ran. It grows to 1, 2 and then 3 elements.</p></div></div>
+<div class="quiz" data-qid="04-functions-scope-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which default values are safe from the shared-state trap?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q4"><span class="opt-text"><code>def f(x=None)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q4"><span class="opt-text"><code>def f(x=())</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="04-functions-scope-q4"><span class="opt-text"><code>def f(x={})</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q4"><span class="opt-text"><code>def f(x=0)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="04-functions-scope-q4"><span class="opt-text"><code>def f(x=set())</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Immutable defaults (None, tuples, numbers, strings, frozensets) cannot be modified in place, so sharing them is harmless. Lists, dicts and sets are mutable.</p></div></div>
+<h2 id="4-4-args-kwargs-keyword-only-and-positional-only-parameters"><a class="anchor" href="#4-4-args-kwargs-keyword-only-and-positional-only-parameters">#</a>4.4 <em>args, </em>*kwargs, keyword-only and positional-only parameters</h2>
+<p>The full parameter grammar, in order:</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">pos_only</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">kw_only</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span> <span class="o">...</span>
+</span></code></pre><textarea class="raw" hidden>def f(pos_only, /, normal, *args, kw_only, **kwargs): ...</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>params before <code>/</code></td>
+<td>positional-only (cannot be passed by name)</td>
+</tr>
+<tr>
+<td>normal params</td>
+<td>positional or keyword</td>
+</tr>
+<tr>
+<td><code>*args</code></td>
+<td>extra positional arguments, collected into a <strong>tuple</strong></td>
+</tr>
+<tr>
+<td>params after <code>*</code> or <code>*args</code></td>
+<td>keyword-only</td>
+</tr>
+<tr>
+<td><code>**kwargs</code></td>
+<td>extra keyword arguments, collected into a <strong>dict</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">", "</span><span class="p">,</span> <span class="o">**</span><span class="n">meta</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">title</span> <span class="o">+</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">sep</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">meta</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">report</span><span class="p">(</span><span class="s2">"primes"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">" | "</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"sieve"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def report(title, *values, sep=&quot;, &quot;, **meta):
+    print(title + &quot;:&quot;, sep.join(str(v) for v in values))
+    for k, v in meta.items():
+        print(f&quot;  {k} = {v}&quot;)
+
+report(&quot;primes&quot;, 2, 3, 5, 7, sep=&quot; | &quot;, source=&quot;sieve&quot;, n=4)</textarea></div>
+<p>Keyword-only parameters (after a bare <code>*</code>) force readable call sites for flags:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python · raises on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"tol=</span><span class="si">{</span><span class="n">tol</span><span class="si">}</span><span class="s2">, max_iter=</span><span class="si">{</span><span class="n">max_iter</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">solve</span><span class="p">([[</span><span class="mi">1</span><span class="p">]],</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">))</span>   <span class="c1"># fine</span>
+</span><span class="ln"><span class="n">solve</span><span class="p">([[</span><span class="mi">1</span><span class="p">]],</span> <span class="mf">1e-6</span><span class="p">)</span>              <span class="c1"># TypeError: takes 1 positional argument</span>
+</span></code></pre><textarea class="raw" hidden>def solve(matrix, *, tol=1e-10, max_iter=100):
+    return f&quot;tol={tol}, max_iter={max_iter}&quot;
+
+print(solve([[1]], tol=1e-6))   # fine
+solve([[1]], 1e-6)              # TypeError: takes 1 positional argument</textarea></div>
+<p><strong>Unpacking at the call site</strong> uses the same stars in reverse:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">vec3</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">coords</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="n">opts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"y"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">vec3</span><span class="p">(</span><span class="o">*</span><span class="n">coords</span><span class="p">))</span>           <span class="c1"># spread a sequence into positional args</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">vec3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="o">**</span><span class="n">opts</span><span class="p">))</span>        <span class="c1"># spread a dict into keyword args</span>
+</span><span class="ln"><span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">middle</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span> <span class="c1"># star also works in assignment targets</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">middle</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def vec3(x, y, z):
+    return (x, y, z)
+
+coords = [1, 2, 3]
+opts = {&quot;y&quot;: 20, &quot;z&quot;: 30}
+print(vec3(*coords))           # spread a sequence into positional args
+print(vec3(10, **opts))        # spread a dict into keyword args
+first, *middle, last = range(6) # star also works in assignment targets
+print(first, middle, last)</textarea></div>
+<div class="quiz" data-qid="04-functions-scope-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Inside <code>def f(*args, **kwargs)</code>, called as <code>f(1, 2, a=3)</code>, what are the types of <code>args</code> and <code>kwargs</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q5"><span class="opt-text">list and dict</span></label><label class="opt" data-correct="1"><input type="radio" name="04-functions-scope-q5"><span class="opt-text">tuple and dict</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q5"><span class="opt-text">tuple and list</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q5"><span class="opt-text">list and list</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Extra positional arguments are packed into a tuple, and extra keyword arguments into a dict (which keeps the insertion order).</p></div></div>
+<div class="quiz" data-qid="04-functions-scope-q6" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Given <code>def g(a, /, b, *, c)</code>, which calls are valid?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q6"><span class="opt-text"><code>g(1, 2, c=3)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q6"><span class="opt-text"><code>g(1, b=2, c=3)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="04-functions-scope-q6"><span class="opt-text"><code>g(a=1, b=2, c=3)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="04-functions-scope-q6"><span class="opt-text"><code>g(1, 2, 3)</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>a</code> is positional-only (before <code>/</code>), <code>b</code> may be positional or keyword, and <code>c</code> is keyword-only (after <code>*</code>).</p></div></div>
+<h2 id="4-5-scope-the-legb-rule"><a class="anchor" href="#4-5-scope-the-legb-rule">#</a>4.5 Scope: the LEGB rule</h2>
+<p>When Python looks up a name, it searches four scopes in order:</p>
+<ol>
+<li><strong>L</strong>ocal: names assigned inside the current function.</li>
+<li><strong>E</strong>nclosing: the locals of any enclosing functions (for nested functions).</li>
+<li><strong>G</strong>lobal: names at the top level of the module.</li>
+<li><strong>B</strong>uiltins: <code>len</code>, <code>print</code>, <code>range</code>, …</li>
+</ol>
+<p><strong>The crucial rule: whether a name is local is decided at compile time.</strong> If a function <em>assigns</em> to a name anywhere in its body, that name is local <strong>throughout</strong> the whole function, even on lines before the assignment.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python · raises on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>        <span class="c1"># assignment makes `count` local, so the read fails</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">count</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">increment</span><span class="p">()</span>           <span class="c1"># UnboundLocalError</span>
+</span></code></pre><textarea class="raw" hidden>count = 0
+
+def increment():
+    count += 1        # assignment makes `count` local, so the read fails
+    return count
+
+increment()           # UnboundLocalError</textarea></div>
+<p>Fix it with <code>global</code> (for module-level names) or <code>nonlocal</code> (for enclosing function names). Better still, pass values in and return them:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">increment_global</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">global</span> <span class="n">count</span>
+</span><span class="ln">    <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">make_counter</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">inc</span><span class="p">():</span>
+</span><span class="ln">        <span class="k">nonlocal</span> <span class="n">n</span>          <span class="c1"># rebind the enclosing function's n</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">n</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">inc</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">increment_global</span><span class="p">();</span> <span class="n">increment_global</span><span class="p">()</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">make_counter</span><span class="p">()</span>
+</span><span class="ln"><span class="n">c</span><span class="p">();</span> <span class="n">c</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">c</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>count = 0
+
+def increment_global():
+    global count
+    count += 1
+
+def make_counter():
+    n = 0
+    def inc():
+        nonlocal n          # rebind the enclosing function&#x27;s n
+        n += 1
+        return n
+    return inc
+
+increment_global(); increment_global()
+c = make_counter()
+c(); c()
+print(count, c())</textarea></div>
+<aside class="callout warn"><div class="callout-title">Shadowing builtins</div><p><code>list = [1, 2]</code> or <code>sum = 0</code> at module level hides the builtin for the rest of the module. Later calls to <code>list(...)</code> will fail with confusing errors. Never use builtin names as variables. Your editor will warn you.</p></aside>
+<div class="quiz" data-qid="04-functions-scope-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does this raise <code>UnboundLocalError</code>?</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">():</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span class="ln"><span class="n">f</span><span class="p">()</span>
+</span></code></pre><textarea class="raw" hidden>x = 10
+def f():
+    print(x)
+    x = 5
+f()</textarea></div></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q7"><span class="opt-text"><code>print</code> cannot access global variables</span></label><label class="opt" data-correct="1"><input type="radio" name="04-functions-scope-q7"><span class="opt-text">The assignment <code>x = 5</code> makes <code>x</code> local to the whole function, so <code>print(x)</code> reads an unassigned local</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q7"><span class="opt-text"><code>x</code> was deleted by the garbage collector</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q7"><span class="opt-text">Functions cannot have the same variable names as globals</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The compiler scans the whole function body. Any assignment to <code>x</code> makes <code>x</code> local everywhere in <code>f</code>, so the earlier read fails.</p></div></div>
+<div class="quiz" data-qid="04-functions-scope-q8" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>global</code> and <code>nonlocal</code> are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q8"><span class="opt-text"><code>nonlocal x</code> refers to the nearest enclosing <em>function</em> scope that has <code>x</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q8"><span class="opt-text"><code>global x</code> lets a function rebind a module-level name</span></label><label class="opt" data-correct="0"><input type="checkbox" name="04-functions-scope-q8"><span class="opt-text"><code>nonlocal</code> can refer to module-level variables</span></label><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q8"><span class="opt-text">Reading (not assigning) a global name needs no declaration</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>nonlocal</code> never reaches the module level; use <code>global</code> for that. Declarations are needed only to <em>rebind</em> a name; reading falls through LEGB automatically.</p></div></div>
+<h2 id="4-6-functions-are-first-class-objects-lambda"><a class="anchor" href="#4-6-functions-are-first-class-objects-lambda">#</a>4.6 Functions are first-class objects; lambda</h2>
+<p>Functions can be assigned, stored in containers, passed as arguments and returned:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">ops</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sin"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">,</span> <span class="s2">"cos"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">,</span> <span class="s2">"sq"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">}</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">fn</span> <span class="ow">in</span> <span class="n">ops</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">fn</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">apply_twice</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">fn</span><span class="p">(</span><span class="n">fn</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">apply_twice</span><span class="p">(</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">+</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">([</span><span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"Apple"</span><span class="p">,</span> <span class="s2">"cherry"</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="nb">str</span><span class="o">.</span><span class="n">lower</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">max</span><span class="p">([(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">)],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</span></code></pre><textarea class="raw" hidden>import math
+
+ops = {&quot;sin&quot;: math.sin, &quot;cos&quot;: math.cos, &quot;sq&quot;: lambda x: x * x}
+for name, fn in ops.items():
+    print(name, round(fn(1.0), 4))
+
+def apply_twice(fn, x):
+    return fn(fn(x))
+
+print(apply_twice(lambda v: v + 3, 10))
+print(sorted([&quot;banana&quot;, &quot;Apple&quot;, &quot;cherry&quot;], key=str.lower))
+print(max([(3, &quot;c&quot;), (1, &quot;a&quot;), (2, &quot;b&quot;)], key=lambda pair: pair[0]))</textarea></div>
+<p>A <strong>lambda</strong> is an anonymous function limited to a single expression. Use it for short <code>key=</code> functions. If it needs a name, use <code>def</code>, because a named function shows up in tracebacks.</p>
+<aside class="callout warn"><div class="callout-title">Late binding in loops</div><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">funcs</span> <span class="o">=</span> <span class="p">[</span><span class="k">lambda</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">f</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">funcs</span><span class="p">])</span>        <span class="c1"># [2, 2, 2]: every lambda looks up i when CALLED</span>
+</span><span class="ln"><span class="n">funcs</span> <span class="o">=</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">f</span><span class="p">()</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">funcs</span><span class="p">])</span>        <span class="c1"># [0, 1, 2]: the default captures the value now</span>
+</span></code></pre><textarea class="raw" hidden>funcs = [lambda: i for i in range(3)]
+print([f() for f in funcs])        # [2, 2, 2]: every lambda looks up i when CALLED
+funcs = [lambda i=i: i for i in range(3)]
+print([f() for f in funcs])        # [0, 1, 2]: the default captures the value now</textarea></div>
+<p>Closures capture <strong>variables</strong>, not values. Module 14 explains this through cells and closures.</p></aside>
+<div class="quiz" data-qid="04-functions-scope-q9" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>sorted(["bb", "a", "ccc"], key=len, reverse=True)</code> return?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="04-functions-scope-q9"><span class="opt-text"><code>['ccc', 'bb', 'a']</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q9"><span class="opt-text"><code>['a', 'bb', 'ccc']</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q9"><span class="opt-text"><code>[3, 2, 1]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q9"><span class="opt-text"><code>['ccc', 'a', 'bb']</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>key=len</code> sorts by length, and <code>reverse=True</code> makes it descending. The elements themselves are returned, not the keys.</p></div></div>
+<h2 id="4-7-recursion-and-the-call-stack"><a class="anchor" href="#4-7-recursion-and-the-call-stack">#</a>4.7 Recursion and the call stack</h2>
+<p>Each call creates a <strong>frame</strong>: a structure holding that call's local variables and the instruction pointer. Frames stack up, and returning pops one. Visualize the factorial:</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fact</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">fact</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">result</span> <span class="o">=</span> <span class="n">fact</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def fact(n):
+    if n &lt;= 1:
+        return 1
+    return n * fact(n - 1)
+
+result = fact(4)
+print(result)</textarea></div>
+<p>Every recursive function needs a <strong>base case</strong>. CPython limits recursion depth (default 1000) to protect the C stack:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrecursionlimit</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">depth</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">depth</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">depth</span><span class="p">(</span><span class="mi">900</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">depth</span><span class="p">(</span><span class="mi">10_000</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">RecursionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"RecursionError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+print(sys.getrecursionlimit())
+
+def depth(n):
+    return 0 if n == 0 else 1 + depth(n - 1)
+
+print(depth(900))
+try:
+    depth(10_000)
+except RecursionError as e:
+    print(&quot;RecursionError:&quot;, e)</textarea></div>
+<aside class="callout deep"><div class="callout-title">Why no tail-call optimisation?</div><p>Python deliberately keeps every frame so that tracebacks show the full call history. Deep recursion should therefore be rewritten as a loop with an explicit stack (Module 9). Raising the limit with <code>sys.setrecursionlimit</code> can crash the interpreter by overflowing the C stack.</p></aside>
+<p>Naive recursion can be exponentially slow because it recomputes subproblems. Memoisation fixes that (a preview of dynamic programming, Module 11):</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fib_slow</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">n</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">fib_slow</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib_slow</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fib_fast</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">n</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">fib_fast</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib_fast</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">fib_slow</span><span class="p">(</span><span class="mi">25</span><span class="p">);</span> <span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">fib_fast</span><span class="p">(</span><span class="mi">25</span><span class="p">);</span> <span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"slow </span><span class="si">{</span><span class="n">t1</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> ms, memoised </span><span class="si">{</span><span class="n">t2</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> ms, fib(300) = </span><span class="si">{</span><span class="n">fib_fast</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from functools import lru_cache
+import time
+
+def fib_slow(n):
+    return n if n &lt; 2 else fib_slow(n - 1) + fib_slow(n - 2)
+
+@lru_cache(maxsize=None)
+def fib_fast(n):
+    return n if n &lt; 2 else fib_fast(n - 1) + fib_fast(n - 2)
+
+t = time.perf_counter(); fib_slow(25); t1 = time.perf_counter() - t
+t = time.perf_counter(); fib_fast(25); t2 = time.perf_counter() - t
+print(f&quot;slow {t1*1e3:.1f} ms, memoised {t2*1e3:.3f} ms, fib(300) = {fib_fast(300)}&quot;)</textarea></div>
+<div class="quiz" data-qid="04-functions-scope-q10" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>How many frames are on the stack (counting the global frame) at the deepest point of <code>fact(4)</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q10"><span class="opt-text">1</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q10"><span class="opt-text">4</span></label><label class="opt" data-correct="1"><input type="radio" name="04-functions-scope-q10"><span class="opt-text">5</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q10"><span class="opt-text">24</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>One global frame plus four <code>fact</code> frames, for n = 4, 3, 2 and 1. The <code>n = 1</code> frame hits the base case and starts the unwinding.</p></div></div>
+<div class="quiz" data-qid="04-functions-scope-q11" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about Python recursion are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q11"><span class="opt-text">Each call gets its own frame with its own local variables</span></label><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q11"><span class="opt-text">Exceeding the recursion limit raises <code>RecursionError</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="04-functions-scope-q11"><span class="opt-text">CPython optimises tail calls into loops</span></label><label class="opt" data-correct="1"><input type="checkbox" name="04-functions-scope-q11"><span class="opt-text">Memoisation can turn exponential recursion into linear time</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>CPython does no tail-call elimination. <code>lru_cache</code> stores results so each subproblem is solved once.</p></div></div>
+<h2 id="4-8-type-hints-and-good-function-design-preview"><a class="anchor" href="#4-8-type-hints-and-good-function-design-preview">#</a>4.8 Type hints and good function design (preview)</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Arithmetic mean. Raises ValueError for empty input."""</span>
+</span><span class="ln">    <span class="k">if</span> <span class="ow">not</span> <span class="n">values</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"mean of empty list"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">mean</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]),</span> <span class="n">mean</span><span class="o">.</span><span class="vm">__annotations__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def mean(values: list[float]) -&gt; float:
+    &quot;&quot;&quot;Arithmetic mean. Raises ValueError for empty input.&quot;&quot;&quot;
+    if not values:
+        raise ValueError(&quot;mean of empty list&quot;)
+    return sum(values) / len(values)
+
+print(mean([1.0, 2.0, 4.0]), mean.__annotations__)</textarea></div>
+<p>Hints are <strong>not enforced at run time</strong>. Tools such as <code>mypy</code> and <code>pyright</code> check them statically (Module 15). Good design rules:</p>
+<ul>
+<li>One function does one thing.</li>
+<li>Prefer pure functions: same inputs give the same outputs, with no hidden state.</li>
+<li>Validate inputs at the boundaries and raise clear exceptions.</li>
+<li>Use keyword-only parameters for options.</li>
+<li>Keep functions short enough to read without scrolling.</li>
+</ul>
+<div class="quiz" data-qid="04-functions-scope-q12" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What happens when you call <code>mean("abc")</code> with the type-hinted <code>mean</code> above?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q12"><span class="opt-text">Python raises a TypeError immediately because of the hint</span></label><label class="opt" data-correct="1"><input type="radio" name="04-functions-scope-q12"><span class="opt-text">The hint is ignored at run time; the error comes later, from <code>sum</code> adding strings to 0</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q12"><span class="opt-text">It returns the mean of the character codes</span></label><label class="opt" data-correct="0"><input type="radio" name="04-functions-scope-q12"><span class="opt-text">Python converts "abc" to a list automatically</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Annotations are just metadata. <code>sum("abc")</code> tries <code>0 + "a"</code>, which raises <code>TypeError</code>. Static checkers would flag the call before you run it.</p></div></div>
+<h2 id="module-project-a-numerical-integration-toolkit"><a class="anchor" href="#module-project-a-numerical-integration-toolkit">#</a>Module project: a numerical-integration toolkit</h2>
+<p><strong>Goal.</strong> Write <code>integrate(f, a, b, *, n=1000, method="simpson")</code> supporting the <code>"rectangle"</code>, <code>"trapezoid"</code> and <code>"simpson"</code> rules. Dispatch through a dict of functions (first-class functions). Then study the convergence: for ∫₀^π sin x dx = 2, print the error for n = 10, 100, 1000 for each method and observe orders O(1/n), O(1/n²) and O(1/n⁴).</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">_rectangle</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">_trapezoid</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+</span><span class="ln">    <span class="n">inner</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">h</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="n">inner</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">_simpson</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+</span><span class="ln">    <span class="n">odd</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">even</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">*</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">odd</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">even</span> <span class="o">+</span> <span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">METHODS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"rectangle"</span><span class="p">:</span> <span class="n">_rectangle</span><span class="p">,</span> <span class="s2">"trapezoid"</span><span class="p">:</span> <span class="n">_trapezoid</span><span class="p">,</span> <span class="s2">"simpson"</span><span class="p">:</span> <span class="n">_simpson</span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">integrate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"simpson"</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">rule</span> <span class="o">=</span> <span class="n">METHODS</span><span class="p">[</span><span class="n">method</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"method must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">METHODS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n must be positive"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">rule</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">errs</span> <span class="o">=</span> <span class="p">[</span><span class="nb">abs</span><span class="p">(</span><span class="n">integrate</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)]</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"  "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">errs</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import math
+
+def _rectangle(f, a, b, n):
+    h = (b - a) / n
+    return h * sum(f(a + (i + 0.5) * h) for i in range(n))
+
+def _trapezoid(f, a, b, n):
+    h = (b - a) / n
+    inner = sum(f(a + i * h) for i in range(1, n))
+    return h * (0.5 * f(a) + inner + 0.5 * f(b))
+
+def _simpson(f, a, b, n):
+    if n % 2:
+        n += 1
+    h = (b - a) / n
+    odd = sum(f(a + i * h) for i in range(1, n, 2))
+    even = sum(f(a + i * h) for i in range(2, n, 2))
+    return h / 3 * (f(a) + 4 * odd + 2 * even + f(b))
+
+METHODS = {&quot;rectangle&quot;: _rectangle, &quot;trapezoid&quot;: _trapezoid, &quot;simpson&quot;: _simpson}
+
+def integrate(f, a, b, *, n=1000, method=&quot;simpson&quot;):
+    try:
+        rule = METHODS[method]
+    except KeyError:
+        raise ValueError(f&quot;method must be one of {sorted(METHODS)}&quot;) from None
+    if n &lt; 1:
+        raise ValueError(&quot;n must be positive&quot;)
+    return rule(f, a, b, n)
+
+for method in METHODS:
+    errs = [abs(integrate(math.sin, 0, math.pi, n=n, method=method) - 2) for n in (10, 100, 1000)]
+    print(f&quot;{method:9}&quot;, &quot;  &quot;.join(f&quot;{e:.2e}&quot; for e in errs))</textarea></div>
+<ul>
+<li><strong>L3–L5</strong> Midpoint rectangle rule: sample at the centre of each of the <code>n</code> strips of width <code>h</code>. The leading underscore marks it as private.</li>
+<li><strong>L7–L10</strong> Trapezoid rule: interior points have weight 1 and endpoints weight ½. The generator inside <code>sum</code> avoids building a list.</li>
+<li><strong>L12–L18</strong> Simpson's rule needs an even <code>n</code>, so we bump odd values (L13–L14). Odd interior points get weight 4 and even interior points weight 2.</li>
+<li><strong>L20</strong> A <strong>dispatch table</strong>: a dict that maps names to function objects. It replaces an if/elif chain and is easy to extend.</li>
+<li><strong>L22</strong> Keyword-only options (<code>*</code>) force readable calls such as <code>integrate(f, 0, 1, method="trapezoid")</code>.</li>
+<li><strong>L23–L26</strong> Lookup errors are translated into a domain-specific <code>ValueError</code>. <code>from None</code> hides the internal <code>KeyError</code> from the traceback (Module 15).</li>
+<li><strong>L27–L28</strong> Validate the arguments at the boundary.</li>
+<li><strong>L31–L33</strong> The convergence study. Each tenfold increase of n reduces the error ~100× for rectangle and trapezoid (second order) and ~10⁴× for Simpson (fourth order), until Simpson hits the floating-point floor (about 1e-14).</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Flatten arbitrarily nested lists.</strong> Write <code>flatten(x)</code> so that <code>flatten([1, [2, [3, [4]], 5]])</code> gives <code>[1, 2, 3, 4, 5]</code>. Do it first recursively, then iteratively with an explicit stack. Why does the second survive 100 000 levels of nesting?</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">flatten_rec</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">x</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">flatten_rec</span><span class="p">(</span><span class="n">item</span><span class="p">))</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">flatten_iter</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span><span class="p">,</span> <span class="n">stack</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[</span><span class="nb">iter</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">item</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span><span class="ln">        <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">item</span><span class="p">))</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="p">[</span><span class="mi">4</span><span class="p">]],</span> <span class="mi">5</span><span class="p">]]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">flatten_rec</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">flatten_iter</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+</span><span class="ln"><span class="n">deep</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100_000</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">deep</span> <span class="o">=</span> <span class="p">[</span><span class="n">deep</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">flatten_iter</span><span class="p">(</span><span class="n">deep</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def flatten_rec(x):
+    out = []
+    for item in x:
+        if isinstance(item, list):
+            out.extend(flatten_rec(item))
+        else:
+            out.append(item)
+    return out
+
+def flatten_iter(x):
+    out, stack = [], [iter(x)]
+    while stack:
+        try:
+            item = next(stack[-1])
+        except StopIteration:
+            stack.pop()
+            continue
+        if isinstance(item, list):
+            stack.append(iter(item))
+        else:
+            out.append(item)
+    return out
+
+data = [1, [2, [3, [4]], 5]]
+print(flatten_rec(data), flatten_iter(data))
+deep = [0]
+for i in range(100_000):
+    deep = [deep]
+print(flatten_iter(deep))</textarea></div>
+<ul>
+<li><strong>L1–L8</strong> Recursive version: lists recurse, other values are appended. Depth is limited by the recursion limit (about 1000).</li>
+<li><strong>L11</strong> Iterative version: we keep a stack of <strong>iterators</strong>. Each iterator remembers its own position, so it replaces a call frame.</li>
+<li><strong>L12</strong> Loop until every nested list is exhausted.</li>
+<li><strong>L14</strong> Take the next item from the innermost list being processed.</li>
+<li><strong>L15–L17</strong> When that list is finished, pop it and resume its parent. This is exactly what returning from a recursive call does.</li>
+<li><strong>L18–L19</strong> On a nested list, push its iterator. This mirrors a recursive call, but costs one heap-allocated list slot instead of a C-stack frame.</li>
+<li><strong>L26–L29</strong> 100 000 levels would overflow recursion, but the explicit stack lives on the heap and is limited only by memory.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Build <code>partial</code> yourself.</strong> Implement <code>my_partial(fn, *pre_args, **pre_kwargs)</code> that returns a new function with some arguments pre-filled, like <code>functools.partial</code>. Later keyword arguments must override pre-filled ones.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">my_partial</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="o">*</span><span class="n">pre_args</span><span class="p">,</span> <span class="o">**</span><span class="n">pre_kwargs</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">merged</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">pre_kwargs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">}</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">fn</span><span class="p">(</span><span class="o">*</span><span class="n">pre_args</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">merged</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">wrapper</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"partial_</span><span class="si">{</span><span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">exp</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">base</span> <span class="o">**</span> <span class="n">exp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">square</span> <span class="o">=</span> <span class="n">my_partial</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="n">two_to</span> <span class="o">=</span> <span class="n">my_partial</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">square</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">two_to</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">square</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">square</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def my_partial(fn, *pre_args, **pre_kwargs):
+    def wrapper(*args, **kwargs):
+        merged = {**pre_kwargs, **kwargs}
+        return fn(*pre_args, *args, **merged)
+    wrapper.__name__ = f&quot;partial_{fn.__name__}&quot;
+    return wrapper
+
+def power(base, exp):
+    return base ** exp
+
+square = my_partial(power, exp=2)
+two_to = my_partial(power, 2)
+print(square(7), two_to(10), square(3, exp=3), square.__name__)</textarea></div>
+<ul>
+<li><strong>L1</strong> Collect the arguments to pre-fill: positional ones in a tuple, keyword ones in a dict.</li>
+<li><strong>L2</strong> Define an inner function that will receive the remaining arguments at call time.</li>
+<li><strong>L3</strong> Merge the dicts. Later keys win, so call-time keywords override pre-filled ones (<code>square(3, exp=3)</code> gives 27).</li>
+<li><strong>L4</strong> Pre-filled positional arguments go first, then the call-time ones. <code>*</code> unpacks both tuples into one argument list.</li>
+<li><strong>L5</strong> Give the wrapper a helpful name (Module 14 shows <code>functools.wraps</code>, which copies all metadata).</li>
+<li><strong>L6</strong> Return the inner function. It is a <strong>closure</strong> that remembers <code>fn</code>, <code>pre_args</code> and <code>pre_kwargs</code> after <code>my_partial</code> has returned.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Count the calls.</strong> How many times is <code>fib_slow(1)</code> called while computing <code>fib_slow(20)</code>? Derive the formula, then verify by instrumenting the function with a counter stored in a dict (no <code>global</code>).</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">calls</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"n1"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fib_slow</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">calls</span><span class="p">[</span><span class="s2">"n1"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">n</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">fib_slow</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fib_slow</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">fib_slow</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">calls</span><span class="p">[</span><span class="s2">"n1"</span><span class="p">])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">a</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">fib</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>calls = {&quot;n1&quot;: 0}
+
+def fib_slow(n):
+    if n == 1:
+        calls[&quot;n1&quot;] += 1
+    return n if n &lt; 2 else fib_slow(n - 1) + fib_slow(n - 2)
+
+fib_slow(20)
+print(calls[&quot;n1&quot;])
+
+def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+print(fib(20))</textarea></div>
+<ul>
+<li><strong>L1</strong> A mutable dict at module level. Functions can <strong>mutate</strong> it without <code>global</code>, because we never rebind the name <code>calls</code>, we only change the object it refers to.</li>
+<li><strong>L4–L5</strong> Count every call with <code>n == 1</code>.</li>
+<li><strong>L6</strong> The textbook exponential recursion.</li>
+<li><strong>L9</strong> Prints 6765. Formula: let C(n) be the number of calls with argument 1. Then C(1) = 1, C(0) = 0 and C(n) = C(n−1) + C(n−2), which is the Fibonacci recurrence itself. So C(20) = F(20) = 6765.</li>
+<li><strong>L11–L15</strong> Linear iterative Fibonacci, used to confirm F(20) = 6765. Tuple assignment <code>a, b = b, a + b</code> evaluates the right side completely before rebinding (Module 5).</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="04-functions-scope">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="03-control-flow.html">← 03. Control Flow: Decisions, Loops and Patterns</a><a class="next" href="05-memory-model.html">05. Names, Objects and the Memory Model →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
