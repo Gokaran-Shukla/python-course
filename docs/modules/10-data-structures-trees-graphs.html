@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Data Structures II: Trees, Tries, Graphs, Union-Find · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class="active"><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="10-data-structures-trees-graphs">
+  <div class="module-hero">
+    <div class="kicker">Module 10 <span class="pill focus">★★★ Core focus</span><span class="pill">⏱ 12 h</span><span class="pill">9 quizzes</span></div>
+    <h1>Classic Data Structures II: Trees, Tries, Graphs, Union-Find</h1>
+    <p class="lede">Binary trees and the four traversals (recursive and iterative), binary search trees and why balance matters, tries for prefix search, graph representations, BFS, DFS, topological sort, Dijkstra&#x27;s shortest paths, and the disjoint-set union with path compression.</p>
+    <div class="mod-score" data-mod="10-data-structures-trees-graphs"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#10-1-binary-trees-and-traversals">10.1 Binary trees and traversals</a></li><li><a href="#10-2-binary-search-trees-and-balance">10.2 Binary search trees and balance</a></li><li><a href="#10-3-tries-prefix-trees">10.3 Tries (prefix trees)</a></li><li><a href="#10-4-graphs-representation">10.4 Graphs: representation</a></li><li><a href="#10-5-bfs-and-dfs">10.5 BFS and DFS</a></li><li><a href="#10-6-topological-sort-and-cycle-detection">10.6 Topological sort and cycle detection</a></li><li><a href="#10-7-weighted-shortest-paths-dijkstra">10.7 Weighted shortest paths: Dijkstra</a></li><li><a href="#10-8-union-find-disjoint-set-union">10.8 Union-Find (disjoint-set union)</a></li><li><a href="#module-project-molecular-graph-analysis">Module project: molecular graph analysis</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Linear structures arrange data in a line. <strong>Trees</strong> arrange it in a hierarchy, and <strong>graphs</strong> in arbitrary networks. Molecules, crystal neighbour lists, file systems, parse trees, dependency graphs and social networks are all trees or graphs. This module gives you the core algorithms on them.</p>
+<h2 id="10-1-binary-trees-and-traversals"><a class="anchor" href="#10-1-binary-trees-and-traversals">#</a>10.1 Binary trees and traversals</h2>
+<p>A <strong>binary tree</strong> node has a value and up to two children. Terminology: <strong>root</strong>, <strong>leaf</strong> (no children), <strong>depth</strong> (the distance from the root), <strong>height</strong> (the longest path down to a leaf).</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">TreeNode</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">val</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">root</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">right</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+root = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
+print(root.left.right.val)</textarea></div>
+<p>The four standard traversals, for the tree <code>1(2(4,5),3)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Order</th>
+<th>Result</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pre-order</td>
+<td>node, left, right</td>
+<td>1 2 4 5 3</td>
+<td>copy/serialise a tree</td>
+</tr>
+<tr>
+<td>in-order</td>
+<td>left, node, right</td>
+<td>4 2 5 1 3</td>
+<td>sorted output of a BST</td>
+</tr>
+<tr>
+<td>post-order</td>
+<td>left, right, node</td>
+<td>4 5 2 3 1</td>
+<td>delete or free a tree, evaluate expressions</td>
+</tr>
+<tr>
+<td>level-order (BFS)</td>
+<td>by depth</td>
+<td>1 2 3 4 5</td>
+<td>shortest path, printing levels</td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">TreeNode</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">val</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">preorder</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">val</span><span class="p">]</span> <span class="o">+</span> <span class="n">preorder</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">left</span><span class="p">)</span> <span class="o">+</span> <span class="n">preorder</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">right</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="p">[]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">inorder</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">inorder</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">left</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">val</span><span class="p">]</span> <span class="o">+</span> <span class="n">inorder</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">right</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="p">[]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">postorder</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">postorder</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">left</span><span class="p">)</span> <span class="o">+</span> <span class="n">postorder</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">right</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">val</span><span class="p">]</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="p">[]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">level_order</span><span class="p">(</span><span class="n">root</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">deque</span><span class="p">([</span><span class="n">root</span><span class="p">]</span> <span class="k">if</span> <span class="n">root</span> <span class="k">else</span> <span class="p">[])</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">q</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">level</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)):</span>         <span class="c1"># process exactly one level</span>
+</span><span class="ln">            <span class="n">n</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">            <span class="n">level</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">q</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">n</span><span class="o">.</span><span class="n">right</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">root</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">preorder</span><span class="p">(</span><span class="n">root</span><span class="p">),</span> <span class="n">inorder</span><span class="p">(</span><span class="n">root</span><span class="p">),</span> <span class="n">postorder</span><span class="p">(</span><span class="n">root</span><span class="p">),</span> <span class="n">level_order</span><span class="p">(</span><span class="n">root</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from collections import deque
+
+class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def preorder(n):
+    return [n.val] + preorder(n.left) + preorder(n.right) if n else []
+
+def inorder(n):
+    return inorder(n.left) + [n.val] + inorder(n.right) if n else []
+
+def postorder(n):
+    return postorder(n.left) + postorder(n.right) + [n.val] if n else []
+
+def level_order(root):
+    out, q = [], deque([root] if root else [])
+    while q:
+        level = []
+        for _ in range(len(q)):         # process exactly one level
+            n = q.popleft()
+            level.append(n.val)
+            q.extend(c for c in (n.left, n.right) if c)
+        out.append(level)
+    return out
+
+root = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
+print(preorder(root), inorder(root), postorder(root), level_order(root))</textarea></div>
+<p><strong>Iterative in-order traversal</strong> with an explicit stack avoids the recursion limit on deep trees (Module 4):</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">TreeNode</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">val</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">inorder_iter</span><span class="p">(</span><span class="n">root</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span><span class="p">,</span> <span class="n">stack</span><span class="p">,</span> <span class="n">cur</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="n">root</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">stack</span> <span class="ow">or</span> <span class="n">cur</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">cur</span><span class="p">:</span>                 <span class="c1"># go as far left as possible</span>
+</span><span class="ln">            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">left</span>
+</span><span class="ln">        <span class="n">cur</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>          <span class="c1"># visit</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cur</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">cur</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">right</span>            <span class="c1"># then the right subtree</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">root</span> <span class="o">=</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">TreeNode</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">inorder_iter</span><span class="p">(</span><span class="n">root</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def inorder_iter(root):
+    out, stack, cur = [], [], root
+    while stack or cur:
+        while cur:                 # go as far left as possible
+            stack.append(cur)
+            cur = cur.left
+        cur = stack.pop()          # visit
+        out.append(cur.val)
+        cur = cur.right            # then the right subtree
+    return out
+
+root = TreeNode(1, TreeNode(2, TreeNode(4), TreeNode(5)), TreeNode(3))
+print(inorder_iter(root))</textarea></div>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is the post-order traversal of the tree <code>A(B(D, E), C)</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q1"><span class="opt-text">A B D E C</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q1"><span class="opt-text">D B E A C</span></label><label class="opt" data-correct="1"><input type="radio" name="10-data-structures-trees-graphs-q1"><span class="opt-text">D E B C A</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q1"><span class="opt-text">A B C D E</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Post-order visits left, right, then the node: D, E, then B, then C, and finally A.</p></div></div>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q2"><span class="opt-text">Level-order traversal uses a queue</span></label><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q2"><span class="opt-text">Iterative DFS-style traversals use a stack</span></label><label class="opt" data-correct="0"><input type="checkbox" name="10-data-structures-trees-graphs-q2"><span class="opt-text">In-order traversal of any binary tree yields sorted values</span></label><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q2"><span class="opt-text">A tree with n nodes has n − 1 edges</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>In-order gives sorted output only for a <strong>binary search tree</strong>. Every node except the root has exactly one parent edge.</p></div></div>
+<h2 id="10-2-binary-search-trees-and-balance"><a class="anchor" href="#10-2-binary-search-trees-and-balance">#</a>10.2 Binary search trees and balance</h2>
+<p>A <strong>BST</strong> keeps this invariant: everything in a node's left subtree is &lt; the node, and everything in its right subtree is &gt; the node. Search, insert and delete walk one root-to-leaf path, so they cost <strong>O(h)</strong>, where h is the height.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">BST</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">class</span><span class="w"> </span><span class="nc">_N</span><span class="p">:</span>
+</span><span class="ln">        <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_N</span><span class="p">(</span><span class="n">key</span><span class="p">);</span> <span class="k">return</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root</span>
+</span><span class="ln">        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">key</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">.</span><span class="n">key</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">left</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_N</span><span class="p">(</span><span class="n">key</span><span class="p">);</span> <span class="k">return</span>
+</span><span class="ln">                <span class="n">n</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">left</span>
+</span><span class="ln">            <span class="k">elif</span> <span class="n">key</span> <span class="o">&gt;</span> <span class="n">n</span><span class="o">.</span><span class="n">key</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">right</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">n</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_N</span><span class="p">(</span><span class="n">key</span><span class="p">);</span> <span class="k">return</span>
+</span><span class="ln">                <span class="n">n</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">right</span>
+</span><span class="ln">            <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">return</span>                       <span class="c1"># no duplicates</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">n</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="n">n</span><span class="o">.</span><span class="n">key</span><span class="p">:</span> <span class="k">return</span> <span class="kc">True</span>
+</span><span class="ln">            <span class="n">n</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">left</span> <span class="k">if</span> <span class="n">key</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">.</span><span class="n">key</span> <span class="k">else</span> <span class="n">n</span><span class="o">.</span><span class="n">right</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">False</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">height</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">h</span><span class="p">(</span><span class="n">n</span><span class="p">):</span> <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">1</span> <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="n">h</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">left</span><span class="p">),</span> <span class="n">h</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">right</span><span class="p">))</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">h</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">root</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln"><span class="n">balanced</span><span class="p">,</span> <span class="n">degenerate</span> <span class="o">=</span> <span class="n">BST</span><span class="p">(),</span> <span class="n">BST</span><span class="p">()</span>
+</span><span class="ln"><span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">512</span><span class="p">))</span>
+</span><span class="ln"><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)):</span>
+</span><span class="ln">    <span class="n">balanced</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">[:</span><span class="mi">400</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">degenerate</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>                     <span class="c1"># sorted inserts -&gt; a linked list!</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"random order height:"</span><span class="p">,</span> <span class="n">balanced</span><span class="o">.</span><span class="n">height</span><span class="p">(),</span> <span class="s2">"  sorted order height:"</span><span class="p">,</span> <span class="n">degenerate</span><span class="o">.</span><span class="n">height</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="mi">256</span> <span class="ow">in</span> <span class="n">balanced</span><span class="p">,</span> <span class="mi">1000</span> <span class="ow">in</span> <span class="n">balanced</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class BST:
+    class _N:
+        __slots__ = (&quot;key&quot;, &quot;left&quot;, &quot;right&quot;)
+        def __init__(self, key):
+            self.key, self.left, self.right = key, None, None
+
+    def __init__(self):
+        self.root = None
+
+    def insert(self, key):
+        if self.root is None:
+            self.root = self._N(key); return
+        n = self.root
+        while True:
+            if key &lt; n.key:
+                if n.left is None: n.left = self._N(key); return
+                n = n.left
+            elif key &gt; n.key:
+                if n.right is None: n.right = self._N(key); return
+                n = n.right
+            else:
+                return                       # no duplicates
+
+    def __contains__(self, key):
+        n = self.root
+        while n:
+            if key == n.key: return True
+            n = n.left if key &lt; n.key else n.right
+        return False
+
+    def height(self):
+        def h(n): return 0 if n is None else 1 + max(h(n.left), h(n.right))
+        return h(self.root)
+
+import random
+balanced, degenerate = BST(), BST()
+keys = list(range(1, 512))
+random.seed(0)
+for k in random.sample(keys, len(keys)):
+    balanced.insert(k)
+for k in keys[:400]:
+    degenerate.insert(k)                     # sorted inserts -&gt; a linked list!
+print(&quot;random order height:&quot;, balanced.height(), &quot;  sorted order height:&quot;, degenerate.height())
+print(256 in balanced, 1000 in balanced)</textarea></div>
+<p>Inserting <strong>sorted</strong> data produces a degenerate tree with height n, so every operation becomes O(n). <strong>Self-balancing trees</strong> (AVL, red-black, B-trees) restructure themselves with <strong>rotations</strong> to guarantee h = O(log n). Python has no built-in balanced tree. Common substitutes are a dict for lookup, <code>bisect</code> on a sorted list, <code>heapq</code>, or the third-party <code>sortedcontainers.SortedList</code>.</p>
+<aside class="callout deep"><div class="callout-title">B-trees: balanced trees for disks and databases</div><p>Databases (SQLite, PostgreSQL) and file systems use <strong>B-trees</strong>: nodes with hundreds of children, sized to one disk or memory page. Height stays tiny (3–4 levels for billions of keys), so a lookup touches only a few pages. Cache-awareness matters as much as big-O.</p></aside>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Inserting the keys 1, 2, 3, …, n in order into a plain (unbalanced) BST produces height…</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q3"><span class="opt-text">O(log n)</span></label><label class="opt" data-correct="1"><input type="radio" name="10-data-structures-trees-graphs-q3"><span class="opt-text">n</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q3"><span class="opt-text">√n</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q3"><span class="opt-text">1</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Each new key is larger than all the others, so it always goes right. The tree degenerates into a linked list.</p></div></div>
+<h2 id="10-3-tries-prefix-trees"><a class="anchor" href="#10-3-tries-prefix-trees">#</a>10.3 Tries (prefix trees)</h2>
+<p>A <strong>trie</strong> stores strings character by character. Lookup and prefix queries cost O(L), where L is the key length, independent of how many words are stored. Typical uses are autocomplete, spell-checkers, IP routing and tokenisers.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Trie</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">root</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">END</span> <span class="o">=</span> <span class="s2">"$"</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">word</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">node</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">word</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="p">{})</span>
+</span><span class="ln">        <span class="n">node</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">END</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">_walk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prefix</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">node</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">root</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">prefix</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">ch</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">node</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">            <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">node</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">word</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">node</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_walk</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">node</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">END</span> <span class="ow">in</span> <span class="n">node</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">complete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">node</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_walk</span><span class="p">(</span><span class="n">prefix</span><span class="p">),</span> <span class="p">[]</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">limit</span><span class="p">:</span> <span class="k">return</span>
+</span><span class="ln">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">END</span> <span class="ow">in</span> <span class="n">n</span><span class="p">:</span> <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prefix</span> <span class="o">+</span> <span class="n">path</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">n</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">END</span><span class="p">):</span>
+</span><span class="ln">                <span class="n">dfs</span><span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="n">ch</span><span class="p">],</span> <span class="n">path</span> <span class="o">+</span> <span class="n">ch</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">dfs</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">Trie</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"graphene"</span><span class="p">,</span> <span class="s2">"graphite"</span><span class="p">,</span> <span class="s2">"graph"</span><span class="p">,</span> <span class="s2">"grain"</span><span class="p">,</span> <span class="s2">"gram"</span><span class="p">,</span> <span class="s2">"silicon"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">t</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"graph"</span><span class="p">),</span> <span class="n">t</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"gra"</span><span class="p">),</span> <span class="n">t</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="s2">"gra"</span><span class="p">),</span> <span class="n">t</span><span class="o">.</span><span class="n">complete</span><span class="p">(</span><span class="s2">"x"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>class Trie:
+    def __init__(self):
+        self.root = {}
+        self.END = &quot;$&quot;
+
+    def insert(self, word):
+        node = self.root
+        for ch in word:
+            node = node.setdefault(ch, {})
+        node[self.END] = True
+
+    def _walk(self, prefix):
+        node = self.root
+        for ch in prefix:
+            if ch not in node:
+                return None
+            node = node[ch]
+        return node
+
+    def contains(self, word):
+        node = self._walk(word)
+        return bool(node) and self.END in node
+
+    def complete(self, prefix, limit=10):
+        node, out = self._walk(prefix), []
+        def dfs(n, path):
+            if len(out) &gt;= limit: return
+            if self.END in n: out.append(prefix + path)
+            for ch in sorted(k for k in n if k != self.END):
+                dfs(n[ch], path + ch)
+        if node is not None:
+            dfs(node, &quot;&quot;)
+        return out
+
+t = Trie()
+for w in [&quot;graphene&quot;, &quot;graphite&quot;, &quot;graph&quot;, &quot;grain&quot;, &quot;gram&quot;, &quot;silicon&quot;]:
+    t.insert(w)
+print(t.contains(&quot;graph&quot;), t.contains(&quot;gra&quot;), t.complete(&quot;gra&quot;), t.complete(&quot;x&quot;))</textarea></div>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is the time complexity of checking whether a word of length L is in a trie that holds n words?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="10-data-structures-trees-graphs-q4"><span class="opt-text">O(L)</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q4"><span class="opt-text">O(log n)</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q4"><span class="opt-text">O(n)</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q4"><span class="opt-text">O(n·L)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>We follow one edge per character. The number of stored words doesn't matter.</p></div></div>
+<h2 id="10-4-graphs-representation"><a class="anchor" href="#10-4-graphs-representation">#</a>10.4 Graphs: representation</h2>
+<p>A graph G = (V, E) has vertices and edges, which may be directed or undirected, weighted or unweighted.</p>
+<table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Memory</th>
+<th>Edge test (u,v)</th>
+<th>Iterate over neighbours</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>adjacency <strong>matrix</strong></td>
+<td>O(V²)</td>
+<td>O(1)</td>
+<td>O(V)</td>
+<td>dense graphs, linear algebra</td>
+</tr>
+<tr>
+<td>adjacency <strong>list</strong> (dict of lists/sets)</td>
+<td>O(V + E)</td>
+<td>O(deg) / O(1) with sets</td>
+<td>O(deg)</td>
+<td>sparse graphs (most real ones)</td>
+</tr>
+<tr>
+<td>edge list</td>
+<td>O(E)</td>
+<td>O(E)</td>
+<td>O(E)</td>
+<td>input/output, Kruskal's algorithm</td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+</span><span class="ln"><span class="n">edges</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"D"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">adj</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">v</span><span class="p">);</span> <span class="n">adj</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>          <span class="c1"># undirected</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">adj</span><span class="o">.</span><span class="n">items</span><span class="p">())})</span>
+</span><span class="ln"><span class="n">nodes</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">adj</span><span class="p">)</span>
+</span><span class="ln"><span class="n">idx</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nodes</span><span class="p">)}</span>
+</span><span class="ln"><span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">matrix</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="n">u</span><span class="p">]][</span><span class="n">idx</span><span class="p">[</span><span class="n">v</span><span class="p">]]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="n">v</span><span class="p">]][</span><span class="n">idx</span><span class="p">[</span><span class="n">u</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">matrix</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">row</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from collections import defaultdict
+edges = [(&quot;A&quot;, &quot;B&quot;), (&quot;A&quot;, &quot;C&quot;), (&quot;B&quot;, &quot;D&quot;), (&quot;C&quot;, &quot;D&quot;), (&quot;D&quot;, &quot;E&quot;)]
+adj = defaultdict(set)
+for u, v in edges:
+    adj[u].add(v); adj[v].add(u)          # undirected
+print({k: sorted(v) for k, v in sorted(adj.items())})
+nodes = sorted(adj)
+idx = {n: i for i, n in enumerate(nodes)}
+matrix = [[0] * len(nodes) for _ in nodes]
+for u, v in edges:
+    matrix[idx[u]][idx[v]] = matrix[idx[v]][idx[u]] = 1
+for n, row in zip(nodes, matrix):
+    print(n, row)</textarea></div>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A crystal neighbour list for 10⁶ atoms, each with about 12 neighbours, should be stored as…</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q5"><span class="opt-text">a 10⁶ × 10⁶ adjacency matrix</span></label><label class="opt" data-correct="1"><input type="radio" name="10-data-structures-trees-graphs-q5"><span class="opt-text">an adjacency list (or a sparse matrix such as CSR)</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q5"><span class="opt-text">an edge list searched linearly for each query</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q5"><span class="opt-text">a trie</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A dense matrix would need 10¹² entries. An adjacency list needs about 12 × 10⁶ entries. Sparse CSR matrices (scipy.sparse) are the array form of an adjacency list.</p></div></div>
+<h2 id="10-5-bfs-and-dfs"><a class="anchor" href="#10-5-bfs-and-dfs">#</a>10.5 BFS and DFS</h2>
+<p><strong>Breadth-first search</strong> explores level by level with a queue, and finds <strong>shortest paths in unweighted graphs</strong>. <strong>Depth-first search</strong> goes deep first, with a stack or recursion. It is used for connectivity, cycle detection, topological order and backtracking. Both are O(V + E).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">bfs_path</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">goal</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">parent</span> <span class="o">=</span> <span class="p">{</span><span class="n">start</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+</span><span class="ln">    <span class="n">q</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span><span class="n">start</span><span class="p">])</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">q</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">u</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">u</span> <span class="o">==</span> <span class="n">goal</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">path</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">            <span class="k">while</span> <span class="n">u</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">);</span> <span class="n">u</span> <span class="o">=</span> <span class="n">parent</span><span class="p">[</span><span class="n">u</span><span class="p">]</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">path</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="p">()):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">parent</span><span class="p">:</span>           <span class="c1"># `parent` doubles as the visited set</span>
+</span><span class="ln">                <span class="n">parent</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span>
+</span><span class="ln">                <span class="n">q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">dfs_order</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">seen</span><span class="p">,</span> <span class="n">order</span><span class="p">,</span> <span class="n">stack</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="p">[],</span> <span class="p">[</span><span class="n">start</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">u</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">        <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">u</span><span class="p">);</span> <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">stack</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">adj</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="p">()),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>   <span class="c1"># reversed so the smallest is popped first</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">order</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">adj</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">],</span> <span class="s2">"B"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"D"</span><span class="p">],</span> <span class="s2">"C"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"D"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">],</span> <span class="s2">"D"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"F"</span><span class="p">],</span> <span class="s2">"E"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"F"</span><span class="p">],</span> <span class="s2">"F"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">bfs_path</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">),</span> <span class="n">dfs_order</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from collections import deque
+
+def bfs_path(adj, start, goal):
+    parent = {start: None}
+    q = deque([start])
+    while q:
+        u = q.popleft()
+        if u == goal:
+            path = []
+            while u is not None:
+                path.append(u); u = parent[u]
+            return path[::-1]
+        for v in adj.get(u, ()):
+            if v not in parent:           # `parent` doubles as the visited set
+                parent[v] = u
+                q.append(v)
+    return None
+
+def dfs_order(adj, start):
+    seen, order, stack = set(), [], [start]
+    while stack:
+        u = stack.pop()
+        if u in seen:
+            continue
+        seen.add(u); order.append(u)
+        stack.extend(sorted(adj.get(u, ()), reverse=True))   # reversed so the smallest is popped first
+    return order
+
+adj = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;D&quot;], &quot;C&quot;: [&quot;D&quot;, &quot;E&quot;], &quot;D&quot;: [&quot;F&quot;], &quot;E&quot;: [&quot;F&quot;], &quot;F&quot;: []}
+print(bfs_path(adj, &quot;A&quot;, &quot;F&quot;), dfs_order(adj, &quot;A&quot;))</textarea></div>
+<p><strong>Grid BFS</strong> (mazes, lattice distances):</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln"><span class="n">grid</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"S.#....."</span><span class="p">,</span>
+</span><span class="ln">        <span class="s2">".##.###."</span><span class="p">,</span>
+</span><span class="ln">        <span class="s2">"....#..."</span><span class="p">,</span>
+</span><span class="ln">        <span class="s2">"#.#...#G"</span><span class="p">]</span>
+</span><span class="ln"><span class="n">R</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln"><span class="n">start</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="k">if</span> <span class="n">grid</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">c</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"S"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">dist</span> <span class="o">=</span> <span class="p">{</span><span class="n">start</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+</span><span class="ln"><span class="n">q</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span><span class="n">start</span><span class="p">])</span>
+</span><span class="ln"><span class="k">while</span> <span class="n">q</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">dr</span><span class="p">,</span> <span class="n">dc</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)):</span>
+</span><span class="ln">        <span class="n">nr</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="n">dr</span><span class="p">,</span> <span class="n">c</span> <span class="o">+</span> <span class="n">dc</span>
+</span><span class="ln">        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">nr</span> <span class="o">&lt;</span> <span class="n">R</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">nc</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="ow">and</span> <span class="n">grid</span><span class="p">[</span><span class="n">nr</span><span class="p">][</span><span class="n">nc</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"#"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">nr</span><span class="p">,</span> <span class="n">nc</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dist</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">dist</span><span class="p">[(</span><span class="n">nr</span><span class="p">,</span> <span class="n">nc</span><span class="p">)]</span> <span class="o">=</span> <span class="n">dist</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="n">q</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">nr</span><span class="p">,</span> <span class="n">nc</span><span class="p">))</span>
+</span><span class="ln"><span class="n">goal</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="k">if</span> <span class="n">grid</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">c</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"G"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"shortest path length:"</span><span class="p">,</span> <span class="n">dist</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">goal</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from collections import deque
+grid = [&quot;S.#.....&quot;,
+        &quot;.##.###.&quot;,
+        &quot;....#...&quot;,
+        &quot;#.#...#G&quot;]
+R, C = len(grid), len(grid[0])
+start = next((r, c) for r in range(R) for c in range(C) if grid[r][c] == &quot;S&quot;)
+dist = {start: 0}
+q = deque([start])
+while q:
+    r, c = q.popleft()
+    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        nr, nc = r + dr, c + dc
+        if 0 &lt;= nr &lt; R and 0 &lt;= nc &lt; C and grid[nr][nc] != &quot;#&quot; and (nr, nc) not in dist:
+            dist[(nr, nc)] = dist[(r, c)] + 1
+            q.append((nr, nc))
+goal = next((r, c) for r in range(R) for c in range(C) if grid[r][c] == &quot;G&quot;)
+print(&quot;shortest path length:&quot;, dist.get(goal))</textarea></div>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q6" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about BFS and DFS are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q6"><span class="opt-text">BFS finds the minimum number of edges from the source to every reachable vertex</span></label><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q6"><span class="opt-text">Both run in O(V + E) with adjacency lists</span></label><label class="opt" data-correct="0"><input type="checkbox" name="10-data-structures-trees-graphs-q6"><span class="opt-text">DFS finds shortest paths in unweighted graphs</span></label><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q6"><span class="opt-text">Marking vertices as visited when they are <em>enqueued</em> (not when dequeued) prevents duplicate entries in the BFS queue</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>DFS paths can be arbitrarily long. Marking at enqueue time keeps every vertex in the queue at most once.</p></div></div>
+<h2 id="10-6-topological-sort-and-cycle-detection"><a class="anchor" href="#10-6-topological-sort-and-cycle-detection">#</a>10.6 Topological sort and cycle detection</h2>
+<p>A <strong>topological order</strong> of a directed acyclic graph (DAG) lists every vertex before all the vertices it points to. Uses include build systems, task scheduling, course prerequisites and workflow engines. <strong>Kahn's algorithm</strong> repeatedly removes vertices that have no remaining incoming edges:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">topo_sort</span><span class="p">(</span><span class="n">graph</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">indeg</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">graph</span><span class="p">}</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">graph</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">graph</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
+</span><span class="ln">            <span class="n">indeg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">indeg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="n">q</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">indeg</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">order</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">q</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">u</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">        <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="p">()):</span>
+</span><span class="ln">            <span class="n">indeg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">indeg</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">indeg</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"graph has a cycle"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">order</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">workflow</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"relax"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"scf"</span><span class="p">],</span> <span class="s2">"scf"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"bands"</span><span class="p">,</span> <span class="s2">"dos"</span><span class="p">],</span> <span class="s2">"bands"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"plot"</span><span class="p">],</span> <span class="s2">"dos"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"plot"</span><span class="p">],</span> <span class="s2">"plot"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">topo_sort</span><span class="p">(</span><span class="n">workflow</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">topo_sort</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"b"</span><span class="p">],</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">]})</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from collections import deque
+
+def topo_sort(graph):
+    indeg = {u: 0 for u in graph}
+    for u in graph:
+        for v in graph[u]:
+            indeg[v] = indeg.get(v, 0) + 1
+    q = deque(sorted(u for u, d in indeg.items() if d == 0))
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in graph.get(u, ()):
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    if len(order) != len(indeg):
+        raise ValueError(&quot;graph has a cycle&quot;)
+    return order
+
+workflow = {&quot;relax&quot;: [&quot;scf&quot;], &quot;scf&quot;: [&quot;bands&quot;, &quot;dos&quot;], &quot;bands&quot;: [&quot;plot&quot;], &quot;dos&quot;: [&quot;plot&quot;], &quot;plot&quot;: []}
+print(topo_sort(workflow))
+try:
+    topo_sort({&quot;a&quot;: [&quot;b&quot;], &quot;b&quot;: [&quot;a&quot;]})
+except ValueError as e:
+    print(e)</textarea></div>
+<p>The standard library has <code>graphlib.TopologicalSorter</code> (3.9+), which even supports parallel scheduling with <code>get_ready()</code> and <code>done()</code>.</p>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Kahn's algorithm reports a cycle when…</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q7"><span class="opt-text">the queue becomes empty at any point</span></label><label class="opt" data-correct="1"><input type="radio" name="10-data-structures-trees-graphs-q7"><span class="opt-text">it finishes having output fewer vertices than the graph contains</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q7"><span class="opt-text">some vertex has in-degree 2</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q7"><span class="opt-text">the graph is disconnected</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Vertices on a cycle never reach in-degree 0, so they are never output.</p></div></div>
+<h2 id="10-7-weighted-shortest-paths-dijkstra"><a class="anchor" href="#10-7-weighted-shortest-paths-dijkstra">#</a>10.7 Weighted shortest paths: Dijkstra</h2>
+<p>For <strong>non-negative</strong> edge weights, Dijkstra's algorithm finalises vertices in order of distance using a min-heap. The cost is O((V + E) log V).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">heapq</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">dijkstra</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">src</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">dist</span> <span class="o">=</span> <span class="p">{</span><span class="n">src</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+</span><span class="ln">    <span class="n">prev</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="n">pq</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="n">src</span><span class="p">)]</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">pq</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">d</span><span class="p">,</span> <span class="n">u</span> <span class="o">=</span> <span class="n">heapq</span><span class="o">.</span><span class="n">heappop</span><span class="p">(</span><span class="n">pq</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="n">dist</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)):</span>
+</span><span class="ln">            <span class="k">continue</span>                        <span class="c1"># a stale entry: a shorter path was already found</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">adj</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="p">()):</span>
+</span><span class="ln">            <span class="n">nd</span> <span class="o">=</span> <span class="n">d</span> <span class="o">+</span> <span class="n">w</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">nd</span> <span class="o">&lt;</span> <span class="n">dist</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)):</span>
+</span><span class="ln">                <span class="n">dist</span><span class="p">[</span><span class="n">v</span><span class="p">],</span> <span class="n">prev</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">nd</span><span class="p">,</span> <span class="n">u</span>
+</span><span class="ln">                <span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">pq</span><span class="p">,</span> <span class="p">(</span><span class="n">nd</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">dist</span><span class="p">,</span> <span class="n">prev</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">path_to</span><span class="p">(</span><span class="n">prev</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">path</span> <span class="o">=</span> <span class="p">[</span><span class="n">target</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">path</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">prev</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prev</span><span class="p">[</span><span class="n">path</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">path</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">adj</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span> <span class="s2">"C"</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="s2">"D"</span><span class="p">,</span> <span class="mi">7</span><span class="p">)],</span> <span class="s2">"B"</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"D"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span> <span class="s2">"D"</span><span class="p">:</span> <span class="p">[]}</span>
+</span><span class="ln"><span class="n">dist</span><span class="p">,</span> <span class="n">prev</span> <span class="o">=</span> <span class="n">dijkstra</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="n">path_to</span><span class="p">(</span><span class="n">prev</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import heapq
+
+def dijkstra(adj, src):
+    dist = {src: 0}
+    prev = {}
+    pq = [(0, src)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist.get(u, float(&quot;inf&quot;)):
+            continue                        # a stale entry: a shorter path was already found
+        for v, w in adj.get(u, ()):
+            nd = d + w
+            if nd &lt; dist.get(v, float(&quot;inf&quot;)):
+                dist[v], prev[v] = nd, u
+                heapq.heappush(pq, (nd, v))
+    return dist, prev
+
+def path_to(prev, target):
+    path = [target]
+    while path[-1] in prev:
+        path.append(prev[path[-1]])
+    return path[::-1]
+
+adj = {&quot;A&quot;: [(&quot;B&quot;, 4), (&quot;C&quot;, 1)], &quot;C&quot;: [(&quot;B&quot;, 2), (&quot;D&quot;, 7)], &quot;B&quot;: [(&quot;D&quot;, 1)], &quot;D&quot;: []}
+dist, prev = dijkstra(adj, &quot;A&quot;)
+print(dist, path_to(prev, &quot;D&quot;))</textarea></div>
+<p>Instead of a "decrease-key" operation (which <code>heapq</code> lacks), we push duplicates and <strong>skip stale entries</strong> (the <code>continue</code>). This is the standard Python idiom. For negative weights, use Bellman–Ford. For all pairs on dense graphs, use Floyd–Warshall. For a single target with a good heuristic, use A*.</p>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does Dijkstra's algorithm fail with negative edge weights?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q8"><span class="opt-text">heapq cannot store negative numbers</span></label><label class="opt" data-correct="1"><input type="radio" name="10-data-structures-trees-graphs-q8"><span class="opt-text">It assumes a vertex's distance is final when popped, but a later negative edge could shorten it</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q8"><span class="opt-text">Negative weights create infinite loops in every graph</span></label><label class="opt" data-correct="0"><input type="radio" name="10-data-structures-trees-graphs-q8"><span class="opt-text">It works fine with negative weights</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The greedy invariant "the popped distance is final" relies on non-negative weights.</p></div></div>
+<h2 id="10-8-union-find-disjoint-set-union"><a class="anchor" href="#10-8-union-find-disjoint-set-union">#</a>10.8 Union-Find (disjoint-set union)</h2>
+<p>Union-Find maintains a partition of elements into disjoint sets, with two operations: <code>find(x)</code> (which set?) and <code>union(a, b)</code> (merge two sets). With <strong>path compression</strong> and <strong>union by size</strong>, each operation costs O(α(n)) amortised, where α is the inverse Ackermann function (≤ 4 for any practical n).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">DSU</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">sets</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">root</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln">        <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">[</span><span class="n">root</span><span class="p">]</span> <span class="o">!=</span> <span class="n">root</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">root</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">[</span><span class="n">root</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">!=</span> <span class="n">root</span><span class="p">:</span>          <span class="c1"># path compression</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">[</span><span class="n">x</span><span class="p">],</span> <span class="n">x</span> <span class="o">=</span> <span class="n">root</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">[</span><span class="n">x</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">root</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">union</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">ra</span><span class="p">,</span> <span class="n">rb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">ra</span> <span class="o">==</span> <span class="n">rb</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="kc">False</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="n">ra</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="n">rb</span><span class="p">]:</span>      <span class="c1"># union by size: attach small under large</span>
+</span><span class="ln">            <span class="n">ra</span><span class="p">,</span> <span class="n">rb</span> <span class="o">=</span> <span class="n">rb</span><span class="p">,</span> <span class="n">ra</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">[</span><span class="n">rb</span><span class="p">]</span> <span class="o">=</span> <span class="n">ra</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="n">ra</span><span class="p">]</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">[</span><span class="n">rb</span><span class="p">]</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">sets</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">True</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="n">DSU</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]:</span>
+</span><span class="ln">    <span class="n">d</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">sets</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="n">d</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">d</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="n">d</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>class DSU:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+        self.sets = n
+
+    def find(self, x):
+        root = x
+        while self.parent[root] != root:
+            root = self.parent[root]
+        while self.parent[x] != root:          # path compression
+            self.parent[x], x = root, self.parent[x]
+        return root
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return False
+        if self.size[ra] &lt; self.size[rb]:      # union by size: attach small under large
+            ra, rb = rb, ra
+        self.parent[rb] = ra
+        self.size[ra] += self.size[rb]
+        self.sets -= 1
+        return True
+
+d = DSU(6)
+for a, b in [(0, 1), (1, 2), (3, 4)]:
+    d.union(a, b)
+print(d.sets, d.find(2) == d.find(0), d.find(3) == d.find(5))</textarea></div>
+<p>Uses include connected components, Kruskal's minimum spanning tree, percolation and cluster analysis (the Hoshen–Kopelman algorithm), and grouping atoms into molecules (this module's project).</p>
+<div class="quiz" data-qid="10-data-structures-trees-graphs-q9" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about Union-Find with path compression and union by size are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q9"><span class="opt-text">Operations are nearly O(1) amortised</span></label><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q9"><span class="opt-text"><code>union</code> returning False means the two elements were already connected, which detects cycles in an undirected graph</span></label><label class="opt" data-correct="0"><input type="checkbox" name="10-data-structures-trees-graphs-q9"><span class="opt-text">It can efficiently split a set into two</span></label><label class="opt" data-correct="1"><input type="checkbox" name="10-data-structures-trees-graphs-q9"><span class="opt-text">It can count connected components incrementally as edges arrive</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>DSU supports merging only. "Un-union" needs other structures, such as link-cut trees.</p></div></div>
+<h2 id="module-project-molecular-graph-analysis"><a class="anchor" href="#module-project-molecular-graph-analysis">#</a>Module project: molecular graph analysis</h2>
+<p><strong>Goal.</strong> Given atoms with coordinates, build the <strong>bond graph</strong> (two atoms are bonded if their distance &lt; 1.2 × the sum of their covalent radii), then:</p>
+<ol>
+<li>find the molecules (connected components) with Union-Find;</li>
+<li>compute each molecule's chemical formula in Hill notation (C first, then H, then the rest alphabetically);</li>
+<li>find the shortest bond path between two atoms with BFS;</li>
+<li>detect whether each molecule contains a ring (a cycle).</li>
+</ol>
+<p>Test it on a methane molecule plus a water molecule placed far apart.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">defaultdict</span><span class="p">,</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">RADIUS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"H"</span><span class="p">:</span> <span class="mf">0.31</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">:</span> <span class="mf">0.76</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">:</span> <span class="mf">0.66</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">:</span> <span class="mf">0.71</span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">DSU</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">p</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">!=</span> <span class="n">x</span><span class="p">:</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">x</span><span class="p">]]</span>
+</span><span class="ln">            <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">x</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">union</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">ra</span><span class="p">,</span> <span class="n">rb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">ra</span> <span class="o">==</span> <span class="n">rb</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="kc">False</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="p">[</span><span class="n">rb</span><span class="p">]</span> <span class="o">=</span> <span class="n">ra</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">True</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">bond_graph</span><span class="p">(</span><span class="n">atoms</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">1.2</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">adj</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)):</span>
+</span><span class="ln">            <span class="p">(</span><span class="n">si</span><span class="p">,</span> <span class="o">*</span><span class="n">ri</span><span class="p">),</span> <span class="p">(</span><span class="n">sj</span><span class="p">,</span> <span class="o">*</span><span class="n">rj</span><span class="p">)</span> <span class="o">=</span> <span class="n">atoms</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">atoms</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">dist</span><span class="p">(</span><span class="n">ri</span><span class="p">,</span> <span class="n">rj</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">scale</span> <span class="o">*</span> <span class="p">(</span><span class="n">RADIUS</span><span class="p">[</span><span class="n">si</span><span class="p">]</span> <span class="o">+</span> <span class="n">RADIUS</span><span class="p">[</span><span class="n">sj</span><span class="p">]):</span>
+</span><span class="ln">                <span class="n">adj</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span><span class="ln">                <span class="n">adj</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">adj</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">hill_formula</span><span class="p">(</span><span class="n">symbols</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">c</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">order</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">el</span><span class="p">:</span> <span class="p">(</span><span class="n">el</span> <span class="o">!=</span> <span class="s2">"C"</span><span class="p">,</span> <span class="n">el</span> <span class="o">!=</span> <span class="s2">"H"</span><span class="p">,</span> <span class="n">el</span><span class="p">)</span> <span class="k">if</span> <span class="s2">"C"</span> <span class="ow">in</span> <span class="n">c</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">el</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">el</span><span class="si">}{</span><span class="n">c</span><span class="p">[</span><span class="n">el</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">c</span><span class="p">[</span><span class="n">el</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">order</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">analyse</span><span class="p">(</span><span class="n">atoms</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">adj</span> <span class="o">=</span> <span class="n">bond_graph</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">dsu</span> <span class="o">=</span> <span class="n">DSU</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">))</span>
+</span><span class="ln">    <span class="n">has_ring</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">u</span> <span class="o">&lt;</span> <span class="n">v</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">dsu</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+</span><span class="ln">                <span class="n">has_ring</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+</span><span class="ln">    <span class="n">molecules</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)):</span>
+</span><span class="ln">        <span class="n">molecules</span><span class="p">[</span><span class="n">dsu</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">ring_roots</span> <span class="o">=</span> <span class="p">{</span><span class="n">dsu</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">has_ring</span><span class="p">}</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">members</span> <span class="ow">in</span> <span class="n">molecules</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="n">hill_formula</span><span class="p">(</span><span class="n">atoms</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">members</span><span class="p">),</span> <span class="s2">"atoms"</span><span class="p">,</span> <span class="n">members</span><span class="p">,</span> <span class="s2">"ring:"</span><span class="p">,</span> <span class="n">root</span> <span class="ow">in</span> <span class="n">ring_roots</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">adj</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">shortest_bond_path</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">prev</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="p">{</span><span class="n">a</span><span class="p">:</span> <span class="kc">None</span><span class="p">},</span> <span class="n">deque</span><span class="p">([</span><span class="n">a</span><span class="p">])</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">q</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">u</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">u</span> <span class="o">==</span> <span class="n">b</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">path</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">            <span class="k">while</span> <span class="n">u</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">);</span> <span class="n">u</span> <span class="o">=</span> <span class="n">prev</span><span class="p">[</span><span class="n">u</span><span class="p">]</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">path</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">prev</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">prev</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">=</span> <span class="n">u</span><span class="p">;</span> <span class="n">q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">atoms</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"H"</span><span class="p">,</span> <span class="mf">0.63</span><span class="p">,</span> <span class="mf">0.63</span><span class="p">,</span> <span class="mf">0.63</span><span class="p">),</span> <span class="p">(</span><span class="s2">"H"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.63</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.63</span><span class="p">,</span> <span class="mf">0.63</span><span class="p">),</span>
+</span><span class="ln">         <span class="p">(</span><span class="s2">"H"</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.63</span><span class="p">,</span> <span class="mf">0.63</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.63</span><span class="p">),</span> <span class="p">(</span><span class="s2">"H"</span><span class="p">,</span> <span class="mf">0.63</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.63</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.63</span><span class="p">),</span>
+</span><span class="ln">         <span class="p">(</span><span class="s2">"O"</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"H"</span><span class="p">,</span> <span class="mf">10.96</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"H"</span><span class="p">,</span> <span class="mf">9.76</span><span class="p">,</span> <span class="mf">0.93</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">adj</span> <span class="o">=</span> <span class="n">analyse</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"path H1 -&gt; H2:"</span><span class="p">,</span> <span class="n">shortest_bond_path</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">" C -&gt; O:"</span><span class="p">,</span> <span class="n">shortest_bond_path</span><span class="p">(</span><span class="n">adj</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">ring</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.39</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1.39</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">analyse</span><span class="p">(</span><span class="n">ring</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math
+from collections import Counter, defaultdict, deque
+
+RADIUS = {&quot;H&quot;: 0.31, &quot;C&quot;: 0.76, &quot;O&quot;: 0.66, &quot;N&quot;: 0.71}
+
+class DSU:
+    def __init__(self, n):
+        self.p = list(range(n))
+    def find(self, x):
+        while self.p[x] != x:
+            self.p[x] = self.p[self.p[x]]
+            x = self.p[x]
+        return x
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra == rb:
+            return False
+        self.p[rb] = ra
+        return True
+
+def bond_graph(atoms, scale=1.2):
+    adj = defaultdict(list)
+    for i in range(len(atoms)):
+        for j in range(i + 1, len(atoms)):
+            (si, *ri), (sj, *rj) = atoms[i], atoms[j]
+            if math.dist(ri, rj) &lt; scale * (RADIUS[si] + RADIUS[sj]):
+                adj[i].append(j)
+                adj[j].append(i)
+    return adj
+
+def hill_formula(symbols):
+    c = Counter(symbols)
+    order = sorted(c, key=lambda el: (el != &quot;C&quot;, el != &quot;H&quot;, el) if &quot;C&quot; in c else (0, 0, el))
+    return &quot;&quot;.join(f&quot;{el}{c[el] if c[el] &gt; 1 else &#x27;&#x27;}&quot; for el in order)
+
+def analyse(atoms):
+    adj = bond_graph(atoms)
+    dsu = DSU(len(atoms))
+    has_ring = defaultdict(bool)
+    for u in adj:
+        for v in adj[u]:
+            if u &lt; v and not dsu.union(u, v):
+                has_ring[u] = True
+    molecules = defaultdict(list)
+    for i in range(len(atoms)):
+        molecules[dsu.find(i)].append(i)
+    ring_roots = {dsu.find(u) for u in has_ring}
+    for root, members in molecules.items():
+        print(hill_formula(atoms[i][0] for i in members), &quot;atoms&quot;, members, &quot;ring:&quot;, root in ring_roots)
+    return adj
+
+def shortest_bond_path(adj, a, b):
+    prev, q = {a: None}, deque([a])
+    while q:
+        u = q.popleft()
+        if u == b:
+            path = []
+            while u is not None:
+                path.append(u); u = prev[u]
+            return path[::-1]
+        for v in adj[u]:
+            if v not in prev:
+                prev[v] = u; q.append(v)
+    return None
+
+atoms = [(&quot;C&quot;, 0, 0, 0), (&quot;H&quot;, 0.63, 0.63, 0.63), (&quot;H&quot;, -0.63, -0.63, 0.63),
+         (&quot;H&quot;, -0.63, 0.63, -0.63), (&quot;H&quot;, 0.63, -0.63, -0.63),
+         (&quot;O&quot;, 10, 0, 0), (&quot;H&quot;, 10.96, 0, 0), (&quot;H&quot;, 9.76, 0.93, 0)]
+adj = analyse(atoms)
+print(&quot;path H1 -&gt; H2:&quot;, shortest_bond_path(adj, 1, 2), &quot; C -&gt; O:&quot;, shortest_bond_path(adj, 0, 5))
+
+ring = [(&quot;C&quot;, math.cos(k * math.pi / 3) * 1.39, math.sin(k * math.pi / 3) * 1.39, 0) for k in range(6)]
+analyse(ring)</textarea></div>
+<ul>
+<li><strong>L4</strong> Covalent radii in Å. A bond exists if the distance is under 1.2 × (rᵢ + rⱼ), a standard heuristic used by visualisers such as VMD and ASE.</li>
+<li><strong>L6–L18</strong> A compact DSU. <code>find</code> uses <em>path halving</em> (L10): each node on the path is pointed to its grandparent, which gives nearly the same benefit as full compression in one pass. <code>union</code> returns False if the two atoms were already connected.</li>
+<li><strong>L21–L29</strong> O(n²) pair loop, fine for small molecules. For 10⁵+ atoms, use a cell list or a k-d tree (<code>scipy.spatial.cKDTree</code>) to bring it to O(n). Star-unpacking splits the symbol from the coordinates, and <code>math.dist</code> is the Euclidean distance.</li>
+<li><strong>L31–L34</strong> Hill notation: if carbon is present, C comes first, then H, then the others alphabetically. Without carbon, everything is alphabetical. The sort key is a tuple, and <code>False &lt; True</code>, so <code>el != "C"</code> puts C first and <code>el != "H"</code> puts H second. A count of 1 is omitted.</li>
+<li><strong>L36–L43</strong> We feed each undirected edge once (<code>u &lt; v</code>) into the DSU. If an edge joins two atoms that are <strong>already connected</strong>, it closes a cycle. That is cycle detection for free.</li>
+<li><strong>L44–L46</strong> Group the atoms by their root representative into molecules.</li>
+<li><strong>L47–L49</strong> Map the ring flags to molecule roots and report each molecule's formula.</li>
+<li><strong>L52–L64</strong> Standard BFS with parent pointers gives the fewest-bonds path. It returns <code>None</code> between different molecules (C → O).</li>
+<li><strong>L66–L70</strong> The test system: CH₄ around the origin and H₂O 10 Å away. Expect <code>CH4 … ring: False</code> and <code>H2O … ring: False</code>, a 3-atom path H1→C→H2, and <code>None</code> for C→O.</li>
+<li><strong>L72–L73</strong> A benzene-like ring of six carbons 1.39 Å apart is reported as <code>C6 … ring: True</code>. (Hydrogens are omitted to keep the example small.)</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Validate a BST.</strong> Write <code>is_bst(root)</code> in O(n). Explain why checking only <code>left.val &lt; node.val &lt; right.val</code> at each node is wrong.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">N</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">v</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">r</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">is_bst</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">"-inf"</span><span class="p">),</span> <span class="n">hi</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">node</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">True</span>
+</span><span class="ln">    <span class="k">if</span> <span class="ow">not</span> <span class="n">lo</span> <span class="o">&lt;</span> <span class="n">node</span><span class="o">.</span><span class="n">val</span> <span class="o">&lt;</span> <span class="n">hi</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">False</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">is_bst</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">val</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_bst</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">good</span> <span class="o">=</span> <span class="n">N</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">N</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">N</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">N</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="n">N</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">N</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">N</span><span class="p">(</span><span class="mi">9</span><span class="p">)))</span>
+</span><span class="ln"><span class="n">sneaky</span> <span class="o">=</span> <span class="n">N</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">N</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">N</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">N</span><span class="p">(</span><span class="mi">6</span><span class="p">)),</span> <span class="n">N</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">is_bst</span><span class="p">(</span><span class="n">good</span><span class="p">),</span> <span class="n">is_bst</span><span class="p">(</span><span class="n">sneaky</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>class N:
+    def __init__(self, v, l=None, r=None):
+        self.val, self.left, self.right = v, l, r
+
+def is_bst(node, lo=float(&quot;-inf&quot;), hi=float(&quot;inf&quot;)):
+    if node is None:
+        return True
+    if not lo &lt; node.val &lt; hi:
+        return False
+    return is_bst(node.left, lo, node.val) and is_bst(node.right, node.val, hi)
+
+good = N(5, N(3, N(2), N(4)), N(8, N(7), N(9)))
+sneaky = N(5, N(3, N(2), N(6)), N(8))
+print(is_bst(good), is_bst(sneaky))</textarea></div>
+<ul>
+<li><strong>L5</strong> Each call carries the open interval (lo, hi) that every value in this subtree must lie in.</li>
+<li><strong>L6–L7</strong> An empty subtree is valid.</li>
+<li><strong>L8–L9</strong> The node must respect <strong>all</strong> its ancestors' constraints, not just its parent's.</li>
+<li><strong>L10</strong> Going left tightens the upper bound to the node's value. Going right tightens the lower bound. Each node is visited once, so the time is O(n).</li>
+<li><strong>L13</strong> <code>sneaky</code> passes the naive parent–child test (6 &gt; 3 locally), but 6 sits in the <em>left</em> subtree of 5, so it violates the BST property. Our interval check catches it: prints <code>True False</code>.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Number of islands.</strong> Count the connected groups of <code>1</code>s (4-neighbour connectivity) in a grid two ways: with an iterative DFS flood fill, and with Union-Find.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">grid</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"11000"</span><span class="p">,</span>
+</span><span class="ln">        <span class="s2">"11011"</span><span class="p">,</span>
+</span><span class="ln">        <span class="s2">"00100"</span><span class="p">,</span>
+</span><span class="ln">        <span class="s2">"00011"</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">islands_dfs</span><span class="p">(</span><span class="n">g</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">R</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln">    <span class="n">seen</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">R</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">C</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">g</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">c</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"1"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">                <span class="n">stack</span> <span class="o">=</span> <span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)]</span>
+</span><span class="ln">                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span>
+</span><span class="ln">                <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+</span><span class="ln">                    <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">                    <span class="k">for</span> <span class="n">ny</span><span class="p">,</span> <span class="n">nx</span> <span class="ow">in</span> <span class="p">((</span><span class="n">y</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">y</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span><span class="p">)):</span>
+</span><span class="ln">                        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">ny</span> <span class="o">&lt;</span> <span class="n">R</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">nx</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="ow">and</span> <span class="n">g</span><span class="p">[</span><span class="n">ny</span><span class="p">][</span><span class="n">nx</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"1"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span><span class="ln">                            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">((</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
+</span><span class="ln">                            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">count</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">islands_dsu</span><span class="p">(</span><span class="n">g</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">R</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln">    <span class="n">parent</span> <span class="o">=</span> <span class="p">{(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="k">if</span> <span class="n">g</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">c</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">}</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">parent</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">!=</span> <span class="n">p</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">parent</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="n">parent</span><span class="p">[</span><span class="n">parent</span><span class="p">[</span><span class="n">p</span><span class="p">]]</span>
+</span><span class="ln">            <span class="n">p</span> <span class="o">=</span> <span class="n">parent</span><span class="p">[</span><span class="n">p</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">p</span>
+</span><span class="ln">    <span class="k">for</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="n">parent</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">nb</span> <span class="ow">in</span> <span class="p">((</span><span class="n">r</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">nb</span> <span class="ow">in</span> <span class="n">parent</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">parent</span><span class="p">[</span><span class="n">find</span><span class="p">(</span><span class="n">nb</span><span class="p">)]</span> <span class="o">=</span> <span class="n">find</span><span class="p">((</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">len</span><span class="p">({</span><span class="n">find</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parent</span><span class="p">})</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">islands_dfs</span><span class="p">(</span><span class="n">grid</span><span class="p">),</span> <span class="n">islands_dsu</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>grid = [&quot;11000&quot;,
+        &quot;11011&quot;,
+        &quot;00100&quot;,
+        &quot;00011&quot;]
+
+def islands_dfs(g):
+    R, C = len(g), len(g[0])
+    seen, count = set(), 0
+    for r in range(R):
+        for c in range(C):
+            if g[r][c] == &quot;1&quot; and (r, c) not in seen:
+                count += 1
+                stack = [(r, c)]
+                seen.add((r, c))
+                while stack:
+                    y, x = stack.pop()
+                    for ny, nx in ((y+1, x), (y-1, x), (y, x+1), (y, x-1)):
+                        if 0 &lt;= ny &lt; R and 0 &lt;= nx &lt; C and g[ny][nx] == &quot;1&quot; and (ny, nx) not in seen:
+                            seen.add((ny, nx))
+                            stack.append((ny, nx))
+    return count
+
+def islands_dsu(g):
+    R, C = len(g), len(g[0])
+    parent = {(r, c): (r, c) for r in range(R) for c in range(C) if g[r][c] == &quot;1&quot;}
+    def find(p):
+        while parent[p] != p:
+            parent[p] = parent[parent[p]]
+            p = parent[p]
+        return p
+    for (r, c) in parent:
+        for nb in ((r + 1, c), (r, c + 1)):
+            if nb in parent:
+                parent[find(nb)] = find((r, c))
+    return len({find(p) for p in parent})
+
+print(islands_dfs(grid), islands_dsu(grid))</textarea></div>
+<ul>
+<li><strong>L6–L21</strong> DFS flood fill. Each new unvisited land cell starts an island (L11–L12). The explicit stack visits the whole island. Every cell is pushed at most once, so the time is O(R·C).</li>
+<li><strong>L13–L14</strong> Mark cells as seen when they are <strong>pushed</strong>, not when popped, to avoid duplicate pushes.</li>
+<li><strong>L23–L35</strong> The DSU version keeps a dict of parents over the land cells only. Each land cell is united with its right and down neighbours (that covers every edge exactly once). The island count is the number of distinct roots.</li>
+<li><strong>L37</strong> Both print 4.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Course schedule order.</strong> Given <code>n = 4</code> courses and prerequisite pairs <code>[(1,0),(2,0),(3,1),(3,2)]</code> (to take 1 you need 0, and so on), return a valid order or <code>[]</code> if impossible. Use DFS with three colours instead of Kahn's algorithm.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">find_order</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">prereqs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">graph</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">course</span><span class="p">,</span> <span class="n">pre</span> <span class="ow">in</span> <span class="n">prereqs</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">graph</span><span class="p">[</span><span class="n">pre</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">course</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">WHITE</span><span class="p">,</span> <span class="n">GRAY</span><span class="p">,</span> <span class="n">BLACK</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="n">color</span> <span class="o">=</span> <span class="p">[</span><span class="n">WHITE</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span>
+</span><span class="ln">    <span class="n">order</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">color</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="n">GRAY</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">graph</span><span class="p">[</span><span class="n">u</span><span class="p">]:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">color</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">==</span> <span class="n">GRAY</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">return</span> <span class="kc">False</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">color</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">==</span> <span class="n">WHITE</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">visit</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+</span><span class="ln">                <span class="k">return</span> <span class="kc">False</span>
+</span><span class="ln">        <span class="n">color</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">=</span> <span class="n">BLACK</span>
+</span><span class="ln">        <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">True</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">color</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">==</span> <span class="n">WHITE</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">visit</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">order</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">find_order</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]),</span> <span class="n">find_order</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]))</span>
+</span></code></pre><textarea class="raw" hidden>def find_order(n, prereqs):
+    graph = [[] for _ in range(n)]
+    for course, pre in prereqs:
+        graph[pre].append(course)
+    WHITE, GRAY, BLACK = 0, 1, 2
+    color = [WHITE] * n
+    order = []
+
+    def visit(u):
+        color[u] = GRAY
+        for v in graph[u]:
+            if color[v] == GRAY:
+                return False
+            if color[v] == WHITE and not visit(v):
+                return False
+        color[u] = BLACK
+        order.append(u)
+        return True
+
+    for u in range(n):
+        if color[u] == WHITE and not visit(u):
+            return []
+    return order[::-1]
+
+print(find_order(4, [(1, 0), (2, 0), (3, 1), (3, 2)]), find_order(2, [(0, 1), (1, 0)]))</textarea></div>
+<ul>
+<li><strong>L2–L4</strong> The edge pre → course means "pre must come before course".</li>
+<li><strong>L5–L6</strong> Three colours: WHITE (unvisited), GRAY (on the current DFS path) and BLACK (fully explored).</li>
+<li><strong>L10</strong> Entering u: mark it as on the path.</li>
+<li><strong>L12–L13</strong> Meeting a GRAY vertex means we found a <strong>back edge</strong>, i.e. a cycle, so no order exists.</li>
+<li><strong>L14–L15</strong> Recurse into unvisited vertices and propagate failure.</li>
+<li><strong>L16–L17</strong> u is finished only after all its descendants. Appending it then produces a <strong>reverse</strong> topological order.</li>
+<li><strong>L23</strong> Reversing gives a valid order, e.g. <code>[0, 2, 1, 3]</code>. The cyclic case returns <code>[]</code>.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="10-data-structures-trees-graphs">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="09-data-structures-linear.html">← 09. Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</a><a class="next" href="11-algorithms-complexity.html">11. Algorithms and Complexity Analysis →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

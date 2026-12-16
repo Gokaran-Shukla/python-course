@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started: How Python Runs Your Code · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="active"><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="01-getting-started">
+  <div class="module-hero">
+    <div class="kicker">Module 01 <span class="pill focus">Foundation</span><span class="pill">⏱ 3 h</span><span class="pill">8 quizzes</span></div>
+    <h1>Getting Started: How Python Runs Your Code</h1>
+    <p class="lede">Install Python, use the REPL, write scripts, and understand what the interpreter actually does with your source: tokens, bytecode, and the virtual machine.</p>
+    <div class="mod-score" data-mod="01-getting-started"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#1-1-what-python-is-and-isnt">1.1 What Python is (and isn&#x27;t)</a></li><li><a href="#1-2-installing-python-and-choosing-tools">1.2 Installing Python and choosing tools</a></li><li><a href="#1-3-your-first-programs-print-input-comments">1.3 Your first programs: print, input, comments</a></li><li><a href="#1-4-what-the-interpreter-does-from-source-to-bytecode">1.4 What the interpreter does: from source to bytecode</a></li><li><a href="#1-5-errors-are-your-friends-reading-a-traceback">1.5 Errors are your friends: reading a traceback</a></li><li><a href="#module-project-a-unit-converter-cli">Module project: a unit-converter CLI</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Welcome. This course assumes <strong>no prior Python</strong>, but it will not treat you like a tourist. From the very first module we explain not only <em>what</em> Python does but <em>how</em> and <em>why</em>. By Module 22 you will read CPython's bytecode, reason about memory allocators and write research-grade, tested, fast scientific code.</p>
+<p><strong>How to use every module</strong></p>
+<ol>
+<li>Read a section, then <strong>run every code block</strong>: press <strong>▶ Run</strong>, then <strong>✎ Edit</strong>, change something, and run again. Predict the output <em>before</em> you run.</li>
+<li>Answer the <strong>quiz</strong> right after each concept. Single-answer quizzes have one correct option; multiple-answer quizzes may have several. Select <em>all</em> that apply.</li>
+<li>At the end of each module, build the <strong>project</strong>, then attempt the <strong>challenge problems</strong> before opening the line-by-line solution.</li>
+</ol>
+<h2 id="1-1-what-python-is-and-isnt"><a class="anchor" href="#1-1-what-python-is-and-isnt">#</a>1.1 What Python is (and isn't)</h2>
+<p>Python is a <strong>high-level, dynamically typed, garbage-collected, multi-paradigm</strong> programming language. Each word matters:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Consequence for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High-level</td>
+<td>You manipulate objects such as lists and dicts, not raw memory addresses</td>
+<td>Fast to write, slower to execute than C</td>
+</tr>
+<tr>
+<td>Dynamically typed</td>
+<td><em>Objects</em> have types; <em>names</em> do not. A name can refer to an <code>int</code> now and a <code>str</code> later</td>
+<td>Flexible, but type errors appear at run time</td>
+</tr>
+<tr>
+<td>Strongly typed</td>
+<td>Python refuses to silently mix incompatible types (<code>"3" + 4</code> is an error)</td>
+<td>Fewer silent bugs than JavaScript or Perl</td>
+</tr>
+<tr>
+<td>Garbage-collected</td>
+<td>Memory is freed automatically when objects become unreachable</td>
+<td>No <code>free()</code>, but you can still leak (Module 17)</td>
+</tr>
+<tr>
+<td>Multi-paradigm</td>
+<td>Procedural, object-oriented and functional styles all work</td>
+<td>Choose the right tool per problem</td>
+</tr>
+</tbody>
+</table>
+<p>"Python" is a <strong>language specification</strong>. The program that runs it is an <strong>implementation</strong>. The reference implementation, written in C, is <strong>CPython</strong>; it is almost certainly what you have installed. Others exist: <strong>PyPy</strong> (with a JIT compiler, often 4–10× faster on pure-Python loops), <strong>MicroPython</strong> (for microcontrollers), and <strong>Pyodide</strong> (CPython compiled to WebAssembly). Pyodide is what runs the ▶ Run buttons on this site.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">platform</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>                       <span class="c1"># exact version string</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">platform</span><span class="o">.</span><span class="n">python_implementation</span><span class="p">())</span>  <span class="c1"># 'CPython'</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">version_info</span> <span class="o">&gt;=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>       <span class="c1"># tuple comparison: are we on 3.10+?</span>
+</span></code></pre><textarea class="raw" hidden>import sys, platform
+print(sys.version)                       # exact version string
+print(platform.python_implementation())  # &#x27;CPython&#x27;
+print(sys.version_info &gt;= (3, 10))       # tuple comparison: are we on 3.10+?</textarea></div>
+<aside class="callout note"><div class="callout-title">Which version?</div><p>This course targets <strong>Python 3.10+</strong> and points out features of 3.11–3.13 where relevant: faster CPython, <code>ExceptionGroup</code>, and the free-threaded build. Python 2 reached end of life in 2020. Never start new code in it.</p></aside>
+<div class="quiz" data-qid="01-getting-started-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which statement best describes <strong>CPython</strong>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q1"><span class="opt-text">A faster version of Python that compiles to machine code</span></label><label class="opt" data-correct="1"><input type="radio" name="01-getting-started-q1"><span class="opt-text">The reference implementation of the Python language, written in C</span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q1"><span class="opt-text">A library for calling C functions from Python</span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q1"><span class="opt-text">The Python package index</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>CPython is <em>the</em> standard interpreter, written in C. PyPy is the JIT-compiled alternative. <code>ctypes</code> and <code>cffi</code> call C. PyPI is the package index.</p></div></div>
+<div class="quiz" data-qid="01-getting-started-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Python is described as <em>dynamically</em> <strong>and</strong> <em>strongly</em> typed. Which statements follow from that? (Select all that apply.)</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="01-getting-started-q2"><span class="opt-text">The same name may refer to objects of different types at different times</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-getting-started-q2"><span class="opt-text"><code>"3" + 4</code> raises a <code>TypeError</code> instead of producing <code>"34"</code> or <code>7</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-getting-started-q2"><span class="opt-text">Variables must be declared with a type before use</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-getting-started-q2"><span class="opt-text">Type errors are always caught before the program starts running</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Dynamic: types belong to objects, and names can be rebound freely. Strong: no implicit coercion between unrelated types. There are no type declarations (hints are optional and not enforced at run time), and type errors surface at run time.</p></div></div>
+<h2 id="1-2-installing-python-and-choosing-tools"><a class="anchor" href="#1-2-installing-python-and-choosing-tools">#</a>1.2 Installing Python and choosing tools</h2>
+<p><strong>Install.</strong> On Linux and macOS, Python 3 is usually present (<code>python3 --version</code>). Otherwise use the official installer from python.org, or a distribution manager: <code>uv</code>, <code>pyenv</code>, or <code>conda</code>/<code>mamba</code> for scientific stacks. On Windows, tick <strong>"Add python.exe to PATH"</strong> in the installer.</p>
+<div class="code" data-lang="bash"><div class="code-head"><span class="code-label">Shell · display only</span><span class="code-actions"></span></div><pre><code><span class="ln">python3<span class="w"> </span>--version<span class="w">          </span><span class="c1"># check the interpreter</span>
+</span><span class="ln">python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>--version<span class="w">   </span><span class="c1"># pip = package installer, always run it *through* the interpreter</span>
+</span><span class="ln">python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w">      </span><span class="c1"># create an isolated environment (Module 16)</span>
+</span><span class="ln"><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">  </span><span class="c1"># Windows: .venv\Scripts\activate</span>
+</span></code></pre><textarea class="raw" hidden>python3 --version          # check the interpreter
+python3 -m pip --version   # pip = package installer, always run it *through* the interpreter
+python3 -m venv .venv      # create an isolated environment (Module 16)
+source .venv/bin/activate  # Windows: .venv\Scripts\activate</textarea></div>
+<p><strong>Three ways to run Python</strong></p>
+<ol>
+<li><strong>REPL</strong> (Read–Eval–Print Loop): type <code>python3</code> and press Enter. Each expression's value is echoed. It is perfect for experiments. <code>_</code> holds the last result.</li>
+<li><strong>Scripts</strong>: put code in <code>hello.py</code> and run <code>python3 hello.py</code>.</li>
+<li><strong>Notebooks</strong> (Jupyter): cells mixing code, output and prose. They are great for exploration. Keep production logic in <code>.py</code> modules (Module 22 explains why).</li>
+</ol>
+<p><strong>Editors.</strong> VS Code (with the Python + Pylance extensions) or PyCharm. Both give you autocompletion, linting, a debugger and type checking.</p>
+<aside class="callout tip"><div class="callout-title">Always use `python -m pip`</div><p><code>python -m pip install X</code> guarantees the package goes into the <em>same</em> interpreter you run. A bare <code>pip</code> may belong to a different Python on your PATH, which is the most common beginner installation bug.</p></aside>
+<div class="quiz" data-qid="01-getting-started-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>You have three Pythons installed. What is the safest way to install <code>numpy</code> for the interpreter <code>python3.12</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q3"><span class="opt-text"><code>pip install numpy</code></span></label><label class="opt" data-correct="1"><input type="radio" name="01-getting-started-q3"><span class="opt-text"><code>python3.12 -m pip install numpy</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q3"><span class="opt-text"><code>sudo pip install numpy</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q3"><span class="opt-text">Download numpy and copy it into your project folder</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>-m pip</code> runs pip <em>as a module of that exact interpreter</em>. <code>sudo pip</code> can damage the system Python that your OS depends on.</p></div></div>
+<h2 id="1-3-your-first-programs-print-input-comments"><a class="anchor" href="#1-3-your-first-programs-print-input-comments">#</a>1.3 Your first programs: print, input, comments</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># A comment starts with # and runs to the end of the line.</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"Hello, world!"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"Sum:"</span><span class="p">,</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span>                 <span class="c1"># print accepts many arguments, separated by spaces</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"-"</span><span class="p">)</span>        <span class="c1"># change the separator</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"no newline"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" | "</span><span class="p">)</span>       <span class="c1"># change the line ending</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"same line"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden># A comment starts with # and runs to the end of the line.
+print(&quot;Hello, world!&quot;)
+print(&quot;Sum:&quot;, 2 + 3)                 # print accepts many arguments, separated by spaces
+print(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, sep=&quot;-&quot;)        # change the separator
+print(&quot;no newline&quot;, end=&quot; | &quot;)       # change the line ending
+print(&quot;same line&quot;)</textarea></div>
+<p><code>input()</code> reads a line of text from the keyboard. It <strong>always returns a <code>str</code></strong>:</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Your name? "</span><span class="p">)</span>          <span class="c1"># e.g. user types: Ada</span>
+</span><span class="ln"><span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Your age? "</span><span class="p">))</span>       <span class="c1"># convert the text "36" to the int 36</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hello </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, next year you will be </span><span class="si">{</span><span class="n">age</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>name = input(&quot;Your name? &quot;)          # e.g. user types: Ada
+age = int(input(&quot;Your age? &quot;))       # convert the text &quot;36&quot; to the int 36
+print(f&quot;Hello {name}, next year you will be {age + 1}.&quot;)</textarea></div>
+<p>The <code>f"..."</code> syntax is an <strong>f-string</strong> (formatted string literal). Expressions inside <code>{}</code> are evaluated and inserted. You will use it constantly.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">3</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">y</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>    <span class="c1"># :.3f -&gt; 3 decimal places</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">=}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>                 <span class="c1"># self-documenting: prints x=7, y=3 (3.8+)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'centered'</span><span class="si">:</span><span class="s2">^20</span><span class="si">}</span><span class="s2">|"</span><span class="p">)</span>          <span class="c1"># alignment inside a width of 20</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mi">1234567</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>                <span class="c1"># thousands separator</span>
+</span></code></pre><textarea class="raw" hidden>x, y = 7, 3
+print(f&quot;{x} / {y} = {x / y:.3f}&quot;)    # :.3f -&gt; 3 decimal places
+print(f&quot;{x=}, {y=}&quot;)                 # self-documenting: prints x=7, y=3 (3.8+)
+print(f&quot;{&#x27;centered&#x27;:^20}|&quot;)          # alignment inside a width of 20
+print(f&quot;{1234567:,}&quot;)                # thousands separator</textarea></div>
+<p><strong>Indentation is syntax.</strong> Python uses indentation, not braces, to group statements. The standard is <strong>4 spaces</strong>. Mixing tabs and spaces raises <code>TabError</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python · raises on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">if</span> <span class="kc">True</span><span class="p">:</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"this is not indented"</span><span class="p">)</span>   <span class="c1"># IndentationError</span>
+</span></code></pre><textarea class="raw" hidden>if True:
+print(&quot;this is not indented&quot;)   # IndentationError</textarea></div>
+<div class="quiz" data-qid="01-getting-started-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>type(input("n? "))</code> return if the user types <code>42</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q4"><span class="opt-text"><code>&lt;class 'int'&gt;</code></span></label><label class="opt" data-correct="1"><input type="radio" name="01-getting-started-q4"><span class="opt-text"><code>&lt;class 'str'&gt;</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q4"><span class="opt-text"><code>&lt;class 'float'&gt;</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q4"><span class="opt-text">It depends on what the user typed</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>input()</code> always returns a string. Convert explicitly with <code>int()</code> / <code>float()</code>, and be ready for a <code>ValueError</code> if the text is not a number.</p></div></div>
+<div class="quiz" data-qid="01-getting-started-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which of these print exactly <code>3.14</code> (with nothing else on the line)?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="01-getting-started-q5"><span class="opt-text"><code>print(f"{3.14159:.2f}")</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-getting-started-q5"><span class="opt-text"><code>print(round(3.14159, 2))</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-getting-started-q5"><span class="opt-text"><code>print(f"{3.14159:.3f}")</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-getting-started-q5"><span class="opt-text"><code>print("3.14")</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>.2f</code> formats to two decimals, and <code>round(…, 2)</code> gives the float 3.14, which prints as <code>3.14</code>. <code>.3f</code> prints <code>3.142</code>.</p></div></div>
+<h2 id="1-4-what-the-interpreter-does-from-source-to-bytecode"><a class="anchor" href="#1-4-what-the-interpreter-does-from-source-to-bytecode">#</a>1.4 What the interpreter does: from source to bytecode</h2>
+<p>When you run <code>python3 hello.py</code>, CPython does <strong>not</strong> execute your text directly. It runs a pipeline:</p>
+<ol>
+<li><strong>Tokenize</strong>: split the text into tokens (<code>NAME</code>, <code>OP</code>, <code>NUMBER</code>, …).</li>
+<li><strong>Parse</strong>: build an <strong>Abstract Syntax Tree</strong> (AST), a tree that represents the program's structure.</li>
+<li><strong>Compile</strong>: turn the AST into <strong>bytecode</strong>, compact instructions for a virtual stack machine, stored in a <em>code object</em>.</li>
+<li><strong>Execute</strong>: the <strong>evaluation loop</strong> (in <code>Python/ceval.c</code>) runs the bytecode one instruction at a time.</li>
+</ol>
+<p>You can watch every stage from Python itself:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">ast</span><span class="o">,</span><span class="w"> </span><span class="nn">dis</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">src</span> <span class="o">=</span> <span class="s2">"x = 2 + y * 3"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">src</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>   <span class="c1"># stage 2: the tree</span>
+</span><span class="ln"><span class="n">code</span> <span class="o">=</span> <span class="nb">compile</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s2">"&lt;demo&gt;"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">)</span>        <span class="c1"># stage 3: a code object</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">code</span><span class="p">))</span>
+</span><span class="ln"><span class="n">dis</span><span class="o">.</span><span class="n">dis</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>                                <span class="c1"># human-readable bytecode</span>
+</span></code></pre><textarea class="raw" hidden>import ast, dis
+
+src = &quot;x = 2 + y * 3&quot;
+print(ast.dump(ast.parse(src), indent=1))   # stage 2: the tree
+code = compile(src, &quot;&lt;demo&gt;&quot;, &quot;exec&quot;)        # stage 3: a code object
+print(type(code))
+dis.dis(code)                                # human-readable bytecode</textarea></div>
+<p>Notice that <code>2 + y * 3</code> becomes stack operations: load <code>2</code>, load <code>y</code>, load <code>3</code>, multiply, add, store into <code>x</code>. Module 18 explores this in depth. For now, keep the mental model: <strong>Python is compiled to bytecode, then interpreted.</strong> That is why a syntax error anywhere in a file stops the whole file from running, even lines before the error. Compilation happens first.</p>
+<aside class="callout deep"><div class="callout-title">Where do .pyc files come from?</div><p>When you <code>import</code> a module, CPython caches its bytecode in <code>__pycache__/module.cpython-312.pyc</code>. The next import skips tokenizing, parsing and compiling if the source has not changed. The <em>main</em> script you run directly is not cached.</p></aside>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python · raises on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"Will this line run?"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span>      <span class="c1"># missing parenthesis: SyntaxError, so NOTHING above runs</span>
+</span></code></pre><textarea class="raw" hidden>print(&quot;Will this line run?&quot;)
+x = (1 + 2      # missing parenthesis: SyntaxError, so NOTHING above runs</textarea></div>
+<div class="quiz" data-qid="01-getting-started-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A file has a valid <code>print("start")</code> on line 1 and a syntax error on line 50. What happens when you run it?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q6"><span class="opt-text"><code>start</code> is printed, then a <code>SyntaxError</code> is raised at line 50</span></label><label class="opt" data-correct="1"><input type="radio" name="01-getting-started-q6"><span class="opt-text">Only a <code>SyntaxError</code> is reported; <code>start</code> is never printed</span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q6"><span class="opt-text">Python skips line 50 and runs everything else</span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q6"><span class="opt-text">The behaviour depends on the operating system</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The whole file is compiled to bytecode <em>before</em> execution starts. A syntax error aborts compilation, so no line runs. In contrast, a <em>runtime</em> error such as <code>NameError</code> on line 50 would happen only after lines 1–49 have run.</p></div></div>
+<div class="quiz" data-qid="01-getting-started-q7" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which are stages CPython performs before executing your script? (Select all that apply.)</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="01-getting-started-q7"><span class="opt-text">Tokenizing the source text</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-getting-started-q7"><span class="opt-text">Building an abstract syntax tree</span></label><label class="opt" data-correct="1"><input type="checkbox" name="01-getting-started-q7"><span class="opt-text">Compiling to bytecode</span></label><label class="opt" data-correct="0"><input type="checkbox" name="01-getting-started-q7"><span class="opt-text">Compiling to native x86/ARM machine code</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Standard CPython interprets bytecode. (CPython 3.13 ships an <em>experimental</em>, off-by-default JIT, and PyPy JIT-compiles hot loops, but neither is part of the normal pipeline.)</p></div></div>
+<h2 id="1-5-errors-are-your-friends-reading-a-traceback"><a class="anchor" href="#1-5-errors-are-your-friends-reading-a-traceback">#</a>1.5 Errors are your friends: reading a traceback</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python · raises on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">divide</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">average</span><span class="p">([])</span>
+</span></code></pre><textarea class="raw" hidden>def divide(a, b):
+    return a / b
+
+def average(values):
+    return divide(sum(values), len(values))
+
+average([])</textarea></div>
+<p>Read a traceback <strong>from the bottom up</strong>:</p>
+<ul>
+<li>The <strong>last line</strong> names the exception type and message: <code>ZeroDivisionError: division by zero</code>.</li>
+<li>The lines above it are the <strong>call stack</strong>: <code>average</code> called <code>divide</code>, which failed on <code>return a / b</code>.</li>
+<li>Python 3.11+ even points at the exact sub-expression with <code>^^^^^</code>.</li>
+</ul>
+<p>Common beginner exceptions: <code>NameError</code> (name not defined, often a typo), <code>TypeError</code> (wrong type for an operation), <code>ValueError</code> (right type, bad value: <code>int("abc")</code>), <code>IndexError</code>, <code>KeyError</code>, <code>AttributeError</code>, <code>IndentationError</code>.</p>
+<div class="quiz" data-qid="01-getting-started-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>In a traceback, where is the most specific information about <em>what</em> went wrong?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q8"><span class="opt-text">The first line, <code>Traceback (most recent call last):</code></span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q8"><span class="opt-text">The line with the outermost function call</span></label><label class="opt" data-correct="1"><input type="radio" name="01-getting-started-q8"><span class="opt-text">The final line, with the exception type and message</span></label><label class="opt" data-correct="0"><input type="radio" name="01-getting-started-q8"><span class="opt-text">There is no such information; you must use a debugger</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>"Most recent call last" means the bottom of the traceback is where the exception was raised, and the very last line says what it was.</p></div></div>
+<h2 id="module-project-a-unit-converter-cli"><a class="anchor" href="#module-project-a-unit-converter-cli">#</a>Module project: a unit-converter CLI</h2>
+<p><strong>Goal.</strong> Write <code>convert.py</code>, a small command-line tool. It asks for a value and a unit (<code>km</code>, <code>mi</code>, <code>kg</code>, <code>lb</code>, <code>C</code>, <code>F</code>), prints the converted value to 3 decimals, and keeps going until the user types <code>q</code>. It must not crash on bad input.</p>
+<p><strong>Skills practised:</strong> <code>input</code>, <code>print</code>, f-strings, conversion with <code>float()</code>, <code>if/elif</code>, a <code>while</code> loop (preview of Module 3) and catching <code>ValueError</code>.</p>
+<p><strong>Steps</strong></p>
+<ol>
+<li>Write the conversion table: km→mi ×0.621371, mi→km ×1.609344, kg→lb ×2.204623, lb→kg ×0.453592, C→F (×9/5+32), F→C ((x−32)×5/9).</li>
+<li>Loop: read a line, stop on <code>q</code>, otherwise split it into a number and a unit.</li>
+<li>Convert and print with <code>:.3f</code>. If anything is invalid, print a friendly message and continue.</li>
+</ol>
+<p>The browser runner cannot read the keyboard, so test your logic with a list of fake inputs first. That is good practice anyway, because it makes code testable.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">unit</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">unit</span> <span class="o">=</span> <span class="n">unit</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">unit</span> <span class="o">==</span> <span class="s2">"km"</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span> <span class="o">*</span> <span class="mf">0.621371</span><span class="p">,</span> <span class="s2">"mi"</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="n">unit</span> <span class="o">==</span> <span class="s2">"mi"</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span> <span class="o">*</span> <span class="mf">1.609344</span><span class="p">,</span> <span class="s2">"km"</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="n">unit</span> <span class="o">==</span> <span class="s2">"kg"</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span> <span class="o">*</span> <span class="mf">2.204623</span><span class="p">,</span> <span class="s2">"lb"</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="n">unit</span> <span class="o">==</span> <span class="s2">"lb"</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span> <span class="o">*</span> <span class="mf">0.453592</span><span class="p">,</span> <span class="s2">"kg"</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="n">unit</span> <span class="o">==</span> <span class="s2">"c"</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span><span class="p">,</span> <span class="s2">"F"</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="n">unit</span> <span class="o">==</span> <span class="s2">"f"</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="mi">32</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">9</span><span class="p">,</span> <span class="s2">"C"</span>
+</span><span class="ln">    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown unit </span><span class="si">{</span><span class="n">unit</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">parts</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"Please type: &lt;number&gt; &lt;unit&gt;, e.g. 12 km"</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln">        <span class="n">result</span><span class="p">,</span> <span class="n">new_unit</span> <span class="o">=</span> <span class="n">convert</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">result</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">new_unit</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">fake_inputs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"10 km"</span><span class="p">,</span> <span class="s2">"100 F"</span><span class="p">,</span> <span class="s2">"3.5 kg"</span><span class="p">,</span> <span class="s2">"abc km"</span><span class="p">,</span> <span class="s2">"12 parsecs"</span><span class="p">,</span> <span class="s2">"7"</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fake_inputs</span><span class="p">:</span>          <span class="c1"># in the real program: line = input("&gt; ")</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"q"</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"Bye!"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">break</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">handle</span><span class="p">(</span><span class="n">line</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def convert(value, unit):
+    unit = unit.lower()
+    if unit == &quot;km&quot;:
+        return value * 0.621371, &quot;mi&quot;
+    elif unit == &quot;mi&quot;:
+        return value * 1.609344, &quot;km&quot;
+    elif unit == &quot;kg&quot;:
+        return value * 2.204623, &quot;lb&quot;
+    elif unit == &quot;lb&quot;:
+        return value * 0.453592, &quot;kg&quot;
+    elif unit == &quot;c&quot;:
+        return value * 9 / 5 + 32, &quot;F&quot;
+    elif unit == &quot;f&quot;:
+        return (value - 32) * 5 / 9, &quot;C&quot;
+    raise ValueError(f&quot;unknown unit {unit!r}&quot;)
+
+def handle(line):
+    parts = line.split()
+    if len(parts) != 2:
+        return &quot;Please type: &lt;number&gt; &lt;unit&gt;, e.g. 12 km&quot;
+    try:
+        value = float(parts[0])
+        result, new_unit = convert(value, parts[1])
+    except ValueError as err:
+        return f&quot;Error: {err}&quot;
+    return f&quot;{value:g} {parts[1]} = {result:.3f} {new_unit}&quot;
+
+fake_inputs = [&quot;10 km&quot;, &quot;100 F&quot;, &quot;3.5 kg&quot;, &quot;abc km&quot;, &quot;12 parsecs&quot;, &quot;7&quot;, &quot;q&quot;]
+for line in fake_inputs:          # in the real program: line = input(&quot;&gt; &quot;)
+    if line.strip().lower() == &quot;q&quot;:
+        print(&quot;Bye!&quot;)
+        break
+    print(handle(line))</textarea></div>
+<ul>
+<li><strong>L1</strong> <code>convert</code> is a <em>pure function</em>: it takes inputs, returns outputs, and has no printing or input. Pure functions are easy to test.</li>
+<li><strong>L2</strong> <code>.lower()</code> makes units case-insensitive (<code>KM</code>, <code>Km</code> and <code>km</code> all work).</li>
+<li><strong>L3–L14</strong> An <code>if/elif</code> chain picks the formula. Each branch returns a <strong>tuple</strong> <code>(value, unit)</code>. Returning two things at once is idiomatic Python.</li>
+<li><strong>L15</strong> If no branch matched, we <code>raise ValueError</code>. <code>{unit!r}</code> inserts <code>repr(unit)</code>, which shows the quotes, so the user sees exactly what they typed.</li>
+<li><strong>L17</strong> <code>handle</code> turns one line of text into one reply string.</li>
+<li><strong>L18</strong> <code>.split()</code> with no argument splits on any run of whitespace and ignores leading/trailing spaces.</li>
+<li><strong>L19–L20</strong> Guard clause: reject malformed input early with a helpful message.</li>
+<li><strong>L21–L25</strong> <code>float()</code> raises <code>ValueError</code> on bad numbers, and <code>convert</code> raises it on bad units. One <code>except</code> handles both.</li>
+<li><strong>L26</strong> <code>:g</code> prints the input compactly (<code>10</code> instead of <code>10.0</code>), and <code>:.3f</code> gives exactly 3 decimals.</li>
+<li><strong>L28–L33</strong> The driver loop. Replacing <code>input()</code> with a list of fake inputs lets us test without a keyboard. In the real CLI, write <code>while True: line = input("&gt; ")</code>.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Bytecode detective.</strong> Use <code>dis</code> to compare <code>x = a + b</code> with <code>x = a.__add__(b)</code>. Which one produces more instructions, and why is the operator form generally preferred?</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"--- operator form"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">dis</span><span class="o">.</span><span class="n">dis</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="s2">"x = a + b"</span><span class="p">,</span> <span class="s2">"&lt;op&gt;"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"--- explicit dunder call"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">dis</span><span class="o">.</span><span class="n">dis</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="s2">"x = a.__add__(b)"</span><span class="p">,</span> <span class="s2">"&lt;call&gt;"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import dis
+print(&quot;--- operator form&quot;)
+dis.dis(compile(&quot;x = a + b&quot;, &quot;&lt;op&gt;&quot;, &quot;exec&quot;))
+print(&quot;--- explicit dunder call&quot;)
+dis.dis(compile(&quot;x = a.__add__(b)&quot;, &quot;&lt;call&gt;&quot;, &quot;exec&quot;))</textarea></div>
+<ul>
+<li><strong>L1</strong> <code>dis</code> disassembles code objects into readable instructions.</li>
+<li><strong>L3</strong> The operator form compiles to: load <code>a</code>, load <code>b</code>, one <code>BINARY_OP (+)</code>, then store. That is just four instructions.</li>
+<li><strong>L5</strong> The explicit form must load <code>a</code>, look up the <strong>attribute</strong> <code>__add__</code> (a dictionary lookup on the type), load <code>b</code>, then perform a <strong>call</strong>. That means more instructions and a slower path.</li>
+<li><strong>Why prefer <code>+</code>:</strong> besides speed, <code>a + b</code> implements the full protocol. If <code>a.__add__(b)</code> returns <code>NotImplemented</code>, Python then tries <code>b.__radd__(a)</code> (Module 13). Calling <code>__add__</code> directly skips that fallback, so it is <em>less correct</em> as well as slower.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Compile-time vs run-time.</strong> Predict which of these snippets prints <code>A</code> before failing, then verify: (a) <code>print("A"); 1/0</code> (b) <code>print("A"); return 5</code> at module level (c) <code>print("A"); undefined_name</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">src</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"a"</span><span class="p">,</span> <span class="s1">'print("A"); 1/0'</span><span class="p">),</span>
+</span><span class="ln">                   <span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="s1">'print("A"); return 5'</span><span class="p">),</span>
+</span><span class="ln">                   <span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="s1">'print("A"); undefined_name'</span><span class="p">)]:</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">code</span> <span class="o">=</span> <span class="nb">compile</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">)</span>      <span class="c1"># stage 1-3</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">SyntaxError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">"-&gt; SyntaxError at compile time:"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">msg</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">continue</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">exec</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="p">{})</span>                          <span class="c1"># stage 4</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">"-&gt; printed A, then runtime"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>for label, src in [(&quot;a&quot;, &#x27;print(&quot;A&quot;); 1/0&#x27;),
+                   (&quot;b&quot;, &#x27;print(&quot;A&quot;); return 5&#x27;),
+                   (&quot;c&quot;, &#x27;print(&quot;A&quot;); undefined_name&#x27;)]:
+    try:
+        code = compile(src, label, &quot;exec&quot;)      # stage 1-3
+    except SyntaxError as e:
+        print(label, &quot;-&gt; SyntaxError at compile time:&quot;, e.msg)
+        continue
+    try:
+        exec(code, {})                          # stage 4
+    except Exception as e:
+        print(label, &quot;-&gt; printed A, then runtime&quot;, type(e).__name__)</textarea></div>
+<ul>
+<li><strong>L1–L3</strong> We store each snippet as a string so we can compile it ourselves.</li>
+<li><strong>L5</strong> <code>compile()</code> runs tokenizing, parsing and bytecode generation, but executes nothing.</li>
+<li><strong>L6–L8</strong> (b) fails <em>here</em>: <code>return</code> outside a function is a <strong>syntax</strong> error, so <code>A</code> is never printed.</li>
+<li><strong>L10</strong> <code>exec</code> runs the bytecode in a fresh, empty namespace <code>{}</code>.</li>
+<li><strong>L11–L12</strong> (a) prints <code>A</code> and then raises <code>ZeroDivisionError</code>. (c) prints <code>A</code> and then raises <code>NameError</code>. Python only discovers that a name is undefined when it tries to look it up at run time.</li>
+<li><strong>Lesson:</strong> syntax errors are detected for the whole file before anything runs, while all other errors happen when the faulty line executes.</li>
+</ul></div></details>
+<p><strong>Challenge 3: An f-string table.</strong> Print a right-aligned multiplication table for 1–9 where each cell is 4 characters wide, the header row is underlined with <code>-</code>, and the first column is separated by <code>|</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">n</span> <span class="o">=</span> <span class="mi">9</span>
+</span><span class="ln"><span class="n">header</span> <span class="o">=</span> <span class="s2">"    |"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">j</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">header</span><span class="p">))</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">row</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2"> |"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>n = 9
+header = &quot;    |&quot; + &quot;&quot;.join(f&quot;{j:&gt;4}&quot; for j in range(1, n + 1))
+print(header)
+print(&quot;-&quot; * len(header))
+for i in range(1, n + 1):
+    row = f&quot;{i:&gt;3} |&quot; + &quot;&quot;.join(f&quot;{i * j:&gt;4}&quot; for j in range(1, n + 1))
+    print(row)</textarea></div>
+<ul>
+<li><strong>L2</strong> <code>f"{j:&gt;4}"</code> right-aligns <code>j</code> in 4 characters. <code>"".join(...)</code> glues the generated pieces together without separators. This is far faster than repeated <code>+=</code> on strings (Module 6).</li>
+<li><strong>L4</strong> String repetition: <code>"-" * k</code> builds a line of exactly the header's length.</li>
+<li><strong>L5–L6</strong> For each row, the label <code>i</code> is right-aligned in 3 characters plus <code>" |"</code>, followed by nine 4-wide products.</li>
+<li><strong>Takeaway:</strong> the format spec mini-language <code>[fill][align][width][,][.precision][type]</code> covers almost all tabular output without any library.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="01-getting-started">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><span></span><a class="next" href="02-values-types-operators.html">02. Values, Types and Operators →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

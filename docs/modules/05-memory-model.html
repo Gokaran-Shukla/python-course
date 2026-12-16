@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names, Objects and the Memory Model · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class="active"><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="05-memory-model">
+  <div class="module-hero">
+    <div class="kicker">Module 05 <span class="pill focus">★★★ Core focus</span><span class="pill">⏱ 8 h</span><span class="pill">13 quizzes</span></div>
+    <h1>Names, Objects and the Memory Model</h1>
+    <p class="lede">The single most important mental model in Python. Names are references to objects; identity vs equality; mutability; aliasing; how arguments are passed; shallow vs deep copy; the += puzzle; interning and caches; a first look at reference counting.</p>
+    <div class="mod-score" data-mod="05-memory-model"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#5-1-names-objects-and-binding">5.1 Names, objects and binding</a></li><li><a href="#5-2-identity-is-versus-equality">5.2 Identity (is) versus equality (==)</a></li><li><a href="#5-3-mutable-and-immutable-types">5.3 Mutable and immutable types</a></li><li><a href="#5-4-how-arguments-are-passed-call-by-sharing">5.4 How arguments are passed: call by sharing</a></li><li><a href="#5-5-augmented-assignment-and-the-famous-tuple-puzzle">5.5 Augmented assignment and the famous tuple puzzle</a></li><li><a href="#5-6-copying-shallow-vs-deep">5.6 Copying: shallow vs deep</a></li><li><a href="#5-7-interning-the-small-int-cache-and-why-is-sometimes-works">5.7 Interning, the small-int cache and why is &quot;sometimes works&quot;</a></li><li><a href="#5-8-first-look-at-reference-counting-and-object-lifetime">5.8 First look at reference counting and object lifetime</a></li><li><a href="#module-project-write-deep_equal-and-my_deepcopy">Module project: write deep_equal and my_deepcopy</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>If you remember one module from this course, make it this one. Almost every "weird" Python behaviour comes from one fact: <strong>Python variables are names bound to objects, not boxes that contain values.</strong> Use the <strong>🧠 Visualize memory</strong> button on every example here and watch the arrows.</p>
+<h2 id="5-1-names-objects-and-binding"><a class="anchor" href="#5-1-names-objects-and-binding">#</a>5.1 Names, objects and binding</h2>
+<p>Every object has three things:</p>
+<ol>
+<li>an <strong>identity</strong>: a unique, constant integer, <code>id(obj)</code>, which in CPython is its memory address;</li>
+<li>a <strong>type</strong>: <code>type(obj)</code>, also constant;</li>
+<li>a <strong>value</strong>: which may or may not change, depending on whether the type is mutable.</li>
+</ol>
+<p>A <strong>name</strong> (a variable) is just a label in a namespace (a dict-like table) that <strong>refers</strong> to an object. Assignment <code>x = expr</code> never copies anything. It evaluates <code>expr</code> to an object and <strong>binds</strong> the name <code>x</code> to that object.</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="n">a</span>          <span class="c1"># bind b to the SAME object; no copy</span>
+</span><span class="ln"><span class="n">b</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>       <span class="c1"># [1, 2, 3, 4]: there is only one list</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="nb">id</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>a = [1, 2, 3]
+b = a          # bind b to the SAME object; no copy
+b.append(4)
+print(a)       # [1, 2, 3, 4]: there is only one list
+print(id(a) == id(b), a is b)</textarea></div>
+<p>Rebinding a name never affects the object or other names:</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>     <span class="c1"># b now refers to a NEW list; a is untouched</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>a = [1, 2, 3]
+b = a
+b = [9, 9]     # b now refers to a NEW list; a is untouched
+print(a, b)</textarea></div>
+<aside class="callout note"><div class="callout-title">Mental model: labels, not boxes</div><p>In C, <code>int x = 5;</code> reserves a box named x and puts 5 in it. In Python, <code>x = 5</code> takes the label "x" and ties it to an int object 5 that lives elsewhere. Two labels can be tied to one object. An object with no labels or references left can be reclaimed.</p></aside>
+<div class="quiz" data-qid="05-memory-model-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>a = [1]; b = a; a = a + [2]</code>, what is <code>b</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="05-memory-model-q1"><span class="opt-text"><code>[1]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q1"><span class="opt-text"><code>[1, 2]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q1"><span class="opt-text"><code>[2]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q1"><span class="opt-text">NameError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>a + [2]</code> builds a <strong>new</strong> list and rebinds <code>a</code> to it. <code>b</code> still refers to the original <code>[1]</code>. (Compare <code>a += [2]</code> in §5.5, which mutates in place!)</p></div></div>
+<div class="quiz" data-qid="05-memory-model-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>id()</code> are true in CPython?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q2"><span class="opt-text"><code>id(x)</code> is constant for the lifetime of the object</span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q2"><span class="opt-text">Two objects that exist at the same time never share an id</span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-memory-model-q2"><span class="opt-text">Two objects with equal values always have the same id</span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q2"><span class="opt-text">An id can be reused after the object is destroyed</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The id is the object's address. A new object may later be allocated at a freed address, so ids are unique only among <em>simultaneously alive</em> objects.</p></div></div>
+<h2 id="5-2-identity-is-versus-equality"><a class="anchor" href="#5-2-identity-is-versus-equality">#</a>5.2 Identity (<code>is</code>) versus equality (<code>==</code>)</h2>
+<ul>
+<li><code>a is b</code> asks: <strong>are these the same object?</strong> It compares ids, cannot be overridden, and is O(1).</li>
+<li><code>a == b</code> asks: <strong>do these have equal values?</strong> It calls <code>a.__eq__(b)</code>, which each type defines (Module 13).</li>
+</ul>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="ow">is</span> <span class="n">y</span><span class="p">)</span>   <span class="c1"># equal values, different objects</span>
+</span><span class="ln"><span class="n">z</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="n">z</span><span class="p">,</span> <span class="n">x</span> <span class="ow">is</span> <span class="n">z</span><span class="p">)</span>   <span class="c1"># same object</span>
+</span></code></pre><textarea class="raw" hidden>x = [1, 2, 3]
+y = [1, 2, 3]
+print(x == y, x is y)   # equal values, different objects
+z = x
+print(x == z, x is z)   # same object</textarea></div>
+<p><strong>Use <code>is</code> only for singletons</strong>: <code>None</code>, <code>True</code>, <code>False</code>, <code>Ellipsis</code> and your own sentinel objects. Use <code>==</code> for everything else.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">_MISSING</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>            <span class="c1"># a unique sentinel: no other object is it</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">_MISSING</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">d</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">default</span> <span class="ow">is</span> <span class="n">_MISSING</span><span class="p">:</span>    <span class="c1"># distinguishes "no default" from default=None</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">default</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">get</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>_MISSING = object()            # a unique sentinel: no other object is it
+def get(d, key, default=_MISSING):
+    if key in d:
+        return d[key]
+    if default is _MISSING:    # distinguishes &quot;no default&quot; from default=None
+        raise KeyError(key)
+    return default
+
+print(get({&quot;a&quot;: 1}, &quot;b&quot;, None))</textarea></div>
+<aside class="callout deep"><div class="callout-title">Containers check identity first</div><p><code>x in container</code>, <code>list.index</code>, <code>list.count</code> and <code>==</code> between containers use <code>PyObject_RichCompare</code> with an <strong>identity shortcut</strong>: if two elements <em>are</em> the same object, they count as equal without calling <code>__eq__</code>. That is why <code>nan = float("nan"); nan in [nan]</code> is <code>True</code> even though <code>nan == nan</code> is <code>False</code>.</p></aside>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">nan</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">nan</span> <span class="o">==</span> <span class="n">nan</span><span class="p">,</span> <span class="n">nan</span> <span class="ow">in</span> <span class="p">[</span><span class="n">nan</span><span class="p">],</span> <span class="p">[</span><span class="n">nan</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="n">nan</span><span class="p">],</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)]</span> <span class="o">==</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)])</span>
+</span></code></pre><textarea class="raw" hidden>nan = float(&quot;nan&quot;)
+print(nan == nan, nan in [nan], [nan] == [nan], [float(&quot;nan&quot;)] == [float(&quot;nan&quot;)])</textarea></div>
+<div class="quiz" data-qid="05-memory-model-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which comparison is the idiomatic way to test whether <code>result</code> is None?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q3"><span class="opt-text"><code>result == None</code></span></label><label class="opt" data-correct="1"><input type="radio" name="05-memory-model-q3"><span class="opt-text"><code>result is None</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q3"><span class="opt-text"><code>not result</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q3"><span class="opt-text"><code>type(result) == None</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>None</code> is a singleton, so identity is exact and fast. <code>== None</code> can be fooled by a custom <code>__eq__</code>, and <code>not result</code> is also True for 0, <code>""</code> and <code>[]</code>.</p></div></div>
+<div class="quiz" data-qid="05-memory-model-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Given <code>a = [1, 2]; b = [1, 2]; c = a</code>, which are <code>True</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q4"><span class="opt-text"><code>a == b</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-memory-model-q4"><span class="opt-text"><code>a is b</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q4"><span class="opt-text"><code>a is c</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q4"><span class="opt-text"><code>a == c</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>a</code> and <code>b</code> are distinct but equal lists. <code>c</code> is another name for <code>a</code>'s object.</p></div></div>
+<h2 id="5-3-mutable-and-immutable-types"><a class="anchor" href="#5-3-mutable-and-immutable-types">#</a>5.3 Mutable and immutable types</h2>
+<table>
+<thead>
+<tr>
+<th>Immutable (value can never change)</th>
+<th>Mutable (can change in place)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>float</code>, <code>complex</code>, <code>bool</code>, <code>str</code>, <code>bytes</code>, <code>tuple</code>, <code>frozenset</code>, <code>range</code>, <code>None</code></td>
+<td><code>list</code>, <code>dict</code>, <code>set</code>, <code>bytearray</code>, most user-defined class instances</td>
+</tr>
+</tbody>
+</table>
+<p>"Changing" an immutable object always produces a <strong>new</strong> object:</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="s2">"hello"</span>
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">s</span>
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="n">s</span> <span class="o">+</span> <span class="s2">" world"</span>      <span class="c1"># new str object; t still refers to the old one</span>
+</span><span class="ln"><span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
+</span><span class="ln"><span class="n">m</span> <span class="o">=</span> <span class="n">n</span>
+</span><span class="ln"><span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>                <span class="c1"># ints are immutable: n is rebound to a new int 11</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>s = &quot;hello&quot;
+t = s
+s = s + &quot; world&quot;      # new str object; t still refers to the old one
+n = 10
+m = n
+n += 1                # ints are immutable: n is rebound to a new int 11
+print(t, s, m, n)</textarea></div>
+<aside class="callout warn"><div class="callout-title">An immutable container can hold mutable objects</div><p>A tuple's <strong>references</strong> can't change, but the objects they refer to can:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"x"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>        <span class="c1"># allowed: we mutate the list, not the tuple</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>t = ([1, 2], &quot;x&quot;)
+t[0].append(3)        # allowed: we mutate the list, not the tuple
+print(t)</textarea></div>
+<p>So "immutable" means "the container's own slots never change". It is <em>not</em> "deeply frozen". This is why such a tuple is <strong>not hashable</strong> (Module 8).</p></aside>
+<div class="quiz" data-qid="05-memory-model-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which types are immutable?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q5"><span class="opt-text"><code>tuple</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q5"><span class="opt-text"><code>frozenset</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-memory-model-q5"><span class="opt-text"><code>bytearray</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q5"><span class="opt-text"><code>str</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-memory-model-q5"><span class="opt-text"><code>dict</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>bytearray</code> is the mutable twin of <code>bytes</code>. <code>frozenset</code> is the immutable twin of <code>set</code>.</p></div></div>
+<h2 id="5-4-how-arguments-are-passed-call-by-sharing"><a class="anchor" href="#5-4-how-arguments-are-passed-call-by-sharing">#</a>5.4 How arguments are passed: call by sharing</h2>
+<p>Python is neither "call by value" nor "call by reference" in the C++ sense. It is <strong>call by object reference</strong> (also called <em>call by sharing</em>): the parameter becomes <strong>a new name bound to the same object</strong> the caller passed.</p>
+<ul>
+<li>If the function <strong>mutates</strong> that object, the caller sees the change.</li>
+<li>If the function <strong>rebinds</strong> its parameter, the caller is unaffected.</li>
+</ul>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">mutate</span><span class="p">(</span><span class="n">lst</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">lst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">99</span><span class="p">)</span>        <span class="c1"># changes the shared object</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">rebind</span><span class="p">(</span><span class="n">lst</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>          <span class="c1"># only the local name moves</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span><span class="ln"><span class="n">mutate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln"><span class="n">rebind</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>               <span class="c1"># [1, 2, 99]</span>
+</span></code></pre><textarea class="raw" hidden>def mutate(lst):
+    lst.append(99)        # changes the shared object
+
+def rebind(lst):
+    lst = [0, 0]          # only the local name moves
+
+data = [1, 2]
+mutate(data)
+rebind(data)
+print(data)               # [1, 2, 99]</textarea></div>
+<p><strong>Design rule:</strong> a function should either mutate its argument and return <code>None</code> (like <code>list.sort()</code>), or leave it alone and return a new object (like <code>sorted()</code>). Doing both confuses callers.</p>
+<div class="quiz" data-qid="05-memory-model-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is printed?</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="n">items</span> <span class="o">+=</span> <span class="p">[</span><span class="n">n</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">x</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln"><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">ys</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def f(n, items):
+    n += 1
+    items += [n]
+
+x, ys = 1, [1]
+f(x, ys)
+print(x, ys)</textarea></div></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q6"><span class="opt-text"><code>2 [1, 2]</code></span></label><label class="opt" data-correct="1"><input type="radio" name="05-memory-model-q6"><span class="opt-text"><code>1 [1, 2]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q6"><span class="opt-text"><code>1 [1]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q6"><span class="opt-text"><code>2 [1]</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>n += 1</code> rebinds the local <code>n</code> to a new int, so the caller's <code>x</code> is unchanged. <code>items += [n]</code> <strong>mutates</strong> the shared list in place (lists implement <code>+=</code> as <code>extend</code>, §5.5).</p></div></div>
+<h2 id="5-5-augmented-assignment-and-the-famous-tuple-puzzle"><a class="anchor" href="#5-5-augmented-assignment-and-the-famous-tuple-puzzle">#</a>5.5 Augmented assignment and the famous tuple puzzle</h2>
+<p><code>x += y</code> is <strong>not</strong> just shorthand for <code>x = x + y</code>. Python first tries the in-place method <code>x.__iadd__(y)</code>:</p>
+<ul>
+<li><strong>Mutable</strong> types (list, set, dict <code>|=</code>, bytearray) implement <code>__iadd__</code> by <strong>modifying the object</strong> and returning it. Every alias sees the change.</li>
+<li><strong>Immutable</strong> types have no <code>__iadd__</code>, so Python falls back to <code>x = x + y</code>, which makes a <strong>new</strong> object.</li>
+</ul>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">2</span><span class="p">]</span>       <span class="c1"># in place: b sees it</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="n">c</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">+=</span> <span class="p">(</span><span class="mi">2</span><span class="p">,)</span>      <span class="c1"># new tuple: d unchanged</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>a = [1]
+b = a
+a += [2]       # in place: b sees it
+c = (1,)
+d = c
+c += (2,)      # new tuple: d unchanged
+print(a, b, c, d)</textarea></div>
+<p>Now the puzzle. What does this do?</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python · raises on purpose</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+</span></code></pre><textarea class="raw" hidden>t = ([1, 2], 3)
+t[0] += [4]</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>   <span class="c1"># ([1, 2, 4], 3): it raised AND it mutated!</span>
+</span></code></pre><textarea class="raw" hidden>t = ([1, 2], 3)
+try:
+    t[0] += [4]
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)
+print(t)   # ([1, 2, 4], 3): it raised AND it mutated!</textarea></div>
+<p>The explanation is in the bytecode. <code>t[0] += [4]</code> compiles to (1) load <code>t[0]</code>, (2) call <code>__iadd__</code> on that list, <strong>which mutates it</strong> and succeeds, then (3) store the result back into <code>t[0]</code>. Step 3 is a tuple item assignment, which fails. The mutation has already happened.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
+</span><span class="ln"><span class="n">dis</span><span class="o">.</span><span class="n">dis</span><span class="p">(</span><span class="s2">"t[0] += [4]"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import dis
+dis.dis(&quot;t[0] += [4]&quot;)</textarea></div>
+<div class="quiz" data-qid="05-memory-model-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>a = [1, 2]; b = a; a = a + [3]</code>, what are <code>a</code> and <code>b</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="05-memory-model-q7"><span class="opt-text"><code>a = [1, 2, 3]</code>, <code>b = [1, 2]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q7"><span class="opt-text">Both <code>[1, 2, 3]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q7"><span class="opt-text">Both <code>[1, 2]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q7"><span class="opt-text"><code>a = [1, 2]</code>, <code>b = [1, 2, 3]</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>a + [3]</code> creates a new list and rebinds <code>a</code>. With <code>a += [3]</code>, both names would see <code>[1, 2, 3]</code>.</p></div></div>
+<div class="quiz" data-qid="05-memory-model-q8" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>t = ([1], 2); t[0] += [5]</code> are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q8"><span class="opt-text">It raises <code>TypeError</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q8"><span class="opt-text">Afterwards <code>t[0]</code> is <code>[1, 5]</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-memory-model-q8"><span class="opt-text">Afterwards <code>t</code> is unchanged</span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-memory-model-q8"><span class="opt-text">It succeeds silently</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The list's <code>__iadd__</code> mutates it, and then storing back into the tuple raises. The effect is visible after the exception. The lesson: never apply augmented assignment to mutable elements of a tuple. Call <code>t[0].extend([5])</code> instead.</p></div></div>
+<h2 id="5-6-copying-shallow-vs-deep"><a class="anchor" href="#5-6-copying-shallow-vs-deep">#</a>5.6 Copying: shallow vs deep</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b = a</code></td>
+<td>the same object (an alias)</td>
+</tr>
+<tr>
+<td><code>a[:]</code>, <code>list(a)</code>, <code>a.copy()</code>, <code>copy.copy(a)</code></td>
+<td><strong>shallow copy</strong>: a new outer container whose elements are the <strong>same</strong> inner objects</td>
+</tr>
+<tr>
+<td><code>copy.deepcopy(a)</code></td>
+<td><strong>deep copy</strong>: recursively new containers all the way down</td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+</span><span class="ln"><span class="n">grid</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span>
+</span><span class="ln"><span class="n">shallow</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+</span><span class="ln"><span class="n">deep</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+</span><span class="ln"><span class="n">grid</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">99</span>         <span class="c1"># mutate an inner list</span>
+</span><span class="ln"><span class="n">grid</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>     <span class="c1"># mutate the outer list</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">shallow</span><span class="p">)</span>          <span class="c1"># sees 99 (shared inner list), not [5, 6]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">deep</span><span class="p">)</span>             <span class="c1"># completely independent</span>
+</span></code></pre><textarea class="raw" hidden>import copy
+grid = [[1, 2], [3, 4]]
+shallow = grid.copy()
+deep = copy.deepcopy(grid)
+grid[0][0] = 99         # mutate an inner list
+grid.append([5, 6])     # mutate the outer list
+print(shallow)          # sees 99 (shared inner list), not [5, 6]
+print(deep)             # completely independent</textarea></div>
+<aside class="callout deep"><div class="callout-title">How deepcopy handles cycles and sharing</div><p><code>deepcopy</code> keeps a <code>memo</code> dict mapping <code>id(original) → copy</code>. If an object appears twice, or refers to itself, the copy reproduces the same sharing and the same cycle instead of recursing forever. Classes can customise the behaviour with <code>__copy__</code> and <code>__deepcopy__</code>.</p></aside>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln"><span class="n">pair</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span>          <span class="c1"># the same inner list twice</span>
+</span><span class="ln"><span class="n">pair2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">pair2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">pair2</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>    <span class="c1"># True: sharing preserved</span>
+</span><span class="ln"><span class="n">loop</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln"><span class="n">loop</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">loop</span><span class="p">)</span>               <span class="c1"># a list that contains itself</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">loop</span><span class="p">,</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">loop</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">loop</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import copy
+a = [1]
+pair = [a, a]          # the same inner list twice
+pair2 = copy.deepcopy(pair)
+print(pair2[0] is pair2[1])    # True: sharing preserved
+loop = []
+loop.append(loop)               # a list that contains itself
+print(loop, copy.deepcopy(loop)[0][0] is not loop)</textarea></div>
+<p><strong>The list-multiplication trap.</strong> <code>*</code> on a list copies <strong>references</strong>:</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">bad</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span>      <span class="c1"># three references to ONE row</span>
+</span><span class="ln"><span class="n">bad</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln"><span class="n">good</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>   <span class="c1"># three distinct rows</span>
+</span><span class="ln"><span class="n">good</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">good</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>bad = [[0] * 3] * 3      # three references to ONE row
+bad[0][0] = 1
+good = [[0] * 3 for _ in range(3)]   # three distinct rows
+good[0][0] = 1
+print(bad)
+print(good)</textarea></div>
+<p><code>[0] * 3</code> is fine because ints are immutable, so sharing them is harmless. Sharing a mutable row is the bug.</p>
+<div class="quiz" data-qid="05-memory-model-q9" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p><code>m = [[0] * 2] * 2; m[1][1] = 7</code>. What is <code>m</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q9"><span class="opt-text"><code>[[0, 0], [0, 7]]</code></span></label><label class="opt" data-correct="1"><input type="radio" name="05-memory-model-q9"><span class="opt-text"><code>[[0, 7], [0, 7]]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q9"><span class="opt-text"><code>[[7, 7], [7, 7]]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q9"><span class="opt-text">IndexError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Both rows are the same list object, so the change appears in "both". Build grids with a comprehension.</p></div></div>
+<div class="quiz" data-qid="05-memory-model-q10" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Given <code>import copy; a = [[1], [2]]</code>, which create an object where <code>x[0] is a[0]</code> is <code>True</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q10"><span class="opt-text"><code>x = a[:]</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q10"><span class="opt-text"><code>x = list(a)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q10"><span class="opt-text"><code>x = copy.copy(a)</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-memory-model-q10"><span class="opt-text"><code>x = copy.deepcopy(a)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q10"><span class="opt-text"><code>x = a</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Every shallow copy (and the alias itself) shares the inner lists. Only <code>deepcopy</code> makes new inner objects.</p></div></div>
+<h2 id="5-7-interning-the-small-int-cache-and-why-is-sometimes-works"><a class="anchor" href="#5-7-interning-the-small-int-cache-and-why-is-sometimes-works">#</a>5.7 Interning, the small-int cache and why <code>is</code> "sometimes works"</h2>
+<p>CPython <strong>pre-allocates</strong> the integers from −5 to 256 and reuses them. It also <strong>interns</strong> some strings: identifier-like literals, and anything you pass to <code>sys.intern</code>. So <code>is</code> <em>seems</em> to work for small values:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="mi">256</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="mi">256</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">)</span>                         <span class="c1"># True: cached singleton</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s2">"257"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s2">"257"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">)</span>                         <span class="c1"># False: two separate objects</span>
+</span><span class="ln"><span class="n">s1</span> <span class="o">=</span> <span class="s2">"hello_world"</span>
+</span><span class="ln"><span class="n">s2</span> <span class="o">=</span> <span class="s2">"hello_world"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">s1</span> <span class="ow">is</span> <span class="n">s2</span><span class="p">)</span>                       <span class="c1"># often True: compile-time constant, interned</span>
+</span><span class="ln"><span class="n">s3</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="s2">"hello"</span><span class="p">,</span> <span class="s2">"_world"</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">s1</span> <span class="o">==</span> <span class="n">s3</span><span class="p">,</span> <span class="n">s1</span> <span class="ow">is</span> <span class="n">s3</span><span class="p">)</span>             <span class="c1"># equal, but a different object built at run time</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">intern</span><span class="p">(</span><span class="n">s3</span><span class="p">)</span> <span class="ow">is</span> <span class="n">s1</span><span class="p">)</span>           <span class="c1"># intern() returns the canonical copy</span>
+</span></code></pre><textarea class="raw" hidden>a = 256
+b = 256
+print(a is b)                         # True: cached singleton
+a = int(&quot;257&quot;)
+b = int(&quot;257&quot;)
+print(a is b)                         # False: two separate objects
+s1 = &quot;hello_world&quot;
+s2 = &quot;hello_world&quot;
+print(s1 is s2)                       # often True: compile-time constant, interned
+s3 = &quot;&quot;.join([&quot;hello&quot;, &quot;_world&quot;])
+print(s1 == s3, s1 is s3)             # equal, but a different object built at run time
+import sys
+print(sys.intern(s3) is s1)           # intern() returns the canonical copy</textarea></div>
+<aside class="callout warn"><div class="callout-title">Never use `is` to compare numbers or strings</div><p>These caches are <strong>implementation details</strong>. They differ between CPython versions, PyPy, the REPL and scripts (the compiler folds constants within one code object). Python 3.8+ even emits <code>SyntaxWarning: "is" with a literal</code>. Use <code>==</code>.</p></aside>
+<p><strong>Why intern at all?</strong> Attribute names, dict keys and identifiers are compared constantly. If two strings are the same object, comparing them is a single pointer check. <code>sys.intern</code> is also a real memory optimisation when you load millions of repeated strings, such as element symbols in a large structure file.</p>
+<div class="quiz" data-qid="05-memory-model-q11" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why can <code>x = 1000; y = 1000; x is y</code> print different results in different contexts?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="05-memory-model-q11"><span class="opt-text">Whether the two 1000s are the same object depends on compiler constant-folding and caching, which are implementation details</span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q11"><span class="opt-text">Python randomly decides whether ints are equal</span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q11"><span class="opt-text"><code>is</code> compares values for numbers above 256</span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q11"><span class="opt-text">Because 1000 is not a valid int literal</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Within one compiled code block, equal constants may be merged into one object. Across separate REPL lines they are not. Only the range −5..256 is reliably cached in CPython.</p></div></div>
+<h2 id="5-8-first-look-at-reference-counting-and-object-lifetime"><a class="anchor" href="#5-8-first-look-at-reference-counting-and-object-lifetime">#</a>5.8 First look at reference counting and object lifetime</h2>
+<p>Every CPython object stores a <strong>reference count</strong>: the number of references to it (from names, containers, frames and so on). When it drops to <strong>zero</strong>, the object is destroyed <strong>immediately</strong>. <code>del name</code> removes a <em>name</em>; it does not directly destroy an object.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>   <span class="c1"># at least 2: `x` plus the temporary argument reference</span>
+</span><span class="ln"><span class="n">y</span> <span class="o">=</span> <span class="n">x</span>
+</span><span class="ln"><span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>   <span class="c1"># +1 for y, +2 for the list slots</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">y</span>
+</span><span class="ln"><span class="n">lst</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+x = []
+print(sys.getrefcount(x))   # at least 2: `x` plus the temporary argument reference
+y = x
+lst = [x, x]
+print(sys.getrefcount(x))   # +1 for y, +2 for the list slots
+del y
+lst.clear()
+print(sys.getrefcount(x))</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Noisy</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__del__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> destroyed"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="n">Noisy</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">a</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"after del a: still alive via b"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"after b = None"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>class Noisy:
+    def __init__(self, name):
+        self.name = name
+    def __del__(self):
+        print(f&quot;{self.name} destroyed&quot;)
+
+a = Noisy(&quot;A&quot;)
+b = a
+del a
+print(&quot;after del a: still alive via b&quot;)
+b = None
+print(&quot;after b = None&quot;)</textarea></div>
+<p>Reference counting cannot free <strong>cycles</strong> (A refers to B, and B refers to A). CPython's cyclic garbage collector handles those. Module 17 dissects both mechanisms, along with memory leaks, <code>weakref</code>, arenas and <code>tracemalloc</code>.</p>
+<div class="quiz" data-qid="05-memory-model-q12" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>del x</code> do?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q12"><span class="opt-text">Immediately frees the object <code>x</code> refers to</span></label><label class="opt" data-correct="1"><input type="radio" name="05-memory-model-q12"><span class="opt-text">Removes the name <code>x</code>; the object is freed only if no other references remain</span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q12"><span class="opt-text">Sets <code>x</code> to None</span></label><label class="opt" data-correct="0"><input type="radio" name="05-memory-model-q12"><span class="opt-text">Marks the object for the next garbage-collection cycle</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>del</code> unbinds a name (or a container slot). Destruction happens when the reference count reaches zero, possibly immediately, possibly never if the object is still referenced elsewhere.</p></div></div>
+<div class="quiz" data-qid="05-memory-model-q13" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which of these increase the reference count of the object <code>obj</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q13"><span class="opt-text"><code>alias = obj</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q13"><span class="opt-text"><code>container.append(obj)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="05-memory-model-q13"><span class="opt-text">Passing <code>obj</code> as an argument to a function (during the call)</span></label><label class="opt" data-correct="0"><input type="checkbox" name="05-memory-model-q13"><span class="opt-text"><code>copy.deepcopy(obj)</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A deep copy creates <em>new</em> objects that refer to new things. The original gains no references from the copy (only temporarily from the call argument itself).</p></div></div>
+<h2 id="module-project-write-deep_equal-and-my_deepcopy"><a class="anchor" href="#module-project-write-deep_equal-and-my_deepcopy">#</a>Module project: write <code>deep_equal</code> and <code>my_deepcopy</code></h2>
+<p><strong>Goal.</strong> Without using the <code>copy</code> module:</p>
+<ol>
+<li><code>my_deepcopy(obj)</code> handles <code>list</code>, <code>dict</code>, <code>tuple</code>, <code>set</code> and immutable scalars. It must <strong>preserve shared references and cycles</strong> (use a memo dict keyed by <code>id</code>).</li>
+<li><code>share_report(obj)</code> lists every mutable object that is reachable through more than one path, i.e. the aliasing bugs waiting to happen.</li>
+</ol>
+<p>Test it on <code>a = [1]; data = {"x": a, "y": [a, (a,)]}; data["self"] = data</code>.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">my_deepcopy</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">memo</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">memo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">memo</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="n">oid</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">oid</span> <span class="ow">in</span> <span class="n">memo</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">memo</span><span class="p">[</span><span class="n">oid</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">new</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">        <span class="n">memo</span><span class="p">[</span><span class="n">oid</span><span class="p">]</span> <span class="o">=</span> <span class="n">new</span>
+</span><span class="ln">        <span class="n">new</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">my_deepcopy</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">obj</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">new</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">        <span class="n">memo</span><span class="p">[</span><span class="n">oid</span><span class="p">]</span> <span class="o">=</span> <span class="n">new</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">obj</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">            <span class="n">new</span><span class="p">[</span><span class="n">my_deepcopy</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">memo</span><span class="p">)]</span> <span class="o">=</span> <span class="n">my_deepcopy</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">set</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">new</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+</span><span class="ln">        <span class="n">memo</span><span class="p">[</span><span class="n">oid</span><span class="p">]</span> <span class="o">=</span> <span class="n">new</span>
+</span><span class="ln">        <span class="n">new</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">my_deepcopy</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">obj</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="n">my_deepcopy</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">obj</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">oid</span> <span class="ow">in</span> <span class="n">memo</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">memo</span><span class="p">[</span><span class="n">oid</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">new</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">memo</span><span class="p">[</span><span class="n">oid</span><span class="p">]</span> <span class="o">=</span> <span class="n">new</span>
+</span><span class="ln">    <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">new</span> <span class="o">=</span> <span class="n">obj</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">new</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">share_report</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">"root"</span><span class="p">,</span> <span class="n">seen</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">seen</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">seen</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">dict</span><span class="p">,</span> <span class="nb">set</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">seen</span>
+</span><span class="ln">    <span class="n">seen</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">obj</span><span class="p">),</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">seen</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="n">obj</span><span class="p">)])</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">seen</span>
+</span><span class="ln">    <span class="n">items</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">share_report</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="n">k</span><span class="si">!r}</span><span class="s2">]"</span><span class="p">,</span> <span class="n">seen</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">seen</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,)]}</span>
+</span><span class="ln"><span class="n">data</span><span class="p">[</span><span class="s2">"self"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">my_deepcopy</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">c</span><span class="p">[</span><span class="s2">"y"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">c</span><span class="p">[</span><span class="s2">"y"</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"x"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s2">"self"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">c</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">paths</span> <span class="ow">in</span> <span class="n">share_report</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"shared:"</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def my_deepcopy(obj, memo=None):
+    if memo is None:
+        memo = {}
+    oid = id(obj)
+    if oid in memo:
+        return memo[oid]
+    if isinstance(obj, list):
+        new = []
+        memo[oid] = new
+        new.extend(my_deepcopy(x, memo) for x in obj)
+    elif isinstance(obj, dict):
+        new = {}
+        memo[oid] = new
+        for k, v in obj.items():
+            new[my_deepcopy(k, memo)] = my_deepcopy(v, memo)
+    elif isinstance(obj, set):
+        new = set()
+        memo[oid] = new
+        new.update(my_deepcopy(x, memo) for x in obj)
+    elif isinstance(obj, tuple):
+        items = [my_deepcopy(x, memo) for x in obj]
+        if oid in memo:
+            return memo[oid]
+        new = tuple(items)
+        memo[oid] = new
+    else:
+        new = obj
+    return new
+
+def share_report(obj, path=&quot;root&quot;, seen=None):
+    if seen is None:
+        seen = {}
+    if not isinstance(obj, (list, dict, set, tuple)):
+        return seen
+    seen.setdefault(id(obj), []).append(path)
+    if len(seen[id(obj)]) &gt; 1:
+        return seen
+    items = obj.items() if isinstance(obj, dict) else enumerate(obj)
+    for k, v in items:
+        share_report(v, f&quot;{path}[{k!r}]&quot;, seen)
+    return seen
+
+a = [1]
+data = {&quot;x&quot;: a, &quot;y&quot;: [a, (a,)]}
+data[&quot;self&quot;] = data
+c = my_deepcopy(data)
+print(c[&quot;x&quot;] is c[&quot;y&quot;][0] is c[&quot;y&quot;][1][0], c[&quot;x&quot;] is not a, c[&quot;self&quot;] is c)
+for paths in share_report(data).values():
+    if len(paths) &gt; 1:
+        print(&quot;shared:&quot;, paths)</textarea></div>
+<ul>
+<li><strong>L2–L3</strong> Create the memo lazily. <strong>Never</strong> write <code>memo={}</code> as a default (§4.3)!</li>
+<li><strong>L4–L6</strong> If we have already copied this object, return the existing copy. This keeps sharing intact and stops infinite recursion on cycles.</li>
+<li><strong>L7–L10</strong> For a list: create the empty copy, <strong>register it in the memo before recursing</strong>, then fill it. Registering first is what makes cycles work: a child that points back finds the half-built copy.</li>
+<li><strong>L11–L15</strong> Dicts are handled the same way. Keys are hashable and usually immutable, but we copy them through the same function for uniformity.</li>
+<li><strong>L16–L19</strong> Sets work like lists.</li>
+<li><strong>L20–L25</strong> Tuples are immutable, so we cannot create one first and fill it later. We copy the children first. If a child cycle created this tuple's copy in the meantime, we reuse it (L22–L23). Otherwise we build and register it.</li>
+<li><strong>L26–L27</strong> Immutable scalars (int, str, None…) can be shared safely. "Copying" them returns the same object, exactly as <code>copy.deepcopy</code> does.</li>
+<li><strong>L30–L41</strong> <code>share_report</code> walks the object graph, recording every path at which each container is found (<code>setdefault</code> creates the list on the first visit).</li>
+<li><strong>L35–L37</strong> Record the path. If we have been here before, stop descending (this also handles cycles).</li>
+<li><strong>L38–L40</strong> Dicts are walked by key, sequences and sets by position. <code>!r</code> shows string keys with quotes.</li>
+<li><strong>L47</strong> Prints <code>True True True</code>: the three references to <code>a</code> still point to <em>one</em> new list, the copy is independent, and the cycle is reproduced.</li>
+<li><strong>L48–L50</strong> The report shows that <code>a</code> is reachable via <code>root['x']</code>, <code>root['y'][0]</code> and <code>root['y'][1][0]</code>, and that <code>data</code> is reachable through itself.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Predict, then visualize.</strong> Work out the final values of <code>a</code>, <code>b</code> and <code>c</code> by hand, then check with the visualizer.</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">a</span><span class="p">[:]</span>
+</span><span class="ln"><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">c</span> <span class="o">+</span> <span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>a = [1, 2, 3]
+b = a
+c = a[:]
+a[0] = 100
+b += [4]
+c = c + [5]
+a = [7]
+print(a, b, c)</textarea></div>
+<details class="answer"><summary>Solution, line by line</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">a</span><span class="p">[:]</span>
+</span><span class="ln"><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">c</span> <span class="o">+</span> <span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">7</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>a = [1, 2, 3]
+b = a
+c = a[:]
+a[0] = 100
+b += [4]
+c = c + [5]
+a = [7]
+print(a, b, c)</textarea></div>
+<ul>
+<li><strong>L1</strong> List object <strong>L₁</strong> = [1,2,3]; <code>a → L₁</code>.</li>
+<li><strong>L2</strong> <code>b → L₁</code> (alias).</li>
+<li><strong>L3</strong> Slicing builds a new list <strong>L₂</strong> = [1,2,3]; <code>c → L₂</code>.</li>
+<li><strong>L4</strong> Item assignment mutates L₁, which becomes [100,2,3]. Both <code>a</code> and <code>b</code> see it; <code>c</code> doesn't.</li>
+<li><strong>L5</strong> <code>+=</code> on a list calls <code>extend</code> <strong>in place</strong>, so L₁ = [100,2,3,4].</li>
+<li><strong>L6</strong> <code>c + [5]</code> creates a third list <strong>L₃</strong> = [1,2,3,5] and rebinds <code>c</code>. L₂ is now unreferenced and freed at once.</li>
+<li><strong>L7</strong> <code>a</code> is rebound to a new list [7]. L₁ survives because <code>b</code> still refers to it.</li>
+<li><strong>L8</strong> Prints <code>[7] [100, 2, 3, 4] [1, 2, 3, 5]</code>.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Immutable but not frozen.</strong> Write <code>is_deeply_immutable(obj)</code> that returns True only if obj and everything reachable from it is immutable (int, float, complex, bool, str, bytes, None, or tuples/frozensets of such). Explain how this relates to hashability.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">SCALARS</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">complex</span><span class="p">,</span> <span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="kc">None</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">is_deeply_immutable</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">SCALARS</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">True</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">)):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">is_deeply_immutable</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">obj</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">False</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">frozenset</span><span class="p">({(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}),</span> <span class="p">([],),</span> <span class="s2">"text"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">hash</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">hashable</span> <span class="o">=</span> <span class="kc">True</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">hashable</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">22</span><span class="p">),</span> <span class="n">is_deeply_immutable</span><span class="p">(</span><span class="n">obj</span><span class="p">),</span> <span class="n">hashable</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>SCALARS = (int, float, complex, bool, str, bytes, type(None))
+
+def is_deeply_immutable(obj):
+    if isinstance(obj, SCALARS):
+        return True
+    if isinstance(obj, (tuple, frozenset)):
+        return all(is_deeply_immutable(x) for x in obj)
+    return False
+
+for obj in [(1, &quot;a&quot;), (1, [2]), frozenset({(1, 2)}), ([],), &quot;text&quot;]:
+    try:
+        hash(obj)
+        hashable = True
+    except TypeError:
+        hashable = False
+    print(repr(obj).ljust(22), is_deeply_immutable(obj), hashable)</textarea></div>
+<ul>
+<li><strong>L1</strong> The atomic immutable types. <code>bool</code> is included for clarity, even though it is a subclass of int.</li>
+<li><strong>L4–L5</strong> Scalars are immutable by definition.</li>
+<li><strong>L6–L7</strong> A tuple or frozenset is deeply immutable only if <strong>all</strong> its elements are. <code>all</code> short-circuits on the first failure.</li>
+<li><strong>L8</strong> Anything else (list, dict, set, or an arbitrary object) is treated as mutable. That is conservative and safe.</li>
+<li><strong>L11–L15</strong> <code>hash()</code> of a tuple hashes each element, so it fails exactly when some element is unhashable. That is why <code>(1, [2])</code> is immutable as a tuple but <strong>not hashable</strong>. The two columns agree for built-in types. User-defined classes are hashable by identity unless they define <code>__eq__</code> (Module 13).</li>
+</ul></div></details>
+<p><strong>Challenge 3: The rebinding-in-a-loop bug.</strong> A colleague writes the code below to normalise each row of a matrix in place, but the matrix does not change. Explain why, and give two fixes.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">/</span> <span class="n">total</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>matrix = [[1.0, 3.0], [2.0, 2.0]]
+for row in matrix:
+    total = sum(row)
+    row = [x / total for x in row]
+print(matrix)</textarea></div>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">row</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">/</span> <span class="n">total</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]]</span>
+</span><span class="ln"><span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="n">x</span> <span class="o">/</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>matrix = [[1.0, 3.0], [2.0, 2.0]]
+for row in matrix:
+    total = sum(row)
+    row[:] = [x / total for x in row]
+print(matrix)
+
+matrix = [[1.0, 3.0], [2.0, 2.0]]
+matrix = [[x / sum(row) for x in row] for row in matrix]
+print(matrix)</textarea></div>
+<ul>
+<li><strong>The bug:</strong> in the original, <code>row = [...]</code> only <strong>rebinds the loop variable</strong> to a new list. The matrix still refers to the old row objects, so nothing changes.</li>
+<li><strong>L2</strong> <code>row</code> is bound in turn to each inner list object, which is the same object the matrix holds.</li>
+<li><strong>L4</strong> <strong>Fix 1:</strong> slice assignment <code>row[:] = …</code> <strong>mutates</strong> that list object, replacing its contents. Every reference to it, including the matrix slot, sees the new values.</li>
+<li><strong>L5</strong> Prints <code>[[0.25, 0.75], [0.5, 0.5]]</code>.</li>
+<li><strong>L7–L8</strong> <strong>Fix 2:</strong> build a new matrix and rebind the name. This is cleaner and side-effect-free, but other aliases of the old matrix won't see the change. (Note that <code>sum(row)</code> is recomputed for each <code>x</code> here. Hoist it for large rows.)</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="05-memory-model">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="04-functions-scope.html">← 04. Functions, Arguments and Scope</a><a class="next" href="06-strings-bytes-unicode.html">06. Strings, Bytes and Unicode →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

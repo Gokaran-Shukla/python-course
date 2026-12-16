@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings, Bytes and Unicode · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class="active"><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="06-strings-bytes-unicode">
+  <div class="module-hero">
+    <div class="kicker">Module 06 <span class="pill focus">Core ★★</span><span class="pill">⏱ 5 h</span><span class="pill">10 quizzes</span></div>
+    <h1>Strings, Bytes and Unicode</h1>
+    <p class="lede">str as an immutable sequence of code points; indexing and slicing; the essential methods; efficient string building; Unicode, encodings and UTF-8; bytes, bytearray and memoryview; regular expressions for parsing scientific text files.</p>
+    <div class="mod-score" data-mod="06-strings-bytes-unicode"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#6-1-strings-are-immutable-sequences">6.1 Strings are immutable sequences</a></li><li><a href="#6-2-the-essential-string-methods">6.2 The essential string methods</a></li><li><a href="#6-3-building-strings-efficiently">6.3 Building strings efficiently</a></li><li><a href="#6-4-unicode-code-points-and-encodings">6.4 Unicode, code points and encodings</a></li><li><a href="#6-5-bytes-bytearray-and-memoryview">6.5 bytes, bytearray and memoryview</a></li><li><a href="#6-6-regular-expressions-for-parsing">6.6 Regular expressions for parsing</a></li><li><a href="#module-project-a-robust-xyz-file-parser-and-writer">Module project: a robust XYZ-file parser and writer</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Text is everywhere: input files, logs, labels, configuration. Python 3 draws a hard line between <strong>text</strong> (<code>str</code>, a sequence of Unicode code points) and <strong>binary data</strong> (<code>bytes</code>, a sequence of integers 0–255). Understanding that boundary prevents a whole class of bugs.</p>
+<h2 id="6-1-strings-are-immutable-sequences"><a class="anchor" href="#6-1-strings-are-immutable-sequences">#</a>6.1 Strings are immutable sequences</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="s2">"Python"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">],</span> <span class="n">s</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"th"</span> <span class="ow">in</span> <span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"h"</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"o"</span><span class="p">))</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[:</span><span class="mi">3</span><span class="p">]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="nb">ord</span><span class="p">(</span><span class="n">ch</span><span class="p">))</span>       <span class="c1"># ord: character -&gt; code point (int)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">960</span><span class="p">),</span> <span class="nb">chr</span><span class="p">(</span><span class="mh">0x1F40D</span><span class="p">))</span>  <span class="c1"># chr: code point -&gt; character</span>
+</span></code></pre><textarea class="raw" hidden>s = &quot;Python&quot;
+print(len(s), s[0], s[-1], s[1:4], s[::-1], s[::2])
+print(&quot;th&quot; in s, s.index(&quot;h&quot;), s.count(&quot;o&quot;))
+for ch in s[:3]:
+    print(ch, ord(ch))       # ord: character -&gt; code point (int)
+print(chr(960), chr(0x1F40D))  # chr: code point -&gt; character</textarea></div>
+<p><strong>Slicing</strong> <code>s[start:stop:step]</code>: <code>start</code> is included, <code>stop</code> excluded, and omitted values default to the ends. Negative indices count from the end. Slicing never raises <code>IndexError</code> (out-of-range bounds are clipped), whereas indexing does.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="s2">"abcdef"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">100</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="nb">repr</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">2</span><span class="p">]))</span>   <span class="c1"># clipped, clipped, empty</span>
+</span></code></pre><textarea class="raw" hidden>s = &quot;abcdef&quot;
+print(s[2:100], s[-100:2], repr(s[4:2]))   # clipped, clipped, empty</textarea></div>
+<p>Strings are <strong>immutable</strong>: <code>s[0] = "J"</code> raises <code>TypeError</code>. Build a new string instead: <code>"J" + s[1:]</code>.</p>
+<p>Quote styles: <code>'single'</code>, <code>"double"</code>, <code>"""triple"""</code> (multi-line), <strong>raw</strong> <code>r"C:\new\table"</code> (backslashes kept literally, which is ideal for regex and Windows paths), and f-strings.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"tab:</span><span class="se">\t</span><span class="s2">end"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"raw:\tend"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"""multi</span>
+</span><span class="ln"><span class="s2">line"""</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>print(&quot;tab:\tend&quot;, r&quot;raw:\tend&quot;, sep=&quot;\n&quot;)
+print(&quot;&quot;&quot;multi
+line&quot;&quot;&quot;)</textarea></div>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is <code>"abcdef"[-2:]</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q1"><span class="opt-text"><code>"ab"</code></span></label><label class="opt" data-correct="1"><input type="radio" name="06-strings-bytes-unicode-q1"><span class="opt-text"><code>"ef"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q1"><span class="opt-text"><code>"f"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q1"><span class="opt-text">IndexError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>-2</code> is the second-to-last index, and an omitted stop means "to the end".</p></div></div>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which expressions evaluate without error for <code>s = "hello"</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="06-strings-bytes-unicode-q2"><span class="opt-text"><code>s[10:20]</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="06-strings-bytes-unicode-q2"><span class="opt-text"><code>s[10]</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-strings-bytes-unicode-q2"><span class="opt-text"><code>s[::-1]</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="06-strings-bytes-unicode-q2"><span class="opt-text"><code>s.__setitem__(0, "j")</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Slices clip out-of-range bounds, but indexing raises <code>IndexError</code>. str has no <code>__setitem__</code> because it is immutable.</p></div></div>
+<h2 id="6-2-the-essential-string-methods"><a class="anchor" href="#6-2-the-essential-string-methods">#</a>6.2 The essential string methods</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">line</span> <span class="o">=</span> <span class="s2">"  Fe2O3 ; hematite ; 5.24 g/cm3  "</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>                          <span class="c1"># remove surrounding whitespace</span>
+</span><span class="ln"><span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)]</span> <span class="c1"># split on a separator</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">))</span>                       <span class="c1"># inverse of split</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"hematite"</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="s2">"HeMaTiTe"</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="s2">"fe2o3"</span><span class="o">.</span><span class="n">capitalize</span><span class="p">(),</span> <span class="s2">"a tale"</span><span class="o">.</span><span class="n">title</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"data.csv"</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">".csv"</span><span class="p">,</span> <span class="s2">".tsv"</span><span class="p">)),</span> <span class="s2">"#comment"</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"x=1"</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"="</span><span class="p">))</span>                  <span class="c1"># (before, sep, after)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"a,b,,c"</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">),</span> <span class="s2">"a  b   c"</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>  <span class="c1"># explicit sep keeps empties; no-arg split doesn't</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"hello"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"l"</span><span class="p">,</span> <span class="s2">"L"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"3"</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s2">"42"</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"abc123"</span><span class="o">.</span><span class="n">isalnum</span><span class="p">(),</span> <span class="s2">"123"</span><span class="o">.</span><span class="n">isdigit</span><span class="p">(),</span> <span class="s2">"  "</span><span class="o">.</span><span class="n">isspace</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="s2">"ACGT"</span><span class="p">,</span> <span class="s2">"TGCA"</span><span class="p">),</span> <span class="s2">"GATTACA"</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="nb">str</span><span class="o">.</span><span class="n">maketrans</span><span class="p">(</span><span class="s2">"ACGT"</span><span class="p">,</span> <span class="s2">"TGCA"</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>line = &quot;  Fe2O3 ; hematite ; 5.24 g/cm3  &quot;
+print(line.strip())                          # remove surrounding whitespace
+parts = [p.strip() for p in line.split(&quot;;&quot;)] # split on a separator
+print(parts)
+print(&quot;-&quot;.join(parts))                       # inverse of split
+print(&quot;hematite&quot;.upper(), &quot;HeMaTiTe&quot;.lower(), &quot;fe2o3&quot;.capitalize(), &quot;a tale&quot;.title())
+print(&quot;data.csv&quot;.endswith((&quot;.csv&quot;, &quot;.tsv&quot;)), &quot;#comment&quot;.startswith(&quot;#&quot;))
+print(&quot;x=1&quot;.partition(&quot;=&quot;))                  # (before, sep, after)
+print(&quot;a,b,,c&quot;.split(&quot;,&quot;), &quot;a  b   c&quot;.split())  # explicit sep keeps empties; no-arg split doesn&#x27;t
+print(&quot;hello&quot;.replace(&quot;l&quot;, &quot;L&quot;, 1), &quot;3&quot;.zfill(4), &quot;42&quot;.rjust(6, &quot;.&quot;))
+print(&quot;abc123&quot;.isalnum(), &quot;123&quot;.isdigit(), &quot;  &quot;.isspace())
+print(str.maketrans(&quot;ACGT&quot;, &quot;TGCA&quot;), &quot;GATTACA&quot;.translate(str.maketrans(&quot;ACGT&quot;, &quot;TGCA&quot;)))</textarea></div>
+<p><code>removeprefix</code> and <code>removesuffix</code> (3.9+) are safer than <code>strip</code> for removing a fixed affix, because <code>strip</code> removes a <strong>set of characters</strong>:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"results.txt"</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">".txt"</span><span class="p">))</span>        <span class="c1"># 'results': strip treats ".txt" as a SET of chars</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"test_results.txt"</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">".txt"</span><span class="p">))</span>   <span class="c1"># 'est_results': it ate the leading 't'!</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"test_results.txt"</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">".txt"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>print(&quot;results.txt&quot;.strip(&quot;.txt&quot;))        # &#x27;results&#x27;: strip treats &quot;.txt&quot; as a SET of chars
+print(&quot;test_results.txt&quot;.strip(&quot;.txt&quot;))   # &#x27;est_results&#x27;: it ate the leading &#x27;t&#x27;!
+print(&quot;test_results.txt&quot;.removesuffix(&quot;.txt&quot;))</textarea></div>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>"a,b,,c".split(",")</code> return?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q3"><span class="opt-text"><code>['a', 'b', 'c']</code></span></label><label class="opt" data-correct="1"><input type="radio" name="06-strings-bytes-unicode-q3"><span class="opt-text"><code>['a', 'b', '', 'c']</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q3"><span class="opt-text"><code>['a,b,,c']</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q3"><span class="opt-text"><code>['a', 'b', None, 'c']</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>With an explicit separator, consecutive separators produce empty strings. Only the no-argument <code>split()</code> collapses runs of whitespace.</p></div></div>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>"xxhixx".strip("x")</code> return, and what does <code>"txt_data.txt".strip(".txt")</code> return?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="06-strings-bytes-unicode-q4"><span class="opt-text"><code>"hi"</code> and <code>"_data"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q4"><span class="opt-text"><code>"hi"</code> and <code>"txt_data"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q4"><span class="opt-text"><code>"xxhi"</code> and <code>"_data"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q4"><span class="opt-text"><code>"hi"</code> and <code>"txt_data.txt"</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>strip(chars)</code> removes any of the characters <code>.</code>, <code>t</code> and <code>x</code> from both ends until it meets another character. Use <code>removesuffix</code> for exact affixes.</p></div></div>
+<h2 id="6-3-building-strings-efficiently"><a class="anchor" href="#6-3-building-strings-efficiently">#</a>6.3 Building strings efficiently</h2>
+<p>Because strings are immutable, <code>s += piece</code> in a loop <em>may</em> copy the whole accumulated string each time, which is <strong>O(n²)</strong> in total. CPython sometimes optimises this in place when the string has only one reference, but that is fragile and not guaranteed (PyPy doesn't do it). The robust idiom is to collect the pieces in a list and <code>join</code> once, which is <strong>O(n)</strong>:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="n">N</span> <span class="o">=</span> <span class="mi">200_000</span>
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln"><span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+</span><span class="ln"><span class="n">s1</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+</span><span class="ln"><span class="n">t_join</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln"><span class="n">s2</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>   <span class="c1"># even simpler</span>
+</span><span class="ln"><span class="n">t_gen</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">s1</span> <span class="o">==</span> <span class="n">s2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"join-list </span><span class="si">{</span><span class="n">t_join</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> ms, join-gen </span><span class="si">{</span><span class="n">t_gen</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import time
+N = 200_000
+t = time.perf_counter()
+parts = []
+for i in range(N):
+    parts.append(str(i))
+s1 = &quot;,&quot;.join(parts)
+t_join = time.perf_counter() - t
+
+t = time.perf_counter()
+s2 = &quot;,&quot;.join(str(i) for i in range(N))   # even simpler
+t_gen = time.perf_counter() - t
+print(s1 == s2, f&quot;join-list {t_join*1e3:.1f} ms, join-gen {t_gen*1e3:.1f} ms&quot;)</textarea></div>
+<p>For incremental text output, <code>io.StringIO</code> gives you a file-like buffer:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+</span><span class="ln"><span class="n">buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">buf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"row </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">buf</span><span class="o">.</span><span class="n">getvalue</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import io
+buf = io.StringIO()
+for i in range(3):
+    buf.write(f&quot;row {i}\n&quot;)
+print(buf.getvalue(), end=&quot;&quot;)</textarea></div>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why is <code>"".join(parts)</code> preferred over repeated <code>+=</code> when building a large string?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q5"><span class="opt-text"><code>+=</code> is a syntax error on strings</span></label><label class="opt" data-correct="1"><input type="radio" name="06-strings-bytes-unicode-q5"><span class="opt-text"><code>join</code> computes the total size once and copies each piece once (O(n)); repeated <code>+=</code> may copy the growing string on every step (O(n²))</span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q5"><span class="opt-text"><code>join</code> uses less precision</span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q5"><span class="opt-text"><code>+=</code> creates a list internally</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Immutability means a concatenation creates a new string. <code>join</code> allocates the result once.</p></div></div>
+<h2 id="6-4-unicode-code-points-and-encodings"><a class="anchor" href="#6-4-unicode-code-points-and-encodings">#</a>6.4 Unicode, code points and encodings</h2>
+<p>A <code>str</code> is a sequence of <strong>code points</strong>: abstract numbers from U+0000 to U+10FFFF that name characters such as <code>"A"</code> (U+0041), <code>"π"</code> (U+03C0) and <code>"🐍"</code> (U+1F40D). An <strong>encoding</strong> maps code points to bytes for storage or transmission. <strong>UTF-8</strong> is the universal default. It is variable-length: 1 byte for ASCII and 2–4 bytes for others.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="s2">"π≈3.14 🐍"</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>              <span class="c1"># str -&gt; bytes</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"code points;"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="s2">"bytes:"</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="o">==</span> <span class="n">s</span><span class="p">)</span>      <span class="c1"># bytes -&gt; str</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"aπ🐍"</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="nb">hex</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="n">ch</span><span class="p">)),</span> <span class="n">ch</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ch</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)),</span> <span class="s2">"bytes"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>s = &quot;π≈3.14 🐍&quot;
+b = s.encode(&quot;utf-8&quot;)              # str -&gt; bytes
+print(len(s), &quot;code points;&quot;, len(b), &quot;bytes:&quot;, b)
+print(b.decode(&quot;utf-8&quot;) == s)      # bytes -&gt; str
+for ch in &quot;aπ🐍&quot;:
+    print(ch, hex(ord(ch)), ch.encode(&quot;utf-8&quot;), len(ch.encode(&quot;utf-8&quot;)), &quot;bytes&quot;)</textarea></div>
+<p>Decoding with the wrong codec produces <strong>mojibake</strong> or an error. Always know your file's encoding, and pass it explicitly: <code>open(path, encoding="utf-8")</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="s2">"café"</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"latin-1"</span><span class="p">))</span>                    <span class="c1"># mojibake: cafÃ©</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">))</span>    <span class="c1"># replacement characters</span>
+</span></code></pre><textarea class="raw" hidden>data = &quot;café&quot;.encode(&quot;utf-8&quot;)
+print(data.decode(&quot;latin-1&quot;))                    # mojibake: cafÃ©
+print(data.decode(&quot;ascii&quot;, errors=&quot;replace&quot;))    # replacement characters</textarea></div>
+<p><strong>Normalisation.</strong> The same visible text can have different code-point sequences: "é" may be one code point (U+00E9) or "e" plus a combining accent (U+0065 U+0301). Compare text after <code>unicodedata.normalize("NFC", s)</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+</span><span class="ln"><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="s2">"caf</span><span class="se">\u00e9</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"cafe</span><span class="se">\u0301</span><span class="s2">"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFC"</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFC"</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import unicodedata
+a, b = &quot;caf\u00e9&quot;, &quot;cafe\u0301&quot;
+print(a, b, a == b, len(a), len(b))
+print(unicodedata.normalize(&quot;NFC&quot;, a) == unicodedata.normalize(&quot;NFC&quot;, b))</textarea></div>
+<aside class="callout deep"><div class="callout-title">How CPython stores str in memory (PEP 393)</div><p>CPython chooses the narrowest fixed width that fits the string's <strong>largest</strong> code point: 1 byte per character (Latin-1), 2 bytes (UCS-2) or 4 bytes (UCS-4). Indexing stays O(1). A single emoji therefore makes the <em>whole</em> string use 4 bytes per character:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="s2">"a"</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">),</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="s2">"π"</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">),</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="s2">"🐍"</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+print(sys.getsizeof(&quot;a&quot; * 1000), sys.getsizeof(&quot;π&quot; * 1000), sys.getsizeof(&quot;🐍&quot; * 1000))</textarea></div></aside>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>How many bytes does <code>"🐍".encode("utf-8")</code> contain?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q6"><span class="opt-text">1</span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q6"><span class="opt-text">2</span></label><label class="opt" data-correct="1"><input type="radio" name="06-strings-bytes-unicode-q6"><span class="opt-text">4</span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q6"><span class="opt-text">8</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Code points above U+FFFF need 4 bytes in UTF-8. Note that <code>len("🐍")</code> is 1: one code point.</p></div></div>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q7" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="06-strings-bytes-unicode-q7"><span class="opt-text"><code>str.encode</code> returns <code>bytes</code>; <code>bytes.decode</code> returns <code>str</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-strings-bytes-unicode-q7"><span class="opt-text"><code>len(s)</code> counts code points, not bytes</span></label><label class="opt" data-correct="0"><input type="checkbox" name="06-strings-bytes-unicode-q7"><span class="opt-text">UTF-8 uses exactly 2 bytes per character</span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-strings-bytes-unicode-q7"><span class="opt-text">Two strings that look identical can compare unequal without normalisation</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>UTF-8 uses 1–4 bytes per code point. Composed and decomposed forms differ until they are normalised.</p></div></div>
+<h2 id="6-5-bytes-bytearray-and-memoryview"><a class="anchor" href="#6-5-bytes-bytearray-and-memoryview">#</a>6.5 bytes, bytearray and memoryview</h2>
+<p><code>bytes</code> is an immutable sequence of ints 0–255. <code>bytearray</code> is its mutable twin. Indexing gives an <strong>int</strong>; slicing gives <code>bytes</code>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\x00\x01</span><span class="s2">ABC</span><span class="se">\xff</span><span class="s2">"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">],</span> <span class="nb">list</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span><span class="ln"><span class="n">ba</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">(</span><span class="sa">b</span><span class="s2">"hello"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">ba</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="s2">"J"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">ba</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="sa">b</span><span class="s2">" world"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">ba</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">ba</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="s2">"de ad be ef"</span><span class="p">),</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\xde\xad</span><span class="s2">"</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>b = b&quot;\x00\x01ABC\xff&quot;
+print(b[2], b[2:5], list(b))
+ba = bytearray(b&quot;hello&quot;)
+ba[0] = ord(&quot;J&quot;)
+ba.extend(b&quot; world&quot;)
+print(ba, bytes(ba))
+print(bytes.fromhex(&quot;de ad be ef&quot;), b&quot;\xde\xad&quot;.hex())</textarea></div>
+<p>Use <code>struct</code> to pack and unpack binary records, for example when reading a binary simulation output:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+</span><span class="ln"><span class="n">record</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&lt;idd"</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.25</span><span class="p">)</span>     <span class="c1"># little-endian: int32, two float64</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">record</span><span class="p">),</span> <span class="n">record</span><span class="p">)</span>
+</span><span class="ln"><span class="n">idx</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack</span><span class="p">(</span><span class="s2">"&lt;idd"</span><span class="p">,</span> <span class="n">record</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import struct
+record = struct.pack(&quot;&lt;idd&quot;, 7, 1.5, -2.25)     # little-endian: int32, two float64
+print(len(record), record)
+idx, x, y = struct.unpack(&quot;&lt;idd&quot;, record)
+print(idx, x, y)</textarea></div>
+<p><strong><code>memoryview</code>: zero-copy slicing.</strong> Slicing <code>bytes</code> copies the data. A <code>memoryview</code> slice is a <em>window</em> onto the same buffer, with no copy. This is the foundation of NumPy's views and of fast I/O (Module 21).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</span><span class="ln"><span class="n">view</span> <span class="o">=</span> <span class="nb">memoryview</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln"><span class="n">part</span> <span class="o">=</span> <span class="n">view</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span>          <span class="c1"># no copy</span>
+</span><span class="ln"><span class="n">part</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">99</span>              <span class="c1"># writes through to `data`</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[:</span><span class="mi">7</span><span class="p">],</span> <span class="n">part</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">part</span><span class="o">.</span><span class="n">nbytes</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>data = bytearray(range(10))
+view = memoryview(data)
+part = view[2:6]          # no copy
+part[0] = 99              # writes through to `data`
+print(data[:7], part.tolist(), part.nbytes)</textarea></div>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is <code>b"ABC"[0]</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q8"><span class="opt-text"><code>b"A"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q8"><span class="opt-text"><code>"A"</code></span></label><label class="opt" data-correct="1"><input type="radio" name="06-strings-bytes-unicode-q8"><span class="opt-text"><code>65</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q8"><span class="opt-text">TypeError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Indexing bytes gives the integer value of that byte. Slicing (<code>b"ABC"[0:1]</code>) gives <code>b"A"</code>.</p></div></div>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q9" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>memoryview</code> are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="06-strings-bytes-unicode-q9"><span class="opt-text">Slicing a memoryview does not copy the underlying data</span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-strings-bytes-unicode-q9"><span class="opt-text">Writing through a memoryview of a <code>bytearray</code> modifies the bytearray</span></label><label class="opt" data-correct="0"><input type="checkbox" name="06-strings-bytes-unicode-q9"><span class="opt-text">A memoryview can be created from a <code>str</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="06-strings-bytes-unicode-q9"><span class="opt-text">It exposes Python's buffer protocol, also used by NumPy</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>str</code> does not expose a buffer. Encode it to bytes first.</p></div></div>
+<h2 id="6-6-regular-expressions-for-parsing"><a class="anchor" href="#6-6-regular-expressions-for-parsing">#</a>6.6 Regular expressions for parsing</h2>
+<p>The <code>re</code> module matches patterns in text. Always write patterns as raw strings.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\d</code> <code>\w</code> <code>\s</code></td>
+<td>digit, word char <code>[A-Za-z0-9_]</code>, whitespace</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>any char except newline</td>
+</tr>
+<tr>
+<td><code>*</code> <code>+</code> <code>?</code> <code>{m,n}</code></td>
+<td>0+, 1+, 0–1, m..n repetitions (greedy; add <code>?</code> for lazy)</td>
+</tr>
+<tr>
+<td><code>[abc]</code> <code>[^abc]</code></td>
+<td>character class / negated class</td>
+</tr>
+<tr>
+<td><code>^</code> <code>$</code></td>
+<td>start / end of string (or line with <code>re.M</code>)</td>
+</tr>
+<tr>
+<td><code>(...)</code> <code>(?P&lt;name&gt;...)</code></td>
+<td>capturing group / named group</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>alternation</td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</span><span class="ln"><span class="n">log</span> <span class="o">=</span> <span class="s2">"""step 10  energy = -153.2041 eV  force_max = 0.031</span>
+</span><span class="ln"><span class="s2">step 20  energy = -153.2187 eV  force_max = 0.012</span>
+</span><span class="ln"><span class="s2">step 30  energy = -153.2190 eV  force_max = 0.004"""</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"step\s+(?P&lt;step&gt;\d+)\s+energy\s*=\s*(?P&lt;E&gt;-?\d+\.\d+)\s*eV.*?force_max\s*=\s*(?P&lt;F&gt;[\d.]+)"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">pat</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">log</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"step"</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"E"</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s2">"F"</span><span class="p">]))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">number</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"</span>     <span class="c1"># a general float literal</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="s2">"a=1.5e-3, b=-.25, c=+7, d=3."</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="s2">"too    many   spaces"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import re
+log = &quot;&quot;&quot;step 10  energy = -153.2041 eV  force_max = 0.031
+step 20  energy = -153.2187 eV  force_max = 0.012
+step 30  energy = -153.2190 eV  force_max = 0.004&quot;&quot;&quot;
+
+pat = re.compile(r&quot;step\s+(?P&lt;step&gt;\d+)\s+energy\s*=\s*(?P&lt;E&gt;-?\d+\.\d+)\s*eV.*?force_max\s*=\s*(?P&lt;F&gt;[\d.]+)&quot;)
+for m in pat.finditer(log):
+    print(int(m[&quot;step&quot;]), float(m[&quot;E&quot;]), float(m[&quot;F&quot;]))
+
+number = r&quot;[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?&quot;     # a general float literal
+print(re.findall(number, &quot;a=1.5e-3, b=-.25, c=+7, d=3.&quot;))
+print(re.sub(r&quot;\s+&quot;, &quot; &quot;, &quot;too    many   spaces&quot;))</textarea></div>
+<aside class="callout tip"><div class="callout-title">Don&#x27;t parse everything with regex</div><p>For CSV use <code>csv</code>, for JSON use <code>json</code>, for XML use <code>xml.etree</code>, and for structured scientific formats use a library (ASE, pymatgen, h5py). Regex is for line-oriented text that has no parser.</p></aside>
+<div class="quiz" data-qid="06-strings-bytes-unicode-q10" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>re.findall(r"\d+", "a1b22c333")</code> return?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="06-strings-bytes-unicode-q10"><span class="opt-text"><code>['1', '22', '333']</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q10"><span class="opt-text"><code>[1, 22, 333]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q10"><span class="opt-text"><code>['1', '2', '2', '3', '3', '3']</code></span></label><label class="opt" data-correct="0"><input type="radio" name="06-strings-bytes-unicode-q10"><span class="opt-text"><code>'122333'</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>findall</code> returns the matched <strong>strings</strong> (convert them yourself). <code>\d+</code> is greedy, so consecutive digits form one match.</p></div></div>
+<h2 id="module-project-a-robust-xyz-file-parser-and-writer"><a class="anchor" href="#module-project-a-robust-xyz-file-parser-and-writer">#</a>Module project: a robust XYZ-file parser and writer</h2>
+<p><strong>Goal.</strong> Parse multi-frame <code>.xyz</code> molecular files (line 1: atom count, line 2: comment, then <code>symbol x y z</code> lines; frames repeat). Requirements: (1) skip blank trailing lines, (2) report a helpful error with the <strong>line number</strong> on malformed input, (3) extract <code>energy=...</code> from the comment line if present, (4) write the frames back with aligned columns, and (5) compute each frame's centre of mass using a small mass table.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">io</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">MASS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"H"</span><span class="p">:</span> <span class="mf">1.008</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">:</span> <span class="mf">12.011</span><span class="p">,</span> <span class="s2">"N"</span><span class="p">:</span> <span class="mf">14.007</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">:</span> <span class="mf">15.999</span><span class="p">}</span>
+</span><span class="ln"><span class="n">ENERGY</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"energy\s*=\s*([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">parse_xyz</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">lines</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">frames</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="n">lines</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+</span><span class="ln">            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</span><span class="ln">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"line </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: expected atom count, got </span><span class="si">{</span><span class="n">lines</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+</span><span class="ln">        <span class="n">comment</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+</span><span class="ln">        <span class="n">m</span> <span class="o">=</span> <span class="n">ENERGY</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">comment</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">atoms</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">ln</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">k</span>
+</span><span class="ln">            <span class="n">fields</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">ln</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">if</span> <span class="n">ln</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="k">else</span> <span class="p">[]</span>
+</span><span class="ln">            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"line </span><span class="si">{</span><span class="n">ln</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: expected 'symbol x y z', got </span><span class="si">{</span><span class="n">fields</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">sym</span><span class="p">,</span> <span class="o">*</span><span class="n">xyz</span> <span class="o">=</span> <span class="n">fields</span>
+</span><span class="ln">            <span class="n">atoms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sym</span><span class="p">,</span> <span class="o">*</span><span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">xyz</span><span class="p">)))</span>
+</span><span class="ln">        <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"comment"</span><span class="p">:</span> <span class="n">comment</span><span class="p">,</span> <span class="s2">"energy"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"atoms"</span><span class="p">:</span> <span class="n">atoms</span><span class="p">})</span>
+</span><span class="ln">        <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">n</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">frames</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">write_xyz</span><span class="p">(</span><span class="n">frames</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">fr</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fr</span><span class="p">[</span><span class="s1">'atoms'</span><span class="p">])</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">fr</span><span class="p">[</span><span class="s1">'comment'</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">sym</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">fr</span><span class="p">[</span><span class="s2">"atoms"</span><span class="p">]:</span>
+</span><span class="ln">            <span class="n">out</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sym</span><span class="si">:</span><span class="s2">&lt;2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">&gt;12.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s2">&gt;12.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s2">&gt;12.6f</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">center_of_mass</span><span class="p">(</span><span class="n">atoms</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">MASS</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="ow">in</span> <span class="n">atoms</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">MASS</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">*</span> <span class="n">a</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="o">*</span><span class="n">a</span> <span class="ow">in</span> <span class="n">atoms</span><span class="p">)</span> <span class="o">/</span> <span class="n">total</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">sample</span> <span class="o">=</span> <span class="s2">"""3</span>
+</span><span class="ln"><span class="s2">water energy=-76.4 Ha</span>
+</span><span class="ln"><span class="s2">O 0.0 0.0 0.117</span>
+</span><span class="ln"><span class="s2">H 0.0 0.757 -0.467</span>
+</span><span class="ln"><span class="s2">H 0.0 -0.757 -0.467</span>
+</span><span class="ln"><span class="s2">2</span>
+</span><span class="ln"><span class="s2">CO energy = -113.3</span>
+</span><span class="ln"><span class="s2">C 0 0 0</span>
+</span><span class="ln"><span class="s2">O 0 0 1.128</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s2">"""</span>
+</span><span class="ln"><span class="n">frames</span> <span class="o">=</span> <span class="n">parse_xyz</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">fr</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">fr</span><span class="p">[</span><span class="s2">"energy"</span><span class="p">],</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">center_of_mass</span><span class="p">(</span><span class="n">fr</span><span class="p">[</span><span class="s2">"atoms"</span><span class="p">])])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">write_xyz</span><span class="p">(</span><span class="n">frames</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">parse_xyz</span><span class="p">(</span><span class="s2">"2</span><span class="se">\n</span><span class="s2">bad</span><span class="se">\n</span><span class="s2">H 0 0</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"error:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import io, re
+
+MASS = {&quot;H&quot;: 1.008, &quot;C&quot;: 12.011, &quot;N&quot;: 14.007, &quot;O&quot;: 15.999}
+ENERGY = re.compile(r&quot;energy\s*=\s*([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)&quot;)
+
+def parse_xyz(text):
+    lines = text.splitlines()
+    frames, i = [], 0
+    while i &lt; len(lines):
+        if not lines[i].strip():
+            i += 1
+            continue
+        try:
+            n = int(lines[i])
+        except ValueError:
+            raise ValueError(f&quot;line {i + 1}: expected atom count, got {lines[i]!r}&quot;) from None
+        comment = lines[i + 1] if i + 1 &lt; len(lines) else &quot;&quot;
+        m = ENERGY.search(comment)
+        atoms = []
+        for k in range(n):
+            ln = i + 2 + k
+            fields = lines[ln].split() if ln &lt; len(lines) else []
+            if len(fields) != 4:
+                raise ValueError(f&quot;line {ln + 1}: expected &#x27;symbol x y z&#x27;, got {fields}&quot;)
+            sym, *xyz = fields
+            atoms.append((sym, *map(float, xyz)))
+        frames.append({&quot;comment&quot;: comment, &quot;energy&quot;: float(m[1]) if m else None, &quot;atoms&quot;: atoms})
+        i += 2 + n
+    return frames
+
+def write_xyz(frames):
+    out = io.StringIO()
+    for fr in frames:
+        out.write(f&quot;{len(fr[&#x27;atoms&#x27;])}\n{fr[&#x27;comment&#x27;]}\n&quot;)
+        for sym, x, y, z in fr[&quot;atoms&quot;]:
+            out.write(f&quot;{sym:&lt;2} {x:&gt;12.6f} {y:&gt;12.6f} {z:&gt;12.6f}\n&quot;)
+    return out.getvalue()
+
+def center_of_mass(atoms):
+    total = sum(MASS[s] for s, *_ in atoms)
+    return tuple(sum(MASS[s] * a[k] for s, *a in atoms) / total for k in range(3))
+
+sample = &quot;&quot;&quot;3
+water energy=-76.4 Ha
+O 0.0 0.0 0.117
+H 0.0 0.757 -0.467
+H 0.0 -0.757 -0.467
+2
+CO energy = -113.3
+C 0 0 0
+O 0 0 1.128
+
+&quot;&quot;&quot;
+frames = parse_xyz(sample)
+for fr in frames:
+    print(fr[&quot;energy&quot;], [round(c, 4) for c in center_of_mass(fr[&quot;atoms&quot;])])
+print(write_xyz(frames))
+try:
+    parse_xyz(&quot;2\nbad\nH 0 0\n&quot;)
+except ValueError as e:
+    print(&quot;error:&quot;, e)</textarea></div>
+<ul>
+<li><strong>L3</strong> A mass table as a dict: symbol → atomic mass.</li>
+<li><strong>L4</strong> A pre-compiled regex. The group captures a general float, including exponents. Compiling once avoids recompiling per frame.</li>
+<li><strong>L7</strong> <code>splitlines()</code> handles <code>\n</code>, <code>\r\n</code> and <code>\r</code> uniformly. Never assume Unix line endings.</li>
+<li><strong>L8</strong> <code>i</code> is a manual cursor, because frames have variable length.</li>
+<li><strong>L10–L12</strong> Skip blank lines, such as trailing newlines at the end of the file.</li>
+<li><strong>L13–L16</strong> Parse the atom count. On failure, raise a message with the <strong>1-based line number</strong> and the offending text (<code>!r</code> shows hidden whitespace). <code>from None</code> keeps the traceback clean.</li>
+<li><strong>L17</strong> The comment line is optional at the very end of a file. Guard the index.</li>
+<li><strong>L18</strong> <code>search</code> scans anywhere in the line, so <code>energy=</code> can appear among other text.</li>
+<li><strong>L20–L24</strong> For each atom line, compute its absolute index and validate that it has 4 fields. Again, errors carry line numbers.</li>
+<li><strong>L25</strong> Star-unpacking separates the symbol from the coordinates.</li>
+<li><strong>L26</strong> <code>map(float, xyz)</code> converts the three strings, and <code>(sym, *…)</code> builds a flat tuple.</li>
+<li><strong>L27</strong> Store the frame. <code>m[1]</code> is group 1 of the match.</li>
+<li><strong>L28</strong> Advance the cursor past the header (2 lines) and the n atom lines.</li>
+<li><strong>L31–L37</strong> The writer uses <code>StringIO</code> plus format specs: symbol left-aligned in 2 characters, coordinates right-aligned, 12 wide, 6 decimals.</li>
+<li><strong>L39–L41</strong> Centre of mass r = Σ mᵢrᵢ / Σ mᵢ. <code>for s, *a in atoms</code> unpacks the symbol and the coordinate list in one step.</li>
+<li><strong>L54–L56</strong> Prints the energies and the centre of mass. For water, the centre of mass sits near the oxygen.</li>
+<li><strong>L58–L61</strong> The malformed input triggers our error: <code>line 3: expected 'symbol x y z', got ['H', '0', '0']</code>.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Run-length encoding.</strong> Write <code>rle_encode("aaabccdddd") → "a3b1c2d4"</code> and <code>rle_decode</code> back again. Characters may be any non-digit Unicode characters.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">groupby</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">rle_encode</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ch</span><span class="si">}{</span><span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">group</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">ch</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groupby</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">rle_decode</span><span class="p">(</span><span class="n">code</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ch</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">ch</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\D)(\d+)"</span><span class="p">,</span> <span class="n">code</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"aaabccdddd"</span><span class="p">,</span> <span class="s2">"π🐍🐍"</span><span class="p">,</span> <span class="s2">""</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">e</span> <span class="o">=</span> <span class="n">rle_encode</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">rle_decode</span><span class="p">(</span><span class="n">e</span><span class="p">)),</span> <span class="n">rle_decode</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">==</span> <span class="n">s</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import re
+from itertools import groupby
+
+def rle_encode(s):
+    return &quot;&quot;.join(f&quot;{ch}{len(list(group))}&quot; for ch, group in groupby(s))
+
+def rle_decode(code):
+    return &quot;&quot;.join(ch * int(n) for ch, n in re.findall(r&quot;(\D)(\d+)&quot;, code))
+
+for s in [&quot;aaabccdddd&quot;, &quot;π🐍🐍&quot;, &quot;&quot;]:
+    e = rle_encode(s)
+    print(repr(s), &quot;-&gt;&quot;, e, &quot;-&gt;&quot;, repr(rle_decode(e)), rle_decode(e) == s)</textarea></div>
+<ul>
+<li><strong>L2</strong> <code>itertools.groupby</code> groups <strong>consecutive</strong> equal elements, which is exactly what run-length encoding needs (Module 12).</li>
+<li><strong>L5</strong> For each run, emit the character and the run length. <code>len(list(group))</code> materialises the run to count it. Joining a generator builds the result in O(n).</li>
+<li><strong>L8</strong> The regex <code>(\D)(\d+)</code> captures one non-digit character followed by its count. <code>ch * int(n)</code> repeats it, and the pieces are joined.</li>
+<li><strong>L10–L12</strong> The round-trip test includes Unicode (works, because Python strings are code-point sequences) and the empty string.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Is it a palindrome?</strong> Write <code>is_palindrome(s)</code> that ignores case, punctuation, spaces and accents, so <code>"A man, a plan, a canal: Panamá!"</code> is True. Do it in O(n) time and O(1) extra space after normalisation.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">is_palindrome</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFD"</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">j</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">j</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
+</span><span class="ln">            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">j</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">s</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
+</span><span class="ln">            <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="o">!=</span> <span class="n">s</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">casefold</span><span class="p">():</span>
+</span><span class="ln">            <span class="k">return</span> <span class="kc">False</span>
+</span><span class="ln">        <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">-</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">True</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">is_palindrome</span><span class="p">(</span><span class="s2">"A man, a plan, a canal: Panamá!"</span><span class="p">),</span> <span class="n">is_palindrome</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import unicodedata
+
+def is_palindrome(s):
+    s = unicodedata.normalize(&quot;NFD&quot;, s)
+    i, j = 0, len(s) - 1
+    while i &lt; j:
+        while i &lt; j and not s[i].isalnum():
+            i += 1
+        while i &lt; j and not s[j].isalnum():
+            j -= 1
+        if s[i].casefold() != s[j].casefold():
+            return False
+        i, j = i + 1, j - 1
+    return True
+
+print(is_palindrome(&quot;A man, a plan, a canal: Panamá!&quot;), is_palindrome(&quot;hello&quot;))</textarea></div>
+<ul>
+<li><strong>L4</strong> NFD decomposes "á" into "a" plus a combining accent. The accent is not alphanumeric, so the scanner skips it.</li>
+<li><strong>L5</strong> Two pointers start at the ends. Only two integers are kept, so the extra space is O(1).</li>
+<li><strong>L7–L10</strong> Advance each pointer past characters that are not letters or digits.</li>
+<li><strong>L11</strong> <code>casefold()</code> is a stronger <code>lower()</code> for Unicode (for example, German "ß" casefolds to "ss").</li>
+<li><strong>L13</strong> Move both pointers inward. Each character is visited at most once, so the time is O(n).</li>
+</ul></div></details>
+<p><strong>Challenge 3: Byte-level detective.</strong> Given <code>data = "naïve café".encode("utf-8")</code>, compute (a) the number of bytes, (b) the number of code points, and (c) the indices of all <em>non-ASCII</em> bytes. Then (d) explain why <code>data[:2].decode()</code> and <code>data[:4].decode()</code> succeed but <code>data[:3].decode()</code> fails.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="s2">"naïve café"</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="k">if</span> <span class="n">b</span> <span class="o">&gt;=</span> <span class="mh">0x80</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">),</span> <span class="n">data</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">data</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">UnicodeDecodeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"error:"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">reason</span><span class="p">,</span> <span class="s2">"at byte"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>data = &quot;naïve café&quot;.encode(&quot;utf-8&quot;)
+print(len(data), len(data.decode(&quot;utf-8&quot;)))
+print([i for i, b in enumerate(data) if b &gt;= 0x80])
+print(data[:2].decode(&quot;utf-8&quot;), data[:4].decode(&quot;utf-8&quot;))
+try:
+    data[:3].decode(&quot;utf-8&quot;)
+except UnicodeDecodeError as e:
+    print(&quot;error:&quot;, e.reason, &quot;at byte&quot;, e.start)</textarea></div>
+<ul>
+<li><strong>L1</strong> "ï" and "é" each take 2 bytes in UTF-8, while every other character takes 1.</li>
+<li><strong>L2</strong> Prints <code>12 10</code>: 12 bytes, but 10 code points.</li>
+<li><strong>L3</strong> Bytes ≥ 0x80 are non-ASCII: indices 2, 3 (ï = <code>C3 AF</code>) and 10, 11 (é = <code>C3 A9</code>). In UTF-8, <em>every</em> byte of a multi-byte sequence has its high bit set, so an ASCII byte can never be mistaken for part of another character. This is a key design property.</li>
+<li><strong>L4</strong> <code>data[:2]</code> is <code>b"na"</code>, which is pure ASCII. <code>data[:4]</code> ends exactly after both bytes of ï, so it decodes to <code>"naï"</code>.</li>
+<li><strong>L5–L8</strong> <code>data[:3]</code> ends <strong>in the middle</strong> of ï: it contains the lead byte <code>C3</code> without its continuation byte. The decoder reports <code>unexpected end of data at byte 2</code>. Lesson: never cut a byte stream at arbitrary positions and decode the pieces separately. Use an incremental decoder (<code>codecs.getincrementaldecoder("utf-8")</code>) or <code>errors="replace"</code>.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="06-strings-bytes-unicode">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="05-memory-model.html">← 05. Names, Objects and the Memory Model</a><a class="next" href="07-lists-tuples-internals.html">07. Lists and Tuples: Dynamic Arrays from the Inside →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pygments.css">
+
+</head>
+<body data-page="cheatsheet" data-root="">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="playground.html">Playground</a>
+    <a href="arena.html">Practice Arena</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="index.html#plan">Study plan</a> · <a href="cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main"><article class="module"><h1>Cheat sheet</h1>
+<p>The essential facts from the whole course on one page. Each row links back to its module.</p>
+<h2>Complexity of built-in operations</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>list</th>
+<th>deque</th>
+<th>dict / set</th>
+<th>sorted list + bisect</th>
+<th>heapq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>index <code>x[i]</code></td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>–</td>
+<td>O(1)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>append / push</td>
+<td>O(1)*</td>
+<td>O(1) both ends</td>
+<td>O(1)* insert</td>
+<td>O(n) insort</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>pop end / pop min</td>
+<td>O(1)</td>
+<td>O(1) both ends</td>
+<td>O(1) delete</td>
+<td>O(1) end</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>insert/delete at front</td>
+<td><strong>O(n)</strong></td>
+<td>O(1)</td>
+<td>–</td>
+<td>O(n)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>membership <code>x in c</code></td>
+<td><strong>O(n)</strong></td>
+<td>O(n)</td>
+<td><strong>O(1)</strong> avg</td>
+<td>O(log n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>min/max</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(1) min</td>
+</tr>
+<tr>
+<td>sort</td>
+<td>O(n log n)</td>
+<td>–</td>
+<td>–</td>
+<td>already sorted</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>* amortised. See <a href="modules/07-lists-tuples-internals.html">Module 7</a>, <a href="modules/08-dicts-sets-hashing.html">Module 8</a> and <a href="modules/09-data-structures-linear.html">Module 9</a>.</p>
+<h2>The memory model in seven rules (<a href="modules/05-memory-model.html">Module 5</a>)</h2>
+<ol>
+<li>Names are references to objects; assignment never copies.</li>
+<li><code>is</code> compares identity; <code>==</code> compares value. Use <code>is</code> only for <code>None</code> and other singletons.</li>
+<li>Mutating an object is visible through every alias; rebinding a name is not.</li>
+<li><code>+=</code> mutates mutable objects in place, and rebinds immutable ones.</li>
+<li><code>a[:]</code>, <code>list(a)</code> and <code>copy.copy</code> are <strong>shallow</strong>; <code>copy.deepcopy</code> copies recursively.</li>
+<li><code>[[0]*n]*m</code> repeats <strong>one</strong> row m times. Use a comprehension instead.</li>
+<li>Default arguments are evaluated once: use <code>None</code> plus a check inside the function.</li>
+</ol>
+<h2>Memory management (<a href="modules/17-memory-management.html">Module 17</a>)</h2>
+<ul>
+<li>Refcount → 0 means the object is freed immediately. Cycles are freed by the <code>gc</code> cycle collector.</li>
+<li><code>sys.getsizeof</code> is shallow. For whole structures, measure the deep size or use <code>tracemalloc</code> snapshots.</li>
+<li><code>__slots__</code> removes the per-instance <code>__dict__</code>. A Python float costs 24 B; a NumPy float64 costs 8 B.</li>
+<li><code>weakref</code> (WeakValueDictionary, WeakMethod, finalize) for caches and callbacks.</li>
+<li>pymalloc serves blocks ≤ 512 B from pools and arenas. An arena is freed only when it is completely empty.</li>
+</ul>
+<h2>Idioms</h2>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">for i, x in enumerate(xs, 1): ...                  # index + item
+</span><span class="ln">for a, b in zip(xs, ys, strict=True): ...           # lockstep, length-checked
+</span><span class="ln">counts = Counter(words); groups = defaultdict(list) # tallies and grouping
+</span><span class="ln">seen = set(); unique = list(dict.fromkeys(xs))      # order-preserving dedup
+</span><span class="ln">"".join(parts)                                       # build strings in O(n)
+</span><span class="ln">with open(p, encoding="utf-8") as f: ...            # always a context manager + encoding
+</span><span class="ln">total = sum(x * x for x in data)                    # generator: O(1) memory
+</span><span class="ln">heapq.nsmallest(k, xs); bisect.bisect_left(a, x)    # top-k; binary search
+</span><span class="ln">@functools.cache / @lru_cache(maxsize=N)            # memoisation
+</span><span class="ln">@dataclass(frozen=True, slots=True)                 # value objects
+</span><span class="ln">if __name__ == "__main__": main()                   # import-safe scripts
+</span></code></pre><textarea class="raw" hidden>for i, x in enumerate(xs, 1): ...                  # index + item
+for a, b in zip(xs, ys, strict=True): ...           # lockstep, length-checked
+counts = Counter(words); groups = defaultdict(list) # tallies and grouping
+seen = set(); unique = list(dict.fromkeys(xs))      # order-preserving dedup
+&quot;&quot;.join(parts)                                       # build strings in O(n)
+with open(p, encoding=&quot;utf-8&quot;) as f: ...            # always a context manager + encoding
+total = sum(x * x for x in data)                    # generator: O(1) memory
+heapq.nsmallest(k, xs); bisect.bisect_left(a, x)    # top-k; binary search
+@functools.cache / @lru_cache(maxsize=N)            # memoisation
+@dataclass(frozen=True, slots=True)                 # value objects
+if __name__ == &quot;__main__&quot;: main()                   # import-safe scripts</textarea></div>
+<h2>Concurrency decision (<a href="modules/20-concurrency-parallelism.html">Module 20</a>)</h2>
+<table>
+<thead>
+<tr>
+<th>Work is…</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I/O-bound, tens to hundreds of tasks</td>
+<td><code>ThreadPoolExecutor</code></td>
+</tr>
+<tr>
+<td>I/O-bound, thousands of connections</td>
+<td><code>asyncio</code></td>
+</tr>
+<tr>
+<td>CPU-bound pure Python</td>
+<td><code>ProcessPoolExecutor</code> (or the free-threaded 3.13t build)</td>
+</tr>
+<tr>
+<td>CPU-bound numeric</td>
+<td>NumPy vectorisation → Numba/Cython → processes/MPI</td>
+</tr>
+</tbody>
+</table>
+<h2>NumPy performance (<a href="modules/21-high-performance-numpy.html">Module 21</a>)</h2>
+<ul>
+<li>Views (slices, <code>.T</code>, reshape) share memory; fancy and boolean indexing copy.</li>
+<li>Loop over the last axis innermost (C order). Use broadcasting with <code>[:, None]</code>.</li>
+<li>Avoid temporaries: <code>np.multiply(a, b, out=c); c += d</code>. Use <code>einsum</code> for contractions.</li>
+<li><code>np.sum</code> is pairwise; sequential float32 accumulation drifts. Compare floats with <code>np.allclose</code> or <code>math.isclose</code>.</li>
+</ul></article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/visualizer.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

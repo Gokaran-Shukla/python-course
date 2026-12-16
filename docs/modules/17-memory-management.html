@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Management Deep Dive · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class="active"><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="17-memory-management">
+  <div class="module-hero">
+    <div class="kicker">Module 17 <span class="pill focus">★★★ Core focus</span><span class="pill">⏱ 10 h</span><span class="pill">11 quizzes</span></div>
+    <h1>Memory Management Deep Dive</h1>
+    <p class="lede">What an object costs (headers, sys.getsizeof vs deep size), reference counting in detail, the cyclic garbage collector and the gc module, finalizers and weakref, __slots__, CPython&#x27;s pymalloc allocator (arenas, pools, blocks, free lists), why memory is not returned to the OS, tracemalloc, and a catalogue of real-world leaks and their fixes.</p>
+    <div class="mod-score" data-mod="17-memory-management"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#17-1-what-does-an-object-cost">17.1 What does an object cost?</a></li><li><a href="#17-2-reference-counting-in-depth">17.2 Reference counting in depth</a></li><li><a href="#17-3-reference-cycles-and-the-cyclic-garbage-collector">17.3 Reference cycles and the cyclic garbage collector</a></li><li><a href="#17-4-finalizers-del-and-weak-references">17.4 Finalizers, del and weak references</a></li><li><a href="#17-5-__slots__-shrinking-millions-of-objects">17.5 __slots__: shrinking millions of objects</a></li><li><a href="#17-6-the-allocator-pymalloc-arenas-pools-and-free-lists">17.6 The allocator: pymalloc, arenas, pools and free lists</a></li><li><a href="#17-7-measuring-memory-with-tracemalloc">17.7 Measuring memory with tracemalloc</a></li><li><a href="#17-8-a-catalogue-of-real-memory-leaks">17.8 A catalogue of real memory leaks</a></li><li><a href="#module-project-a-memory-diet-for-a-particle-simulation">Module project: a memory-diet for a particle simulation</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Python frees you from <code>malloc</code>/<code>free</code>, but not from <strong>memory</strong>. Researchers hit memory walls constantly: a list of a billion particles, a cache that never shrinks, a graph that keeps a whole simulation alive. This module explains exactly how CPython manages memory, so you can predict, measure and fix memory usage.</p>
+<h2 id="17-1-what-does-an-object-cost"><a class="anchor" href="#17-1-what-does-an-object-cost">#</a>17.1 What does an object cost?</h2>
+<p>Every CPython object begins with a header: <code>ob_refcnt</code> (8 bytes) and <code>ob_type</code> (8 bytes). Variable-size objects add <code>ob_size</code> (8 bytes). Objects tracked by the cyclic GC (containers) carry an <strong>extra GC header</strong> <em>before</em> the object (16 bytes in modern versions).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">samples</span> <span class="o">=</span> <span class="p">{</span>
+</span><span class="ln">    <span class="s2">"None"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"True"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"int 0"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"int 1"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"int 2**30"</span><span class="p">:</span> <span class="mi">2</span><span class="o">**</span><span class="mi">30</span><span class="p">,</span> <span class="s2">"int 2**100"</span><span class="p">:</span> <span class="mi">2</span><span class="o">**</span><span class="mi">100</span><span class="p">,</span>
+</span><span class="ln">    <span class="s2">"float"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"complex"</span><span class="p">:</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="s2">"str ''"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"str 'a'"</span><span class="p">:</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"str 'π'"</span><span class="p">:</span> <span class="s2">"π"</span><span class="p">,</span> <span class="s2">"bytes b''"</span><span class="p">:</span> <span class="sa">b</span><span class="s2">""</span><span class="p">,</span>
+</span><span class="ln">    <span class="s2">"tuple ()"</span><span class="p">:</span> <span class="p">(),</span> <span class="s2">"tuple (1,)"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,),</span> <span class="s2">"list []"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"list [1]"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"dict </span><span class="si">{}</span><span class="s2">"</span><span class="p">:</span> <span class="p">{},</span> <span class="s2">"set()"</span><span class="p">:</span> <span class="nb">set</span><span class="p">(),</span>
+</span><span class="ln">    <span class="s2">"object()"</span><span class="p">:</span> <span class="nb">object</span><span class="p">(),</span> <span class="s2">"function"</span><span class="p">:</span> <span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="mi">0</span><span class="p">),</span>
+</span><span class="ln"><span class="p">}</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">samples</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> bytes"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+samples = {
+    &quot;None&quot;: None, &quot;True&quot;: True, &quot;int 0&quot;: 0, &quot;int 1&quot;: 1, &quot;int 2**30&quot;: 2**30, &quot;int 2**100&quot;: 2**100,
+    &quot;float&quot;: 1.0, &quot;complex&quot;: 1j, &quot;str &#x27;&#x27;&quot;: &quot;&quot;, &quot;str &#x27;a&#x27;&quot;: &quot;a&quot;, &quot;str &#x27;π&#x27;&quot;: &quot;π&quot;, &quot;bytes b&#x27;&#x27;&quot;: b&quot;&quot;,
+    &quot;tuple ()&quot;: (), &quot;tuple (1,)&quot;: (1,), &quot;list []&quot;: [], &quot;list [1]&quot;: [1], &quot;dict {}&quot;: {}, &quot;set()&quot;: set(),
+    &quot;object()&quot;: object(), &quot;function&quot;: (lambda: 0),
+}
+for name, obj in samples.items():
+    print(f&quot;{name:12} {sys.getsizeof(obj):5} bytes&quot;)</textarea></div>
+<p><code>sys.getsizeof</code> is <strong>shallow</strong>: it counts the object and the buffers it owns, but not the objects it refers to. For the true footprint of a data structure, traverse it, and count shared objects <strong>once</strong>:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">deep_sizeof</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">seen</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">todo</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="mi">0</span><span class="p">,</span> <span class="n">deque</span><span class="p">([</span><span class="n">obj</span><span class="p">])</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">todo</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="n">todo</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">        <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">o</span><span class="p">))</span>
+</span><span class="ln">        <span class="n">total</span> <span class="o">+=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">todo</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">keys</span><span class="p">());</span> <span class="n">todo</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">,</span> <span class="nb">set</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">,</span> <span class="n">deque</span><span class="p">)):</span>
+</span><span class="ln">            <span class="n">todo</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="s2">"__dict__"</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">todo</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">o</span><span class="p">),</span> <span class="s2">"__slots__"</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">todo</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="n">o</span><span class="p">)</span><span class="o">.</span><span class="vm">__slots__</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">total</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"positions"</span><span class="p">:</span> <span class="p">[[</span><span class="nb">float</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">)],</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"chain"</span><span class="p">}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"shallow:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="s2">"bytes   deep:"</span><span class="p">,</span> <span class="n">deep_sizeof</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="s2">"bytes"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">shared</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1000</span>                       <span class="c1"># 1000 references to ONE float</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"shared floats deep size:"</span><span class="p">,</span> <span class="n">deep_sizeof</span><span class="p">(</span><span class="n">shared</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+from collections import deque
+
+def deep_sizeof(obj):
+    seen, total, todo = set(), 0, deque([obj])
+    while todo:
+        o = todo.pop()
+        if id(o) in seen:
+            continue
+        seen.add(id(o))
+        total += sys.getsizeof(o)
+        if isinstance(o, dict):
+            todo.extend(o.keys()); todo.extend(o.values())
+        elif isinstance(o, (list, tuple, set, frozenset, deque)):
+            todo.extend(o)
+        elif hasattr(o, &quot;__dict__&quot;):
+            todo.append(o.__dict__)
+        if hasattr(type(o), &quot;__slots__&quot;):
+            todo.extend(getattr(o, s) for s in type(o).__slots__ if hasattr(o, s))
+    return total
+
+data = {&quot;positions&quot;: [[float(i), 0.0, 0.0] for i in range(1000)], &quot;name&quot;: &quot;chain&quot;}
+print(&quot;shallow:&quot;, sys.getsizeof(data), &quot;bytes   deep:&quot;, deep_sizeof(data), &quot;bytes&quot;)
+shared = [0.5] * 1000                       # 1000 references to ONE float
+print(&quot;shared floats deep size:&quot;, deep_sizeof(shared))</textarea></div>
+<div class="quiz" data-qid="17-memory-management-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p><code>sys.getsizeof([[0] * 1000 for _ in range(1000)])</code> reports about 8 KB. Why is that misleading?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q1"><span class="opt-text">getsizeof is broken for nested lists</span></label><label class="opt" data-correct="1"><input type="radio" name="17-memory-management-q1"><span class="opt-text">It only counts the outer list and its pointer array, not the 1000 inner lists (≈8 KB each)</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q1"><span class="opt-text">It counts in kilobits</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q1"><span class="opt-text">Lists don't store their elements</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The true size is about 8 MB. Always measure the deep size, or use tracemalloc, for whole data structures.</p></div></div>
+<div class="quiz" data-qid="17-memory-management-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about CPython object overhead are true (64-bit build)?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q2"><span class="opt-text">Every object has at least a refcount and a type pointer (16 bytes)</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q2"><span class="opt-text">A float object takes 24 bytes even though the double itself needs 8</span></label><label class="opt" data-correct="0"><input type="checkbox" name="17-memory-management-q2"><span class="opt-text">Small ints take 4 bytes like C ints</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q2"><span class="opt-text">Container objects tracked by the GC carry an extra hidden header</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The int <code>1</code> takes 28 bytes. That boxing overhead is why NumPy arrays are 3–4× smaller than lists of numbers.</p></div></div>
+<h2 id="17-2-reference-counting-in-depth"><a class="anchor" href="#17-2-reference-counting-in-depth">#</a>17.2 Reference counting in depth</h2>
+<p>Each object's <code>ob_refcnt</code> is incremented (<code>Py_INCREF</code>) whenever a new reference is created, and decremented (<code>Py_DECREF</code>) when one is destroyed. When it reaches zero, the type's deallocator runs <strong>immediately</strong>. That decrements everything the object refers to, which may cascade.</p>
+<p>Things that create references: binding a name, storing into a container or an attribute, passing an argument (for the duration of the call), the interpreter's value stack, and closure cells.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Tracked</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__del__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  freed </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">demo</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">a</span> <span class="o">=</span> <span class="n">Tracked</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">]</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"refcount A:"</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>    <span class="c1"># subtract getrefcount's own argument reference</span>
+</span><span class="ln">    <span class="k">del</span> <span class="n">a</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"after del a (still in list)"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">lst</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"after pop (freed immediately, above)"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">outer</span> <span class="o">=</span> <span class="p">[</span><span class="n">Tracked</span><span class="p">(</span><span class="s2">"B"</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">holder</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="n">outer</span><span class="p">}</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"dropping holder and outer..."</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">del</span> <span class="n">holder</span><span class="p">,</span> <span class="n">outer</span>                              <span class="c1"># cascade: dict -&gt; list -&gt; B</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"end of demo"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">demo</span><span class="p">()</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+
+class Tracked:
+    def __init__(self, name): self.name = name
+    def __del__(self): print(f&quot;  freed {self.name}&quot;)
+
+def demo():
+    a = Tracked(&quot;A&quot;)
+    lst = [a]
+    print(&quot;refcount A:&quot;, sys.getrefcount(a) - 1)    # subtract getrefcount&#x27;s own argument reference
+    del a
+    print(&quot;after del a (still in list)&quot;)
+    lst.pop()
+    print(&quot;after pop (freed immediately, above)&quot;)
+    outer = [Tracked(&quot;B&quot;)]
+    holder = {&quot;x&quot;: outer}
+    print(&quot;dropping holder and outer...&quot;)
+    del holder, outer                              # cascade: dict -&gt; list -&gt; B
+    print(&quot;end of demo&quot;)
+
+demo()</textarea></div>
+<p><strong>Why refcounting is great:</strong> memory is reclaimed deterministically and immediately, which gives predictable resource release (files close as soon as they are unreferenced) and low pauses. <strong>Its costs:</strong> every reference operation writes to memory (cache traffic, and atomic operations under free-threading), and it <strong>cannot reclaim cycles</strong>.</p>
+<aside class="callout deep"><div class="callout-title">Immortal objects (PEP 683, Python 3.12+)</div><p><code>None</code>, <code>True</code>, small ints and other interned singletons are now <em>immortal</em>: their refcount is fixed at a huge value and never changes. This avoids constant cache-line writes on very hot objects, and it is essential for sharing objects between sub-interpreters and for the free-threaded build. That is why <code>sys.getrefcount(None)</code> returns an absurdly large constant.</p></aside>
+<div class="quiz" data-qid="17-memory-management-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>When is an object with no reference cycles freed in CPython?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q3"><span class="opt-text">At the next garbage-collection run</span></label><label class="opt" data-correct="1"><input type="radio" name="17-memory-management-q3"><span class="opt-text">Immediately, when its reference count drops to zero</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q3"><span class="opt-text">When the program exits</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q3"><span class="opt-text">When memory runs low</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Refcounting frees acyclic garbage deterministically. The cyclic GC exists only for objects in reference cycles.</p></div></div>
+<h2 id="17-3-reference-cycles-and-the-cyclic-garbage-collector"><a class="anchor" href="#17-3-reference-cycles-and-the-cyclic-garbage-collector">#</a>17.3 Reference cycles and the cyclic garbage collector</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">other</span> <span class="o">=</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</span><span class="ln"><span class="n">gc</span><span class="o">.</span><span class="n">disable</span><span class="p">()</span>                       <span class="c1"># pause automatic collection to watch what happens</span>
+</span><span class="ln"><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"a"</span><span class="p">),</span> <span class="n">Node</span><span class="p">(</span><span class="s2">"b"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">a</span><span class="o">.</span><span class="n">other</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">other</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span>            <span class="c1"># a cycle: a -&gt; b -&gt; a</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span>                           <span class="c1"># refcounts never reach 0: each node is still referenced by the other</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"unreachable objects found:"</span><span class="p">,</span> <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">())</span>   <span class="c1"># the cycle detector frees them</span>
+</span><span class="ln"><span class="n">gc</span><span class="o">.</span><span class="n">enable</span><span class="p">()</span>
+</span></code></pre><textarea class="raw" hidden>import gc
+
+class Node:
+    def __init__(self, name):
+        self.name, self.other = name, None
+
+gc.collect()
+gc.disable()                       # pause automatic collection to watch what happens
+a, b = Node(&quot;a&quot;), Node(&quot;b&quot;)
+a.other, b.other = b, a            # a cycle: a -&gt; b -&gt; a
+del a, b                           # refcounts never reach 0: each node is still referenced by the other
+print(&quot;unreachable objects found:&quot;, gc.collect())   # the cycle detector frees them
+gc.enable()</textarea></div>
+<p><strong>How the cycle detector works</strong> (<code>Modules/gcmodule.c</code>, simplified):</p>
+<ol>
+<li>Only <strong>container</strong> objects that can participate in cycles are tracked (lists, dicts, instances, …). Ints and strings are never tracked.</li>
+<li>For each tracked object in the generation being collected, copy its refcount into <code>gc_refs</code>.</li>
+<li>For every reference <em>between</em> objects of that set, decrement the target's <code>gc_refs</code>. Afterwards, <code>gc_refs &gt; 0</code> means the object is referenced <strong>from outside</strong> the set: it is reachable.</li>
+<li>Everything reachable from those externally referenced objects is alive. The rest is cyclic garbage: clear it (break the references) and free it.</li>
+</ol>
+<p><strong>Generations.</strong> Most objects die young, so newly created containers are scanned most often, and survivors are promoted to older, rarely scanned generations. Collection is triggered by <strong>allocation counts</strong>, not time or memory pressure:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"thresholds:"</span><span class="p">,</span> <span class="n">gc</span><span class="o">.</span><span class="n">get_threshold</span><span class="p">())</span>     <span class="c1"># (allocations before gen0 runs, gen0 runs before gen1, ...)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"current counts:"</span><span class="p">,</span> <span class="n">gc</span><span class="o">.</span><span class="n">get_count</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"generation stats:"</span><span class="p">,</span> <span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="s2">"collections"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">gc</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()])</span>
+</span></code></pre><textarea class="raw" hidden>import gc
+print(&quot;thresholds:&quot;, gc.get_threshold())     # (allocations before gen0 runs, gen0 runs before gen1, ...)
+print(&quot;current counts:&quot;, gc.get_count())
+print(&quot;generation stats:&quot;, [s[&quot;collections&quot;] for s in gc.get_stats()])</textarea></div>
+<p>The generational scheme was redesigned in recent CPython versions (3.14 introduced an incremental collector), so read <code>gc.get_stats()</code> instead of assuming three fixed generations.</p>
+<aside class="callout tip"><div class="callout-title">GC tuning for performance-critical code</div><p>Allocation-heavy code that creates no cycles, such as building a large list of tuples, can spend noticeable time in gen-0 scans. You can wrap it in <code>gc.disable()</code> … <code>gc.enable()</code>, or call <strong><code>gc.freeze()</code></strong> after start-up to move all existing objects into a permanent generation that is never scanned. Instagram used <code>gc.freeze()</code> to keep pre-fork memory pages shared (copy-on-write) across worker processes.</p></aside>
+<div class="quiz" data-qid="17-memory-management-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about CPython's cyclic GC are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q4"><span class="opt-text">It only tracks container objects that could form cycles</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q4"><span class="opt-text">It finds garbage by subtracting internal references and keeping what is referenced from outside</span></label><label class="opt" data-correct="0"><input type="checkbox" name="17-memory-management-q4"><span class="opt-text">It is needed to free every object</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q4"><span class="opt-text">It is triggered by counts of allocations minus deallocations</span></label><label class="opt" data-correct="0"><input type="checkbox" name="17-memory-management-q4"><span class="opt-text">It uses a tracing mark-and-sweep of the whole heap every second</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Most objects are freed by refcounting alone. The cycle detector runs incrementally, by generation.</p></div></div>
+<h2 id="17-4-finalizers-del-and-weak-references"><a class="anchor" href="#17-4-finalizers-del-and-weak-references">#</a>17.4 Finalizers, <strong>del</strong> and weak references</h2>
+<p><code>__del__</code> runs when an object is about to be destroyed. It is a <strong>poor</strong> tool for cleanup: the timing is undefined for cyclic garbage, exceptions inside it are only printed as warnings, and at interpreter shutdown globals may already be gone. Prefer <strong>context managers</strong> (Module 14) or <strong><code>weakref.finalize</code></strong>, which is reliable and runs at most once.</p>
+<p>A <strong>weak reference</strong> refers to an object <strong>without increasing its refcount</strong>. When the object dies, the weak reference returns <code>None</code>. Use weak references for caches, observer lists and back-pointers (child → parent) that must not keep things alive.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">weakref</span><span class="o">,</span><span class="w"> </span><span class="nn">gc</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Structure</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="n">Structure</span><span class="p">(</span><span class="s2">"bulk Si"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">(),</span> <span class="n">r</span><span class="p">()</span> <span class="ow">is</span> <span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="n">fin</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">finalize</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">print</span><span class="p">,</span> <span class="s2">"finalizer: Structure collected"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">s</span>
+</span><span class="ln"><span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"weakref now:"</span><span class="p">,</span> <span class="n">r</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">cache</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">WeakValueDictionary</span><span class="p">()</span>        <span class="c1"># entries vanish when the values die</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">obj</span> <span class="o">=</span> <span class="n">cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">obj</span> <span class="o">=</span> <span class="n">Structure</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">cache</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">obj</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"  (loaded"</span><span class="p">,</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">")"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">obj</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"Fe bcc"</span><span class="p">);</span> <span class="n">b</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"Fe bcc"</span><span class="p">)</span>       <span class="c1"># second call is a cache hit</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="ow">is</span> <span class="n">b</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cache</span><span class="p">))</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span>
+</span><span class="ln"><span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"after release:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cache</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import weakref, gc
+
+class Structure:
+    def __init__(self, name): self.name = name
+
+s = Structure(&quot;bulk Si&quot;)
+r = weakref.ref(s)
+print(r(), r() is s)
+fin = weakref.finalize(s, print, &quot;finalizer: Structure collected&quot;)
+del s
+gc.collect()
+print(&quot;weakref now:&quot;, r())
+
+cache = weakref.WeakValueDictionary()        # entries vanish when the values die
+def load(name):
+    obj = cache.get(name)
+    if obj is None:
+        obj = Structure(name)
+        cache[name] = obj
+        print(&quot;  (loaded&quot;, name + &quot;)&quot;)
+    return obj
+
+a = load(&quot;Fe bcc&quot;); b = load(&quot;Fe bcc&quot;)       # second call is a cache hit
+print(a is b, len(cache))
+del a, b
+gc.collect()
+print(&quot;after release:&quot;, len(cache))</textarea></div>
+<div class="quiz" data-qid="17-memory-management-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why use <code>WeakValueDictionary</code> for an object cache instead of a normal dict?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q5"><span class="opt-text">It is faster</span></label><label class="opt" data-correct="1"><input type="radio" name="17-memory-management-q5"><span class="opt-text">The cache doesn't keep objects alive: when nothing else uses an object, it is freed and its entry disappears automatically</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q5"><span class="opt-text">It can store unhashable values</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q5"><span class="opt-text">It persists to disk</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A normal dict cache holds strong references forever, which is a classic memory leak.</p></div></div>
+<div class="quiz" data-qid="17-memory-management-q6" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which objects can be weakly referenced directly?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q6"><span class="opt-text">Instances of ordinary user-defined classes</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q6"><span class="opt-text">Functions</span></label><label class="opt" data-correct="0"><input type="checkbox" name="17-memory-management-q6"><span class="opt-text"><code>int</code> and <code>tuple</code> objects</span></label><label class="opt" data-correct="0"><input type="checkbox" name="17-memory-management-q6"><span class="opt-text">Instances of a class with <code>__slots__</code> that does not include <code>"__weakref__"</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Built-in ints, tuples, lists and dicts don't support weak references (subclasses can). Slotted classes need an explicit <code>__weakref__</code> slot.</p></div></div>
+<h2 id="17-5-__slots__-shrinking-millions-of-objects"><a class="anchor" href="#17-5-__slots__-shrinking-millions-of-objects">#</a>17.5 <code>__slots__</code>: shrinking millions of objects</h2>
+<p>By default, each instance has a <code>__dict__</code>, a hash table that costs about 100+ bytes even for a few attributes. <code>__slots__</code> replaces it with fixed <strong>descriptor slots</strong> stored inline in the object, like a C struct.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">tracemalloc</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">PDict</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">PSlots</span><span class="p">:</span>
+</span><span class="ln">    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">100_000</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">tracemalloc</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">objs</span> <span class="o">=</span> <span class="p">[</span><span class="bp">cls</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">size</span><span class="p">,</span> <span class="n">peak</span> <span class="o">=</span> <span class="n">tracemalloc</span><span class="o">.</span><span class="n">get_traced_memory</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">tracemalloc</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">size</span> <span class="o">/</span> <span class="n">n</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PDict</span><span class="p">,</span> <span class="n">PSlots</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">measure</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2"> bytes per object (incl. list slot)"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">p</span> <span class="o">=</span> <span class="n">PSlots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">p</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="mi">4</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"AttributeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import sys, tracemalloc
+
+class PDict:
+    def __init__(self, x, y, z): self.x, self.y, self.z = x, y, z
+
+class PSlots:
+    __slots__ = (&quot;x&quot;, &quot;y&quot;, &quot;z&quot;)
+    def __init__(self, x, y, z): self.x, self.y, self.z = x, y, z
+
+def measure(cls, n=100_000):
+    tracemalloc.start()
+    objs = [cls(i, i, i) for i in range(n)]
+    size, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    return size / n
+
+for cls in (PDict, PSlots):
+    print(f&quot;{cls.__name__:6}: {measure(cls):6.1f} bytes per object (incl. list slot)&quot;)
+p = PSlots(1, 2, 3)
+try:
+    p.w = 4
+except AttributeError as e:
+    print(&quot;AttributeError:&quot;, e)</textarea></div>
+<p>Trade-offs: no dynamic attributes, no <code>__dict__</code> (unless listed), no weak references (unless <code>"__weakref__"</code> is in the slots), and each class in a hierarchy must declare its own slots to keep the saving. <code>@dataclass(slots=True)</code> generates slots for you.</p>
+<div class="quiz" data-qid="17-memory-management-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is the main benefit of <code>__slots__</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q7"><span class="opt-text">It makes attributes private</span></label><label class="opt" data-correct="1"><input type="radio" name="17-memory-management-q7"><span class="opt-text">It removes the per-instance <code>__dict__</code>, cutting memory and making attribute access slightly faster</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q7"><span class="opt-text">It allows unlimited attributes</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q7"><span class="opt-text">It enables multiple inheritance</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Slots store the attributes at fixed offsets, like a C struct, through descriptors on the class.</p></div></div>
+<h2 id="17-6-the-allocator-pymalloc-arenas-pools-and-free-lists"><a class="anchor" href="#17-6-the-allocator-pymalloc-arenas-pools-and-free-lists">#</a>17.6 The allocator: pymalloc, arenas, pools and free lists</h2>
+<p>Calling the system <code>malloc</code> for every tiny object would be slow and fragmenting. CPython's <strong>pymalloc</strong> handles requests of <strong>≤ 512 bytes</strong>. Larger requests go to the system malloc.</p>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln"> Arena (1 MiB since Python 3.10; 256 KiB before), obtained with mmap
+</span><span class="ln"> ├── Pool (16 KiB since 3.10; 4 KiB before), serving ONE size class
+</span><span class="ln"> │     ├── block ─ block ─ block ...   (all 32 bytes, for example)
+</span><span class="ln"> ├── Pool (size class 48)
+</span><span class="ln"> └── ...
+</span><span class="ln"> Size classes: multiples of 16 bytes (8 on some builds): 16, 32, 48, ..., 512
+</span></code></pre><textarea class="raw" hidden> Arena (1 MiB since Python 3.10; 256 KiB before), obtained with mmap
+ ├── Pool (16 KiB since 3.10; 4 KiB before), serving ONE size class
+ │     ├── block ─ block ─ block ...   (all 32 bytes, for example)
+ ├── Pool (size class 48)
+ └── ...
+ Size classes: multiples of 16 bytes (8 on some builds): 16, 32, 48, ..., 512</textarea></div>
+<ul>
+<li>An allocation rounds the request up to its size class and takes a free block from a pool of that class. That is O(1), with no system call.</li>
+<li>Freeing returns the block to its pool's free list.</li>
+<li>An <strong>arena is returned to the OS only when every block in it is free</strong>. One surviving object pins its whole arena.</li>
+</ul>
+<p><strong>Free lists.</strong> Several types keep recently freed objects for reuse, such as floats and tuples of small sizes. That makes "create–destroy–create" cycles very cheap.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="mi">2</span>
+</span><span class="ln"><span class="n">addr</span> <span class="o">=</span> <span class="nb">id</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">x</span>
+</span><span class="ln"><span class="n">y</span> <span class="o">=</span> <span class="mf">2.5</span> <span class="o">*</span> <span class="mi">3</span>          <span class="c1"># likely reuses the same freed float memory</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">==</span> <span class="n">addr</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>x = 1.5 * 2
+addr = id(x)
+del x
+y = 2.5 * 3          # likely reuses the same freed float memory
+print(id(y) == addr)</textarea></div>
+<p><strong>Why doesn't my process shrink after I delete a big list?</strong> Because of (1) fragmentation: a few live objects scattered across many arenas keep them all allocated; (2) the free lists keep memory for reuse; and (3) the system <code>malloc</code> may not return memory to the kernel either. The memory <em>is</em> reused by later Python allocations. To truly release it, process big batches in a <strong>subprocess</strong> that exits, or use NumPy arrays, whose single large buffers go straight to <code>malloc</code>/<code>mmap</code> and are returned on free.</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># Inspect allocator internals (prints a long report to stderr):</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">sys</span><span class="o">.</span><span class="n">_debugmallocstats</span><span class="p">()</span>
+</span><span class="ln"><span class="c1"># Environment variable to bypass pymalloc (for valgrind/ASan debugging):</span>
+</span><span class="ln"><span class="c1">#   PYTHONMALLOC=malloc python script.py</span>
+</span></code></pre><textarea class="raw" hidden># Inspect allocator internals (prints a long report to stderr):
+import sys
+sys._debugmallocstats()
+# Environment variable to bypass pymalloc (for valgrind/ASan debugging):
+#   PYTHONMALLOC=malloc python script.py</textarea></div>
+<div class="quiz" data-qid="17-memory-management-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which allocation requests does pymalloc handle?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="17-memory-management-q8"><span class="opt-text">Requests of 512 bytes or less</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q8"><span class="opt-text">All requests</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q8"><span class="opt-text">Only requests above 1 MiB</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q8"><span class="opt-text">Only NumPy arrays</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Small objects dominate Python programs. Large buffers, such as big lists' pointer arrays or NumPy data, go to the system allocator.</p></div></div>
+<div class="quiz" data-qid="17-memory-management-q9" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Why might the resident memory of a Python process stay high after <code>del big_list</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q9"><span class="opt-text">Surviving objects scattered across arenas prevent those arenas from being released</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q9"><span class="opt-text">Freed blocks are kept by pymalloc and free lists for reuse</span></label><label class="opt" data-correct="0"><input type="checkbox" name="17-memory-management-q9"><span class="opt-text"><code>del</code> never frees anything</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q9"><span class="opt-text">The C library allocator may keep freed memory instead of returning it to the OS</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The memory is reusable by Python. It just isn't handed back to the operating system.</p></div></div>
+<h2 id="17-7-measuring-memory-with-tracemalloc"><a class="anchor" href="#17-7-measuring-memory-with-tracemalloc">#</a>17.7 Measuring memory with tracemalloc</h2>
+<p><code>tracemalloc</code> records the <strong>Python source line</strong> that allocated each block. Compare two snapshots to find what grew:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">tracemalloc</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">build_index</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"key</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">tracemalloc</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>                         <span class="c1"># keep 10 frames of traceback per allocation</span>
+</span><span class="ln"><span class="n">snap1</span> <span class="o">=</span> <span class="n">tracemalloc</span><span class="o">.</span><span class="n">take_snapshot</span><span class="p">()</span>
+</span><span class="ln"><span class="n">index</span> <span class="o">=</span> <span class="n">build_index</span><span class="p">(</span><span class="mi">20_000</span><span class="p">)</span>
+</span><span class="ln"><span class="n">junk</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50_000</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">snap2</span> <span class="o">=</span> <span class="n">tracemalloc</span><span class="o">.</span><span class="n">take_snapshot</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">stat</span> <span class="ow">in</span> <span class="n">snap2</span><span class="o">.</span><span class="n">compare_to</span><span class="p">(</span><span class="n">snap1</span><span class="p">,</span> <span class="s2">"lineno"</span><span class="p">)[:</span><span class="mi">4</span><span class="p">]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">stat</span><span class="p">)</span>
+</span><span class="ln"><span class="n">cur</span><span class="p">,</span> <span class="n">peak</span> <span class="o">=</span> <span class="n">tracemalloc</span><span class="o">.</span><span class="n">get_traced_memory</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"current </span><span class="si">{</span><span class="n">cur</span><span class="o">/</span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MB, peak </span><span class="si">{</span><span class="n">peak</span><span class="o">/</span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MB"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">tracemalloc</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span></code></pre><textarea class="raw" hidden>import tracemalloc
+
+def build_index(n):
+    return {f&quot;key{i}&quot;: [i] * 10 for i in range(n)}
+
+tracemalloc.start(10)                         # keep 10 frames of traceback per allocation
+snap1 = tracemalloc.take_snapshot()
+index = build_index(20_000)
+junk = [str(i) * 5 for i in range(50_000)]
+snap2 = tracemalloc.take_snapshot()
+for stat in snap2.compare_to(snap1, &quot;lineno&quot;)[:4]:
+    print(stat)
+cur, peak = tracemalloc.get_traced_memory()
+print(f&quot;current {cur/1e6:.1f} MB, peak {peak/1e6:.1f} MB&quot;)
+tracemalloc.stop()</textarea></div>
+<p>Other tools: <code>resource.getrusage(...).ru_maxrss</code> (the peak RSS of the process), <code>psutil.Process().memory_info()</code>, <code>memray</code> (a native-aware profiler with flame graphs), <code>objgraph</code> (drawing reference graphs), and <code>gc.get_referrers(obj)</code> ("who keeps this alive?").</p>
+<div class="quiz" data-qid="17-memory-management-q10" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p><code>snapshot2.compare_to(snapshot1, "lineno")</code> tells you…</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q10"><span class="opt-text">The CPU time per line</span></label><label class="opt" data-correct="1"><input type="radio" name="17-memory-management-q10"><span class="opt-text">Which source lines allocated memory that is still alive, and how much it grew between the snapshots</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q10"><span class="opt-text">The number of garbage collections</span></label><label class="opt" data-correct="0"><input type="radio" name="17-memory-management-q10"><span class="opt-text">The refcount of every object</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>This is the standard way to localise leaks: take snapshots before and after a suspicious operation, repeated several times.</p></div></div>
+<h2 id="17-8-a-catalogue-of-real-memory-leaks"><a class="anchor" href="#17-8-a-catalogue-of-real-memory-leaks">#</a>17.8 A catalogue of real memory leaks</h2>
+<table>
+<thead>
+<tr>
+<th>Leak</th>
+<th>Why it leaks</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unbounded cache: dict, <code>@cache</code>, <code>lru_cache(maxsize=None)</code></td>
+<td>entries are never evicted</td>
+<td>bound it (<code>maxsize=</code>), use <code>WeakValueDictionary</code>, or add TTLs</td>
+</tr>
+<tr>
+<td><code>@lru_cache</code> on a method</td>
+<td><code>self</code> is part of the key, so every instance stays alive</td>
+<td><code>functools.cached_property</code>, or a per-instance cache</td>
+</tr>
+<tr>
+<td>Accumulating results "for debugging"</td>
+<td>e.g. <code>history.append(state)</code> each step</td>
+<td>keep summaries, ring buffers (<code>deque(maxlen=)</code>), or stream to disk</td>
+</tr>
+<tr>
+<td>Closures capturing big objects</td>
+<td>an inner function keeps the whole enclosing scope's variable alive</td>
+<td>capture only what you need, or <code>del</code> it before returning the closure</td>
+</tr>
+<tr>
+<td>Stored exceptions and tracebacks</td>
+<td>a traceback references every frame, with all their locals</td>
+<td>don't store <code>sys.exc_info()</code>; keep <code>str(e)</code></td>
+</tr>
+<tr>
+<td>Observer/callback lists</td>
+<td>a subject strongly references every listener</td>
+<td><code>weakref.WeakSet</code>, <code>weakref.WeakMethod</code></td>
+</tr>
+<tr>
+<td>Global registries</td>
+<td>class-level lists of all instances</td>
+<td>weak collections</td>
+</tr>
+<tr>
+<td>C extensions / ctypes</td>
+<td>memory outside Python's view</td>
+<td><code>tracemalloc</code> won't see it; check the RSS, use <code>memray --native</code></td>
+</tr>
+</tbody>
+</table>
+<p>Python itself helps with one of these: <strong>the <code>as</code> target of an <code>except</code> clause is deleted at the end of the block</strong>. Otherwise, the traceback would create a frame → exception → traceback → frame cycle that keeps every local variable alive:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">err</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"`err` was deleted automatically at the end of the except block"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>try:
+    1 / 0
+except ZeroDivisionError as err:
+    message = str(err)
+print(message)
+try:
+    err
+except NameError:
+    print(&quot;`err` was deleted automatically at the end of the except block&quot;)</textarea></div>
+<div class="quiz" data-qid="17-memory-management-q11" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which patterns can leak memory in a long-running Python process?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q11"><span class="opt-text"><code>@functools.cache</code> on a function called with ever-new arguments</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q11"><span class="opt-text">Appending every intermediate state to a module-level list</span></label><label class="opt" data-correct="1"><input type="checkbox" name="17-memory-management-q11"><span class="opt-text">Keeping strong references to callbacks in a global registry</span></label><label class="opt" data-correct="0"><input type="checkbox" name="17-memory-management-q11"><span class="opt-text">Using local variables inside a function that returns normally</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Locals die with the frame when the function returns (unless captured by closures, generators or tracebacks).</p></div></div>
+<h2 id="module-project-a-memory-diet-for-a-particle-simulation"><a class="anchor" href="#module-project-a-memory-diet-for-a-particle-simulation">#</a>Module project: a memory-diet for a particle simulation</h2>
+<p><strong>Goal.</strong> A naive simulation stores 200 000 particles as instances with a <code>__dict__</code> and a history list of every step's positions. Measure it with <code>tracemalloc</code>, then apply three optimisations and measure each:</p>
+<ol>
+<li><code>__slots__</code>,</li>
+<li>a structure-of-arrays layout (<code>array('d')</code> per coordinate) instead of an array of objects,</li>
+<li>replace the full history with a bounded ring buffer of the last 5 states plus streaming statistics (Module 12).</li>
+</ol>
+<p>Report the bytes per particle at each stage.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">tracemalloc</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">array</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">N</span><span class="p">,</span> <span class="n">STEPS</span> <span class="o">=</span> <span class="mi">200_000</span><span class="p">,</span> <span class="mi">5</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">ParticleDict</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">ParticleSlots</span><span class="p">:</span>
+</span><span class="ln">    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run_objects</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">keep_history</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="bp">cls</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(),</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(),</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">())</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">history</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">STEPS</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="mf">0.01</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">keep_history</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">([(</span><span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">z</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">])</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">parts</span><span class="p">,</span> <span class="n">history</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run_soa</span><span class="p">(</span><span class="n">keep</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">xs</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)))</span>
+</span><span class="ln">    <span class="n">ys</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)))</span>
+</span><span class="ln">    <span class="n">zs</span> <span class="o">=</span> <span class="n">array</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)))</span>
+</span><span class="ln">    <span class="n">recent</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="n">maxlen</span><span class="o">=</span><span class="n">keep</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">mean_x</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">STEPS</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">xs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">0.01</span>
+</span><span class="ln">        <span class="n">recent</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">array</span><span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="n">xs</span><span class="p">[:</span><span class="mi">100</span><span class="p">]))</span>
+</span><span class="ln">        <span class="n">mean_x</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">zs</span><span class="p">),</span> <span class="n">recent</span><span class="p">,</span> <span class="n">mean_x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">tracemalloc</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">result</span> <span class="o">=</span> <span class="n">fn</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">current</span><span class="p">,</span> <span class="n">peak</span> <span class="o">=</span> <span class="n">tracemalloc</span><span class="o">.</span><span class="n">get_traced_memory</span><span class="p">()</span>
+</span><span class="ln">    <span class="n">tracemalloc</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">38</span><span class="si">}</span><span class="s2"> live </span><span class="si">{</span><span class="n">current</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">N</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> B/particle   peak </span><span class="si">{</span><span class="n">peak</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">N</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> B/particle"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">result</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">measure</span><span class="p">(</span><span class="s2">"1. objects + __dict__ + full history"</span><span class="p">,</span> <span class="n">run_objects</span><span class="p">,</span> <span class="n">ParticleDict</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</span><span class="ln"><span class="n">measure</span><span class="p">(</span><span class="s2">"2. objects + __slots__ + full history"</span><span class="p">,</span> <span class="n">run_objects</span><span class="p">,</span> <span class="n">ParticleSlots</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</span><span class="ln"><span class="n">measure</span><span class="p">(</span><span class="s2">"3. __slots__, no history"</span><span class="p">,</span> <span class="n">run_objects</span><span class="p">,</span> <span class="n">ParticleSlots</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</span><span class="ln"><span class="n">measure</span><span class="p">(</span><span class="s2">"4. struct-of-arrays + ring buffer"</span><span class="p">,</span> <span class="n">run_soa</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import tracemalloc, random
+from array import array
+from collections import deque
+
+N, STEPS = 200_000, 5
+
+class ParticleDict:
+    def __init__(self, x, y, z):
+        self.x, self.y, self.z = x, y, z
+
+class ParticleSlots:
+    __slots__ = (&quot;x&quot;, &quot;y&quot;, &quot;z&quot;)
+    def __init__(self, x, y, z):
+        self.x, self.y, self.z = x, y, z
+
+def run_objects(cls, keep_history):
+    rng = random.Random(0)
+    parts = [cls(rng.random(), rng.random(), rng.random()) for _ in range(N)]
+    history = []
+    for _ in range(STEPS):
+        for p in parts:
+            p.x += 0.01
+        if keep_history:
+            history.append([(p.x, p.y, p.z) for p in parts])
+    return parts, history
+
+def run_soa(keep):
+    rng = random.Random(0)
+    xs = array(&quot;d&quot;, (rng.random() for _ in range(N)))
+    ys = array(&quot;d&quot;, (rng.random() for _ in range(N)))
+    zs = array(&quot;d&quot;, (rng.random() for _ in range(N)))
+    recent = deque(maxlen=keep)
+    mean_x = 0.0
+    for step in range(STEPS):
+        for i in range(N):
+            xs[i] += 0.01
+        recent.append(array(&quot;d&quot;, xs[:100]))
+        mean_x = sum(xs) / N
+    return (xs, ys, zs), recent, mean_x
+
+def measure(label, fn, *args):
+    tracemalloc.start()
+    result = fn(*args)
+    current, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    print(f&quot;{label:38} live {current / N:7.1f} B/particle   peak {peak / N:7.1f} B/particle&quot;)
+    return result
+
+measure(&quot;1. objects + __dict__ + full history&quot;, run_objects, ParticleDict, True)
+measure(&quot;2. objects + __slots__ + full history&quot;, run_objects, ParticleSlots, True)
+measure(&quot;3. __slots__, no history&quot;, run_objects, ParticleSlots, False)
+measure(&quot;4. struct-of-arrays + ring buffer&quot;, run_soa, 5)</textarea></div>
+<ul>
+<li><strong>L5</strong> The problem size. The pure-Python loops keep it at a few seconds.</li>
+<li><strong>L7–L14</strong> The same particle as an ordinary class (with a per-instance <code>__dict__</code>) and as a slotted class.</li>
+<li><strong>L16–L25</strong> The naive simulation: a list of particle objects. With history enabled, each step <strong>copies every position</strong> into new tuples. That is 5 × N tuples of 3 floats, often the dominant cost, and very common in real research code.</li>
+<li><strong>L20</strong> Note that <code>p.x += 0.01</code> creates a <strong>new float object</strong> each time: floats are immutable (Module 5).</li>
+<li><strong>L27–L39</strong> Structure-of-arrays: three packed <code>array('d')</code> buffers, 8 bytes per coordinate with no object headers, so 24 bytes per particle. The "history" is now a bounded deque of the last 5 small snapshots, plus a streaming statistic (<code>mean_x</code>) instead of stored states.</li>
+<li><strong>L34–L35</strong> In-place updates write raw doubles into the buffer. No new objects are created per element (values are boxed only temporarily, for the addition).</li>
+<li><strong>L41–L47</strong> <code>tracemalloc</code> measures the Python allocations made during each run. <em>current</em> is what is still alive when the function returns; <em>peak</em> is the high-water mark.</li>
+<li><strong>L49–L52</strong> Typical output: stage 1 is around 600 bytes per particle (instances, dicts, float objects, history tuples). <code>__slots__</code> saves 40–100 B depending on the version: 3.11+ already stores instance attributes compactly, so the saving is smaller than it used to be. Dropping the history removes the largest block (about 450 B). SoA brings the live memory down to about <strong>25 B per particle</strong>, a ~25× reduction. In real code, use NumPy, which gives the same SoA layout plus vectorised loops that are about 100× faster (Module 21).</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Who is keeping it alive?</strong> A <code>Simulation</code> object should be freed, but it isn't. Use <code>gc.get_referrers</code> to find the culprit in this code, and fix it with a weak reference.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Simulation</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">registry</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">Simulation</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_step</span><span class="p">)</span>   <span class="c1"># register a bound-method callback</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">on_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">pass</span>
+</span></code></pre><textarea class="raw" hidden>class Simulation:
+    registry = []
+    def __init__(self):
+        Simulation.registry.append(self.on_step)   # register a bound-method callback
+    def on_step(self): pass</textarea></div>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span><span class="o">,</span><span class="w"> </span><span class="nn">weakref</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Simulation</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">registry</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">Simulation</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_step</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">on_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">pass</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">sim</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">()</span>
+</span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">sim</span><span class="p">)</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">sim</span>
+</span><span class="ln"><span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"still alive?"</span><span class="p">,</span> <span class="n">r</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">ref</span> <span class="ow">in</span> <span class="n">gc</span><span class="o">.</span><span class="n">get_referrers</span><span class="p">(</span><span class="n">r</span><span class="p">()):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span> <span class="s2">"__self__"</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"held by bound method:"</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="s2">"-&gt; stored in Simulation.registry:"</span><span class="p">,</span> <span class="n">ref</span> <span class="ow">in</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">registry</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">FixedSimulation</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">registry</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">FixedSimulation</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">weakref</span><span class="o">.</span><span class="n">WeakMethod</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">on_step</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">on_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="s2">"stepping"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">fs</span> <span class="o">=</span> <span class="n">FixedSimulation</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">FixedSimulation</span><span class="o">.</span><span class="n">registry</span><span class="p">[</span><span class="mi">0</span><span class="p">]()())</span>
+</span><span class="ln"><span class="n">r2</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">fs</span><span class="p">)</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">fs</span>
+</span><span class="ln"><span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"fixed version freed?"</span><span class="p">,</span> <span class="n">r2</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"| dead callback returns:"</span><span class="p">,</span> <span class="n">FixedSimulation</span><span class="o">.</span><span class="n">registry</span><span class="p">[</span><span class="mi">0</span><span class="p">]())</span>
+</span></code></pre><textarea class="raw" hidden>import gc, weakref
+
+class Simulation:
+    registry = []
+    def __init__(self):
+        Simulation.registry.append(self.on_step)
+    def on_step(self):
+        pass
+
+sim = Simulation()
+r = weakref.ref(sim)
+del sim
+gc.collect()
+print(&quot;still alive?&quot;, r() is not None)
+for ref in gc.get_referrers(r()):
+    if hasattr(ref, &quot;__self__&quot;):
+        print(&quot;held by bound method:&quot;, ref, &quot;-&gt; stored in Simulation.registry:&quot;, ref in Simulation.registry)
+
+class FixedSimulation:
+    registry = []
+    def __init__(self):
+        FixedSimulation.registry.append(weakref.WeakMethod(self.on_step))
+    def on_step(self):
+        return &quot;stepping&quot;
+
+fs = FixedSimulation()
+print(FixedSimulation.registry[0]()())
+r2 = weakref.ref(fs)
+del fs
+gc.collect()
+print(&quot;fixed version freed?&quot;, r2() is None, &quot;| dead callback returns:&quot;, FixedSimulation.registry[0]())</textarea></div>
+<ul>
+<li><strong>L6</strong> <code>self.on_step</code> creates a <strong>bound method</strong> object that holds a strong reference to <code>self</code> in its <code>__self__</code>. Storing it in a class-level list keeps every Simulation alive forever.</li>
+<li><strong>L11–L14</strong> A weak reference lets us observe the object without keeping it alive. After <code>del</code> and a GC run it is <em>still alive</em>: a leak.</li>
+<li><strong>L15–L17</strong> <code>gc.get_referrers</code> lists the objects that refer to the simulation. The bound method is one of them, and it lives in the registry.</li>
+<li><strong>L22</strong> <strong>Fix:</strong> <code>weakref.WeakMethod</code> stores weak references to both the instance and the function. Calling it returns the live bound method, or <code>None</code> once the instance has died.</li>
+<li><strong>L27</strong> Dereference, then call: <code>registry[0]()</code> gives the bound method, and the trailing <code>()</code> invokes it.</li>
+<li><strong>L28–L31</strong> The fixed instance is freed, and the dead callback returns <code>None</code>, so the subject should prune those entries.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Refcount trace.</strong> Predict <code>sys.getrefcount(x) - 1</code> at each print, then verify. Explain each change.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="n">x</span><span class="p">}</span>
+</span><span class="ln"><span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">x</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">lst</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+x = object()
+print(sys.getrefcount(x) - 1)
+lst = [x, x]
+print(sys.getrefcount(x) - 1)
+d = {&quot;k&quot;: x}
+f = lambda: x
+print(sys.getrefcount(x) - 1)
+del lst
+print(sys.getrefcount(x) - 1)</textarea></div>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="n">x</span><span class="p">}</span>
+</span><span class="ln"><span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">x</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="k">del</span> <span class="n">lst</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+x = object()
+print(sys.getrefcount(x) - 1)
+lst = [x, x]
+print(sys.getrefcount(x) - 1)
+d = {&quot;k&quot;: x}
+f = lambda: x
+print(sys.getrefcount(x) - 1)
+del lst
+print(sys.getrefcount(x) - 1)</textarea></div>
+<ul>
+<li><strong>L2–L3</strong> Only the global name <code>x</code> refers to the object, so the count is <strong>1</strong>. <code>getrefcount</code> itself adds a temporary reference for its argument, which is why we subtract 1.</li>
+<li><strong>L4–L5</strong> Two list slots add 2, giving <strong>3</strong>.</li>
+<li><strong>L6</strong> The dict value adds 1.</li>
+<li><strong>L7</strong> The lambda does <strong>not</strong> add a reference: <code>x</code> is a <em>global</em> here, looked up by name when the lambda is called, not captured in a closure cell. So L8 prints <strong>4</strong>.</li>
+<li><strong>L9–L10</strong> Deleting the list frees it, which decrements the object twice, giving <strong>2</strong> (the name <code>x</code> and the dict value).</li>
+</ul></div></details>
+<p><strong>Challenge 3: Generators and frames.</strong> Show that an un-exhausted generator keeps its frame's locals alive (for example, a 50 MB list), and that <code>close()</code> or exhausting it frees them. Measure with tracemalloc.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">tracemalloc</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">big_gen</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6_000_000</span>
+</span><span class="ln">    <span class="k">yield</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">yield</span> <span class="nb">sum</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">tracemalloc</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span><span class="ln"><span class="n">g</span> <span class="o">=</span> <span class="n">big_gen</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"first value:"</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"suspended generator holds </span><span class="si">{</span><span class="n">tracemalloc</span><span class="o">.</span><span class="n">get_traced_memory</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> MB"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">g</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"after close():            </span><span class="si">{</span><span class="n">tracemalloc</span><span class="o">.</span><span class="n">get_traced_memory</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> MB"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">tracemalloc</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span></code></pre><textarea class="raw" hidden>import tracemalloc
+
+def big_gen():
+    data = [0.0] * 6_000_000
+    yield len(data)
+    yield sum(data)
+
+tracemalloc.start()
+g = big_gen()
+print(&quot;first value:&quot;, next(g))
+print(f&quot;suspended generator holds {tracemalloc.get_traced_memory()[0] / 1e6:.0f} MB&quot;)
+g.close()
+print(f&quot;after close():            {tracemalloc.get_traced_memory()[0] / 1e6:.0f} MB&quot;)
+tracemalloc.stop()</textarea></div>
+<ul>
+<li><strong>L4</strong> A local list of 6 million pointers to the single cached <code>0.0</code> float, so its size is about 48 MB of pointer storage.</li>
+<li><strong>L9–L11</strong> After the first <code>next</code>, the generator is <strong>suspended at the yield</strong>. Its frame, including <code>data</code>, stays alive as long as the generator object exists, even if you never resume it.</li>
+<li><strong>L12–L13</strong> <code>close()</code> raises <code>GeneratorExit</code> inside the frame, which finishes it. The frame's locals are released, so the memory drops to nearly 0.</li>
+<li><strong>Lesson:</strong> forgotten, half-consumed generators (for example, <code>next(gen)</code> to peek at the first item) can pin large data. Exhaust them, close them, or let them go out of scope.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="17-memory-management">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="16-files-modules-packaging.html">← 16. Files, Modules, Packages and Environments</a><a class="next" href="18-cpython-internals.html">18. CPython Internals: Bytecode, Frames and the C Layer →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

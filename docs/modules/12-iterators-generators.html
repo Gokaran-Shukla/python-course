@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterators, Generators and Lazy Evaluation · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class="active"><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="12-iterators-generators">
+  <div class="module-hero">
+    <div class="kicker">Module 12 <span class="pill focus">★★ Memory-relevant</span><span class="pill">⏱ 6 h</span><span class="pill">8 quizzes</span></div>
+    <h1>Iterators, Generators and Lazy Evaluation</h1>
+    <p class="lede">The iteration protocol (__iter__/__next__), iterables vs iterators, generator functions and expressions, generator memory savings, yield from and delegation, send/close, pipelines for streaming big data, and the itertools toolbox.</p>
+    <div class="mod-score" data-mod="12-iterators-generators"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#12-1-the-iteration-protocol">12.1 The iteration protocol</a></li><li><a href="#12-2-generator-functions">12.2 Generator functions</a></li><li><a href="#12-3-generator-expressions-and-the-memory-win">12.3 Generator expressions and the memory win</a></li><li><a href="#12-4-streaming-pipelines">12.4 Streaming pipelines</a></li><li><a href="#12-5-yield-from-return-values-send-and-close">12.5 yield from, return values, send and close</a></li><li><a href="#12-6-the-itertools-toolbox">12.6 The itertools toolbox</a></li><li><a href="#module-project-a-streaming-statistics-engine-for-huge-files">Module project: a streaming statistics engine for huge files</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p><code>for</code> loops work on lists, files, dicts, ranges and generators because they all speak one small protocol. Generators let you produce values <strong>lazily</strong>, one at a time, so you can process a 100 GB file or an infinite sequence in constant memory.</p>
+<h2 id="12-1-the-iteration-protocol"><a class="anchor" href="#12-1-the-iteration-protocol">#</a>12.1 The iteration protocol</h2>
+<ul>
+<li>An <strong>iterable</strong> is any object with <code>__iter__()</code> that returns an iterator: lists, strings, dicts, files, ranges…</li>
+<li>An <strong>iterator</strong> has <code>__next__()</code>, which returns the next item or raises <code>StopIteration</code>. An iterator's own <code>__iter__</code> returns itself.</li>
+</ul>
+<p>A <code>for</code> loop is just this:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]</span>
+</span><span class="ln"><span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>            <span class="c1"># calls items.__iter__()</span>
+</span><span class="ln"><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">x</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>        <span class="c1"># calls it.__next__()</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">break</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>items = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+it = iter(items)            # calls items.__iter__()
+while True:
+    try:
+        x = next(it)        # calls it.__next__()
+    except StopIteration:
+        break
+    print(x)</textarea></div>
+<p><strong>Iterators are single-use.</strong> Once exhausted, they stay exhausted. Iterables such as lists can produce fresh iterators again and again.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">nums</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span><span class="ln"><span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>      <span class="c1"># [1, 2, 3] []: exhausted</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">nums</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">nums</span><span class="p">))</span>  <span class="c1"># a list is re-iterable</span>
+</span><span class="ln"><span class="n">squares</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="n">nums</span><span class="p">)</span>   <span class="c1"># map, filter, zip, enumerate return iterators</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">squares</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">squares</span><span class="p">))</span>      <span class="c1"># 14 0</span>
+</span></code></pre><textarea class="raw" hidden>nums = [1, 2, 3]
+it = iter(nums)
+print(list(it), list(it))      # [1, 2, 3] []: exhausted
+print(list(nums), list(nums))  # a list is re-iterable
+squares = map(lambda x: x * x, nums)   # map, filter, zip, enumerate return iterators
+print(sum(squares), sum(squares))      # 14 0</textarea></div>
+<p>A class-based iterator:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Countdown</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="n">start</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">StopIteration</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">Countdown</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>class Countdown:
+    def __init__(self, start):
+        self.current = start
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.current &lt;= 0:
+            raise StopIteration
+        self.current -= 1
+        return self.current + 1
+
+print(list(Countdown(5)))</textarea></div>
+<div class="quiz" data-qid="12-iterators-generators-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>it = iter([1, 2]); a = list(it); b = list(it)</code>, what is <code>b</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q1"><span class="opt-text"><code>[1, 2]</code></span></label><label class="opt" data-correct="1"><input type="radio" name="12-iterators-generators-q1"><span class="opt-text"><code>[]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q1"><span class="opt-text"><code>None</code></span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q1"><span class="opt-text">StopIteration is raised</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The iterator was exhausted by the first <code>list()</code>. <code>list()</code> catches the StopIteration internally.</p></div></div>
+<div class="quiz" data-qid="12-iterators-generators-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which of these return single-use <em>iterators</em> (not re-iterable containers)?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q2"><span class="opt-text"><code>map(str, [1, 2])</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q2"><span class="opt-text"><code>zip("ab", "cd")</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="12-iterators-generators-q2"><span class="opt-text"><code>range(5)</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q2"><span class="opt-text"><code>(x for x in "abc")</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="12-iterators-generators-q2"><span class="opt-text"><code>[x for x in "abc"]</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>range</code> is a lazy but re-iterable <strong>sequence</strong>. A list comprehension builds a list.</p></div></div>
+<h2 id="12-2-generator-functions"><a class="anchor" href="#12-2-generator-functions">#</a>12.2 Generator functions</h2>
+<p>A function containing <code>yield</code> is a <strong>generator function</strong>. Calling it does <strong>not</strong> run the body. It returns a <strong>generator object</strong> (an iterator). Each <code>next()</code> resumes the body until the next <code>yield</code>, then <strong>suspends</strong> it with all local state preserved.</p>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">countdown</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="n">n</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">-=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">g</span> <span class="o">=</span> <span class="n">countdown</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</span><span class="ln"><span class="n">rest</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">rest</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+g = countdown(3)
+a = next(g)
+b = next(g)
+rest = list(g)
+print(a, b, rest)</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fibonacci</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>              <span class="c1"># an infinite generator is fine: it is lazy</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="n">a</span>
+</span><span class="ln">        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">islice</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">islice</span><span class="p">(</span><span class="n">fibonacci</span><span class="p">(),</span> <span class="mi">15</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>def fibonacci():
+    a, b = 0, 1
+    while True:              # an infinite generator is fine: it is lazy
+        yield a
+        a, b = b, a + b
+
+from itertools import islice
+print(list(islice(fibonacci(), 15)))</textarea></div>
+<aside class="callout deep"><div class="callout-title">How can a function pause?</div><p>A generator owns its <strong>frame object</strong> (locals plus instruction pointer), which normally dies when a function returns. <code>yield</code> saves the frame's state and returns control to the caller, and <code>next()</code> resumes it. You can inspect it with <code>g.gi_frame.f_locals</code> and <code>g.gi_frame.f_lasti</code>. This same machinery underlies <code>async</code>/<code>await</code> (Module 20).</p></aside>
+<div class="quiz" data-qid="12-iterators-generators-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What happens when you call a generator function <code>gen()</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q3"><span class="opt-text">Its body runs to completion and returns a list</span></label><label class="opt" data-correct="1"><input type="radio" name="12-iterators-generators-q3"><span class="opt-text">It returns a generator object; the body starts only on the first <code>next()</code></span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q3"><span class="opt-text">It runs until the first <code>yield</code> and returns that value</span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q3"><span class="opt-text">It raises StopIteration</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Calling a generator function only creates the generator. Execution is lazy.</p></div></div>
+<h2 id="12-3-generator-expressions-and-the-memory-win"><a class="anchor" href="#12-3-generator-expressions-and-the-memory-win">#</a>12.3 Generator expressions and the memory win</h2>
+<p><code>(expr for x in iterable)</code> is the lazy twin of a list comprehension.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln"><span class="n">n</span> <span class="o">=</span> <span class="mi">1_000_000</span>
+</span><span class="ln"><span class="n">lst</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span><span class="ln"><span class="n">gen</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"list: </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">lst</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;10,</span><span class="si">}</span><span class="s2"> bytes  (plus ~28 MB of int objects)"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gen : </span><span class="si">{</span><span class="n">sys</span><span class="o">.</span><span class="n">getsizeof</span><span class="p">(</span><span class="n">gen</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;10,</span><span class="si">}</span><span class="s2"> bytes  (constant, whatever n is)"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">gen</span><span class="p">)</span> <span class="o">==</span> <span class="nb">sum</span><span class="p">(</span><span class="n">lst</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import sys
+n = 1_000_000
+lst = [x * x for x in range(n)]
+gen = (x * x for x in range(n))
+print(f&quot;list: {sys.getsizeof(lst):&gt;10,} bytes  (plus ~28 MB of int objects)&quot;)
+print(f&quot;gen : {sys.getsizeof(gen):&gt;10,} bytes  (constant, whatever n is)&quot;)
+print(sum(gen) == sum(lst))</textarea></div>
+<p>Pass generators straight into consumers: <code>sum(x*x for x in data)</code>, <code>max(len(l) for l in f)</code>, <code>any(...)</code>, <code>"".join(...)</code>. A sole argument needs no extra parentheses.</p>
+<p><strong>Short-circuiting:</strong> <code>any</code> and <code>all</code> stop as soon as the result is known, so with a generator the remaining items are <strong>never computed</strong>:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">expensive</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"checking"</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="n">expensive</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]))</span>   <span class="c1"># stops after 3</span>
+</span></code></pre><textarea class="raw" hidden>def expensive(x):
+    print(&quot;checking&quot;, x)
+    return x &gt; 2
+
+print(any(expensive(x) for x in [1, 3, 5, 7]))   # stops after 3</textarea></div>
+<div class="quiz" data-qid="12-iterators-generators-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which uses O(1) memory regardless of <code>n</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q4"><span class="opt-text"><code>sum([i for i in range(n)])</code></span></label><label class="opt" data-correct="1"><input type="radio" name="12-iterators-generators-q4"><span class="opt-text"><code>sum(i for i in range(n))</code></span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q4"><span class="opt-text"><code>sum(list(range(n)))</code></span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q4"><span class="opt-text"><code>sorted(range(n))[-1]</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The generator expression produces one value at a time. The others materialise n values.</p></div></div>
+<h2 id="12-4-streaming-pipelines"><a class="anchor" href="#12-4-streaming-pipelines">#</a>12.4 Streaming pipelines</h2>
+<p>Chain generators like Unix pipes. Each stage pulls one item at a time from the previous stage, so <strong>the whole pipeline uses constant memory</strong>, however large the input is.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">raw</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="s2">"""# time  energy</span>
+</span><span class="ln"><span class="s2">0.0  -10.5</span>
+</span><span class="ln"><span class="s2">0.5  -10.7</span>
+</span><span class="ln"><span class="s2">bad line</span>
+</span><span class="ln"><span class="s2">1.0  -10.9</span>
+</span><span class="ln"><span class="s2">1.5  -11.4</span>
+</span><span class="ln"><span class="s2">"""</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">read_lines</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">skip_comments</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">(</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">l</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">t</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">l</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+</span><span class="ln">            <span class="k">yield</span> <span class="n">t</span><span class="p">,</span> <span class="n">e</span>
+</span><span class="ln">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span class="ln">            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  skipping malformed line: </span><span class="si">{</span><span class="n">l</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">running_min</span><span class="p">(</span><span class="n">pairs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">best</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">best</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="n">t</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">best</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">running_min</span><span class="p">(</span><span class="n">parse</span><span class="p">(</span><span class="n">skip_comments</span><span class="p">(</span><span class="n">read_lines</span><span class="p">(</span><span class="n">raw</span><span class="p">)))):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"t=</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">  E=</span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2">  min so far=</span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import io
+
+raw = io.StringIO(&quot;&quot;&quot;# time  energy
+0.0  -10.5
+0.5  -10.7
+bad line
+1.0  -10.9
+1.5  -11.4
+&quot;&quot;&quot;)
+
+def read_lines(f):
+    for line in f:
+        yield line.rstrip(&quot;\n&quot;)
+
+def skip_comments(lines):
+    return (l for l in lines if l.strip() and not l.startswith(&quot;#&quot;))
+
+def parse(lines):
+    for l in lines:
+        try:
+            t, e = map(float, l.split())
+            yield t, e
+        except ValueError:
+            print(f&quot;  skipping malformed line: {l!r}&quot;)
+
+def running_min(pairs):
+    best = float(&quot;inf&quot;)
+    for t, e in pairs:
+        best = min(best, e)
+        yield t, e, best
+
+for t, e, m in running_min(parse(skip_comments(read_lines(raw)))):
+    print(f&quot;t={t:.1f}  E={e:6.2f}  min so far={m:6.2f}&quot;)</textarea></div>
+<p>With a real file, replace <code>io.StringIO(...)</code> with <code>open("huge.log")</code>. A file object is itself a lazy line iterator.</p>
+<div class="quiz" data-qid="12-iterators-generators-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>In a generator pipeline <code>c(b(a(source)))</code>, which statements are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q5"><span class="opt-text">Items flow through all stages one at a time</span></label><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q5"><span class="opt-text">Peak memory does not grow with the input length (for stateless stages)</span></label><label class="opt" data-correct="0"><input type="checkbox" name="12-iterators-generators-q5"><span class="opt-text">Stage <code>a</code> processes the whole input before <code>b</code> starts</span></label><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q5"><span class="opt-text">Nothing runs until the final consumer asks for items</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Pull-based laziness: the final <code>for</code> loop drives everything.</p></div></div>
+<h2 id="12-5-yield-from-return-values-send-and-close"><a class="anchor" href="#12-5-yield-from-return-values-send-and-close">#</a>12.5 yield from, return values, send and close</h2>
+<p><code>yield from sub</code> delegates to a sub-generator. It forwards values, <code>send</code>, exceptions and the sub-generator's <code>return</code> value:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">walk</span><span class="p">(</span><span class="n">tree</span><span class="p">):</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Recursively yield the leaves of nested lists."""</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">tree</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">yield from</span> <span class="n">walk</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">yield</span> <span class="n">node</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">walk</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">5</span><span class="p">]],</span> <span class="mi">6</span><span class="p">])))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">averager</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">total</span> <span class="o">=</span> <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">x</span> <span class="o">=</span> <span class="k">yield</span>                   <span class="c1"># receive a value via send()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">total</span> <span class="o">/</span> <span class="n">count</span>    <span class="c1"># becomes StopIteration.value</span>
+</span><span class="ln">        <span class="n">total</span> <span class="o">+=</span> <span class="n">x</span><span class="p">;</span> <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">delegate</span><span class="p">(</span><span class="n">results</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="k">yield from</span> <span class="n">averager</span><span class="p">()))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln"><span class="n">g</span> <span class="o">=</span> <span class="n">delegate</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>                             <span class="c1"># "prime" the generator up to its first yield</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">g</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">g</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">pass</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def walk(tree):
+    &quot;&quot;&quot;Recursively yield the leaves of nested lists.&quot;&quot;&quot;
+    for node in tree:
+        if isinstance(node, list):
+            yield from walk(node)
+        else:
+            yield node
+
+print(list(walk([1, [2, [3, 4]], [[5]], 6])))
+
+def averager():
+    total = count = 0
+    while True:
+        x = yield                   # receive a value via send()
+        if x is None:
+            return total / count    # becomes StopIteration.value
+        total += x; count += 1
+
+def delegate(results):
+    results.append((yield from averager()))
+
+res = []
+g = delegate(res)
+next(g)                             # &quot;prime&quot; the generator up to its first yield
+for v in [10, 20, 60]:
+    g.send(v)
+try:
+    g.send(None)
+except StopIteration:
+    pass
+print(res)</textarea></div>
+<p><code>gen.close()</code> raises <code>GeneratorExit</code> inside the generator, so its <code>finally</code> blocks run. That makes generators safe for resource cleanup:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">reader</span><span class="p">():</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"open resource"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">yield</span> <span class="n">i</span>
+</span><span class="ln">    <span class="k">finally</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"close resource"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">g</span> <span class="o">=</span> <span class="n">reader</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">),</span> <span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>
+</span><span class="ln"><span class="n">g</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>                          <span class="c1"># also happens automatically when g is garbage-collected</span>
+</span></code></pre><textarea class="raw" hidden>def reader():
+    print(&quot;open resource&quot;)
+    try:
+        for i in range(10):
+            yield i
+    finally:
+        print(&quot;close resource&quot;)
+
+g = reader()
+print(next(g), next(g))
+g.close()                          # also happens automatically when g is garbage-collected</textarea></div>
+<div class="quiz" data-qid="12-iterators-generators-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>yield from walk(node)</code> do in the recursive tree walker?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q6"><span class="opt-text">Returns the sub-generator object as a single item</span></label><label class="opt" data-correct="1"><input type="radio" name="12-iterators-generators-q6"><span class="opt-text">Yields every item produced by the sub-generator, one by one</span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q6"><span class="opt-text">Converts the sub-generator into a list</span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q6"><span class="opt-text">Restarts the outer generator</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>It is roughly <code>for x in walk(node): yield x</code>, plus correct forwarding of send, throw and return values.</p></div></div>
+<h2 id="12-6-the-itertools-toolbox"><a class="anchor" href="#12-6-the-itertools-toolbox">#</a>12.6 The itertools toolbox</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">it</span><span class="o">,</span><span class="w"> </span><span class="nn">operator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">islice</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="mi">4</span><span class="p">)))</span>                 <span class="c1"># infinite counter, sliced</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">islice</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">cycle</span><span class="p">(</span><span class="s2">"AB"</span><span class="p">),</span> <span class="mi">5</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">accumulate</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])),</span> <span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">accumulate</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">operator</span><span class="o">.</span><span class="n">mul</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">chain</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"ab"</span><span class="p">)))</span>                 <span class="c1"># concatenate iterables lazily</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([(</span><span class="n">k</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">g</span><span class="p">)))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">it</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"aaabccaa"</span><span class="p">)])</span>   <span class="c1"># consecutive groups only!</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">pairwise</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">16</span><span class="p">])))</span>                     <span class="c1"># (3.10+) sliding pairs</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">batched</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">it</span><span class="p">,</span> <span class="s2">"batched"</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"batched needs 3.12"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="s2">"ab"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])))</span>                       <span class="c1"># Cartesian product</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">permutations</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">combinations</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="mi">2</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">combinations_with_replacement</span><span class="p">(</span><span class="s2">"ab"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">takewhile</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">])),</span> <span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">dropwhile</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">])))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">starmap</span><span class="p">(</span><span class="nb">pow</span><span class="p">,</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])),</span> <span class="nb">list</span><span class="p">(</span><span class="n">it</span><span class="o">.</span><span class="n">zip_longest</span><span class="p">(</span><span class="s2">"ab"</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">,</span> <span class="n">fillvalue</span><span class="o">=</span><span class="s2">"-"</span><span class="p">)))</span>
+</span><span class="ln"><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">it</span><span class="o">.</span><span class="n">tee</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>       <span class="c1"># split one iterator into two independent ones</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import itertools as it, operator
+
+print(list(it.islice(it.count(10, 5), 4)))                 # infinite counter, sliced
+print(list(it.islice(it.cycle(&quot;AB&quot;), 5)))
+print(list(it.accumulate([1, 2, 3, 4])), list(it.accumulate([1, 2, 3, 4], operator.mul)))
+print(list(it.chain([1, 2], (3, 4), &quot;ab&quot;)))                 # concatenate iterables lazily
+print([(k, len(list(g))) for k, g in it.groupby(&quot;aaabccaa&quot;)])   # consecutive groups only!
+print(list(it.pairwise([1, 4, 9, 16])))                     # (3.10+) sliding pairs
+print(list(it.batched(range(7), 3)) if hasattr(it, &quot;batched&quot;) else &quot;batched needs 3.12&quot;)
+print(list(it.product(&quot;ab&quot;, [0, 1])))                       # Cartesian product
+print(list(it.permutations(&quot;abc&quot;, 2)))
+print(list(it.combinations(range(4), 2)))
+print(list(it.combinations_with_replacement(&quot;ab&quot;, 2)))
+print(list(it.takewhile(lambda x: x &lt; 5, [1, 3, 6, 2])), list(it.dropwhile(lambda x: x &lt; 5, [1, 3, 6, 2])))
+print(list(it.starmap(pow, [(2, 3), (3, 2)])), list(it.zip_longest(&quot;ab&quot;, &quot;xyz&quot;, fillvalue=&quot;-&quot;)))
+a, b = it.tee(iter(range(3)))       # split one iterator into two independent ones
+print(list(a), list(b))</textarea></div>
+<aside class="callout warn"><div class="callout-title">`groupby` groups only consecutive items</div><p>To group every occurrence of a key, <strong>sort by that key first</strong>: <code>groupby(sorted(data, key=k), key=k)</code>. Or use a <code>defaultdict(list)</code>.</p></aside>
+<div class="quiz" data-qid="12-iterators-generators-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>[k for k, _ in itertools.groupby("aabbaa")]</code> return?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q7"><span class="opt-text"><code>['a', 'b']</code></span></label><label class="opt" data-correct="1"><input type="radio" name="12-iterators-generators-q7"><span class="opt-text"><code>['a', 'b', 'a']</code></span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q7"><span class="opt-text"><code>['aa', 'bb', 'aa']</code></span></label><label class="opt" data-correct="0"><input type="radio" name="12-iterators-generators-q7"><span class="opt-text"><code>['a', 'a', 'b', 'b', 'a', 'a']</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Each run of consecutive equal elements becomes one group.</p></div></div>
+<div class="quiz" data-qid="12-iterators-generators-q8" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which are lazy (produce items on demand)?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q8"><span class="opt-text"><code>itertools.permutations("abcdefghij")</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q8"><span class="opt-text"><code>itertools.count()</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="12-iterators-generators-q8"><span class="opt-text"><code>itertools.chain.from_iterable(map(range, range(5)))</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="12-iterators-generators-q8"><span class="opt-text"><code>sorted(itertools.count())</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>sorted</code> must materialise everything, so it would never finish on an infinite iterator.</p></div></div>
+<h2 id="module-project-a-streaming-statistics-engine-for-huge-files"><a class="anchor" href="#module-project-a-streaming-statistics-engine-for-huge-files">#</a>Module project: a streaming statistics engine for huge files</h2>
+<p><strong>Goal.</strong> Write a pipeline that processes a (simulated) 5-million-line molecular-dynamics log in <strong>constant memory</strong>. Requirements:</p>
+<ol>
+<li>Generate the synthetic log lazily (do not write it to disk).</li>
+<li>Parse <code>step temperature energy</code> lines, skipping corrupt ones.</li>
+<li>Compute the streaming mean and variance of temperature (Welford, from Module 2), the min and max energy, and a moving average of the energy over a window of 1000 using a deque.</li>
+<li>Report the throughput (lines per second) and confirm with <code>tracemalloc</code> that the peak memory stays small.</li>
+</ol>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">tracemalloc</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">synthetic_log</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">1e-4</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">yield</span> <span class="s2">"### corrupted ###"</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">        <span class="n">T</span> <span class="o">=</span> <span class="mi">300</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">gauss</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">E</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1000</span> <span class="o">+</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">step</span> <span class="o">**</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">gauss</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">T</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">E</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">parts</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">yield</span> <span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+</span><span class="ln">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">moving_average</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">window</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">buf</span><span class="p">,</span> <span class="n">total</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(),</span> <span class="mf">0.0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">step</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">E</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">buf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">E</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">total</span> <span class="o">+=</span> <span class="n">E</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">window</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">total</span> <span class="o">-=</span> <span class="n">buf</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="n">step</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">summarise</span><span class="p">(</span><span class="n">stream</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n</span><span class="p">,</span> <span class="n">mean</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
+</span><span class="ln">    <span class="n">emin</span><span class="p">,</span> <span class="n">emax</span><span class="p">,</span> <span class="n">last_ma</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="kc">None</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">step</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">ma</span> <span class="ow">in</span> <span class="n">stream</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="n">d</span> <span class="o">=</span> <span class="n">T</span> <span class="o">-</span> <span class="n">mean</span>
+</span><span class="ln">        <span class="n">mean</span> <span class="o">+=</span> <span class="n">d</span> <span class="o">/</span> <span class="n">n</span>
+</span><span class="ln">        <span class="n">m2</span> <span class="o">+=</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="n">T</span> <span class="o">-</span> <span class="n">mean</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">emin</span><span class="p">,</span> <span class="n">emax</span><span class="p">,</span> <span class="n">last_ma</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">emin</span><span class="p">,</span> <span class="n">E</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">emax</span><span class="p">,</span> <span class="n">E</span><span class="p">),</span> <span class="n">ma</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">{</span><span class="s2">"records"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"T_mean"</span><span class="p">:</span> <span class="n">mean</span><span class="p">,</span> <span class="s2">"T_std"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">m2</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)),</span>
+</span><span class="ln">            <span class="s2">"E_min"</span><span class="p">:</span> <span class="n">emin</span><span class="p">,</span> <span class="s2">"E_max"</span><span class="p">:</span> <span class="n">emax</span><span class="p">,</span> <span class="s2">"E_moving_avg_last"</span><span class="p">:</span> <span class="n">last_ma</span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">N</span> <span class="o">=</span> <span class="mi">300_000</span>
+</span><span class="ln"><span class="n">tracemalloc</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</span><span class="ln"><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln"><span class="n">result</span> <span class="o">=</span> <span class="n">summarise</span><span class="p">(</span><span class="n">moving_average</span><span class="p">(</span><span class="n">parse</span><span class="p">(</span><span class="n">synthetic_log</span><span class="p">(</span><span class="n">N</span><span class="p">)),</span> <span class="n">window</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>
+</span><span class="ln"><span class="n">elapsed</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
+</span><span class="ln"><span class="n">current</span><span class="p">,</span> <span class="n">peak</span> <span class="o">=</span> <span class="n">tracemalloc</span><span class="o">.</span><span class="n">get_traced_memory</span><span class="p">()</span>
+</span><span class="ln"><span class="n">tracemalloc</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">elapsed</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2"> lines/s, peak traced memory </span><span class="si">{</span><span class="n">peak</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> KiB"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math, random, time, tracemalloc
+from collections import deque
+
+def synthetic_log(n, seed=0):
+    rng = random.Random(seed)
+    for step in range(n):
+        if rng.random() &lt; 1e-4:
+            yield &quot;### corrupted ###&quot;
+            continue
+        T = 300 + rng.gauss(0, 5)
+        E = -1000 + 0.01 * step ** 0.5 + rng.gauss(0, 0.5)
+        yield f&quot;{step} {T:.3f} {E:.4f}&quot;
+
+def parse(lines):
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 3:
+            continue
+        try:
+            yield int(parts[0]), float(parts[1]), float(parts[2])
+        except ValueError:
+            continue
+
+def moving_average(records, window):
+    buf, total = deque(), 0.0
+    for step, T, E in records:
+        buf.append(E)
+        total += E
+        if len(buf) &gt; window:
+            total -= buf.popleft()
+        yield step, T, E, total / len(buf)
+
+def summarise(stream):
+    n, mean, m2 = 0, 0.0, 0.0
+    emin, emax, last_ma = math.inf, -math.inf, None
+    for step, T, E, ma in stream:
+        n += 1
+        d = T - mean
+        mean += d / n
+        m2 += d * (T - mean)
+        emin, emax, last_ma = min(emin, E), max(emax, E), ma
+    return {&quot;records&quot;: n, &quot;T_mean&quot;: mean, &quot;T_std&quot;: math.sqrt(m2 / (n - 1)),
+            &quot;E_min&quot;: emin, &quot;E_max&quot;: emax, &quot;E_moving_avg_last&quot;: last_ma}
+
+N = 300_000
+tracemalloc.start()
+t0 = time.perf_counter()
+result = summarise(moving_average(parse(synthetic_log(N)), window=1000))
+elapsed = time.perf_counter() - t0
+current, peak = tracemalloc.get_traced_memory()
+tracemalloc.stop()
+for k, v in result.items():
+    print(f&quot;{k:18} {v:.4f}&quot; if isinstance(v, float) else f&quot;{k:18} {v}&quot;)
+print(f&quot;{N / elapsed:,.0f} lines/s, peak traced memory {peak / 1024:.0f} KiB&quot;)</textarea></div>
+<ul>
+<li><strong>L4–L12</strong> The data source is a generator. Nothing is stored. A private <code>random.Random(seed)</code> makes it reproducible without touching global random state. About 1 line in 10⁴ is corrupted.</li>
+<li><strong>L14–L22</strong> The parse stage validates the field count and the numeric conversion, silently dropping bad lines. In production, count them or log them.</li>
+<li><strong>L24–L31</strong> The moving average keeps a <strong>running total</strong> and a deque bounded to the window. Each record costs O(1), not O(window). Memory is O(window), independent of N.</li>
+<li><strong>L33–L43</strong> A single-pass Welford accumulator for the temperature, plus running min and max for the energy. Only a handful of floats are kept.</li>
+<li><strong>L46–L51</strong> <code>tracemalloc</code> (Module 17) records the peak memory allocated by Python during the run.</li>
+<li><strong>L48</strong> The whole pipeline is a nested call. Execution is driven entirely by <code>summarise</code>'s <code>for</code> loop pulling items.</li>
+<li><strong>L52–L54</strong> Expect T_mean ≈ 300 and T_std ≈ 5, with a peak of only a few tens of KiB (dominated by the window of 1000 floats). Set N = 5 000 000 locally: the time grows linearly while the peak memory <strong>stays flat</strong>. That is the payoff of laziness.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Sliding windows of any iterable.</strong> Write <code>windows(iterable, k)</code> that yields tuples of k consecutive items from <strong>any</strong> iterable (including generators and infinite ones), using O(k) memory.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">count</span><span class="p">,</span> <span class="n">islice</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">windows</span><span class="p">(</span><span class="n">iterable</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">win</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="n">islice</span><span class="p">(</span><span class="n">it</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">maxlen</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">win</span><span class="p">)</span> <span class="o">==</span> <span class="n">k</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">win</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">it</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">win</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">yield</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">win</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">windows</span><span class="p">(</span><span class="s2">"abcde"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">islice</span><span class="p">(</span><span class="n">windows</span><span class="p">(</span><span class="n">count</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="mi">3</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">windows</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">3</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>from collections import deque
+from itertools import count, islice
+
+def windows(iterable, k):
+    it = iter(iterable)
+    win = deque(islice(it, k), maxlen=k)
+    if len(win) == k:
+        yield tuple(win)
+    for x in it:
+        win.append(x)
+        yield tuple(win)
+
+print(list(windows(&quot;abcde&quot;, 3)))
+print(list(islice(windows(count(), 4), 3)))
+print(list(windows([1, 2], 3)))</textarea></div>
+<ul>
+<li><strong>L5</strong> Get a real iterator so that the first k items are consumed once and the loop continues from there. With a list, <code>iter</code> gives a fresh cursor. With a generator, it returns the generator itself.</li>
+<li><strong>L6</strong> Fill the first window. <code>maxlen=k</code> makes later appends evict the oldest item automatically.</li>
+<li><strong>L7–L8</strong> Only yield if the input had at least k items.</li>
+<li><strong>L9–L11</strong> Each new item slides the window by one. Converting to a tuple yields an immutable snapshot that the consumer can keep safely.</li>
+<li><strong>L14</strong> It works on an infinite <code>count()</code>, because everything is lazy.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Round-robin merge.</strong> Implement <code>roundrobin(*iterables)</code>: <code>roundrobin("ABC", "D", "EF")</code> gives A D E B F C. It must work with iterables of different lengths and stop when all are exhausted.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">roundrobin</span><span class="p">(</span><span class="o">*</span><span class="n">iterables</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">queue</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">iterables</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">it</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">yield</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">        <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">roundrobin</span><span class="p">(</span><span class="s2">"ABC"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"EF"</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>from collections import deque
+
+def roundrobin(*iterables):
+    queue = deque(iter(x) for x in iterables)
+    while queue:
+        it = queue.popleft()
+        try:
+            yield next(it)
+        except StopIteration:
+            continue
+        queue.append(it)
+
+print(&quot;&quot;.join(roundrobin(&quot;ABC&quot;, &quot;D&quot;, &quot;EF&quot;)))</textarea></div>
+<ul>
+<li><strong>L4</strong> A queue of iterators, one per input.</li>
+<li><strong>L5–L6</strong> Take the next iterator in turn.</li>
+<li><strong>L7–L10</strong> Try to get one item from it. If it is exhausted, drop it (<code>continue</code> without re-queuing).</li>
+<li><strong>L11</strong> Otherwise put it at the back of the queue, which gives the round-robin order. Each yield is O(1), and the loop ends when every iterator has been removed.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Prime generator, unbounded.</strong> Write <code>primes()</code> that yields primes forever using an <strong>incremental sieve</strong> with a dict of "next composite → its prime factors", so memory is proportional to the number of primes found so far.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">count</span><span class="p">,</span> <span class="n">islice</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">primes</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">composites</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">count</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">factors</span> <span class="o">=</span> <span class="n">composites</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">factors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">yield</span> <span class="n">n</span>
+</span><span class="ln">            <span class="n">composites</span><span class="p">[</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span><span class="p">]</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">factors</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">composites</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">p</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">islice</span><span class="p">(</span><span class="n">primes</span><span class="p">(),</span> <span class="mi">20</span><span class="p">)))</span>
+</span><span class="ln"><span class="n">g</span> <span class="o">=</span> <span class="n">primes</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">)][</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>from itertools import count, islice
+
+def primes():
+    composites = {}
+    for n in count(2):
+        factors = composites.pop(n, None)
+        if factors is None:
+            yield n
+            composites[n * n] = [n]
+        else:
+            for p in factors:
+                composites.setdefault(n + p, []).append(p)
+
+print(list(islice(primes(), 20)))
+g = primes()
+print([next(g) for _ in range(1000)][-1])</textarea></div>
+<ul>
+<li><strong>L4</strong> <code>composites</code> maps an upcoming composite number to the list of primes that "mark" it.</li>
+<li><strong>L5</strong> Test every integer from 2 upwards, forever (lazily).</li>
+<li><strong>L6</strong> If n is in the dict, it is composite. Pop it, because we won't need that entry again, which keeps memory small.</li>
+<li><strong>L7–L9</strong> If n was not marked, it is prime. Yield it, then schedule its first relevant composite, n², exactly as the classic sieve starts crossing out at p².</li>
+<li><strong>L10–L12</strong> For a composite n, move each of its marking primes p forward to the next multiple n + p. This is the classic sieve, done lazily one number at a time.</li>
+<li><strong>L16</strong> The 1000th prime is 7919.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="12-iterators-generators">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="11-algorithms-complexity.html">← 11. Algorithms and Complexity Analysis</a><a class="next" href="13-oop-data-model.html">13. Object-Oriented Python and the Data Model →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

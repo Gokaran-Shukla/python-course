@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPython Internals: Bytecode, Frames and the C Layer · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class="active"><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="18-cpython-internals">
+  <div class="module-hero">
+    <div class="kicker">Module 18 <span class="pill focus">★★ Expert</span><span class="pill">⏱ 8 h</span><span class="pill">6 quizzes</span></div>
+    <h1>CPython Internals: Bytecode, Frames and the C Layer</h1>
+    <p class="lede">Code objects and the dis module, the stack-based evaluation loop, frames, the 3.11+ specialising adaptive interpreter, how objects and types look in C (PyObject, PyTypeObject, slots), peeking at raw memory with ctypes, and the ways to reach C (ctypes, cffi, Cython, pybind11, the C API).</p>
+    <div class="mod-score" data-mod="18-cpython-internals"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#18-1-code-objects-and-disassembly">18.1 Code objects and disassembly</a></li><li><a href="#18-2-the-evaluation-loop-a-stack-machine">18.2 The evaluation loop: a stack machine</a></li><li><a href="#18-3-the-specialising-adaptive-interpreter-3-11">18.3 The specialising adaptive interpreter (3.11+)</a></li><li><a href="#18-4-objects-in-c-pyobject-and-pytypeobject">18.4 Objects in C: PyObject and PyTypeObject</a></li><li><a href="#18-5-reaching-c-ctypes-cffi-cython-pybind11-and-the-c-api">18.5 Reaching C: ctypes, cffi, Cython, pybind11 and the C API</a></li><li><a href="#module-project-compile-python-expressions-to-your-own-vm">Module project: compile Python expressions to your own VM</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>To optimise or debug at expert level, you need to see what CPython actually executes. This module opens the hood: code objects, bytecode, the evaluation loop and the C structures behind every object.</p>
+<h2 id="18-1-code-objects-and-disassembly"><a class="anchor" href="#18-1-code-objects-and-disassembly">#</a>18.1 Code objects and disassembly</h2>
+<p>Every function has a <strong>code object</strong> (<code>f.__code__</code>): immutable bytecode, constants, names and metadata. A function object = code object + globals + defaults + closure.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">hypot2</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">*</span> <span class="n">y</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">s</span> <span class="o">**</span> <span class="mf">0.5</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">hypot2</span><span class="o">.</span><span class="vm">__code__</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"args:"</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">co_argcount</span><span class="p">,</span> <span class="s2">"locals:"</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">co_varnames</span><span class="p">,</span> <span class="s2">"consts:"</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">co_consts</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"stack size:"</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">co_stacksize</span><span class="p">,</span> <span class="s2">"flags:"</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">co_flags</span><span class="p">,</span> <span class="s2">"bytes of bytecode:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">co_code</span><span class="p">))</span>
+</span><span class="ln"><span class="n">dis</span><span class="o">.</span><span class="n">dis</span><span class="p">(</span><span class="n">hypot2</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import dis
+
+def hypot2(x, y):
+    s = x * x + y * y
+    return s ** 0.5
+
+c = hypot2.__code__
+print(&quot;args:&quot;, c.co_argcount, &quot;locals:&quot;, c.co_varnames, &quot;consts:&quot;, c.co_consts)
+print(&quot;stack size:&quot;, c.co_stacksize, &quot;flags:&quot;, c.co_flags, &quot;bytes of bytecode:&quot;, len(c.co_code))
+dis.dis(hypot2)</textarea></div>
+<p>Reading the disassembly:</p>
+<ul>
+<li><code>LOAD_FAST x</code> pushes a local variable (fast locals live in an array indexed by position, not in a dict).</li>
+<li><code>BINARY_OP *</code> pops two values, multiplies them, and pushes the result.</li>
+<li><code>STORE_FAST s</code> pops into the local slot <code>s</code>.</li>
+<li><code>RETURN_VALUE</code> returns the top of the stack.</li>
+</ul>
+<p>Names are resolved differently depending on where they live: <code>LOAD_FAST</code> (local, an array slot), <code>LOAD_DEREF</code> (closure cell), <code>LOAD_GLOBAL</code> (module dict, then builtins), <code>LOAD_ATTR</code> (attribute lookup). That is why <strong>locals are faster than globals</strong>, and why hoisting <code>append = out.append</code> out of a loop used to be a classic micro-optimisation (3.11+ caches make it matter much less).</p>
+<div class="quiz" data-qid="18-cpython-internals-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why is accessing a local variable faster than a global in CPython?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q1"><span class="opt-text">Locals are stored in registers</span></label><label class="opt" data-correct="1"><input type="radio" name="18-cpython-internals-q1"><span class="opt-text">Locals are indexed slots in the frame (<code>LOAD_FAST</code>); globals need dict lookups in the module and then the builtins (<code>LOAD_GLOBAL</code>)</span></label><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q1"><span class="opt-text">Globals are stored on disk</span></label><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q1"><span class="opt-text">Locals are compiled to machine code</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The compiler resolves each local name to an array index at compile time.</p></div></div>
+<div class="quiz" data-qid="18-cpython-internals-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which are attributes of a code object?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="18-cpython-internals-q2"><span class="opt-text"><code>co_consts</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="18-cpython-internals-q2"><span class="opt-text"><code>co_varnames</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="18-cpython-internals-q2"><span class="opt-text"><code>co_code</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="18-cpython-internals-q2"><span class="opt-text"><code>__defaults__</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Default argument values belong to the <strong>function</strong> object, not the code object. Many functions can share one code object (for example, closures created in a loop).</p></div></div>
+<h2 id="18-2-the-evaluation-loop-a-stack-machine"><a class="anchor" href="#18-2-the-evaluation-loop-a-stack-machine">#</a>18.2 The evaluation loop: a stack machine</h2>
+<p>CPython's interpreter (<code>Python/ceval.c</code>, generated from <code>Python/bytecodes.c</code> since 3.12) is essentially:</p>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">for (;;) {
+</span><span class="ln">    opcode = next_instruction();
+</span><span class="ln">    switch (opcode) {
+</span><span class="ln">        case LOAD_FAST:  value = frame-&gt;localsplus[oparg]; Py_INCREF(value); PUSH(value); break;
+</span><span class="ln">        case BINARY_OP:  right = POP(); left = POP(); res = binary_op(left, right, oparg); PUSH(res); ...
+</span><span class="ln">        case RETURN_VALUE: return POP();
+</span><span class="ln">        ...
+</span><span class="ln">    }
+</span><span class="ln">}
+</span></code></pre><textarea class="raw" hidden>for (;;) {
+    opcode = next_instruction();
+    switch (opcode) {
+        case LOAD_FAST:  value = frame-&gt;localsplus[oparg]; Py_INCREF(value); PUSH(value); break;
+        case BINARY_OP:  right = POP(); left = POP(); res = binary_op(left, right, oparg); PUSH(res); ...
+        case RETURN_VALUE: return POP();
+        ...
+    }
+}</textarea></div>
+<p>Each <strong>frame</strong> holds the instruction pointer, the value stack, the local slots and references to globals and builtins. Calling a Python function pushes a new frame. Since 3.11, frames are allocated in a contiguous per-thread "data stack" instead of as heap objects, so calls are much cheaper. A real frame object is only materialised when someone asks for it, for example <code>sys._getframe()</code> or a traceback.</p>
+<p>Let's build a tiny stack VM to make this concrete:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">program</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="n">pc</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">while</span> <span class="n">pc</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">program</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">op</span><span class="p">,</span> <span class="n">arg</span> <span class="o">=</span> <span class="n">program</span><span class="p">[</span><span class="n">pc</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">pc</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"PUSH"</span><span class="p">:</span>   <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"LOAD"</span><span class="p">:</span> <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">env</span><span class="p">[</span><span class="n">arg</span><span class="p">])</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"STORE"</span><span class="p">:</span> <span class="n">env</span><span class="p">[</span><span class="n">arg</span><span class="p">]</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ADD"</span><span class="p">,</span> <span class="s2">"MUL"</span><span class="p">,</span> <span class="s2">"SUB"</span><span class="p">,</span> <span class="s2">"LT"</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">(),</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"ADD"</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"MUL"</span><span class="p">:</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"SUB"</span><span class="p">:</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"LT"</span><span class="p">:</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">}[</span><span class="n">op</span><span class="p">])</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"JUMP_IF_FALSE"</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="ow">not</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">():</span> <span class="n">pc</span> <span class="o">=</span> <span class="n">arg</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"JUMP"</span><span class="p">:</span> <span class="n">pc</span> <span class="o">=</span> <span class="n">arg</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"PRINT"</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">env</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># factorial of n with a loop: acc = 1; while 1 &lt; n: acc = acc * n; n = n - 1</span>
+</span><span class="ln"><span class="n">prog</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"PUSH"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"STORE"</span><span class="p">,</span> <span class="s2">"acc"</span><span class="p">),</span>
+</span><span class="ln">        <span class="p">(</span><span class="s2">"PUSH"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"LOAD"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"LT"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"JUMP_IF_FALSE"</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span>      <span class="c1"># 2..5: loop test</span>
+</span><span class="ln">        <span class="p">(</span><span class="s2">"LOAD"</span><span class="p">,</span> <span class="s2">"acc"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"LOAD"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"MUL"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"STORE"</span><span class="p">,</span> <span class="s2">"acc"</span><span class="p">),</span>       <span class="c1"># 6..9</span>
+</span><span class="ln">        <span class="p">(</span><span class="s2">"LOAD"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"PUSH"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"SUB"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"STORE"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">),</span>             <span class="c1"># 10..13</span>
+</span><span class="ln">        <span class="p">(</span><span class="s2">"JUMP"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>                                                           <span class="c1"># 14</span>
+</span><span class="ln">        <span class="p">(</span><span class="s2">"LOAD"</span><span class="p">,</span> <span class="s2">"acc"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"PRINT"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>                                      <span class="c1"># 15..16</span>
+</span><span class="ln"><span class="n">run</span><span class="p">(</span><span class="n">prog</span><span class="p">,</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="mi">10</span><span class="p">})</span>
+</span></code></pre><textarea class="raw" hidden>def run(program, env):
+    stack = []
+    pc = 0
+    while pc &lt; len(program):
+        op, arg = program[pc]
+        pc += 1
+        if op == &quot;PUSH&quot;:   stack.append(arg)
+        elif op == &quot;LOAD&quot;: stack.append(env[arg])
+        elif op == &quot;STORE&quot;: env[arg] = stack.pop()
+        elif op in (&quot;ADD&quot;, &quot;MUL&quot;, &quot;SUB&quot;, &quot;LT&quot;):
+            b, a = stack.pop(), stack.pop()
+            stack.append({&quot;ADD&quot;: a + b, &quot;MUL&quot;: a * b, &quot;SUB&quot;: a - b, &quot;LT&quot;: a &lt; b}[op])
+        elif op == &quot;JUMP_IF_FALSE&quot;:
+            if not stack.pop(): pc = arg
+        elif op == &quot;JUMP&quot;: pc = arg
+        elif op == &quot;PRINT&quot;: print(stack.pop())
+    return env
+
+# factorial of n with a loop: acc = 1; while 1 &lt; n: acc = acc * n; n = n - 1
+prog = [(&quot;PUSH&quot;, 1), (&quot;STORE&quot;, &quot;acc&quot;),
+        (&quot;PUSH&quot;, 1), (&quot;LOAD&quot;, &quot;n&quot;), (&quot;LT&quot;, None), (&quot;JUMP_IF_FALSE&quot;, 15),      # 2..5: loop test
+        (&quot;LOAD&quot;, &quot;acc&quot;), (&quot;LOAD&quot;, &quot;n&quot;), (&quot;MUL&quot;, None), (&quot;STORE&quot;, &quot;acc&quot;),       # 6..9
+        (&quot;LOAD&quot;, &quot;n&quot;), (&quot;PUSH&quot;, 1), (&quot;SUB&quot;, None), (&quot;STORE&quot;, &quot;n&quot;),             # 10..13
+        (&quot;JUMP&quot;, 2),                                                           # 14
+        (&quot;LOAD&quot;, &quot;acc&quot;), (&quot;PRINT&quot;, None)]                                      # 15..16
+run(prog, {&quot;n&quot;: 10})</textarea></div>
+<div class="quiz" data-qid="18-cpython-internals-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>In a stack machine, what does <code>BINARY_OP</code> (+) do?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q3"><span class="opt-text">Adds two named variables</span></label><label class="opt" data-correct="1"><input type="radio" name="18-cpython-internals-q3"><span class="opt-text">Pops the two topmost stack values, adds them, and pushes the result</span></label><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q3"><span class="opt-text">Adds the top value to an accumulator register</span></label><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q3"><span class="opt-text">Jumps if the sum is zero</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Stack machines need no register allocation, which makes bytecode compact and easy to compile to. The price is extra push/pop traffic.</p></div></div>
+<h2 id="18-3-the-specialising-adaptive-interpreter-3-11"><a class="anchor" href="#18-3-the-specialising-adaptive-interpreter-3-11">#</a>18.3 The specialising adaptive interpreter (3.11+)</h2>
+<p>PEP 659 made CPython 3.11 about 25% faster on average. Instructions <strong>specialise</strong> themselves at run time based on the types they observe. After a few executions, a generic <code>BINARY_OP</code> that always sees ints is rewritten <strong>in place</strong> to <code>BINARY_OP_ADD_INT</code>, and a <code>LOAD_ATTR</code> on instances of one class becomes <code>LOAD_ATTR_INSTANCE_VALUE</code> with a cached offset. If the assumption breaks (a different type shows up), the instruction <strong>de-optimises</strong> and adapts again.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">s</span> <span class="o">=</span> <span class="n">s</span> <span class="o">+</span> <span class="n">x</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">s</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>          <span class="c1"># warm up so the specialisations kick in</span>
+</span><span class="ln">    <span class="n">total</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)))</span>
+</span><span class="ln"><span class="n">dis</span><span class="o">.</span><span class="n">dis</span><span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="n">adaptive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import dis
+
+def total(xs):
+    s = 0
+    for x in xs:
+        s = s + x
+    return s
+
+for _ in range(50):          # warm up so the specialisations kick in
+    total(list(range(100)))
+dis.dis(total, adaptive=True)</textarea></div>
+<p>Look for names such as <code>BINARY_OP_ADD_INT</code>, <code>FOR_ITER_LIST</code> and <code>LOAD_FAST__LOAD_FAST</code> (or <code>LOAD_FAST_LOAD_FAST</code>, depending on the version). <strong>Consequence for you:</strong> type-stable code (the same types flowing through the same code) is faster. Mixing ints and floats in a hot loop forces de-optimisation. CPython 3.13 adds an <strong>experimental JIT</strong> (a copy-and-patch JIT built from these specialised micro-ops), off by default.</p>
+<div class="quiz" data-qid="18-cpython-internals-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about the specialising interpreter are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="18-cpython-internals-q4"><span class="opt-text">Bytecode instructions are rewritten to type-specialised versions at run time</span></label><label class="opt" data-correct="1"><input type="checkbox" name="18-cpython-internals-q4"><span class="opt-text">A specialisation reverts if the observed types change</span></label><label class="opt" data-correct="0"><input type="checkbox" name="18-cpython-internals-q4"><span class="opt-text">It requires type hints to work</span></label><label class="opt" data-correct="1"><input type="checkbox" name="18-cpython-internals-q4"><span class="opt-text">Type-stable hot loops benefit the most</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Specialisation is driven by the observed run-time types. Annotations are ignored.</p></div></div>
+<h2 id="18-4-objects-in-c-pyobject-and-pytypeobject"><a class="anchor" href="#18-4-objects-in-c-pyobject-and-pytypeobject">#</a>18.4 Objects in C: PyObject and PyTypeObject</h2>
+<p>In C, every object starts with:</p>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">typedef struct _object {
+</span><span class="ln">    Py_ssize_t ob_refcnt;        // reference count (special encoding for immortal objects)
+</span><span class="ln">    PyTypeObject *ob_type;       // pointer to the type object
+</span><span class="ln">} PyObject;
+</span><span class="ln">
+</span><span class="ln">typedef struct { PyObject ob_base; double ob_fval; } PyFloatObject;            // 24 bytes
+</span><span class="ln">typedef struct { PyObject ob_base; Py_ssize_t ob_size; PyObject **ob_item; Py_ssize_t allocated; } PyListObject;
+</span></code></pre><textarea class="raw" hidden>typedef struct _object {
+    Py_ssize_t ob_refcnt;        // reference count (special encoding for immortal objects)
+    PyTypeObject *ob_type;       // pointer to the type object
+} PyObject;
+
+typedef struct { PyObject ob_base; double ob_fval; } PyFloatObject;            // 24 bytes
+typedef struct { PyObject ob_base; Py_ssize_t ob_size; PyObject **ob_item; Py_ssize_t allocated; } PyListObject;</textarea></div>
+<p>A <strong>type object</strong> is a big struct of function pointers called <strong>slots</strong>: <code>tp_dealloc</code>, <code>tp_repr</code>, <code>tp_hash</code>, <code>tp_call</code>, <code>tp_getattro</code>, <code>tp_as_number-&gt;nb_add</code>, <code>tp_as_sequence-&gt;sq_length</code>, <code>tp_iter</code>, <code>tp_iternext</code> and so on. Your dunder methods fill these slots: defining <code>__add__</code> on a class installs a C slot wrapper that calls your Python function. When <code>a + b</code> runs, the interpreter calls <code>type(a)-&gt;tp_as_number-&gt;nb_add(a, b)</code>.</p>
+<p>We can <strong>read raw memory</strong> with <code>ctypes</code> to confirm the layout. This is for exploration only: it is CPython-specific, and wrong addresses crash the process.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">PyObjectHeader</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">Structure</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">_fields_</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"ob_refcnt"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_ssize_t</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ob_type"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">PyFloat</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">Structure</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">_fields_</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"ob_refcnt"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_ssize_t</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ob_type"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_void_p</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ob_fval"</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_double</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="mf">3.14159</span>
+</span><span class="ln"><span class="n">raw</span> <span class="o">=</span> <span class="n">PyFloat</span><span class="o">.</span><span class="n">from_address</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>                 <span class="c1"># id() is the address in CPython</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"value read from memory:"</span><span class="p">,</span> <span class="n">raw</span><span class="o">.</span><span class="n">ob_fval</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"type pointer == id(float):"</span><span class="p">,</span> <span class="n">raw</span><span class="o">.</span><span class="n">ob_type</span> <span class="o">==</span> <span class="nb">id</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+</span><span class="ln"><span class="n">obj</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+</span><span class="ln"><span class="n">hdr</span> <span class="o">=</span> <span class="n">PyObjectHeader</span><span class="o">.</span><span class="n">from_address</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span>
+</span><span class="ln"><span class="n">before</span> <span class="o">=</span> <span class="n">hdr</span><span class="o">.</span><span class="n">ob_refcnt</span>
+</span><span class="ln"><span class="n">alias</span> <span class="o">=</span> <span class="n">obj</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"refcount via raw memory:"</span><span class="p">,</span> <span class="n">before</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">hdr</span><span class="o">.</span><span class="n">ob_refcnt</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import ctypes, sys
+
+class PyObjectHeader(ctypes.Structure):
+    _fields_ = [(&quot;ob_refcnt&quot;, ctypes.c_ssize_t), (&quot;ob_type&quot;, ctypes.c_void_p)]
+
+class PyFloat(ctypes.Structure):
+    _fields_ = [(&quot;ob_refcnt&quot;, ctypes.c_ssize_t), (&quot;ob_type&quot;, ctypes.c_void_p), (&quot;ob_fval&quot;, ctypes.c_double)]
+
+x = 3.14159
+raw = PyFloat.from_address(id(x))                 # id() is the address in CPython
+print(&quot;value read from memory:&quot;, raw.ob_fval)
+print(&quot;type pointer == id(float):&quot;, raw.ob_type == id(float))
+obj = object()
+hdr = PyObjectHeader.from_address(id(obj))
+before = hdr.ob_refcnt
+alias = obj
+print(&quot;refcount via raw memory:&quot;, before, &quot;-&gt;&quot;, hdr.ob_refcnt)</textarea></div>
+<aside class="callout warn"><div class="callout-title">Here be dragons</div><p>Writing to these fields (for example, changing an int's value) corrupts the interpreter. Since PEP 683, immortal objects such as <code>None</code> and small ints have special refcount encodings. This demonstration only shows that Python objects are ordinary C structs.</p></aside>
+<div class="quiz" data-qid="18-cpython-internals-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What actually happens when Python evaluates <code>a + b</code> for two floats?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q5"><span class="opt-text">Python looks up <code>"__add__"</code> in a dict every time</span></label><label class="opt" data-correct="1"><input type="radio" name="18-cpython-internals-q5"><span class="opt-text">The interpreter calls the <code>nb_add</code> slot of <code>float</code>'s type object, a C function pointer (and 3.11+ may specialise it further)</span></label><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q5"><span class="opt-text">It compiles a new machine-code function</span></label><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q5"><span class="opt-text">It converts both to strings and parses the result</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Slots make operator dispatch a pointer call. Python-level <code>__add__</code> methods on user classes are reached through slot wrappers.</p></div></div>
+<h2 id="18-5-reaching-c-ctypes-cffi-cython-pybind11-and-the-c-api"><a class="anchor" href="#18-5-reaching-c-ctypes-cffi-cython-pybind11-and-the-c-api">#</a>18.5 Reaching C: ctypes, cffi, Cython, pybind11 and the C API</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>You write</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctypes</code> (stdlib)</td>
+<td>Python declarations of C signatures</td>
+<td>calling existing shared libraries quickly, no compiler</td>
+</tr>
+<tr>
+<td><code>cffi</code></td>
+<td>C declarations as strings</td>
+<td>cleaner FFI to C libraries, works well with PyPy</td>
+</tr>
+<tr>
+<td><strong>Cython</strong></td>
+<td>Python plus C type declarations (<code>.pyx</code>)</td>
+<td>speeding up numerical loops, wrapping C</td>
+</tr>
+<tr>
+<td><strong>pybind11</strong> / nanobind</td>
+<td>C++</td>
+<td>exposing C++ classes and functions with STL/Eigen support</td>
+</tr>
+<tr>
+<td>C API</td>
+<td>C</td>
+<td>full control (as in NumPy's core); verbose, refcounts are manual</td>
+</tr>
+<tr>
+<td>Numba</td>
+<td>Python with <code>@njit</code></td>
+<td>JIT-compiling numeric loops with no build step (Module 21)</td>
+</tr>
+</tbody>
+</table>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># ctypes: call the C library's `cos` and `qsort` (Linux/macOS)</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span><span class="o">,</span><span class="w"> </span><span class="nn">ctypes.util</span>
+</span><span class="ln"><span class="n">libm</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">CDLL</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_library</span><span class="p">(</span><span class="s2">"m"</span><span class="p">))</span>
+</span><span class="ln"><span class="n">libm</span><span class="o">.</span><span class="n">cos</span><span class="o">.</span><span class="n">argtypes</span><span class="p">,</span> <span class="n">libm</span><span class="o">.</span><span class="n">cos</span><span class="o">.</span><span class="n">restype</span> <span class="o">=</span> <span class="p">[</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_double</span><span class="p">],</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_double</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">libm</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">0.0</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">libc</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">CDLL</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_library</span><span class="p">(</span><span class="s2">"c"</span><span class="p">))</span>
+</span><span class="ln"><span class="n">arr</span> <span class="o">=</span> <span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">CMP</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">CFUNCTYPE</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">POINTER</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">))</span>
+</span><span class="ln"><span class="n">libc</span><span class="o">.</span><span class="n">qsort</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">sizeof</span><span class="p">(</span><span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">),</span> <span class="n">CMP</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">arr</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden># ctypes: call the C library&#x27;s `cos` and `qsort` (Linux/macOS)
+import ctypes, ctypes.util
+libm = ctypes.CDLL(ctypes.util.find_library(&quot;m&quot;))
+libm.cos.argtypes, libm.cos.restype = [ctypes.c_double], ctypes.c_double
+print(libm.cos(0.0))
+
+libc = ctypes.CDLL(ctypes.util.find_library(&quot;c&quot;))
+arr = (ctypes.c_int * 5)(5, 1, 4, 2, 3)
+CMP = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int))
+libc.qsort(arr, len(arr), ctypes.sizeof(ctypes.c_int), CMP(lambda a, b: a[0] - b[0]))
+print(list(arr))</textarea></div>
+<p>A minimal C-API extension, for orientation. You compile it with a <code>setup.py</code> or <code>pyproject.toml</code> build backend:</p>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">#define PY_SSIZE_T_CLEAN
+</span><span class="ln">#include &lt;Python.h&gt;
+</span><span class="ln">
+</span><span class="ln">static PyObject* fastsum(PyObject* self, PyObject* args) {
+</span><span class="ln">    PyObject *seq;
+</span><span class="ln">    if (!PyArg_ParseTuple(args, "O", &amp;seq)) return NULL;          // NULL = an exception is set
+</span><span class="ln">    PyObject *fast = PySequence_Fast(seq, "expected a sequence");  // NEW reference
+</span><span class="ln">    if (!fast) return NULL;
+</span><span class="ln">    double total = 0;
+</span><span class="ln">    Py_ssize_t n = PySequence_Fast_GET_SIZE(fast);
+</span><span class="ln">    PyObject **items = PySequence_Fast_ITEMS(fast);                // borrowed references
+</span><span class="ln">    for (Py_ssize_t i = 0; i &lt; n; i++) total += PyFloat_AsDouble(items[i]);
+</span><span class="ln">    Py_DECREF(fast);                                               // release what we own
+</span><span class="ln">    if (PyErr_Occurred()) return NULL;
+</span><span class="ln">    return PyFloat_FromDouble(total);                              // NEW reference to the caller
+</span><span class="ln">}
+</span><span class="ln">static PyMethodDef methods[] = {{"fastsum", fastsum, METH_VARARGS, "Sum floats."}, {NULL}};
+</span><span class="ln">static struct PyModuleDef mod = {PyModuleDef_HEAD_INIT, "fast", NULL, -1, methods};
+</span><span class="ln">PyMODINIT_FUNC PyInit_fast(void) { return PyModule_Create(&amp;mod); }
+</span></code></pre><textarea class="raw" hidden>#define PY_SSIZE_T_CLEAN
+#include &lt;Python.h&gt;
+
+static PyObject* fastsum(PyObject* self, PyObject* args) {
+    PyObject *seq;
+    if (!PyArg_ParseTuple(args, &quot;O&quot;, &amp;seq)) return NULL;          // NULL = an exception is set
+    PyObject *fast = PySequence_Fast(seq, &quot;expected a sequence&quot;);  // NEW reference
+    if (!fast) return NULL;
+    double total = 0;
+    Py_ssize_t n = PySequence_Fast_GET_SIZE(fast);
+    PyObject **items = PySequence_Fast_ITEMS(fast);                // borrowed references
+    for (Py_ssize_t i = 0; i &lt; n; i++) total += PyFloat_AsDouble(items[i]);
+    Py_DECREF(fast);                                               // release what we own
+    if (PyErr_Occurred()) return NULL;
+    return PyFloat_FromDouble(total);                              // NEW reference to the caller
+}
+static PyMethodDef methods[] = {{&quot;fastsum&quot;, fastsum, METH_VARARGS, &quot;Sum floats.&quot;}, {NULL}};
+static struct PyModuleDef mod = {PyModuleDef_HEAD_INIT, &quot;fast&quot;, NULL, -1, methods};
+PyMODINIT_FUNC PyInit_fast(void) { return PyModule_Create(&amp;mod); }</textarea></div>
+<p>Every C-API function documents whether it returns a <strong>new</strong> reference (you must <code>Py_DECREF</code> it) or a <strong>borrowed</strong> one (you must not). Getting that wrong causes leaks or crashes, which is why most people prefer Cython or pybind11.</p>
+<div class="quiz" data-qid="18-cpython-internals-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>In the CPython C API, what must you do with a <em>new reference</em> returned by a function?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q6"><span class="opt-text">Nothing; it is borrowed</span></label><label class="opt" data-correct="1"><input type="radio" name="18-cpython-internals-q6"><span class="opt-text">Eventually release it with <code>Py_DECREF</code> (or hand ownership to someone else, such as by returning it)</span></label><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q6"><span class="opt-text">Call <code>free()</code> on it</span></label><label class="opt" data-correct="0"><input type="radio" name="18-cpython-internals-q6"><span class="opt-text">Copy it with <code>memcpy</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Ownership discipline is the core of C-API programming. Tools such as Cython automate it.</p></div></div>
+<h2 id="module-project-compile-python-expressions-to-your-own-vm"><a class="anchor" href="#module-project-compile-python-expressions-to-your-own-vm">#</a>Module project: compile Python expressions to your own VM</h2>
+<p><strong>Goal.</strong> Write a small compiler that takes Python <strong>expressions and assignments</strong> (numbers, names, <code>+ - * / **</code>, comparisons, unary minus), parses them with the <code>ast</code> module, and emits instructions for a stack VM, extending §18.2. Then run programs, and compare your instruction count with CPython's <code>dis</code> for the same source.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">ast</span><span class="o">,</span><span class="w"> </span><span class="nn">dis</span><span class="o">,</span><span class="w"> </span><span class="nn">operator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">BINOPS</span> <span class="o">=</span> <span class="p">{</span><span class="n">ast</span><span class="o">.</span><span class="n">Add</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="n">add</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Sub</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="n">sub</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Mult</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="n">mul</span><span class="p">,</span>
+</span><span class="ln">          <span class="n">ast</span><span class="o">.</span><span class="n">Div</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="n">truediv</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Pow</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="n">pow</span><span class="p">}</span>
+</span><span class="ln"><span class="n">CMPOPS</span> <span class="o">=</span> <span class="p">{</span><span class="n">ast</span><span class="o">.</span><span class="n">Lt</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="n">lt</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Gt</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="n">gt</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">Eq</span><span class="p">:</span> <span class="n">operator</span><span class="o">.</span><span class="n">eq</span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Compiler</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">NodeVisitor</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">code</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">emit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">op</span><span class="p">,</span> <span class="n">arg</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">code</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">op</span><span class="p">,</span> <span class="n">arg</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_Module</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">stmt</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="p">:</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">stmt</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_Assign</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="s2">"STORE"</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_Expr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="s2">"PRINT"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_Constant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="s2">"PUSH"</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_Name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="s2">"LOAD"</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_BinOp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="s2">"BINOP"</span><span class="p">,</span> <span class="n">BINOPS</span><span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">op</span><span class="p">)])</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_UnaryOp</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">USub</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">SyntaxError</span><span class="p">(</span><span class="s2">"only unary minus is supported"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">operand</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="s2">"NEG"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">visit_Compare</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">ops</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">SyntaxError</span><span class="p">(</span><span class="s2">"chained comparisons not supported"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">comparators</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="s2">"BINOP"</span><span class="p">,</span> <span class="n">CMPOPS</span><span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">ops</span><span class="p">[</span><span class="mi">0</span><span class="p">])])</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">generic_visit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">node</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">SyntaxError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unsupported syntax: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">env</span><span class="p">,</span> <span class="n">stack</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">env</span> <span class="ow">or</span> <span class="p">{}),</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">op</span><span class="p">,</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">code</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"PUSH"</span><span class="p">:</span> <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"LOAD"</span><span class="p">:</span> <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">env</span><span class="p">[</span><span class="n">arg</span><span class="p">])</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"STORE"</span><span class="p">:</span> <span class="n">env</span><span class="p">[</span><span class="n">arg</span><span class="p">]</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"BINOP"</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">(),</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">arg</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"NEG"</span><span class="p">:</span> <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="o">-</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+</span><span class="ln">        <span class="k">elif</span> <span class="n">op</span> <span class="o">==</span> <span class="s2">"PRINT"</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">" -&gt;"</span><span class="p">,</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">env</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">src</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span class="ln"><span class="s2">g = 9.81</span>
+</span><span class="ln"><span class="s2">t = 2.5</span>
+</span><span class="ln"><span class="s2">h = -(g * t ** 2) / 2 + 100</span>
+</span><span class="ln"><span class="s2">h</span>
+</span><span class="ln"><span class="s2">h &gt; 0</span>
+</span><span class="ln"><span class="s2">"""</span>
+</span><span class="ln"><span class="n">comp</span> <span class="o">=</span> <span class="n">Compiler</span><span class="p">()</span>
+</span><span class="ln"><span class="n">comp</span><span class="o">.</span><span class="n">visit</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">src</span><span class="p">))</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ins</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">comp</span><span class="o">.</span><span class="n">code</span><span class="p">[:</span><span class="mi">6</span><span class="p">]):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">ins</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ins</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">ins</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">else</span> <span class="n">ins</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</span><span class="ln"><span class="n">env</span> <span class="o">=</span> <span class="n">execute</span><span class="p">(</span><span class="n">comp</span><span class="o">.</span><span class="n">code</span><span class="p">)</span>
+</span><span class="ln"><span class="n">cpython_ops</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">dis</span><span class="o">.</span><span class="n">get_instructions</span><span class="p">(</span><span class="nb">compile</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s2">"&lt;s&gt;"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">))</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">opname</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"RESUME"</span><span class="p">,</span> <span class="s2">"CACHE"</span><span class="p">,</span> <span class="s2">"NOP"</span><span class="p">)]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"our VM: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">comp</span><span class="o">.</span><span class="n">code</span><span class="p">)</span><span class="si">}</span><span class="s2"> instructions; CPython: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cpython_ops</span><span class="p">)</span><span class="si">}</span><span class="s2"> instructions"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import ast, dis, operator
+
+BINOPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+          ast.Div: operator.truediv, ast.Pow: operator.pow}
+CMPOPS = {ast.Lt: operator.lt, ast.Gt: operator.gt, ast.Eq: operator.eq}
+
+class Compiler(ast.NodeVisitor):
+    def __init__(self):
+        self.code = []
+
+    def emit(self, op, arg=None):
+        self.code.append((op, arg))
+
+    def visit_Module(self, node):
+        for stmt in node.body:
+            self.visit(stmt)
+
+    def visit_Assign(self, node):
+        self.visit(node.value)
+        self.emit(&quot;STORE&quot;, node.targets[0].id)
+
+    def visit_Expr(self, node):
+        self.visit(node.value)
+        self.emit(&quot;PRINT&quot;)
+
+    def visit_Constant(self, node):
+        self.emit(&quot;PUSH&quot;, node.value)
+
+    def visit_Name(self, node):
+        self.emit(&quot;LOAD&quot;, node.id)
+
+    def visit_BinOp(self, node):
+        self.visit(node.left)
+        self.visit(node.right)
+        self.emit(&quot;BINOP&quot;, BINOPS[type(node.op)])
+
+    def visit_UnaryOp(self, node):
+        if not isinstance(node.op, ast.USub):
+            raise SyntaxError(&quot;only unary minus is supported&quot;)
+        self.visit(node.operand)
+        self.emit(&quot;NEG&quot;)
+
+    def visit_Compare(self, node):
+        if len(node.ops) != 1:
+            raise SyntaxError(&quot;chained comparisons not supported&quot;)
+        self.visit(node.left)
+        self.visit(node.comparators[0])
+        self.emit(&quot;BINOP&quot;, CMPOPS[type(node.ops[0])])
+
+    def generic_visit(self, node):
+        raise SyntaxError(f&quot;unsupported syntax: {type(node).__name__}&quot;)
+
+def execute(code, env=None):
+    env, stack = dict(env or {}), []
+    for op, arg in code:
+        if op == &quot;PUSH&quot;: stack.append(arg)
+        elif op == &quot;LOAD&quot;: stack.append(env[arg])
+        elif op == &quot;STORE&quot;: env[arg] = stack.pop()
+        elif op == &quot;BINOP&quot;:
+            b, a = stack.pop(), stack.pop()
+            stack.append(arg(a, b))
+        elif op == &quot;NEG&quot;: stack.append(-stack.pop())
+        elif op == &quot;PRINT&quot;: print(&quot; -&gt;&quot;, stack.pop())
+    return env
+
+src = &quot;&quot;&quot;
+g = 9.81
+t = 2.5
+h = -(g * t ** 2) / 2 + 100
+h
+h &gt; 0
+&quot;&quot;&quot;
+comp = Compiler()
+comp.visit(ast.parse(src))
+for i, ins in enumerate(comp.code[:6]):
+    print(i, ins[0], ins[1].__name__ if callable(ins[1]) else ins[1])
+env = execute(comp.code)
+cpython_ops = [i for i in dis.get_instructions(compile(src, &quot;&lt;s&gt;&quot;, &quot;exec&quot;)) if i.opname not in (&quot;RESUME&quot;, &quot;CACHE&quot;, &quot;NOP&quot;)]
+print(f&quot;our VM: {len(comp.code)} instructions; CPython: {len(cpython_ops)} instructions&quot;)</textarea></div>
+<ul>
+<li><strong>L3–L5</strong> Map the AST operator node classes to Python functions from the <code>operator</code> module. Instructions then carry a callable instead of using a big if-chain.</li>
+<li><strong>L7–L9</strong> <code>ast.NodeVisitor</code> dispatches <code>visit(node)</code> to <code>visit_&lt;ClassName&gt;</code>. This is the standard way to walk syntax trees.</li>
+<li><strong>L14–L16</strong> A module is a list of statements. Compile them in order.</li>
+<li><strong>L18–L20</strong> Assignment: compile the right-hand side (leaving its value on the stack), then <code>STORE</code>. This is exactly the order CPython uses.</li>
+<li><strong>L22–L24</strong> An expression statement prints its value (like the REPL), to make the demo visible.</li>
+<li><strong>L26–L30</strong> Leaves: constants become <code>PUSH</code> and names become <code>LOAD</code>.</li>
+<li><strong>L32–L35</strong> Post-order traversal (Module 10): left operand, right operand, then the operator. That is how infix syntax becomes stack code, i.e. reverse Polish notation.</li>
+<li><strong>L37–L41</strong> Unary minus as its own instruction. Reject any other unary operator explicitly.</li>
+<li><strong>L43–L48</strong> Comparisons reuse the BINOP machinery. Chained comparisons (<code>a &lt; b &lt; c</code>) would need jumps, which we reject.</li>
+<li><strong>L50–L51</strong> Fail loudly on any unsupported node instead of silently miscompiling.</li>
+<li><strong>L53–L64</strong> The VM: one loop, one stack, an environment dict. It mirrors CPython's evaluation loop.</li>
+<li><strong>L66–L72</strong> A small physics example, a falling body: h = 100 − g t²/2. It prints <code>-&gt; 69.34375</code> and <code>-&gt; True</code>.</li>
+<li><strong>L77–L79</strong> The instruction counts are comparable. CPython also has <code>RESUME</code>, <code>RETURN</code> and cache entries (we filtered some out), and it uses specialised opcodes, but the structure is the same.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Constant folding detective.</strong> Show with <code>dis</code> that CPython folds <code>24 * 60 * 60</code> into <code>86400</code> at compile time, that it does <strong>not</strong> fold <code>x * 24 * 60</code> (why not?), and how parenthesising <code>x * (24 * 60)</code> changes the bytecode.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">src</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"seconds = 24 * 60 * 60"</span><span class="p">,</span> <span class="s2">"y = x * 24 * 60"</span><span class="p">,</span> <span class="s2">"y = x * (24 * 60)"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">code</span> <span class="o">=</span> <span class="nb">compile</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="s2">"&lt;s&gt;"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">consts</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">code</span><span class="o">.</span><span class="n">co_consts</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">int</span><span class="p">)]</span>
+</span><span class="ln">    <span class="n">ops</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">opname</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">dis</span><span class="o">.</span><span class="n">get_instructions</span><span class="p">(</span><span class="n">code</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">opname</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"BINARY"</span><span class="p">)]</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">src</span><span class="si">:</span><span class="s2">24</span><span class="si">}</span><span class="s2"> constants=</span><span class="si">{</span><span class="n">consts</span><span class="si">}</span><span class="s2">  binary ops=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ops</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import dis
+for src in [&quot;seconds = 24 * 60 * 60&quot;, &quot;y = x * 24 * 60&quot;, &quot;y = x * (24 * 60)&quot;]:
+    code = compile(src, &quot;&lt;s&gt;&quot;, &quot;exec&quot;)
+    consts = [c for c in code.co_consts if isinstance(c, int)]
+    ops = [i.opname for i in dis.get_instructions(code) if i.opname.startswith(&quot;BINARY&quot;)]
+    print(f&quot;{src:24} constants={consts}  binary ops={len(ops)}&quot;)</textarea></div>
+<ul>
+<li><strong>L2</strong> Compile three variants and inspect them without running them.</li>
+<li><strong>L4</strong> <code>co_consts</code> shows which integer constants survived. Folded expressions appear as a single precomputed constant.</li>
+<li><strong>L5</strong> Count the binary operations left in the bytecode.</li>
+<li><strong>Result:</strong> <code>24 * 60 * 60</code> becomes <code>86400</code> with 0 binary ops. <code>x * 24 * 60</code> parses as <code>(x * 24) * 60</code>: the left operand involves <code>x</code>, whose type is unknown at compile time and could overload <code>*</code> with side effects, so nothing can be folded and 2 multiplications remain. <code>x * (24 * 60)</code> folds the parenthesised part to 1440, leaving 1 multiplication. <strong>Lesson:</strong> the AST optimizer folds only pure constant subtrees.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Watch specialisation happen.</strong> Write a function <code>f(a, b): return a + b</code>, call it 100 times with ints, and show (with <code>dis.get_instructions(f, adaptive=True)</code>) that <code>BINARY_OP</code> became an int-specialised variant. Then call it 100 times with floats and show what happens.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">binop_name</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">opname</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">dis</span><span class="o">.</span><span class="n">get_instructions</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">adaptive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">opname</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"BINARY_OP"</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"cold:       "</span><span class="p">,</span> <span class="n">binop_name</span><span class="p">())</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"after ints: "</span><span class="p">,</span> <span class="n">binop_name</span><span class="p">())</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">f</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"after floats:"</span><span class="p">,</span> <span class="n">binop_name</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>import dis
+
+def f(a, b):
+    return a + b
+
+def binop_name():
+    return [i.opname for i in dis.get_instructions(f, adaptive=True) if i.opname.startswith(&quot;BINARY_OP&quot;)]
+
+print(&quot;cold:       &quot;, binop_name())
+for _ in range(100):
+    f(1, 2)
+print(&quot;after ints: &quot;, binop_name())
+for _ in range(100):
+    f(1.5, 2.5)
+print(&quot;after floats:&quot;, binop_name())</textarea></div>
+<ul>
+<li><strong>L6–L7</strong> List the binary-op instruction names, using <code>adaptive=True</code> to see the specialised in-place forms.</li>
+<li><strong>L9</strong> Before warm-up: the generic <code>BINARY_OP</code>.</li>
+<li><strong>L10–L12</strong> After repeated int additions, it becomes <code>BINARY_OP_ADD_INT</code> (on 3.11+).</li>
+<li><strong>L13–L15</strong> Floats violate the int guard. The instruction de-optimises and, after warming up again, typically re-specialises to <code>BINARY_OP_ADD_FLOAT</code>. On older Pythons (&lt; 3.11), all three lines show plain <code>BINARY_ADD</code> or <code>BINARY_OP</code>. Exact names vary between versions, which is why this is diagnostic information, not an API.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Function = code + context.</strong> Create two different functions that <strong>share one code object</strong> but behave differently, by building them with <code>types.FunctionType</code> from the same <code>__code__</code> with different globals. Explain what this shows about the separation between code and function.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">types</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">template</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">GREETING</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">NAME</span><span class="si">}</span><span class="s2">!"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">code</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="vm">__code__</span>
+</span><span class="ln"><span class="n">english</span> <span class="o">=</span> <span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="p">{</span><span class="s2">"GREETING"</span><span class="p">:</span> <span class="s2">"Hello"</span><span class="p">,</span> <span class="s2">"NAME"</span><span class="p">:</span> <span class="s2">"world"</span><span class="p">},</span> <span class="s2">"english"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">arabic</span> <span class="o">=</span> <span class="n">types</span><span class="o">.</span><span class="n">FunctionType</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="p">{</span><span class="s2">"GREETING"</span><span class="p">:</span> <span class="s2">"Marhaba"</span><span class="p">,</span> <span class="s2">"NAME"</span><span class="p">:</span> <span class="s2">"ya alam"</span><span class="p">},</span> <span class="s2">"arabic"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">english</span><span class="p">(),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">arabic</span><span class="p">(),</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">english</span><span class="o">.</span><span class="vm">__code__</span> <span class="ow">is</span> <span class="n">arabic</span><span class="o">.</span><span class="vm">__code__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import types
+
+def template():
+    return f&quot;{GREETING}, {NAME}!&quot;
+
+code = template.__code__
+english = types.FunctionType(code, {&quot;GREETING&quot;: &quot;Hello&quot;, &quot;NAME&quot;: &quot;world&quot;}, &quot;english&quot;)
+arabic = types.FunctionType(code, {&quot;GREETING&quot;: &quot;Marhaba&quot;, &quot;NAME&quot;: &quot;ya alam&quot;}, &quot;arabic&quot;)
+print(english(), &quot;|&quot;, arabic(), &quot;|&quot;, english.__code__ is arabic.__code__)</textarea></div>
+<ul>
+<li><strong>L3–L4</strong> The template refers to two <strong>global</strong> names that don't exist in this module. The compiler emitted <code>LOAD_GLOBAL</code> for them, which is resolved at call time.</li>
+<li><strong>L6</strong> Take the immutable code object: the bytecode plus its names and constants.</li>
+<li><strong>L7–L8</strong> <code>FunctionType(code, globals, name)</code> builds a new function object that pairs the same code with a different globals dict.</li>
+<li><strong>L9</strong> Each function resolves <code>GREETING</code> and <code>NAME</code> in its own globals, so the outputs differ, while both share the identical code object. This is exactly how closures created in a loop share one code object with different cells, and how modules give functions their namespace.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="18-cpython-internals">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="17-memory-management.html">← 17. Memory Management Deep Dive</a><a class="next" href="19-metaprogramming.html">19. Metaprogramming: Descriptors, Metaclasses and AST →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

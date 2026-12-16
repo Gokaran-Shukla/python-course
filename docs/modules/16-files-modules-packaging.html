@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files, Modules, Packages and Environments · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class="active"><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="16-files-modules-packaging">
+  <div class="module-hero">
+    <div class="kicker">Module 16 <span class="pill focus">Professional practice</span><span class="pill">⏱ 5 h</span><span class="pill">8 quizzes</span></div>
+    <h1>Files, Modules, Packages and Environments</h1>
+    <p class="lede">Text and binary file I/O, pathlib, CSV, JSON and pickle (with its security caveat), atomic writes; how import really works (sys.path, sys.modules, packages, relative imports, circular imports, __main__); virtual environments; pyproject.toml packaging; command-line interfaces with argparse.</p>
+    <div class="mod-score" data-mod="16-files-modules-packaging"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#16-1-reading-and-writing-files">16.1 Reading and writing files</a></li><li><a href="#16-2-pathlib-paths-as-objects">16.2 pathlib: paths as objects</a></li><li><a href="#16-3-csv-json-and-pickle">16.3 CSV, JSON and pickle</a></li><li><a href="#16-4-atomic-writes-and-robust-io">16.4 Atomic writes and robust I/O</a></li><li><a href="#16-5-how-import-works">16.5 How import works</a></li><li><a href="#16-6-virtual-environments-and-packaging">16.6 Virtual environments and packaging</a></li><li><a href="#16-7-command-line-interfaces-with-argparse">16.7 Command-line interfaces with argparse</a></li><li><a href="#module-project-datasum-a-small-installable-data-summary-tool">Module project: datasum, a small, installable data-summary tool</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Real programs read data, write results, and are split across modules and installed as packages. This module covers that infrastructure. Getting it right saves hours of "works on my machine" debugging.</p>
+<h2 id="16-1-reading-and-writing-files"><a class="anchor" href="#16-1-reading-and-writing-files">#</a>16.1 Reading and writing files</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+</span><span class="ln"><span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(),</span> <span class="s2">"notes.txt"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>        <span class="c1"># 'w' truncates or creates; ALWAYS name the encoding</span>
+</span><span class="ln">    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"line 1</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"line 2"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">f</span><span class="p">)</span>                          <span class="c1"># print can write to files</span>
+</span><span class="ln">    <span class="n">f</span><span class="o">.</span><span class="n">writelines</span><span class="p">([</span><span class="s2">"line 3</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"line 4</span><span class="se">\n</span><span class="s2">"</span><span class="p">])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>              <span class="c1"># the default mode is 'r' (read text)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">lineno</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>             <span class="c1"># a file object is a lazy line iterator</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="n">lineno</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>         <span class="c1"># 'a' appends</span>
+</span><span class="ln">    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"line 5</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">),</span> <span class="s2">"lines;"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="s2">"bytes"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>                          <span class="c1"># binary mode: bytes, no decoding</span>
+</span><span class="ln">    <span class="n">head</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">SEEK_END</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">head</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>import os, tempfile
+path = os.path.join(tempfile.mkdtemp(), &quot;notes.txt&quot;)
+
+with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:        # &#x27;w&#x27; truncates or creates; ALWAYS name the encoding
+    f.write(&quot;line 1\n&quot;)
+    print(&quot;line 2&quot;, file=f)                          # print can write to files
+    f.writelines([&quot;line 3\n&quot;, &quot;line 4\n&quot;])
+
+with open(path, encoding=&quot;utf-8&quot;) as f:              # the default mode is &#x27;r&#x27; (read text)
+    for lineno, line in enumerate(f, 1):             # a file object is a lazy line iterator
+        print(lineno, line.rstrip())
+
+with open(path, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:         # &#x27;a&#x27; appends
+    f.write(&quot;line 5\n&quot;)
+with open(path, encoding=&quot;utf-8&quot;) as f:
+    print(f.read().count(&quot;\n&quot;), &quot;lines;&quot;, os.path.getsize(path), &quot;bytes&quot;)
+
+with open(path, &quot;rb&quot;) as f:                          # binary mode: bytes, no decoding
+    head = f.read(6)
+    f.seek(0, os.SEEK_END)
+    print(head, f.tell())</textarea></div>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code> / <code>w</code> / <code>a</code> / <code>x</code></td>
+<td>read / write (truncate) / append / exclusive create (fails if the file exists)</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>binary (bytes)</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>read and write</td>
+</tr>
+<tr>
+<td><code>newline=""</code></td>
+<td>required for the <code>csv</code> module, which handles line endings itself</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout warn"><div class="callout-title">Always use `with` and an explicit encoding</div><p><code>with</code> guarantees the file is closed, even on errors (Module 14). The default encoding depends on the platform (cp1252 on some Windows systems), so <code>encoding="utf-8"</code> makes your code portable. Python 3.15 makes UTF-8 the default.</p></aside>
+<div class="quiz" data-qid="16-files-modules-packaging-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Which mode opens a file for writing but <strong>fails</strong> if it already exists, preventing accidental overwrites?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q1"><span class="opt-text"><code>"w"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q1"><span class="opt-text"><code>"a"</code></span></label><label class="opt" data-correct="1"><input type="radio" name="16-files-modules-packaging-q1"><span class="opt-text"><code>"x"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q1"><span class="opt-text"><code>"r+"</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Exclusive creation raises <code>FileExistsError</code> if the file exists. That makes it ideal for result files that must never be clobbered.</p></div></div>
+<h2 id="16-2-pathlib-paths-as-objects"><a class="anchor" href="#16-2-pathlib-paths-as-objects">#</a>16.2 pathlib: paths as objects</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span>
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"runs"</span> <span class="o">/</span> <span class="s2">"run_001"</span>            <span class="c1"># the / operator joins paths portably</span>
+</span><span class="ln"><span class="n">data</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln"><span class="p">(</span><span class="n">data</span> <span class="o">/</span> <span class="s2">"energy.dat"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"1 -10.5</span><span class="se">\n</span><span class="s2">2 -10.7</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</span><span class="ln"><span class="p">(</span><span class="n">data</span> <span class="o">/</span> <span class="s2">"log.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"ok"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">p</span> <span class="o">=</span> <span class="n">data</span> <span class="o">/</span> <span class="s2">"energy.dat"</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">root</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*.dat"</span><span class="p">)])</span>      <span class="c1"># recursive glob</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".csv"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="p">,</span> <span class="s2">"bytes"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>from pathlib import Path
+import tempfile
+
+root = Path(tempfile.mkdtemp())
+data = root / &quot;runs&quot; / &quot;run_001&quot;            # the / operator joins paths portably
+data.mkdir(parents=True, exist_ok=True)
+(data / &quot;energy.dat&quot;).write_text(&quot;1 -10.5\n2 -10.7\n&quot;, encoding=&quot;utf-8&quot;)
+(data / &quot;log.txt&quot;).write_text(&quot;ok&quot;, encoding=&quot;utf-8&quot;)
+
+p = data / &quot;energy.dat&quot;
+print(p.name, p.stem, p.suffix, p.parent.name, p.exists(), p.is_file())
+print(sorted(x.name for x in data.iterdir()))
+print([str(x.relative_to(root)) for x in root.rglob(&quot;*.dat&quot;)])      # recursive glob
+print(p.with_suffix(&quot;.csv&quot;).name, p.stat().st_size, &quot;bytes&quot;)
+print(p.read_text(encoding=&quot;utf-8&quot;).splitlines())</textarea></div>
+<div class="quiz" data-qid="16-files-modules-packaging-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which pathlib operations are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="16-files-modules-packaging-q2"><span class="opt-text"><code>Path("a") / "b" / "c.txt"</code> builds a path</span></label><label class="opt" data-correct="1"><input type="checkbox" name="16-files-modules-packaging-q2"><span class="opt-text"><code>p.suffix</code> of <code>data/run.tar.gz</code> is <code>".gz"</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="16-files-modules-packaging-q2"><span class="opt-text"><code>p.rglob("*.py")</code> finds files recursively</span></label><label class="opt" data-correct="0"><input type="checkbox" name="16-files-modules-packaging-q2"><span class="opt-text"><code>p.stem</code> of <code>data/run.tar.gz</code> is <code>"run"</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>stem</code> strips only the last suffix, giving <code>"run.tar"</code>. Use <code>p.suffixes</code> to see all of them.</p></div></div>
+<h2 id="16-3-csv-json-and-pickle"><a class="anchor" href="#16-3-csv-json-and-pickle">#</a>16.3 CSV, JSON and pickle</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span><span class="o">,</span><span class="w"> </span><span class="nn">io</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">text</span> <span class="o">=</span> <span class="s2">"element,Z,mass</span><span class="se">\n</span><span class="s2">H,1,1.008</span><span class="se">\n</span><span class="s2">C,6,12.011</span><span class="se">\n</span><span class="s2">O,8,15.999</span><span class="se">\n</span><span class="s2">"</span>
+</span><span class="ln"><span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="n">text</span><span class="p">)))</span>          <span class="c1"># each row is a dict; values are STRINGS</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">float</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="s2">"mass"</span><span class="p">]))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">out</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+</span><span class="ln"><span class="n">w</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="p">[</span><span class="s2">"element"</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">])</span>
+</span><span class="ln"><span class="n">w</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+</span><span class="ln"><span class="n">w</span><span class="o">.</span><span class="n">writerows</span><span class="p">({</span><span class="s2">"element"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"element"</span><span class="p">],</span> <span class="s2">"Z"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"Z"</span><span class="p">]}</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">cfg</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dt"</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">:</span> <span class="mi">10_000</span><span class="p">,</span> <span class="s2">"elements"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Fe"</span><span class="p">,</span> <span class="s2">"Ni"</span><span class="p">],</span> <span class="s2">"periodic"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"note"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}</span>
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">==</span> <span class="n">cfg</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"t"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"s"</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">}})</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>          <span class="c1"># sets aren't JSON; tuples silently become lists</span>
+</span></code></pre><textarea class="raw" hidden>import csv, io, json
+
+text = &quot;element,Z,mass\nH,1,1.008\nC,6,12.011\nO,8,15.999\n&quot;
+rows = list(csv.DictReader(io.StringIO(text)))          # each row is a dict; values are STRINGS
+print(rows[1], float(rows[1][&quot;mass&quot;]))
+
+out = io.StringIO()
+w = csv.DictWriter(out, fieldnames=[&quot;element&quot;, &quot;Z&quot;])
+w.writeheader()
+w.writerows({&quot;element&quot;: r[&quot;element&quot;], &quot;Z&quot;: r[&quot;Z&quot;]} for r in rows)
+print(out.getvalue())
+
+cfg = {&quot;dt&quot;: 0.001, &quot;steps&quot;: 10_000, &quot;elements&quot;: [&quot;Fe&quot;, &quot;Ni&quot;], &quot;periodic&quot;: True, &quot;note&quot;: None}
+s = json.dumps(cfg, indent=2)
+print(s)
+print(json.loads(s) == cfg)
+try:
+    json.dumps({&quot;t&quot;: (1, 2), &quot;s&quot;: {1, 2}})
+except TypeError as e:
+    print(&quot;TypeError:&quot;, e)          # sets aren&#x27;t JSON; tuples silently become lists</textarea></div>
+<p><strong>JSON</strong> is portable, human-readable and safe, but it only supports dicts, lists, strings, numbers, booleans and null. <strong>pickle</strong> serialises almost any Python object, but it is Python-only and <strong>unsafe</strong>:</p>
+<aside class="callout warn"><div class="callout-title">Never unpickle untrusted data</div><p>Unpickling can execute <strong>arbitrary code</strong>: a crafted pickle can run <code>os.system(...)</code> when it is loaded. Only load pickles you created yourself. For data exchange, use JSON, CSV, Parquet, HDF5 (<code>h5py</code>) or NumPy's <code>.npy</code>/<code>.npz</code> (with <code>allow_pickle=False</code>).</p></aside>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+</span><span class="ln"><span class="n">obj</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"array"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">],</span> <span class="s2">"meta"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"run"</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"set"</span><span class="p">:</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">}}</span>
+</span><span class="ln"><span class="n">blob</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">protocol</span><span class="o">=</span><span class="n">pickle</span><span class="o">.</span><span class="n">HIGHEST_PROTOCOL</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">blob</span><span class="p">),</span> <span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">blob</span><span class="p">)</span> <span class="o">==</span> <span class="n">obj</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import pickle
+obj = {&quot;array&quot;: [1.5, 2.5], &quot;meta&quot;: (&quot;run&quot;, 3), &quot;set&quot;: {1, 2}}
+blob = pickle.dumps(obj, protocol=pickle.HIGHEST_PROTOCOL)
+print(len(blob), pickle.loads(blob) == obj)</textarea></div>
+<div class="quiz" data-qid="16-files-modules-packaging-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>After <code>json.loads(json.dumps({"p": (1, 2)}))</code>, what is the value of <code>"p"</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q3"><span class="opt-text"><code>(1, 2)</code></span></label><label class="opt" data-correct="1"><input type="radio" name="16-files-modules-packaging-q3"><span class="opt-text"><code>[1, 2]</code></span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q3"><span class="opt-text"><code>"(1, 2)"</code></span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q3"><span class="opt-text">TypeError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>JSON has no tuple type. Tuples are written as arrays and read back as lists, so the round trip is lossy.</p></div></div>
+<h2 id="16-4-atomic-writes-and-robust-io"><a class="anchor" href="#16-4-atomic-writes-and-robust-io">#</a>16.4 Atomic writes and robust I/O</h2>
+<p>If a program crashes <strong>while writing</strong> a results file, you can be left with a truncated, corrupt file that silently poisons later analysis. The fix: write to a temporary file in the <strong>same directory</strong>, flush it to disk, then <code>os.replace()</code> it over the target. Replacement is atomic on POSIX and Windows.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">atomic_write_json</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">fd</span><span class="p">,</span> <span class="n">tmp</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span><span class="nb">dir</span><span class="o">=</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">".tmp"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">fdopen</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">f</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+</span><span class="ln">            <span class="n">os</span><span class="o">.</span><span class="n">fsync</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">fileno</span><span class="p">())</span>          <span class="c1"># force the bytes to disk before renaming</span>
+</span><span class="ln">        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>             <span class="c1"># atomic: readers see the old file or the new one, never half of one</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">raise</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"results.json"</span>
+</span><span class="ln"><span class="n">atomic_write_json</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="p">{</span><span class="s2">"energy"</span><span class="p">:</span> <span class="o">-</span><span class="mf">153.219</span><span class="p">})</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>import json, os, tempfile
+from pathlib import Path
+
+def atomic_write_json(path, data):
+    path = Path(path)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name, suffix=&quot;.tmp&quot;)
+    try:
+        with os.fdopen(fd, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+            json.dump(data, f, indent=1)
+            f.flush()
+            os.fsync(f.fileno())          # force the bytes to disk before renaming
+        os.replace(tmp, path)             # atomic: readers see the old file or the new one, never half of one
+    except BaseException:
+        os.unlink(tmp)
+        raise
+
+target = Path(tempfile.mkdtemp()) / &quot;results.json&quot;
+atomic_write_json(target, {&quot;energy&quot;: -153.219})
+print(target.read_text())</textarea></div>
+<div class="quiz" data-qid="16-files-modules-packaging-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why must the temporary file be created in the <em>same directory</em> as the target?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q4"><span class="opt-text">For readability</span></label><label class="opt" data-correct="1"><input type="radio" name="16-files-modules-packaging-q4"><span class="opt-text"><code>os.replace</code> is only atomic within one file system; across file systems it becomes a copy</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q4"><span class="opt-text">tempfile requires it</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q4"><span class="opt-text">To avoid permission errors</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>A rename is atomic only when it stays on the same device. A cross-device move is a copy followed by a delete.</p></div></div>
+<h2 id="16-5-how-import-works"><a class="anchor" href="#16-5-how-import-works">#</a>16.5 How import works</h2>
+<p><code>import mod</code> does the following:</p>
+<ol>
+<li>Check <strong><code>sys.modules</code></strong>, the cache of already imported modules. If the module is there, bind the name and stop. This is why a module's top-level code runs <strong>once</strong>.</li>
+<li>Otherwise, <strong>find</strong> it with the finders on <code>sys.meta_path</code>. They search the directories in <strong><code>sys.path</code></strong>: the script's directory, <code>PYTHONPATH</code>, the standard library, and <code>site-packages</code>.</li>
+<li><strong>Load</strong> it: create a module object, insert it into <code>sys.modules</code>, execute its code in the module's namespace, and bind the name.</li>
+</ol>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">importlib</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">pkg_root</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span>
+</span><span class="ln"><span class="p">(</span><span class="n">pkg_root</span> <span class="o">/</span> <span class="s2">"geom"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+</span><span class="ln"><span class="p">(</span><span class="n">pkg_root</span> <span class="o">/</span> <span class="s2">"geom"</span> <span class="o">/</span> <span class="s2">"__init__.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'from .vectors import norm</span><span class="se">\n</span><span class="s1">__all__ = ["norm"]</span><span class="se">\n</span><span class="s1">print("geom initialised")</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+</span><span class="ln"><span class="p">(</span><span class="n">pkg_root</span> <span class="o">/</span> <span class="s2">"geom"</span> <span class="o">/</span> <span class="s2">"vectors.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"import math</span><span class="se">\n</span><span class="s2">def norm(v):</span><span class="se">\n</span><span class="s2">    return math.sqrt(sum(x*x for x in v))</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">pkg_root</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">geom</span>                     <span class="c1"># runs __init__.py, which runs a relative import of .vectors</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">geom</span>                     <span class="c1"># cached in sys.modules: no second "initialised"</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">geom.vectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">geom</span><span class="o">.</span><span class="n">norm</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]),</span> <span class="n">norm</span> <span class="ow">is</span> <span class="n">geom</span><span class="o">.</span><span class="n">norm</span><span class="p">,</span> <span class="s2">"geom.vectors"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">geom</span><span class="o">.</span><span class="vm">__file__</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"__init__.py"</span><span class="p">),</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">[:</span><span class="mi">1</span><span class="p">]]</span> <span class="o">==</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">pkg_root</span><span class="p">)])</span>
+</span><span class="ln"><span class="n">importlib</span><span class="o">.</span><span class="n">reload</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span>          <span class="c1"># re-executes the module code (rarely needed outside the REPL)</span>
+</span></code></pre><textarea class="raw" hidden>import sys, importlib, pathlib, tempfile
+
+pkg_root = pathlib.Path(tempfile.mkdtemp())
+(pkg_root / &quot;geom&quot;).mkdir()
+(pkg_root / &quot;geom&quot; / &quot;__init__.py&quot;).write_text(&#x27;from .vectors import norm\n__all__ = [&quot;norm&quot;]\nprint(&quot;geom initialised&quot;)\n&#x27;)
+(pkg_root / &quot;geom&quot; / &quot;vectors.py&quot;).write_text(&quot;import math\ndef norm(v):\n    return math.sqrt(sum(x*x for x in v))\n&quot;)
+sys.path.insert(0, str(pkg_root))
+
+import geom                     # runs __init__.py, which runs a relative import of .vectors
+import geom                     # cached in sys.modules: no second &quot;initialised&quot;
+from geom.vectors import norm
+print(geom.norm([3, 4]), norm is geom.norm, &quot;geom.vectors&quot; in sys.modules)
+print(geom.__file__.endswith(&quot;__init__.py&quot;), [p for p in sys.path[:1]] == [str(pkg_root)])
+importlib.reload(geom)          # re-executes the module code (rarely needed outside the REPL)</textarea></div>
+<p><strong><code>if __name__ == "__main__":</code></strong> A module's <code>__name__</code> is <code>"__main__"</code> when it is run as a script, and its import name when it is imported. Guard the script-only code, so that importing the module (for tests, for instance) doesn't execute it:</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+</span><span class="ln">    <span class="o">...</span>
+</span><span class="ln"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">main</span><span class="p">()</span>
+</span></code></pre><textarea class="raw" hidden>def main():
+    ...
+if __name__ == &quot;__main__&quot;:
+    main()</textarea></div>
+<p><strong>Packages and relative imports.</strong> A directory with <code>__init__.py</code> is a regular package. Inside it, <code>from .sibling import x</code> and <code>from ..parent import y</code> are relative imports, which only work inside packages. Run package code with <code>python -m package.module</code>, not <code>python package/module.py</code>.</p>
+<aside class="callout warn"><div class="callout-title">Circular imports</div><p>If <code>a.py</code> imports <code>b</code> at the top and <code>b.py</code> imports <code>a</code> at the top, one of them sees a <strong>partially initialised</strong> module, and you get <code>ImportError</code> or <code>AttributeError</code>. Fixes: move the shared code into a third module, import inside the function that needs it, or import the module (<code>import a</code>) instead of names (<code>from a import f</code>).</p></aside>
+<div class="quiz" data-qid="16-files-modules-packaging-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A module's top-level <code>print</code> runs how many times if three different files <code>import</code> it?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="16-files-modules-packaging-q5"><span class="opt-text">Once</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q5"><span class="opt-text">Three times</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q5"><span class="opt-text">Zero times</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q5"><span class="opt-text">Once per function call</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>After the first import, the module object is cached in <code>sys.modules</code>, and later imports just bind the cached object.</p></div></div>
+<div class="quiz" data-qid="16-files-modules-packaging-q6" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about the import system are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="16-files-modules-packaging-q6"><span class="opt-text"><code>sys.path</code> lists the directories searched for modules</span></label><label class="opt" data-correct="1"><input type="checkbox" name="16-files-modules-packaging-q6"><span class="opt-text">A file named <code>random.py</code> in your project directory can shadow the standard library's <code>random</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="16-files-modules-packaging-q6"><span class="opt-text">Relative imports work in scripts run directly with <code>python file.py</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="16-files-modules-packaging-q6"><span class="opt-text"><code>__name__ == "__main__"</code> is True only for the module run as the program</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Shadowing is a classic beginner bug: never name your files after standard-library modules such as <code>random</code>, <code>math</code> or <code>test</code>. Relative imports require package context, e.g. <code>python -m pkg.mod</code>.</p></div></div>
+<h2 id="16-6-virtual-environments-and-packaging"><a class="anchor" href="#16-6-virtual-environments-and-packaging">#</a>16.6 Virtual environments and packaging</h2>
+<p>A <strong>virtual environment</strong> is an isolated directory with its own interpreter link and <code>site-packages</code>, so each project has its own dependency versions.</p>
+<div class="code" data-lang="bash"><div class="code-head"><span class="code-label">Shell · display only</span><span class="code-actions"></span></div><pre><code><span class="ln">python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">     </span><span class="c1"># create and activate</span>
+</span><span class="ln">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">numpy</span><span class="o">==</span><span class="m">2</span>.1.3<span class="w"> </span>pytest<span class="w">               </span><span class="c1"># pin versions for reproducibility</span>
+</span><span class="ln">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt<span class="w">                  </span><span class="c1"># record the exact environment</span>
+</span><span class="ln"><span class="c1"># modern alternative: `uv venv &amp;&amp; uv pip install -r requirements.txt` (much faster)</span>
+</span></code></pre><textarea class="raw" hidden>python3 -m venv .venv &amp;&amp; source .venv/bin/activate     # create and activate
+python -m pip install numpy==2.1.3 pytest               # pin versions for reproducibility
+python -m pip freeze &gt; requirements.txt                  # record the exact environment
+# modern alternative: `uv venv &amp;&amp; uv pip install -r requirements.txt` (much faster)</textarea></div>
+<p>A modern package layout (the "src layout") with <strong><code>pyproject.toml</code></strong>:</p>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">mytool/
+</span><span class="ln">├── pyproject.toml
+</span><span class="ln">├── README.md
+</span><span class="ln">├── src/mytool/__init__.py
+</span><span class="ln">├── src/mytool/core.py
+</span><span class="ln">├── src/mytool/cli.py
+</span><span class="ln">└── tests/test_core.py
+</span></code></pre><textarea class="raw" hidden>mytool/
+├── pyproject.toml
+├── README.md
+├── src/mytool/__init__.py
+├── src/mytool/core.py
+├── src/mytool/cli.py
+└── tests/test_core.py</textarea></div>
+<div class="code" data-lang="toml"><div class="code-head"><span class="code-label">TOML</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">[build-system]</span>
+</span><span class="ln"><span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"hatchling"</span><span class="p">]</span>
+</span><span class="ln"><span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hatchling.build"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">[project]</span>
+</span><span class="ln"><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mytool"</span>
+</span><span class="ln"><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+</span><span class="ln"><span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.10"</span>
+</span><span class="ln"><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"numpy&gt;=1.26"</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">[project.optional-dependencies]</span>
+</span><span class="ln"><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pytest"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mypy"</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">[project.scripts]</span>
+</span><span class="ln"><span class="n">mytool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mytool.cli:main"</span><span class="w">        </span><span class="c1"># installs a `mytool` command on the PATH</span>
+</span></code></pre><textarea class="raw" hidden>[build-system]
+requires = [&quot;hatchling&quot;]
+build-backend = &quot;hatchling.build&quot;
+
+[project]
+name = &quot;mytool&quot;
+version = &quot;0.1.0&quot;
+requires-python = &quot;&gt;=3.10&quot;
+dependencies = [&quot;numpy&gt;=1.26&quot;]
+
+[project.optional-dependencies]
+dev = [&quot;pytest&quot;, &quot;mypy&quot;]
+
+[project.scripts]
+mytool = &quot;mytool.cli:main&quot;        # installs a `mytool` command on the PATH</textarea></div>
+<p><code>python -m pip install -e ".[dev]"</code> installs the package in <strong>editable</strong> mode: your source changes take effect immediately, and the <code>mytool</code> command works. <code>python -m build</code> creates the wheel and sdist for publishing to PyPI.</p>
+<div class="quiz" data-qid="16-files-modules-packaging-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>pip install -e .</code> do?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q7"><span class="opt-text">Installs the package encrypted</span></label><label class="opt" data-correct="1"><input type="radio" name="16-files-modules-packaging-q7"><span class="opt-text">Installs the project in editable/development mode, so imports point at your source tree and changes apply without reinstalling</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q7"><span class="opt-text">Installs only the executables</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q7"><span class="opt-text">Exports the environment</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Editable installs are the standard way to develop a package while using it.</p></div></div>
+<h2 id="16-7-command-line-interfaces-with-argparse"><a class="anchor" href="#16-7-command-line-interfaces-with-argparse">#</a>16.7 Command-line interfaces with argparse</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">build_parser</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">p</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">prog</span><span class="o">=</span><span class="s2">"relax"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Relax a structure."</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"structure"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"input file (xyz)"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"--steps"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"max steps (default: </span><span class="si">%(default)s</span><span class="s2">)"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--fmax"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--method"</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s2">"bfgs"</span><span class="p">,</span> <span class="s2">"fire"</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="s2">"bfgs"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-v"</span><span class="p">,</span> <span class="s2">"--verbose"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"count"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--dry-run"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">p</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">args</span> <span class="o">=</span> <span class="n">build_parser</span><span class="p">()</span><span class="o">.</span><span class="n">parse_args</span><span class="p">([</span><span class="s2">"water.xyz"</span><span class="p">,</span> <span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"500"</span><span class="p">,</span> <span class="s2">"--method"</span><span class="p">,</span> <span class="s2">"fire"</span><span class="p">,</span> <span class="s2">"-vv"</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">steps</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">verbose</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">dry_run</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">build_parser</span><span class="p">()</span><span class="o">.</span><span class="n">parse_args</span><span class="p">([</span><span class="s2">"x.xyz"</span><span class="p">,</span> <span class="s2">"--method"</span><span class="p">,</span> <span class="s2">"newton"</span><span class="p">])</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">SystemExit</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"argparse rejected the invalid choice and exited (it printed a usage message to stderr)"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import argparse
+
+def build_parser():
+    p = argparse.ArgumentParser(prog=&quot;relax&quot;, description=&quot;Relax a structure.&quot;)
+    p.add_argument(&quot;structure&quot;, help=&quot;input file (xyz)&quot;)
+    p.add_argument(&quot;-n&quot;, &quot;--steps&quot;, type=int, default=100, help=&quot;max steps (default: %(default)s)&quot;)
+    p.add_argument(&quot;--fmax&quot;, type=float, default=0.05)
+    p.add_argument(&quot;--method&quot;, choices=[&quot;bfgs&quot;, &quot;fire&quot;], default=&quot;bfgs&quot;)
+    p.add_argument(&quot;-v&quot;, &quot;--verbose&quot;, action=&quot;count&quot;, default=0)
+    p.add_argument(&quot;--dry-run&quot;, action=&quot;store_true&quot;)
+    return p
+
+args = build_parser().parse_args([&quot;water.xyz&quot;, &quot;-n&quot;, &quot;500&quot;, &quot;--method&quot;, &quot;fire&quot;, &quot;-vv&quot;])
+print(args)
+print(args.steps * 2, args.verbose, args.dry_run)
+try:
+    build_parser().parse_args([&quot;x.xyz&quot;, &quot;--method&quot;, &quot;newton&quot;])
+except SystemExit:
+    print(&quot;argparse rejected the invalid choice and exited (it printed a usage message to stderr)&quot;)</textarea></div>
+<div class="quiz" data-qid="16-files-modules-packaging-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>action="store_true"</code> do for an argparse option such as <code>--dry-run</code>?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="radio" name="16-files-modules-packaging-q8"><span class="opt-text">The attribute is False by default and becomes True when the flag is present</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q8"><span class="opt-text">The option requires a value "true"</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q8"><span class="opt-text">It stores the string "--dry-run"</span></label><label class="opt" data-correct="0"><input type="radio" name="16-files-modules-packaging-q8"><span class="opt-text">It counts occurrences</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p><code>action="count"</code> counts repeated flags, which is useful for <code>-v</code>/<code>-vv</code>/<code>-vvv</code> verbosity.</p></div></div>
+<h2 id="module-project-datasum-a-small-installable-data-summary-tool"><a class="anchor" href="#module-project-datasum-a-small-installable-data-summary-tool">#</a>Module project: <code>datasum</code>, a small, installable data-summary tool</h2>
+<p><strong>Goal.</strong> Create a mini package in a temporary directory with this layout: <code>datasum/__init__.py</code>, <code>datasum/core.py</code> (<code>summarise(path)</code> returns the row count and the per-column mean, min and max for numeric CSV columns), and <code>datasum/cli.py</code> (argparse: <code>datasum FILE [--columns a,b] [--json]</code>). Make it runnable with <code>python -m datasum</code>, and write the <code>pyproject.toml</code>. Then run it on a generated CSV through a <strong>subprocess</strong>, exactly as a user would.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span><span class="o">,</span><span class="w"> </span><span class="nn">textwrap</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">root</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span>
+</span><span class="ln"><span class="n">pkg</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"datasum"</span>
+</span><span class="ln"><span class="n">pkg</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+</span><span class="ln"><span class="p">(</span><span class="n">pkg</span> <span class="o">/</span> <span class="s2">"__init__.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'__version__ = "0.1.0"</span><span class="se">\n</span><span class="s1">from .core import summarise</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+</span><span class="ln"><span class="p">(</span><span class="n">pkg</span> <span class="o">/</span> <span class="s2">"core.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s1">'''</span>
+</span><span class="ln"><span class="s1">    import csv, math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s1">    def summarise(path, columns=None):</span>
+</span><span class="ln"><span class="s1">        stats, rows = </span><span class="si">{}</span><span class="s1">, 0</span>
+</span><span class="ln"><span class="s1">        with open(path, newline="", encoding="utf-8") as f:</span>
+</span><span class="ln"><span class="s1">            for row in csv.DictReader(f):</span>
+</span><span class="ln"><span class="s1">                rows += 1</span>
+</span><span class="ln"><span class="s1">                for key, raw in row.items():</span>
+</span><span class="ln"><span class="s1">                    if columns and key not in columns:</span>
+</span><span class="ln"><span class="s1">                        continue</span>
+</span><span class="ln"><span class="s1">                    try:</span>
+</span><span class="ln"><span class="s1">                        x = float(raw)</span>
+</span><span class="ln"><span class="s1">                    except (TypeError, ValueError):</span>
+</span><span class="ln"><span class="s1">                        continue</span>
+</span><span class="ln"><span class="s1">                    s = stats.setdefault(key, {"n": 0, "sum": 0.0, "min": math.inf, "max": -math.inf})</span>
+</span><span class="ln"><span class="s1">                    s["n"] += 1; s["sum"] += x</span>
+</span><span class="ln"><span class="s1">                    s["min"] = min(s["min"], x); s["max"] = max(s["max"], x)</span>
+</span><span class="ln"><span class="s1">        return {"rows": rows, "columns": {k: {"mean": v["sum"] / v["n"], "min": v["min"], "max": v["max"]}</span>
+</span><span class="ln"><span class="s1">                                          for k, v in stats.items()}}</span>
+</span><span class="ln"><span class="s1">'''</span><span class="p">))</span>
+</span><span class="ln"><span class="p">(</span><span class="n">pkg</span> <span class="o">/</span> <span class="s2">"cli.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s1">'''</span>
+</span><span class="ln"><span class="s1">    import argparse, json, sys</span>
+</span><span class="ln"><span class="s1">    from .core import summarise</span>
+</span><span class="ln">
+</span><span class="ln"><span class="s1">    def main(argv=None):</span>
+</span><span class="ln"><span class="s1">        p = argparse.ArgumentParser(prog="datasum", description="Summarise numeric CSV columns.")</span>
+</span><span class="ln"><span class="s1">        p.add_argument("file")</span>
+</span><span class="ln"><span class="s1">        p.add_argument("--columns", type=lambda s: set(s.split(",")), default=None)</span>
+</span><span class="ln"><span class="s1">        p.add_argument("--json", action="store_true")</span>
+</span><span class="ln"><span class="s1">        a = p.parse_args(argv)</span>
+</span><span class="ln"><span class="s1">        try:</span>
+</span><span class="ln"><span class="s1">            res = summarise(a.file, a.columns)</span>
+</span><span class="ln"><span class="s1">        except FileNotFoundError:</span>
+</span><span class="ln"><span class="s1">            print(f"datasum: no such file: </span><span class="si">{a.file}</span><span class="s1">", file=sys.stderr)</span>
+</span><span class="ln"><span class="s1">            return 2</span>
+</span><span class="ln"><span class="s1">        if a.json:</span>
+</span><span class="ln"><span class="s1">            print(json.dumps(res, indent=1))</span>
+</span><span class="ln"><span class="s1">        else:</span>
+</span><span class="ln"><span class="s1">            print(f"</span><span class="si">{res['rows']}</span><span class="s1"> rows")</span>
+</span><span class="ln"><span class="s1">            for col, s in res["columns"].items():</span>
+</span><span class="ln"><span class="s1">                print(f"  </span><span class="si">{col:&gt;6}</span><span class="s1">: mean=</span><span class="si">{s['mean']:.4g}</span><span class="s1"> min=</span><span class="si">{s['min']:.4g}</span><span class="s1"> max=</span><span class="si">{s['max']:.4g}</span><span class="s1">")</span>
+</span><span class="ln"><span class="s1">        return 0</span>
+</span><span class="ln"><span class="s1">'''</span><span class="p">))</span>
+</span><span class="ln"><span class="p">(</span><span class="n">pkg</span> <span class="o">/</span> <span class="s2">"__main__.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"import sys</span><span class="se">\n</span><span class="s2">from .cli import main</span><span class="se">\n</span><span class="s2">sys.exit(main())</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"pyproject.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s1">'''</span>
+</span><span class="ln"><span class="s1">    [build-system]</span>
+</span><span class="ln"><span class="s1">    requires = ["hatchling"]</span>
+</span><span class="ln"><span class="s1">    build-backend = "hatchling.build"</span>
+</span><span class="ln"><span class="s1">    [project]</span>
+</span><span class="ln"><span class="s1">    name = "datasum"</span>
+</span><span class="ln"><span class="s1">    version = "0.1.0"</span>
+</span><span class="ln"><span class="s1">    requires-python = "&gt;=3.10"</span>
+</span><span class="ln"><span class="s1">    [project.scripts]</span>
+</span><span class="ln"><span class="s1">    datasum = "datasum.cli:main"</span>
+</span><span class="ln"><span class="s1">'''</span><span class="p">))</span>
+</span><span class="ln"><span class="n">csv_path</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">"md.csv"</span>
+</span><span class="ln"><span class="n">csv_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"step,T,E,label</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="mi">300</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">7</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="o">-</span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2">,run</span><span class="se">\n</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">)))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"datasum"</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">],</span> <span class="n">cwd</span><span class="o">=</span><span class="n">root</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span> <span class="o">+</span> <span class="n">r</span><span class="o">.</span><span class="n">stderr</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">csv_path</span><span class="p">)))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">csv_path</span><span class="p">),</span> <span class="s2">"--columns"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">,</span> <span class="s2">"--json"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="p">(</span><span class="s2">"missing.csv"</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import pathlib, subprocess, sys, tempfile, textwrap
+
+root = pathlib.Path(tempfile.mkdtemp())
+pkg = root / &quot;datasum&quot;
+pkg.mkdir()
+(pkg / &quot;__init__.py&quot;).write_text(&#x27;__version__ = &quot;0.1.0&quot;\nfrom .core import summarise\n&#x27;)
+(pkg / &quot;core.py&quot;).write_text(textwrap.dedent(&#x27;&#x27;&#x27;
+    import csv, math
+
+    def summarise(path, columns=None):
+        stats, rows = {}, 0
+        with open(path, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+            for row in csv.DictReader(f):
+                rows += 1
+                for key, raw in row.items():
+                    if columns and key not in columns:
+                        continue
+                    try:
+                        x = float(raw)
+                    except (TypeError, ValueError):
+                        continue
+                    s = stats.setdefault(key, {&quot;n&quot;: 0, &quot;sum&quot;: 0.0, &quot;min&quot;: math.inf, &quot;max&quot;: -math.inf})
+                    s[&quot;n&quot;] += 1; s[&quot;sum&quot;] += x
+                    s[&quot;min&quot;] = min(s[&quot;min&quot;], x); s[&quot;max&quot;] = max(s[&quot;max&quot;], x)
+        return {&quot;rows&quot;: rows, &quot;columns&quot;: {k: {&quot;mean&quot;: v[&quot;sum&quot;] / v[&quot;n&quot;], &quot;min&quot;: v[&quot;min&quot;], &quot;max&quot;: v[&quot;max&quot;]}
+                                          for k, v in stats.items()}}
+&#x27;&#x27;&#x27;))
+(pkg / &quot;cli.py&quot;).write_text(textwrap.dedent(&#x27;&#x27;&#x27;
+    import argparse, json, sys
+    from .core import summarise
+
+    def main(argv=None):
+        p = argparse.ArgumentParser(prog=&quot;datasum&quot;, description=&quot;Summarise numeric CSV columns.&quot;)
+        p.add_argument(&quot;file&quot;)
+        p.add_argument(&quot;--columns&quot;, type=lambda s: set(s.split(&quot;,&quot;)), default=None)
+        p.add_argument(&quot;--json&quot;, action=&quot;store_true&quot;)
+        a = p.parse_args(argv)
+        try:
+            res = summarise(a.file, a.columns)
+        except FileNotFoundError:
+            print(f&quot;datasum: no such file: {a.file}&quot;, file=sys.stderr)
+            return 2
+        if a.json:
+            print(json.dumps(res, indent=1))
+        else:
+            print(f&quot;{res[&#x27;rows&#x27;]} rows&quot;)
+            for col, s in res[&quot;columns&quot;].items():
+                print(f&quot;  {col:&gt;6}: mean={s[&#x27;mean&#x27;]:.4g} min={s[&#x27;min&#x27;]:.4g} max={s[&#x27;max&#x27;]:.4g}&quot;)
+        return 0
+&#x27;&#x27;&#x27;))
+(pkg / &quot;__main__.py&quot;).write_text(&quot;import sys\nfrom .cli import main\nsys.exit(main())\n&quot;)
+(root / &quot;pyproject.toml&quot;).write_text(textwrap.dedent(&#x27;&#x27;&#x27;
+    [build-system]
+    requires = [&quot;hatchling&quot;]
+    build-backend = &quot;hatchling.build&quot;
+    [project]
+    name = &quot;datasum&quot;
+    version = &quot;0.1.0&quot;
+    requires-python = &quot;&gt;=3.10&quot;
+    [project.scripts]
+    datasum = &quot;datasum.cli:main&quot;
+&#x27;&#x27;&#x27;))
+csv_path = root / &quot;md.csv&quot;
+csv_path.write_text(&quot;step,T,E,label\n&quot; + &quot;&quot;.join(f&quot;{i},{300 + i % 7},{-10 - i / 100},run\n&quot; for i in range(50)))
+
+def run(*args):
+    r = subprocess.run([sys.executable, &quot;-m&quot;, &quot;datasum&quot;, *args], cwd=root, capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+print(run(str(csv_path)))
+print(run(str(csv_path), &quot;--columns&quot;, &quot;E&quot;, &quot;--json&quot;)[1])
+print(run(&quot;missing.csv&quot;))</textarea></div>
+<ul>
+<li><strong>L3–L5</strong> Create the package directory in a scratch location, so the demo never touches your files.</li>
+<li><strong>L6</strong> <code>__init__.py</code> defines the package version and re-exports the public API (<code>from datasum import summarise</code>).</li>
+<li><strong>L7–L27</strong> <code>core.py</code> holds the pure logic, with no printing or argument parsing, so it is easy to test. It streams through the CSV row by row in constant memory (Module 12). Non-numeric values such as <code>"run"</code> are skipped through EAFP (Module 15).</li>
+<li><strong>L22</strong> <code>setdefault</code> creates each column's accumulators the first time that column has a numeric value.</li>
+<li><strong>L28–L49</strong> <code>cli.py</code> is a thin adapter: parse the arguments, call the core, format the output. <code>main(argv=None)</code> accepts an argument list, which makes it testable without a subprocess. Errors go to <strong>stderr</strong> with a non-zero exit code, as Unix tools are expected to behave.</li>
+<li><strong>L35</strong> A custom <code>type=</code> converter turns <code>"a,b"</code> into a set.</li>
+<li><strong>L51</strong> <code>__main__.py</code> makes <code>python -m datasum</code> work. <code>sys.exit(main())</code> propagates the return code to the shell.</li>
+<li><strong>L52–L62</strong> The <code>pyproject.toml</code>. After <code>pip install -e .</code>, the <code>[project.scripts]</code> table would create a <code>datasum</code> command.</li>
+<li><strong>L63–L64</strong> Generate the test data: 50 rows with three numeric columns and one text column.</li>
+<li><strong>L66–L68</strong> Run the tool as a real subprocess with <code>cwd=root</code>, so that <code>datasum</code> is importable from the current directory, exactly as a user would. Capture its stdout and stderr.</li>
+<li><strong>L70–L72</strong> Expect <code>(0, '50 rows ...')</code> for the text summary, a JSON document for <code>--columns E --json</code>, and <code>(2, 'datasum: no such file: missing.csv')</code> for the error path.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Disk-usage report.</strong> Write <code>du(path, top=5)</code> that walks a directory tree with pathlib and returns the <code>top</code> largest files and the total size per file extension. It must not crash on files that disappear or are unreadable.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">heapq</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">du</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">sizes</span><span class="p">,</span> <span class="n">by_ext</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">Counter</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*"</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+</span><span class="ln">                <span class="n">size</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span>
+</span><span class="ln">            <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">continue</span>
+</span><span class="ln">        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">continue</span>
+</span><span class="ln">        <span class="n">sizes</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">path</span><span class="p">))))</span>
+</span><span class="ln">        <span class="n">by_ext</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">or</span> <span class="s2">"&lt;none&gt;"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">size</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">heapq</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">sizes</span><span class="p">),</span> <span class="n">by_ext</span><span class="o">.</span><span class="n">most_common</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"a.dat"</span><span class="p">,</span> <span class="mi">5000</span><span class="p">),</span> <span class="p">(</span><span class="s2">"b.dat"</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="p">(</span><span class="s2">"sub/c.log"</span><span class="p">,</span> <span class="mi">3000</span><span class="p">),</span> <span class="p">(</span><span class="s2">"sub/deep/d.txt"</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="s2">"README"</span><span class="p">,</span> <span class="mi">42</span><span class="p">)]:</span>
+</span><span class="ln">    <span class="n">f</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="n">name</span>
+</span><span class="ln">    <span class="n">f</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">f</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"x"</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
+</span><span class="ln"><span class="n">largest</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">du</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">largest</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">ext</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import heapq, tempfile
+from collections import Counter
+from pathlib import Path
+
+def du(path, top=5):
+    sizes, by_ext = [], Counter()
+    for p in Path(path).rglob(&quot;*&quot;):
+        try:
+            if p.is_file() and not p.is_symlink():
+                size = p.stat().st_size
+            else:
+                continue
+        except OSError:
+            continue
+        sizes.append((size, str(p.relative_to(path))))
+        by_ext[p.suffix.lower() or &quot;&lt;none&gt;&quot;] += size
+    return heapq.nlargest(top, sizes), by_ext.most_common()
+
+root = Path(tempfile.mkdtemp())
+for name, n in [(&quot;a.dat&quot;, 5000), (&quot;b.dat&quot;, 100), (&quot;sub/c.log&quot;, 3000), (&quot;sub/deep/d.txt&quot;, 10), (&quot;README&quot;, 42)]:
+    f = root / name
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(b&quot;x&quot; * n)
+largest, ext = du(root, top=3)
+print(largest)
+print(ext)</textarea></div>
+<ul>
+<li><strong>L7</strong> <code>rglob("*")</code> walks the whole tree lazily.</li>
+<li><strong>L8–L14</strong> Every file-system call can fail (a race with deletion, permissions), so wrap them in <code>try/except OSError</code>, which is the common base class (§15.1). Skipping symlinks avoids double counting and infinite loops.</li>
+<li><strong>L15</strong> Store (size, path) tuples. Tuples compare by size first.</li>
+<li><strong>L16</strong> A Counter accumulates the bytes per extension. Files without a suffix are grouped under <code>&lt;none&gt;</code>.</li>
+<li><strong>L17</strong> <code>heapq.nlargest</code> returns the top k in O(n log k) without sorting everything (Module 9).</li>
+<li><strong>L19–L23</strong> Build a test tree with known sizes. The output lists <code>a.dat</code> (5000), <code>sub/c.log</code> (3000), <code>b.dat</code> (100), and <code>.dat</code> as the largest extension total.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Layered configuration.</strong> Implement <code>load_config(defaults, file_path, env, cli)</code> with precedence <strong>CLI &gt; environment variables (prefixed <code>APP_</code>) &gt; JSON file &gt; defaults</strong>. Values from the environment arrive as strings, so convert them to the type of the default.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChainMap</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">coerce</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">like</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">like</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">,</span> <span class="s2">"yes"</span><span class="p">,</span> <span class="s2">"on"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">like</span><span class="p">)(</span><span class="n">value</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">defaults</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cli</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">file_cfg</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">file_path</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">file_cfg</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span> <span class="k">if</span> <span class="n">env</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">env</span>
+</span><span class="ln">    <span class="n">env_cfg</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span> <span class="n">coerce</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">defaults</span><span class="p">[</span><span class="n">k</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span><span class="o">.</span><span class="n">lower</span><span class="p">()])</span>
+</span><span class="ln">               <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">env</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"APP_"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">k</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">defaults</span><span class="p">}</span>
+</span><span class="ln">    <span class="n">cli_cfg</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="n">cli</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">ChainMap</span><span class="p">(</span><span class="n">cli_cfg</span><span class="p">,</span> <span class="n">env_cfg</span><span class="p">,</span> <span class="n">file_cfg</span><span class="p">,</span> <span class="n">defaults</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dt"</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s2">"verbose"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"verlet"</span><span class="p">}</span>
+</span><span class="ln"><span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(),</span> <span class="s2">"cfg.json"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">({</span><span class="s2">"steps"</span><span class="p">:</span> <span class="mi">5000</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"euler"</span><span class="p">},</span> <span class="n">f</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">load_config</span><span class="p">(</span><span class="n">defaults</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s2">"APP_DT"</span><span class="p">:</span> <span class="s2">"0.002"</span><span class="p">,</span> <span class="s2">"APP_VERBOSE"</span><span class="p">:</span> <span class="s2">"true"</span><span class="p">,</span> <span class="s2">"HOME"</span><span class="p">:</span> <span class="s2">"/x"</span><span class="p">},</span> <span class="n">cli</span><span class="o">=</span><span class="p">{</span><span class="s2">"method"</span><span class="p">:</span> <span class="s2">"rk4"</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">:</span> <span class="kc">None</span><span class="p">}))</span>
+</span></code></pre><textarea class="raw" hidden>import json, os, tempfile
+from collections import ChainMap
+
+def coerce(value, like):
+    if isinstance(like, bool):
+        return value.lower() in (&quot;1&quot;, &quot;true&quot;, &quot;yes&quot;, &quot;on&quot;)
+    return type(like)(value)
+
+def load_config(defaults, file_path=None, env=None, cli=None):
+    file_cfg = {}
+    if file_path and os.path.exists(file_path):
+        with open(file_path, encoding=&quot;utf-8&quot;) as f:
+            file_cfg = json.load(f)
+    env = os.environ if env is None else env
+    env_cfg = {k[4:].lower(): coerce(v, defaults[k[4:].lower()])
+               for k, v in env.items() if k.startswith(&quot;APP_&quot;) and k[4:].lower() in defaults}
+    cli_cfg = {k: v for k, v in (cli or {}).items() if v is not None}
+    return dict(ChainMap(cli_cfg, env_cfg, file_cfg, defaults))
+
+defaults = {&quot;dt&quot;: 0.001, &quot;steps&quot;: 1000, &quot;verbose&quot;: False, &quot;method&quot;: &quot;verlet&quot;}
+path = os.path.join(tempfile.mkdtemp(), &quot;cfg.json&quot;)
+with open(path, &quot;w&quot;) as f:
+    json.dump({&quot;steps&quot;: 5000, &quot;method&quot;: &quot;euler&quot;}, f)
+print(load_config(defaults, path, env={&quot;APP_DT&quot;: &quot;0.002&quot;, &quot;APP_VERBOSE&quot;: &quot;true&quot;, &quot;HOME&quot;: &quot;/x&quot;}, cli={&quot;method&quot;: &quot;rk4&quot;, &quot;steps&quot;: None}))</textarea></div>
+<ul>
+<li><strong>L4–L7</strong> Environment variables are always strings. <code>coerce</code> converts them using the default's type. <code>bool("false")</code> would be True, so booleans are parsed explicitly.</li>
+<li><strong>L10–L13</strong> The file layer is optional: a missing file simply contributes nothing.</li>
+<li><strong>L14</strong> Inject the environment as an argument for testability. It defaults to the real <code>os.environ</code>.</li>
+<li><strong>L15–L16</strong> Strip the <code>APP_</code> prefix, keep only the known keys, and coerce the types.</li>
+<li><strong>L17</strong> For CLI values, <code>None</code> means "not given", so it doesn't override the lower layers.</li>
+<li><strong>L18</strong> <code>ChainMap</code> looks up keys layer by layer, in order: the first mapping that has the key wins (Module 8). Converting to a dict produces a flat snapshot. Output: <code>dt=0.002</code> (env), <code>steps=5000</code> (file), <code>verbose=True</code> (env), <code>method='rk4'</code> (CLI).</li>
+</ul></div></details>
+<p><strong>Challenge 3: Spot the import bug.</strong> A project has <code>main.py</code> containing <code>import random; print(random.randint(1, 6))</code> and fails with <code>AttributeError: module 'random' has no attribute 'randint'</code>. Reproduce the bug in a temporary directory, explain it, and show the diagnosis with <code>module.__file__</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span>
+</span><span class="ln"><span class="p">(</span><span class="n">d</span> <span class="o">/</span> <span class="s2">"random.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"print('oops, my own random.py was imported')</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="p">(</span><span class="n">d</span> <span class="o">/</span> <span class="s2">"main.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"import random</span><span class="se">\n</span><span class="s2">print(random.__file__)</span><span class="se">\n</span><span class="s2">print(random.randint(1, 6))</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"main.py"</span><span class="p">],</span> <span class="n">cwd</span><span class="o">=</span><span class="n">d</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>import pathlib, subprocess, sys, tempfile
+d = pathlib.Path(tempfile.mkdtemp())
+(d / &quot;random.py&quot;).write_text(&quot;print(&#x27;oops, my own random.py was imported&#x27;)\n&quot;)
+(d / &quot;main.py&quot;).write_text(&quot;import random\nprint(random.__file__)\nprint(random.randint(1, 6))\n&quot;)
+r = subprocess.run([sys.executable, &quot;main.py&quot;], cwd=d, capture_output=True, text=True)
+print(r.stdout)
+print(r.stderr.strip().splitlines()[-1])</textarea></div>
+<ul>
+<li><strong>L3</strong> The project accidentally contains a file named <code>random.py</code>, perhaps a quick experiment someone saved under that name.</li>
+<li><strong>L4</strong> <code>main.py</code> imports <code>random</code> and prints the module's <code>__file__</code>, the single most useful diagnostic for import problems.</li>
+<li><strong>L5</strong> Run <code>main.py</code> as a script. Its directory is placed <strong>first</strong> on <code>sys.path</code>, ahead of the standard library.</li>
+<li><strong>L6–L7</strong> The output shows that the local <code>random.py</code> was imported (its path is printed), and then <code>AttributeError: module 'random' has no attribute 'randint'</code>. <strong>Fix:</strong> rename the file and delete any stale <code>__pycache__/random.*.pyc</code>. Never name modules after standard-library or third-party packages.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="16-files-modules-packaging">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="15-errors-testing-typing.html">← 15. Exceptions, Testing, Debugging and Type Hints</a><a class="next" href="17-memory-management.html">17. Memory Management Deep Dive →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

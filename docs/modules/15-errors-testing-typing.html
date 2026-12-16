@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exceptions, Testing, Debugging and Type Hints · Python Mastery</title>
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class="active"><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="15-errors-testing-typing">
+  <div class="module-hero">
+    <div class="kicker">Module 15 <span class="pill focus">★★ Professional practice</span><span class="pill">⏱ 6 h</span><span class="pill">8 quizzes</span></div>
+    <h1>Exceptions, Testing, Debugging and Type Hints</h1>
+    <p class="lede">The exception hierarchy, try/except/else/finally, raising and chaining, custom exception classes, EAFP vs LBYL, ExceptionGroup; assertions; unit tests with pytest (fixtures, parametrisation, approx); property-based testing; logging; debugging with pdb and breakpoint(); static typing with mypy (generics, Protocols, TypedDict).</p>
+    <div class="mod-score" data-mod="15-errors-testing-typing"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#15-1-exceptions-the-hierarchy-and-tryexceptelsefinally">15.1 Exceptions: the hierarchy and try/except/else/finally</a></li><li><a href="#15-2-raising-chaining-and-custom-exceptions">15.2 Raising, chaining and custom exceptions</a></li><li><a href="#15-3-assertions-and-defensive-checks">15.3 Assertions and defensive checks</a></li><li><a href="#15-4-unit-testing-with-pytest">15.4 Unit testing with pytest</a></li><li><a href="#15-5-property-based-and-differential-testing">15.5 Property-based and differential testing</a></li><li><a href="#15-6-logging-and-debugging">15.6 Logging and debugging</a></li><li><a href="#15-7-static-typing-with-mypy">15.7 Static typing with mypy</a></li><li><a href="#module-project-a-fully-tested-numerical-root-finder">Module project: a fully tested numerical root finder</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Correct code is code you can <strong>prove</strong> works on the cases that matter and that <strong>fails loudly</strong> when it doesn't. This module covers the tools professionals use every day: precise exceptions, automated tests, logging, debuggers and static types.</p>
+<h2 id="15-1-exceptions-the-hierarchy-and-tryexceptelsefinally"><a class="anchor" href="#15-1-exceptions-the-hierarchy-and-tryexceptelsefinally">#</a>15.1 Exceptions: the hierarchy and try/except/else/finally</h2>
+<div class="code" data-lang="text"><div class="code-head"><span class="code-label">Output</span><span class="code-actions"></span></div><pre><code><span class="ln">BaseException
+</span><span class="ln"> ├── SystemExit, KeyboardInterrupt, GeneratorExit   (don't catch these casually)
+</span><span class="ln"> └── Exception
+</span><span class="ln">      ├── ArithmeticError → ZeroDivisionError, OverflowError, FloatingPointError
+</span><span class="ln">      ├── LookupError → IndexError, KeyError
+</span><span class="ln">      ├── ValueError → UnicodeError ...
+</span><span class="ln">      ├── TypeError, NameError → UnboundLocalError, AttributeError
+</span><span class="ln">      ├── OSError → FileNotFoundError, PermissionError, TimeoutError ...
+</span><span class="ln">      ├── RuntimeError → RecursionError, NotImplementedError
+</span><span class="ln">      └── StopIteration, AssertionError, ImportError → ModuleNotFoundError ...
+</span></code></pre><textarea class="raw" hidden>BaseException
+ ├── SystemExit, KeyboardInterrupt, GeneratorExit   (don&#x27;t catch these casually)
+ └── Exception
+      ├── ArithmeticError → ZeroDivisionError, OverflowError, FloatingPointError
+      ├── LookupError → IndexError, KeyError
+      ├── ValueError → UnicodeError ...
+      ├── TypeError, NameError → UnboundLocalError, AttributeError
+      ├── OSError → FileNotFoundError, PermissionError, TimeoutError ...
+      ├── RuntimeError → RecursionError, NotImplementedError
+      └── StopIteration, AssertionError, ImportError → ModuleNotFoundError ...</textarea></div>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">parse_ratio</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">value</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>                 <span class="c1"># wrong format or non-numeric</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bad format </span><span class="si">{</span><span class="n">text</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">    <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"denominator is zero"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">else</span><span class="p">:</span>                                   <span class="c1"># runs only if no exception: keep the try block minimal</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"parsed"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">value</span>
+</span><span class="ln">    <span class="k">finally</span><span class="p">:</span>                                <span class="c1"># ALWAYS runs: cleanup</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"  (done with"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">+</span> <span class="s2">")"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"3/4"</span><span class="p">,</span> <span class="s2">"3/0"</span><span class="p">,</span> <span class="s2">"x/2"</span><span class="p">,</span> <span class="s2">"1/2/3"</span><span class="p">]:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">parse_ratio</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>def parse_ratio(text):
+    try:
+        a, b = text.split(&quot;/&quot;)
+        value = int(a) / int(b)
+    except ValueError as e:                 # wrong format or non-numeric
+        print(f&quot;bad format {text!r}: {e}&quot;)
+        return None
+    except ZeroDivisionError:
+        print(&quot;denominator is zero&quot;)
+        return float(&quot;inf&quot;)
+    else:                                   # runs only if no exception: keep the try block minimal
+        print(&quot;parsed&quot;, text)
+        return value
+    finally:                                # ALWAYS runs: cleanup
+        print(&quot;  (done with&quot;, repr(text) + &quot;)&quot;)
+
+for t in [&quot;3/4&quot;, &quot;3/0&quot;, &quot;x/2&quot;, &quot;1/2/3&quot;]:
+    print(&quot;-&gt;&quot;, parse_ratio(t))</textarea></div>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Catch the <strong>most specific</strong> exception you can actually handle.</li>
+<li><strong>Never</strong> use a bare <code>except:</code>. It also catches <code>KeyboardInterrupt</code>, so Ctrl+C stops working, and it hides bugs.</li>
+<li>Keep the <code>try</code> body small, and put the follow-on code in <code>else</code>.</li>
+<li><code>finally</code> is for cleanup. <code>return</code> inside <code>finally</code> swallows exceptions, so avoid it.</li>
+</ul>
+<div class="quiz" data-qid="15-errors-testing-typing-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>When does the <code>else</code> block of a <code>try</code> statement run?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q1"><span class="opt-text">Always, after <code>finally</code></span></label><label class="opt" data-correct="1"><input type="radio" name="15-errors-testing-typing-q1"><span class="opt-text">Only if the <code>try</code> block raised no exception</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q1"><span class="opt-text">Only if an exception was caught</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q1"><span class="opt-text">Only if <code>finally</code> raised</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>The order is try → (except…) or else → finally. <code>else</code> keeps the success path out of the protected region, so you don't accidentally catch errors from it.</p></div></div>
+<div class="quiz" data-qid="15-errors-testing-typing-q2" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which are good exception-handling practices?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q2"><span class="opt-text">Catching <code>KeyError</code> rather than <code>Exception</code> when looking up a dict</span></label><label class="opt" data-correct="0"><input type="checkbox" name="15-errors-testing-typing-q2"><span class="opt-text">Using a bare <code>except:</code> to make a program "robust"</span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q2"><span class="opt-text">Re-raising with <code>raise</code> after logging if you can't handle the error</span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q2"><span class="opt-text">Putting cleanup in <code>finally</code> or a context manager</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Swallowing all exceptions converts crashes into silent wrong results, which is the worst outcome in research code.</p></div></div>
+<h2 id="15-2-raising-chaining-and-custom-exceptions"><a class="anchor" href="#15-2-raising-chaining-and-custom-exceptions">#</a>15.2 Raising, chaining and custom exceptions</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">SimulationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+</span><span class="ln"><span class="w">    </span><span class="sd">"""Base class for all errors from this package."""</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">ConvergenceError</span><span class="p">(</span><span class="n">SimulationError</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">iterations</span><span class="p">,</span> <span class="n">residual</span><span class="p">):</span>
+</span><span class="ln">        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no convergence after </span><span class="si">{</span><span class="n">iterations</span><span class="si">}</span><span class="s2"> iterations (residual </span><span class="si">{</span><span class="n">residual</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">iterations</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">residual</span> <span class="o">=</span> <span class="n">iterations</span><span class="p">,</span> <span class="n">residual</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">residual</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">residual</span> <span class="o">*=</span> <span class="mf">0.9</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">residual</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">i</span>
+</span><span class="ln">    <span class="k">raise</span> <span class="n">ConvergenceError</span><span class="p">(</span><span class="n">max_iter</span><span class="p">,</span> <span class="n">residual</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+</span><span class="ln">    <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="n">SimulationError</span><span class="p">(</span><span class="s2">"invalid config file"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>      <span class="c1"># explicit chaining keeps the cause</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">solve</span><span class="p">()</span>
+</span><span class="ln"><span class="k">except</span> <span class="n">ConvergenceError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="s2">"| residual attribute:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">residual</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">load_config</span><span class="p">(</span><span class="s2">"{bad json"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="n">SimulationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="s2">"| caused by:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">__cause__</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>class SimulationError(Exception):
+    &quot;&quot;&quot;Base class for all errors from this package.&quot;&quot;&quot;
+
+class ConvergenceError(SimulationError):
+    def __init__(self, iterations, residual):
+        super().__init__(f&quot;no convergence after {iterations} iterations (residual {residual:.2e})&quot;)
+        self.iterations, self.residual = iterations, residual
+
+def solve(max_iter=50):
+    residual = 1.0
+    for i in range(max_iter):
+        residual *= 0.9
+        if residual &lt; 1e-6:
+            return i
+    raise ConvergenceError(max_iter, residual)
+
+def load_config(text):
+    import json
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as e:
+        raise SimulationError(&quot;invalid config file&quot;) from e      # explicit chaining keeps the cause
+
+try:
+    solve()
+except ConvergenceError as e:
+    print(e, &quot;| residual attribute:&quot;, round(e.residual, 4))
+try:
+    load_config(&quot;{bad json&quot;)
+except SimulationError as e:
+    print(e, &quot;| caused by:&quot;, repr(e.__cause__))</textarea></div>
+<ul>
+<li><code>raise New(...) from err</code> records <code>err</code> as <code>__cause__</code>. The traceback shows "The above exception was the direct cause…".</li>
+<li><code>raise ... from None</code> hides the original exception, for when it is an implementation detail.</li>
+<li>Give your package <strong>one base exception class</strong> so users can catch all your errors with a single <code>except</code>.</li>
+</ul>
+<p><strong>EAFP vs LBYL.</strong> Python favours <em>Easier to Ask Forgiveness than Permission</em> (try the operation, handle the failure) over <em>Look Before You Leap</em> (check first). EAFP avoids race conditions (a file can vanish between <code>exists()</code> and <code>open()</code>) and is often faster when failures are rare.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>                       <span class="c1"># EAFP</span>
+</span><span class="ln">    <span class="n">v</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"b"</span><span class="p">]</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">v</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span class="ln"><span class="n">v2</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"b"</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"b"</span> <span class="ow">in</span> <span class="n">d</span> <span class="k">else</span> <span class="mi">0</span>   <span class="c1"># LBYL: fine here, but racy for files and shared state</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">v2</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>      <span class="c1"># best: use the API designed for the case</span>
+</span></code></pre><textarea class="raw" hidden>d = {&quot;a&quot;: 1}
+try:                       # EAFP
+    v = d[&quot;b&quot;]
+except KeyError:
+    v = 0
+v2 = d[&quot;b&quot;] if &quot;b&quot; in d else 0   # LBYL: fine here, but racy for files and shared state
+print(v, v2, d.get(&quot;b&quot;, 0))      # best: use the API designed for the case</textarea></div>
+<p><strong>Exception groups (3.11+)</strong> report several independent failures at once, for example from parallel tasks:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="n">cfg</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dt"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span> <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">(</span><span class="s2">"dt must be positive"</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">if</span> <span class="s2">"steps"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="ne">KeyError</span><span class="p">(</span><span class="s2">"steps"</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">errors</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="n">ExceptionGroup</span><span class="p">(</span><span class="s2">"invalid configuration"</span><span class="p">,</span> <span class="n">errors</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">validate</span><span class="p">({</span><span class="s2">"dt"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">})</span>
+</span><span class="ln"><span class="k">except</span><span class="o">*</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">eg</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"value problems:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">eg</span><span class="o">.</span><span class="n">exceptions</span><span class="p">])</span>
+</span><span class="ln"><span class="k">except</span><span class="o">*</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">eg</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"missing keys:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">eg</span><span class="o">.</span><span class="n">exceptions</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>def validate(cfg):
+    errors = []
+    if cfg.get(&quot;dt&quot;, 0) &lt;= 0: errors.append(ValueError(&quot;dt must be positive&quot;))
+    if &quot;steps&quot; not in cfg: errors.append(KeyError(&quot;steps&quot;))
+    if errors:
+        raise ExceptionGroup(&quot;invalid configuration&quot;, errors)
+
+try:
+    validate({&quot;dt&quot;: -1})
+except* ValueError as eg:
+    print(&quot;value problems:&quot;, [str(e) for e in eg.exceptions])
+except* KeyError as eg:
+    print(&quot;missing keys:&quot;, [str(e) for e in eg.exceptions])</textarea></div>
+<div class="quiz" data-qid="15-errors-testing-typing-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>raise RuntimeError("x") from err</code> add to the new exception?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q3"><span class="opt-text">It replaces the traceback with <code>err</code>'s traceback</span></label><label class="opt" data-correct="1"><input type="radio" name="15-errors-testing-typing-q3"><span class="opt-text">It sets <code>__cause__ = err</code>, so the traceback shows both exceptions as cause and effect</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q3"><span class="opt-text">It suppresses <code>err</code> entirely</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q3"><span class="opt-text">It converts <code>err</code> to a RuntimeError</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Explicit chaining preserves diagnostic information across abstraction boundaries.</p></div></div>
+<h2 id="15-3-assertions-and-defensive-checks"><a class="anchor" href="#15-3-assertions-and-defensive-checks">#</a>15.3 Assertions and defensive checks</h2>
+<p><code>assert cond, msg</code> raises <code>AssertionError</code> when the condition is false. Use it for <strong>internal invariants</strong> ("this can't happen if my code is correct"), never to validate user input, because <code>python -O</code> <strong>removes all asserts</strong>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"cannot normalise a zero vector"</span><span class="p">)</span>   <span class="c1"># input validation: always on</span>
+</span><span class="ln">    <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">/</span> <span class="n">s</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">,</span> <span class="s2">"internal invariant broken"</span>   <span class="c1"># sanity check: may be stripped</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">normalize</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
+</span></code></pre><textarea class="raw" hidden>def normalize(v):
+    s = sum(v)
+    if s == 0:
+        raise ValueError(&quot;cannot normalise a zero vector&quot;)   # input validation: always on
+    out = [x / s for x in v]
+    assert abs(sum(out) - 1) &lt; 1e-9, &quot;internal invariant broken&quot;   # sanity check: may be stripped
+    return out
+
+print(normalize([1, 1, 2]))</textarea></div>
+<div class="quiz" data-qid="15-errors-testing-typing-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why shouldn't <code>assert</code> be used to validate function arguments from users?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q4"><span class="opt-text">Assertions are slow</span></label><label class="opt" data-correct="1"><input type="radio" name="15-errors-testing-typing-q4"><span class="opt-text">Running Python with <code>-O</code> strips assert statements, so the validation would disappear</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q4"><span class="opt-text"><code>assert</code> can only check booleans</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q4"><span class="opt-text">AssertionError cannot be caught</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Raise <code>ValueError</code> or <code>TypeError</code> explicitly for input validation.</p></div></div>
+<h2 id="15-4-unit-testing-with-pytest"><a class="anchor" href="#15-4-unit-testing-with-pytest">#</a>15.4 Unit testing with pytest</h2>
+<p>Tests are code that checks code. <strong>pytest</strong> is the de facto standard: write functions named <code>test_*</code> that use plain <code>assert</code>, and pytest discovers them, runs them, and shows rich failure diffs.</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># file: stats.py</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="ow">not</span> <span class="n">xs</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"empty"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># file: test_stats.py</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_mean_basic</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">assert</span> <span class="n">mean</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span> <span class="o">==</span> <span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_mean_float</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">assert</span> <span class="n">mean</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.15</span><span class="p">)</span>      <span class="c1"># tolerance-aware comparison</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_mean_empty_raises</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"empty"</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">mean</span><span class="p">([])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"data, expected"</span><span class="p">,</span> <span class="p">[([</span><span class="mi">5</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">0</span><span class="p">),</span> <span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="mi">5</span><span class="p">)])</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_mean_param</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">assert</span> <span class="n">mean</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">big_sample</span><span class="p">():</span>
+</span><span class="ln">    <span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln">    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">gauss</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10_000</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_mean_statistical</span><span class="p">(</span><span class="n">big_sample</span><span class="p">):</span>                    <span class="c1"># the fixture is injected by name</span>
+</span><span class="ln">    <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">mean</span><span class="p">(</span><span class="n">big_sample</span><span class="p">),</span> <span class="mi">10</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden># file: stats.py
+def mean(xs):
+    if not xs:
+        raise ValueError(&quot;empty&quot;)
+    return sum(xs) / len(xs)
+
+# file: test_stats.py
+import math
+import pytest
+from stats import mean
+
+def test_mean_basic():
+    assert mean([1, 2, 3]) == 2
+
+def test_mean_float():
+    assert mean([0.1, 0.2]) == pytest.approx(0.15)      # tolerance-aware comparison
+
+def test_mean_empty_raises():
+    with pytest.raises(ValueError, match=&quot;empty&quot;):
+        mean([])
+
+@pytest.mark.parametrize(&quot;data, expected&quot;, [([5], 5), ([-1, 1], 0), ([2, 4, 6, 8], 5)])
+def test_mean_param(data, expected):
+    assert mean(data) == expected
+
+@pytest.fixture
+def big_sample():
+    import random
+    rng = random.Random(0)
+    return [rng.gauss(10, 2) for _ in range(10_000)]
+
+def test_mean_statistical(big_sample):                    # the fixture is injected by name
+    assert math.isclose(mean(big_sample), 10, abs_tol=0.1)</textarea></div>
+<p>Run with <code>python -m pytest -q</code>. Useful flags: <code>-x</code> (stop at the first failure), <code>-k name</code> (filter by name), <code>--pdb</code> (open a debugger on failure), <code>-q</code>/<code>-v</code>, and <code>--cov</code> (coverage, with pytest-cov).</p>
+<p>You can run pytest from inside Python too. Here is a self-contained demo that writes the files to a temporary directory and runs them:</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span><span class="o">,</span><span class="w"> </span><span class="nn">textwrap</span>
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">())</span>
+</span><span class="ln"><span class="p">(</span><span class="n">d</span> <span class="o">/</span> <span class="s2">"stats.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"def mean(xs):</span><span class="se">\n</span><span class="s2">    if not xs: raise ValueError('empty')</span><span class="se">\n</span><span class="s2">    return sum(xs)/len(xs)</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="p">(</span><span class="n">d</span> <span class="o">/</span> <span class="s2">"test_stats.py"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="s2">"""</span>
+</span><span class="ln"><span class="s2">    import pytest</span>
+</span><span class="ln"><span class="s2">    from stats import mean</span>
+</span><span class="ln"><span class="s2">    def test_ok(): assert mean([1, 2, 3]) == 2</span>
+</span><span class="ln"><span class="s2">    def test_empty():</span>
+</span><span class="ln"><span class="s2">        with pytest.raises(ValueError): mean([])</span>
+</span><span class="ln"><span class="s2">    @pytest.mark.parametrize("x", [[1], [1, 1], [2, 2, 2]])</span>
+</span><span class="ln"><span class="s2">    def test_constant(x): assert mean(x) == x[0]</span>
+</span><span class="ln"><span class="s2">"""</span><span class="p">))</span>
+</span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"pytest"</span><span class="p">,</span> <span class="s2">"-q"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">d</span><span class="p">)],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="p">[</span><span class="o">-</span><span class="mi">300</span><span class="p">:])</span>
+</span></code></pre><textarea class="raw" hidden>import pathlib, subprocess, sys, tempfile, textwrap
+d = pathlib.Path(tempfile.mkdtemp())
+(d / &quot;stats.py&quot;).write_text(&quot;def mean(xs):\n    if not xs: raise ValueError(&#x27;empty&#x27;)\n    return sum(xs)/len(xs)\n&quot;)
+(d / &quot;test_stats.py&quot;).write_text(textwrap.dedent(&quot;&quot;&quot;
+    import pytest
+    from stats import mean
+    def test_ok(): assert mean([1, 2, 3]) == 2
+    def test_empty():
+        with pytest.raises(ValueError): mean([])
+    @pytest.mark.parametrize(&quot;x&quot;, [[1], [1, 1], [2, 2, 2]])
+    def test_constant(x): assert mean(x) == x[0]
+&quot;&quot;&quot;))
+r = subprocess.run([sys.executable, &quot;-m&quot;, &quot;pytest&quot;, &quot;-q&quot;, str(d)], capture_output=True, text=True, cwd=d)
+print(r.stdout[-300:])</textarea></div>
+<p><strong>What to test:</strong></p>
+<ol>
+<li>Typical cases.</li>
+<li><strong>Edge cases</strong>: empty input, one element, zeros, negatives, NaN, huge values, Unicode.</li>
+<li><strong>Error paths</strong>: the right exception is raised.</li>
+<li><strong>Invariants</strong>: sorted output is sorted, and a permutation of the input.</li>
+<li><strong>Regressions</strong>: every bug you fix gets a test.</li>
+<li><strong>Reference comparisons</strong>: a numerical method against an analytic solution, within a tolerance.</li>
+</ol>
+<div class="quiz" data-qid="15-errors-testing-typing-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which pytest features are correctly described?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q5"><span class="opt-text"><code>pytest.approx</code> compares floats with a relative tolerance</span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q5"><span class="opt-text"><code>@pytest.mark.parametrize</code> runs one test function on several inputs</span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q5"><span class="opt-text">Fixtures are injected into tests by parameter name</span></label><label class="opt" data-correct="0"><input type="checkbox" name="15-errors-testing-typing-q5"><span class="opt-text">Test functions must be methods of a <code>unittest.TestCase</code> subclass</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>pytest also runs unittest-style classes, but plain functions are the norm.</p></div></div>
+<h2 id="15-5-property-based-and-differential-testing"><a class="anchor" href="#15-5-property-based-and-differential-testing">#</a>15.5 Property-based and differential testing</h2>
+<p>Instead of hand-picking examples, <strong>generate</strong> many random inputs and check <strong>properties</strong> that must always hold. The <code>hypothesis</code> library does this with automatic shrinking to minimal failing cases. You can apply the idea with plain <code>random</code> too:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">my_sort</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>                       <span class="c1"># the implementation under test</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">p</span> <span class="o">=</span> <span class="n">xs</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">my_sort</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">p</span><span class="p">])</span> <span class="o">+</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span> <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">p</span><span class="p">]</span> <span class="o">+</span> <span class="n">my_sort</span><span class="p">([</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">p</span><span class="p">])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">check_properties</span><span class="p">(</span><span class="n">trials</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">trials</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">))]</span>
+</span><span class="ln">        <span class="n">out</span> <span class="o">=</span> <span class="n">my_sort</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;=</span> <span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">out</span><span class="p">[</span><span class="mi">1</span><span class="p">:])),</span> <span class="sa">f</span><span class="s2">"not sorted: </span><span class="si">{</span><span class="n">xs</span><span class="si">}</span><span class="s2">"</span>     <span class="c1"># property 1: ordered</span>
+</span><span class="ln">        <span class="k">assert</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">==</span> <span class="n">out</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"not a permutation: </span><span class="si">{</span><span class="n">xs</span><span class="si">}</span><span class="s2">"</span>                      <span class="c1"># property 2: differential vs a reference</span>
+</span><span class="ln">        <span class="k">assert</span> <span class="n">my_sort</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="o">==</span> <span class="n">out</span>                                                <span class="c1"># property 3: idempotent</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">trials</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"passed"</span><span class="p">,</span> <span class="n">check_properties</span><span class="p">(),</span> <span class="s2">"random cases"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import random
+
+def my_sort(xs):                       # the implementation under test
+    if len(xs) &lt;= 1:
+        return list(xs)
+    p = xs[len(xs) // 2]
+    return my_sort([x for x in xs if x &lt; p]) + [x for x in xs if x == p] + my_sort([x for x in xs if x &gt; p])
+
+def check_properties(trials=2000, seed=0):
+    rng = random.Random(seed)
+    for t in range(trials):
+        xs = [rng.randint(-5, 5) for _ in range(rng.randint(0, 12))]
+        out = my_sort(xs)
+        assert all(a &lt;= b for a, b in zip(out, out[1:])), f&quot;not sorted: {xs}&quot;     # property 1: ordered
+        assert sorted(xs) == out, f&quot;not a permutation: {xs}&quot;                      # property 2: differential vs a reference
+        assert my_sort(out) == out                                                # property 3: idempotent
+    return trials
+
+print(&quot;passed&quot;, check_properties(), &quot;random cases&quot;)</textarea></div>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># The same with hypothesis (pip install hypothesis):</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">hypothesis</span><span class="w"> </span><span class="kn">import</span> <span class="n">given</span><span class="p">,</span> <span class="n">strategies</span> <span class="k">as</span> <span class="n">st</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@given</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">lists</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">()))</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_sort_properties</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">out</span> <span class="o">=</span> <span class="n">my_sort</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">assert</span> <span class="n">out</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden># The same with hypothesis (pip install hypothesis):
+from hypothesis import given, strategies as st
+
+@given(st.lists(st.integers()))
+def test_sort_properties(xs):
+    out = my_sort(xs)
+    assert out == sorted(xs)</textarea></div>
+<div class="quiz" data-qid="15-errors-testing-typing-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What is "differential testing"?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q6"><span class="opt-text">Testing derivatives of numerical functions</span></label><label class="opt" data-correct="1"><input type="radio" name="15-errors-testing-typing-q6"><span class="opt-text">Running the same random inputs through your implementation and a trusted reference, and asserting that they agree</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q6"><span class="opt-text">Testing only the differences between two git commits</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q6"><span class="opt-text">Measuring performance differences</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Module 9's LRU cache project used exactly this technique against <code>OrderedDict</code>.</p></div></div>
+<h2 id="15-6-logging-and-debugging"><a class="anchor" href="#15-6-logging-and-debugging">#</a>15.6 Logging and debugging</h2>
+<p><strong>Use <code>logging</code>, not <code>print</code>, for diagnostics.</strong> It has levels, timestamps and per-module loggers, and its output can be configured without changing the code.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span><span class="o">,</span><span class="w"> </span><span class="nn">io</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">stream</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+</span><span class="ln"><span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">stream</span><span class="o">=</span><span class="n">stream</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span class="ln">                    <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(asctime)s</span><span class="s2"> </span><span class="si">%(levelname)-7s</span><span class="s2"> </span><span class="si">%(name)s</span><span class="s2">: </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">,</span> <span class="n">datefmt</span><span class="o">=</span><span class="s2">"%H:%M:%S"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"md.integrator"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="n">dt</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"step with dt=</span><span class="si">%g</span><span class="s2">"</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>          <span class="c1"># lazy %-formatting: no cost if DEBUG is disabled</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">dt</span> <span class="o">&gt;</span> <span class="mf">0.01</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"large time step </span><span class="si">%g</span><span class="s2"> may be unstable"</span><span class="p">,</span> <span class="n">dt</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">dt</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">step</span><span class="p">(</span><span class="mf">0.001</span><span class="p">);</span> <span class="n">step</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">log</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"division failed"</span><span class="p">)</span>           <span class="c1"># logs the traceback too</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">stream</span><span class="o">.</span><span class="n">getvalue</span><span class="p">())</span>
+</span></code></pre><textarea class="raw" hidden>import logging, io
+
+stream = io.StringIO()
+logging.basicConfig(stream=stream, level=logging.DEBUG, force=True,
+                    format=&quot;%(asctime)s %(levelname)-7s %(name)s: %(message)s&quot;, datefmt=&quot;%H:%M:%S&quot;)
+log = logging.getLogger(&quot;md.integrator&quot;)
+
+def step(dt):
+    log.debug(&quot;step with dt=%g&quot;, dt)          # lazy %-formatting: no cost if DEBUG is disabled
+    if dt &gt; 0.01:
+        log.warning(&quot;large time step %g may be unstable&quot;, dt)
+    return dt
+
+step(0.001); step(0.05)
+try:
+    1 / 0
+except ZeroDivisionError:
+    log.exception(&quot;division failed&quot;)           # logs the traceback too
+print(stream.getvalue())</textarea></div>
+<p><strong>Debugging:</strong></p>
+<ul>
+<li>Put <code>breakpoint()</code> anywhere to drop into <strong>pdb</strong>: <code>n</code> (next line), <code>s</code> (step into), <code>c</code> (continue), <code>p expr</code> (print), <code>l</code> (list the source), <code>w</code> (where: the stack), <code>u</code>/<code>d</code> (move up/down the stack), <code>q</code> (quit).</li>
+<li><code>python -m pdb script.py</code> runs a whole script under the debugger.</li>
+<li><code>pytest --pdb</code> opens the debugger at the failing assertion.</li>
+<li>IDE debuggers (VS Code, PyCharm) give the same features with a GUI: breakpoints, watches, conditional breakpoints.</li>
+<li>After a crash in the REPL, <code>import pdb; pdb.pm()</code> opens a <strong>post-mortem</strong> session at the crash site.</li>
+</ul>
+<aside class="callout tip"><div class="callout-title">Scientific debugging</div><p>State a hypothesis ("the energy drifts because dt is too large"), design the smallest experiment that can refute it, and check it. Bisect: halve the input or the code until the bug is isolated. <code>git bisect</code> does the same across commits.</p></aside>
+<div class="quiz" data-qid="15-errors-testing-typing-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why is <code>log.debug("x=%s", x)</code> preferred over <code>log.debug(f"x={x}")</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q7"><span class="opt-text">f-strings are not allowed in logging</span></label><label class="opt" data-correct="1"><input type="radio" name="15-errors-testing-typing-q7"><span class="opt-text">With %-style arguments, the message is only formatted if the DEBUG level is enabled, which saves work in hot code</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q7"><span class="opt-text">The output looks different</span></label><label class="opt" data-correct="0"><input type="radio" name="15-errors-testing-typing-q7"><span class="opt-text">It's required for thread safety</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Logging defers formatting until a handler actually emits the record.</p></div></div>
+<h2 id="15-7-static-typing-with-mypy"><a class="anchor" href="#15-7-static-typing-with-mypy">#</a>15.7 Static typing with mypy</h2>
+<p>Type hints document intent, enable autocompletion, and let <strong>mypy</strong> or <strong>pyright</strong> find bugs <em>without running the code</em>.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Literal</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">first</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">T</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>          <span class="c1"># a generic function: the return type follows the input</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">T</span><span class="p">]):</span>                             <span class="c1"># a generic class</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">T</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">T</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">RunConfig</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span>
+</span><span class="ln">    <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span>
+</span><span class="ln">    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"euler"</span><span class="p">,</span> <span class="s2">"verlet"</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">xs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">s</span><span class="p">:</span> <span class="n">Stack</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">Stack</span><span class="p">()</span>
+</span><span class="ln"><span class="n">s</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">cfg</span><span class="p">:</span> <span class="n">RunConfig</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dt"</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"verlet"</span><span class="p">}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">pop</span><span class="p">(),</span> <span class="nb">list</span><span class="p">(</span><span class="n">apply</span><span class="p">(</span><span class="nb">abs</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">])),</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"method"</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>from typing import TypedDict, Callable, Iterable, Iterator, TypeVar, Generic, Optional, Literal
+
+T = TypeVar(&quot;T&quot;)
+
+def first(items: Iterable[T]) -&gt; T | None:          # a generic function: the return type follows the input
+    for x in items:
+        return x
+    return None
+
+class Stack(Generic[T]):                             # a generic class
+    def __init__(self) -&gt; None:
+        self._items: list[T] = []
+    def push(self, x: T) -&gt; None:
+        self._items.append(x)
+    def pop(self) -&gt; T:
+        return self._items.pop()
+
+class RunConfig(TypedDict):
+    dt: float
+    steps: int
+    method: Literal[&quot;euler&quot;, &quot;verlet&quot;]
+
+def apply(f: Callable[[float], float], xs: Iterable[float]) -&gt; Iterator[float]:
+    return (f(x) for x in xs)
+
+s: Stack[int] = Stack()
+s.push(3)
+cfg: RunConfig = {&quot;dt&quot;: 0.01, &quot;steps&quot;: 100, &quot;method&quot;: &quot;verlet&quot;}
+print(first(&quot;abc&quot;), s.pop(), list(apply(abs, [-1.5, 2])), cfg[&quot;method&quot;])</textarea></div>
+<p>Running <code>mypy</code> on <code>s.push("three")</code> reports <code>Argument 1 to "push" of "Stack" has incompatible type "str"; expected "int"</code> <strong>before</strong> the program runs. Adopt typing gradually: start with function signatures in core modules, and run mypy in CI with <code>--strict</code> on new code.</p>
+<div class="quiz" data-qid="15-errors-testing-typing-q8" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about Python type hints are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q8"><span class="opt-text">They are not enforced at run time by default</span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q8"><span class="opt-text"><code>list[int] | None</code> is valid syntax in Python 3.10+</span></label><label class="opt" data-correct="1"><input type="checkbox" name="15-errors-testing-typing-q8"><span class="opt-text">A <code>TypeVar</code> lets a function's return type depend on its argument type</span></label><label class="opt" data-correct="0"><input type="checkbox" name="15-errors-testing-typing-q8"><span class="opt-text">mypy executes your program to find type errors</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>mypy is a static analyser. It reads the code without running it.</p></div></div>
+<h2 id="module-project-a-fully-tested-numerical-root-finder"><a class="anchor" href="#module-project-a-fully-tested-numerical-root-finder">#</a>Module project: a fully tested numerical root finder</h2>
+<p><strong>Goal.</strong> Implement <code>find_root(f, a, b, *, tol=1e-12, max_iter=100, method="brent-lite")</code> supporting <code>"bisection"</code> and <code>"newton"</code> (with a numerical derivative) and a hybrid <code>"brent-lite"</code> (a Newton step if it stays inside the bracket, otherwise bisection). Requirements: type hints, custom exceptions (<code>BracketError</code> when f(a) and f(b) have the same sign, <code>ConvergenceError</code>), logging at DEBUG level, and a <strong>test suite</strong> (plain functions using assert, runnable without pytest here) covering correctness, edge cases, error paths and a property test on random cubic polynomials.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"rootfind"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">RootFindingError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span> <span class="o">...</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">BracketError</span><span class="p">(</span><span class="n">RootFindingError</span><span class="p">):</span> <span class="o">...</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">ConvergenceError</span><span class="p">(</span><span class="n">RootFindingError</span><span class="p">):</span> <span class="o">...</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">find_root</span><span class="p">(</span><span class="n">f</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">],</span> <span class="n">a</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-12</span><span class="p">,</span>
+</span><span class="ln">              <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"brent-lite"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">fa</span><span class="p">,</span> <span class="n">fb</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">fa</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="n">a</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">fb</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="n">b</span>
+</span><span class="ln">    <span class="k">if</span> <span class="p">(</span><span class="n">fa</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">fb</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="n">BracketError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"f(a)=</span><span class="si">{</span><span class="n">fa</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> and f(b)=</span><span class="si">{</span><span class="n">fb</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> have the same sign"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_iter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">fx</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">fx</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"converged after </span><span class="si">%d</span><span class="s2"> iterations at x=</span><span class="si">%r</span><span class="s2">"</span><span class="p">,</span> <span class="n">it</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">x</span>
+</span><span class="ln">        <span class="k">if</span> <span class="p">(</span><span class="n">fx</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">fa</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">a</span><span class="p">,</span> <span class="n">fa</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">fx</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">b</span><span class="p">,</span> <span class="n">fb</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">fx</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"bisection"</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">new</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+</span><span class="ln">        <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">h</span> <span class="o">=</span> <span class="mf">1e-7</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span><span class="ln">            <span class="n">dfx</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">h</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+</span><span class="ln">            <span class="n">newton</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">fx</span> <span class="o">/</span> <span class="n">dfx</span> <span class="k">if</span> <span class="n">dfx</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"newton"</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">if</span> <span class="n">newton</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">                    <span class="k">raise</span> <span class="n">ConvergenceError</span><span class="p">(</span><span class="s2">"zero derivative"</span><span class="p">)</span>
+</span><span class="ln">                <span class="n">new</span> <span class="o">=</span> <span class="n">newton</span>
+</span><span class="ln">            <span class="k">elif</span> <span class="n">newton</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">newton</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">new</span> <span class="o">=</span> <span class="n">newton</span>
+</span><span class="ln">            <span class="k">else</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">new</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">new</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"step below tol after </span><span class="si">%d</span><span class="s2"> iterations"</span><span class="p">,</span> <span class="n">it</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">new</span>
+</span><span class="ln">        <span class="n">x</span> <span class="o">=</span> <span class="n">new</span>
+</span><span class="ln">    <span class="k">raise</span> <span class="n">ConvergenceError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no convergence in </span><span class="si">{</span><span class="n">max_iter</span><span class="si">}</span><span class="s2"> iterations"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_known_roots</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"bisection"</span><span class="p">,</span> <span class="s2">"newton"</span><span class="p">,</span> <span class="s2">"brent-lite"</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">find_root</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">m</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">assert</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">find_root</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">m</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_endpoint_is_root</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">assert</span> <span class="n">find_root</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_bad_bracket</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">find_root</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">except</span> <span class="n">BracketError</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span>
+</span><span class="ln">    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"BracketError not raised"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_iteration_limit</span><span class="p">():</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">find_root</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">-</span> <span class="mf">0.123456789</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"bisection"</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">except</span> <span class="n">ConvergenceError</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span>
+</span><span class="ln">    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"ConvergenceError not raised"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">test_random_cubics</span><span class="p">(</span><span class="n">trials</span><span class="o">=</span><span class="mi">300</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">trials</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">r</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">*</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">c2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">c1</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">root</span> <span class="o">=</span> <span class="n">find_root</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">root</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">root</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">tests</span> <span class="o">=</span> <span class="p">[</span><span class="n">test_known_roots</span><span class="p">,</span> <span class="n">test_endpoint_is_root</span><span class="p">,</span> <span class="n">test_bad_bracket</span><span class="p">,</span> <span class="n">test_iteration_limit</span><span class="p">,</span> <span class="n">test_random_cubics</span><span class="p">]</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tests</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">t</span><span class="p">()</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"PASS"</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from __future__ import annotations
+import logging, math, random
+from typing import Callable
+
+log = logging.getLogger(&quot;rootfind&quot;)
+
+class RootFindingError(Exception): ...
+class BracketError(RootFindingError): ...
+class ConvergenceError(RootFindingError): ...
+
+def find_root(f: Callable[[float], float], a: float, b: float, *, tol: float = 1e-12,
+              max_iter: int = 100, method: str = &quot;brent-lite&quot;) -&gt; float:
+    fa, fb = f(a), f(b)
+    if fa == 0: return a
+    if fb == 0: return b
+    if (fa &gt; 0) == (fb &gt; 0):
+        raise BracketError(f&quot;f(a)={fa:.3g} and f(b)={fb:.3g} have the same sign&quot;)
+    x = (a + b) / 2
+    for it in range(1, max_iter + 1):
+        fx = f(x)
+        if fx == 0 or (b - a) / 2 &lt; tol:
+            log.debug(&quot;converged after %d iterations at x=%r&quot;, it, x)
+            return x
+        if (fx &gt; 0) == (fa &gt; 0):
+            a, fa = x, fx
+        else:
+            b, fb = x, fx
+        if method == &quot;bisection&quot;:
+            new = (a + b) / 2
+        else:
+            h = 1e-7 * max(1.0, abs(x))
+            dfx = (f(x + h) - f(x - h)) / (2 * h)
+            newton = x - fx / dfx if dfx != 0 else None
+            if method == &quot;newton&quot;:
+                if newton is None:
+                    raise ConvergenceError(&quot;zero derivative&quot;)
+                new = newton
+            elif newton is not None and a &lt; newton &lt; b:
+                new = newton
+            else:
+                new = (a + b) / 2
+        if abs(new - x) &lt; tol:
+            log.debug(&quot;step below tol after %d iterations&quot;, it)
+            return new
+        x = new
+    raise ConvergenceError(f&quot;no convergence in {max_iter} iterations&quot;)
+
+def test_known_roots():
+    for m in (&quot;bisection&quot;, &quot;newton&quot;, &quot;brent-lite&quot;):
+        assert math.isclose(find_root(lambda x: x * x - 2, 0, 2, method=m), math.sqrt(2), abs_tol=1e-10)
+        assert math.isclose(find_root(math.cos, 0, 3, method=m), math.pi / 2, abs_tol=1e-10)
+
+def test_endpoint_is_root():
+    assert find_root(lambda x: x - 1, 1, 5) == 1
+
+def test_bad_bracket():
+    try:
+        find_root(lambda x: x * x + 1, -1, 1)
+    except BracketError:
+        return
+    raise AssertionError(&quot;BracketError not raised&quot;)
+
+def test_iteration_limit():
+    try:
+        find_root(lambda x: x - 0.123456789, 0, 1, method=&quot;bisection&quot;, max_iter=5)
+    except ConvergenceError:
+        return
+    raise AssertionError(&quot;ConvergenceError not raised&quot;)
+
+def test_random_cubics(trials=300):
+    rng = random.Random(1)
+    for _ in range(trials):
+        r = rng.uniform(-5, 5)
+        c1, c2 = rng.uniform(0.1, 3), rng.uniform(-3, 3)
+        f = lambda x: (x - r) * ((x - c2) ** 2 + c1)
+        root = find_root(f, -10, 10)
+        assert abs(root - r) &lt; 1e-8, (r, root)
+
+tests = [test_known_roots, test_endpoint_is_root, test_bad_bracket, test_iteration_limit, test_random_cubics]
+for t in tests:
+    t()
+    print(&quot;PASS&quot;, t.__name__)</textarea></div>
+<ul>
+<li><strong>L1</strong> <code>from __future__ import annotations</code> makes all annotations lazy strings: cheaper to evaluate, and they allow forward references.</li>
+<li><strong>L7–L9</strong> An exception hierarchy: one package base class, plus specific subclasses that callers can catch selectively.</li>
+<li><strong>L11–L12</strong> A fully annotated signature with keyword-only options.</li>
+<li><strong>L13–L15</strong> Evaluate the endpoints once. An endpoint may already be a root.</li>
+<li><strong>L16–L17</strong> Validate the precondition, the sign change, with a precise message.</li>
+<li><strong>L19–L23</strong> Converge when the residual is exactly 0 or the bracket half-width is below the tolerance. The DEBUG log uses lazy %-formatting.</li>
+<li><strong>L24–L27</strong> Shrink the bracket to keep the sign change. This invariant guarantees that the fallback (bisection) always converges.</li>
+<li><strong>L28–L29</strong> Pure bisection halves the interval: linear convergence, about 40 iterations for 1e-12 on a width of 2.</li>
+<li><strong>L31–L33</strong> A central-difference derivative with a step scaled to the magnitude of x, which balances truncation error against rounding error.</li>
+<li><strong>L34–L37</strong> Pure Newton: quadratic convergence near the root, but it may leave the bracket or hit a zero derivative.</li>
+<li><strong>L38–L41</strong> The hybrid: accept the Newton step only if it stays inside the current bracket, otherwise bisect. You get Newton's speed with bisection's guarantee. This is the idea behind Brent's method.</li>
+<li><strong>L42–L45</strong> A second stopping rule: the step size fell below <code>tol</code>. Newton converges this way, because its iterates approach the root from one side and the bracket need not shrink on both ends.</li>
+<li><strong>L48–L51</strong> Correctness against analytic roots (√2 and π/2), for all three methods.</li>
+<li><strong>L53–L54</strong> An edge case: the root is exactly at an endpoint.</li>
+<li><strong>L56–L61</strong> The error path. A plain-assert version of <code>pytest.raises</code>.</li>
+<li><strong>L63–L68</strong> The iteration limit is enforced: 5 bisection steps cannot reach 1e-12.</li>
+<li><strong>L70–L77</strong> A <strong>property test</strong>: random cubics with exactly one real root r (the quadratic factor is always positive), so the method must find r. It runs 300 random cases, reproducible through the seeded RNG.</li>
+<li><strong>L79–L82</strong> A tiny test runner. With pytest installed, you would simply run <code>pytest</code> on this file.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1: Retry only transient errors.</strong> You call <code>fetch()</code>, which may raise <code>TimeoutError</code> (transient) or <code>PermissionError</code> (permanent). Write <code>robust_fetch(fetch, attempts=3)</code> that retries only timeouts, and finally raises an <code>ExceptionGroup</code> containing all the timeout errors if every attempt fails.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">robust_fetch</span><span class="p">(</span><span class="n">fetch</span><span class="p">,</span> <span class="n">attempts</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">attempts</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">fetch</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">except</span> <span class="ne">TimeoutError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">raise</span> <span class="n">ExceptionGroup</span><span class="p">(</span><span class="sa">f</span><span class="s2">"all </span><span class="si">{</span><span class="n">attempts</span><span class="si">}</span><span class="s2"> attempts timed out"</span><span class="p">,</span> <span class="n">errors</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">calls</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">([</span><span class="ne">TimeoutError</span><span class="p">(</span><span class="s2">"t1"</span><span class="p">),</span> <span class="ne">TimeoutError</span><span class="p">(</span><span class="s2">"t2"</span><span class="p">),</span> <span class="s2">"data"</span><span class="p">])</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">fetch</span><span class="p">():</span>
+</span><span class="ln">    <span class="n">r</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="ne">Exception</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="n">r</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">r</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">robust_fetch</span><span class="p">(</span><span class="n">fetch</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">robust_fetch</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="p">(</span><span class="n">_</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="p">())</span><span class="o">.</span><span class="n">throw</span><span class="p">(</span><span class="ne">TimeoutError</span><span class="p">(</span><span class="s2">"slow"</span><span class="p">)),</span> <span class="n">attempts</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span><span class="o">*</span> <span class="ne">TimeoutError</span> <span class="k">as</span> <span class="n">eg</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"group:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">eg</span><span class="o">.</span><span class="n">exceptions</span><span class="p">])</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">robust_fetch</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="p">(</span><span class="n">_</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="p">())</span><span class="o">.</span><span class="n">throw</span><span class="p">(</span><span class="ne">PermissionError</span><span class="p">(</span><span class="s2">"denied"</span><span class="p">)))</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">PermissionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"permanent error propagated immediately:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def robust_fetch(fetch, attempts=3):
+    errors = []
+    for i in range(attempts):
+        try:
+            return fetch()
+        except TimeoutError as e:
+            errors.append(e)
+    raise ExceptionGroup(f&quot;all {attempts} attempts timed out&quot;, errors)
+
+calls = iter([TimeoutError(&quot;t1&quot;), TimeoutError(&quot;t2&quot;), &quot;data&quot;])
+def fetch():
+    r = next(calls)
+    if isinstance(r, Exception):
+        raise r
+    return r
+
+print(robust_fetch(fetch))
+try:
+    robust_fetch(lambda: (_ for _ in ()).throw(TimeoutError(&quot;slow&quot;)), attempts=2)
+except* TimeoutError as eg:
+    print(&quot;group:&quot;, [str(e) for e in eg.exceptions])
+try:
+    robust_fetch(lambda: (_ for _ in ()).throw(PermissionError(&quot;denied&quot;)))
+except PermissionError as e:
+    print(&quot;permanent error propagated immediately:&quot;, e)</textarea></div>
+<ul>
+<li><strong>L4–L5</strong> Success returns immediately.</li>
+<li><strong>L6–L7</strong> Only <code>TimeoutError</code> is caught and recorded. Any other exception propagates on the first occurrence, because retrying a permanent error is pointless.</li>
+<li><strong>L8</strong> After every attempt has failed, raise an <code>ExceptionGroup</code> with all the timeouts, so no diagnostic information is lost.</li>
+<li><strong>L10–L15</strong> A scripted fake <code>fetch</code>: it fails twice, then succeeds. This is how you test retry logic deterministically, without a network.</li>
+<li><strong>L18–L21</strong> <code>(_ for _ in ()).throw(E)</code> is a one-expression trick to raise inside a lambda. <code>except*</code> matches the timeouts inside the group.</li>
+<li><strong>L22–L25</strong> The permanent error escapes on the first call.</li>
+</ul></div></details>
+<p><strong>Challenge 2: Find the bug with a test.</strong> This function claims to compute the median, but has a bug. Write a property test against <code>statistics.median</code> that finds a failing input, then fix the function.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">median</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">s</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span>
+</span></code></pre><textarea class="raw" hidden>def median(xs):
+    s = sorted(xs)
+    return s[len(s) // 2]</textarea></div>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span><span class="o">,</span><span class="w"> </span><span class="nn">statistics</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">median_buggy</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">s</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">median</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">if</span> <span class="ow">not</span> <span class="n">xs</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"median of empty data"</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">s</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">n</span><span class="p">,</span> <span class="n">mid</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">s</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="k">else</span> <span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">mid</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">s</span><span class="p">[</span><span class="n">mid</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">find_counterexample</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">trials</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">trials</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))]</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">func</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">!=</span> <span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">xs</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">xs</span>
+</span><span class="ln">    <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"buggy fails on:"</span><span class="p">,</span> <span class="n">find_counterexample</span><span class="p">(</span><span class="n">median_buggy</span><span class="p">))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"fixed fails on:"</span><span class="p">,</span> <span class="n">find_counterexample</span><span class="p">(</span><span class="n">median</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import random, statistics
+
+def median_buggy(xs):
+    s = sorted(xs)
+    return s[len(s) // 2]
+
+def median(xs):
+    if not xs:
+        raise ValueError(&quot;median of empty data&quot;)
+    s = sorted(xs)
+    n, mid = len(s), len(s) // 2
+    return s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2
+
+def find_counterexample(func, trials=1000, seed=0):
+    rng = random.Random(seed)
+    for _ in range(trials):
+        xs = [rng.randint(0, 9) for _ in range(rng.randint(1, 6))]
+        if func(xs) != statistics.median(xs):
+            return xs
+    return None
+
+print(&quot;buggy fails on:&quot;, find_counterexample(median_buggy))
+print(&quot;fixed fails on:&quot;, find_counterexample(median))</textarea></div>
+<ul>
+<li><strong>L3–L5</strong> The original. For an even count, it returns the <em>upper</em> middle element instead of the average of the two middle elements.</li>
+<li><strong>L8–L9</strong> The fix also adds the empty-input check that the original lacked (it raised a confusing <code>IndexError</code>).</li>
+<li><strong>L11–L12</strong> Odd n gives the middle element. Even n gives the mean of the two middle elements.</li>
+<li><strong>L14–L20</strong> A differential property test against the standard library. It returns the first counterexample, which is typically a short even-length list such as <code>[3, 8]</code>.</li>
+<li><strong>L22–L23</strong> The fixed version prints <code>None</code>: no counterexample in 1000 random cases.</li>
+</ul></div></details>
+<p><strong>Challenge 3: Make mypy-style errors visible at run time.</strong> Without mypy, write <code>check_typed_dict(td_class, data)</code> that validates a plain dict against a <code>TypedDict</code> definition (the required keys and simple types), returning a list of error messages.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span><span class="p">,</span> <span class="n">get_type_hints</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">RunConfig</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">dt</span><span class="p">:</span> <span class="nb">float</span>
+</span><span class="ln">    <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span>
+</span><span class="ln">    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">check_typed_dict</span><span class="p">(</span><span class="n">td</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">hints</span> <span class="o">=</span> <span class="n">get_type_hints</span><span class="p">(</span><span class="n">td</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">errors</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"missing key </span><span class="si">{</span><span class="n">k</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">hints</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">]</span>
+</span><span class="ln">    <span class="n">errors</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"unexpected key </span><span class="si">{</span><span class="n">k</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">hints</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">hints</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">t</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">t</span> <span class="ow">is</span> <span class="nb">float</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="nb">int</span><span class="p">)):</span>
+</span><span class="ln">                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">!r}</span><span class="s2">: expected </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">k</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">errors</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">check_typed_dict</span><span class="p">(</span><span class="n">RunConfig</span><span class="p">,</span> <span class="p">{</span><span class="s2">"dt"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"run1"</span><span class="p">}))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">check_typed_dict</span><span class="p">(</span><span class="n">RunConfig</span><span class="p">,</span> <span class="p">{</span><span class="s2">"dt"</span><span class="p">:</span> <span class="s2">"0.1"</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">,</span> <span class="s2">"extra"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}))</span>
+</span></code></pre><textarea class="raw" hidden>from typing import TypedDict, get_type_hints
+
+class RunConfig(TypedDict):
+    dt: float
+    steps: int
+    label: str
+
+def check_typed_dict(td, data):
+    hints = get_type_hints(td)
+    errors = [f&quot;missing key {k!r}&quot; for k in hints if k not in data]
+    errors += [f&quot;unexpected key {k!r}&quot; for k in data if k not in hints]
+    for k, t in hints.items():
+        if k in data and isinstance(t, type) and not isinstance(data[k], t):
+            if not (t is float and isinstance(data[k], int)):
+                errors.append(f&quot;{k!r}: expected {t.__name__}, got {type(data[k]).__name__}&quot;)
+    return errors
+
+print(check_typed_dict(RunConfig, {&quot;dt&quot;: 1, &quot;steps&quot;: 10, &quot;label&quot;: &quot;run1&quot;}))
+print(check_typed_dict(RunConfig, {&quot;dt&quot;: &quot;0.1&quot;, &quot;steps&quot;: 2.5, &quot;extra&quot;: True}))</textarea></div>
+<ul>
+<li><strong>L9</strong> <code>get_type_hints</code> resolves the annotations, including string or forward references, into real type objects.</li>
+<li><strong>L10–L11</strong> Report missing and unknown keys. Typos in configuration files are a classic silent bug.</li>
+<li><strong>L12–L15</strong> Check the types of the present keys, allowing int where float is expected (the "numeric tower" convention, which mypy also accepts).</li>
+<li><strong>L18–L19</strong> The first dict is valid, giving <code>[]</code>. The second reports a missing label, an unexpected key, a wrong dt type and a wrong steps type. In production, use <code>pydantic</code> or <code>msgspec</code> for this.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="15-errors-testing-typing">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="14-closures-decorators-context.html">← 14. Closures, Decorators and Context Managers</a><a class="next" href="16-files-modules-packaging.html">16. Files, Modules, Packages and Environments →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
