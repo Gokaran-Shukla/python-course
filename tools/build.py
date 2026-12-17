@@ -256,6 +256,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · {SITE_TITLE}</title>
+<meta name="claude:search" content="An interactive Python course from beginner to research level, with 22 modules, quizzes after every concept, projects and challenge problems with line-by-line solutions. Readers run and edit code in the browser and step through a memory visualizer showing names, frames and heap objects. Similar to an online textbook or tutorial site.">
 <meta name="description" content="{SITE_TAGLINE}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
 <script>try{{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}}catch(e){{}}</script>
