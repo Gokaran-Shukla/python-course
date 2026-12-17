@@ -460,6 +460,78 @@ Which statements about Union-Find with path compression and union by size are tr
 > DSU supports merging only. "Un-union" needs other structures, such as link-cut trees.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Tree height and balance
+Nodes are tuples `(value, left, right)`, with `None` for empty. Write `height(t)` (an empty tree has height 0) and `is_balanced(t)` (at every node, the subtree heights differ by at most 1). It must run in O(n).
+```python starter
+def height(t):
+    return 0
+
+def is_balanced(t):
+    return True
+```
+```python solution
+def height(t):
+    if t is None:
+        return 0
+    return 1 + max(height(t[1]), height(t[2]))
+
+def is_balanced(t):
+    def check(node):
+        if node is None:
+            return 0
+        lh, rh = check(node[1]), check(node[2])
+        if lh < 0 or rh < 0 or abs(lh - rh) > 1:
+            return -1
+        return 1 + max(lh, rh)
+    return check(t) >= 0
+```
+```python tests
+leaf = lambda v: (v, None, None)
+t1 = (1, (2, leaf(4), None), leaf(3))
+assert height(None) == 0 and height(t1) == 3
+assert is_balanced(t1)
+chain = (1, (2, (3, None, None), None), None)
+assert not is_balanced(chain)
+assert is_balanced(None)
+```
+:::
+
+:::exercise Shortest path in a grid
+Write `shortest(grid)`. `grid` is a list of strings with `S` (start), `G` (goal), `#` (wall) and `.` (free). Return the minimum number of 4-neighbour moves from S to G, or `-1` if G is unreachable. Use BFS.
+```python starter
+def shortest(grid):
+    return -1
+```
+```python solution
+from collections import deque
+
+def shortest(grid):
+    R, C = len(grid), len(grid[0])
+    start = next((r, c) for r in range(R) for c in range(C) if grid[r][c] == "S")
+    dist = {start: 0}
+    q = deque([start])
+    while q:
+        r, c = q.popleft()
+        if grid[r][c] == "G":
+            return dist[(r, c)]
+        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+            if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] != "#" and (nr, nc) not in dist:
+                dist[(nr, nc)] = dist[(r, c)] + 1
+                q.append((nr, nc))
+    return -1
+```
+```python tests
+assert shortest(["S.#", "..#", "#.G"]) == 4
+assert shortest(["SG"]) == 1
+assert shortest(["S#G"]) == -1
+assert shortest(["S....", "####.", "G...."]) == 10
+```
+:::
+
 ## Module project: molecular graph analysis
 
 **Goal.** Given atoms with coordinates, build the **bond graph** (two atoms are bonded if their distance < 1.2 × the sum of their covalent radii), then:

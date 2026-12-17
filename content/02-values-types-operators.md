@@ -307,6 +307,55 @@ Which expressions evaluate to `True`?
 > `(1 < 3) < 2` is `True < 2`, which is `1 < 2`, which is `True`. Without the parentheses, `1 < 3 < 2` is a chain: `1<3 and 3<2`, which is `False`. `3 > 2 == 2` chains to `3>2 and 2==2`, which is `True`.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Safe float comparison
+Write `nearly_equal(a, b, rel=1e-9, abs_tol=1e-12)`. It returns True when two floats are equal within a relative **or** absolute tolerance. Don't use `math.isclose`: implement the formula `|a-b| <= max(rel*max(|a|,|b|), abs_tol)`.
+```python starter
+def nearly_equal(a, b, rel=1e-9, abs_tol=1e-12):
+    return a == b
+```
+```python solution
+def nearly_equal(a, b, rel=1e-9, abs_tol=1e-12):
+    return abs(a - b) <= max(rel * max(abs(a), abs(b)), abs_tol)
+```
+```python tests
+assert nearly_equal(0.1 + 0.2, 0.3)
+assert not nearly_equal(1.0, 1.001)
+assert nearly_equal(1e-15, 0.0), "absolute tolerance should handle values near zero"
+assert nearly_equal(1e20, 1e20 + 1e5)
+assert not nearly_equal(1e-6, 2e-6)
+```
+:::
+
+:::exercise Periodic wrap
+In a periodic box of length `L`, return the coordinate wrapped into `[0, L)`: `wrap(x, L)`. Then write `min_image(dx, L)`, which returns the displacement wrapped into `[-L/2, L/2)`. Both work for floats and negatives. Hint: use `%`.
+```python starter
+def wrap(x, L):
+    ...
+
+def min_image(dx, L):
+    ...
+```
+```python solution
+def wrap(x, L):
+    return x % L
+
+def min_image(dx, L):
+    return (dx + L / 2) % L - L / 2
+```
+```python tests
+assert wrap(12.5, 10) == 2.5
+assert wrap(-1.0, 10) == 9.0
+assert wrap(10, 10) == 0
+assert abs(min_image(9.0, 10) - (-1.0)) < 1e-12
+assert abs(min_image(-6.0, 10) - 4.0) < 1e-12
+assert abs(min_image(3.0, 10) - 3.0) < 1e-12
+```
+:::
+
 ## Module project: a numerically careful statistics calculator
 
 **Goal.** Implement `stats(values)` without libraries. It returns the count, mean, sample variance, standard deviation, minimum and maximum, and it must stay accurate for data with a huge offset, such as `[1e9 + 4, 1e9 + 7, 1e9 + 13, 1e9 + 16]`.

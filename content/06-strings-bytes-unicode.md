@@ -286,6 +286,64 @@ What does `re.findall(r"\d+", "a1b22c333")` return?
 > `findall` returns the matched **strings** (convert them yourself). `\d+` is greedy, so consecutive digits form one match.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Normalise whitespace and case
+Write `normalise(s)`. It strips the ends, collapses every run of whitespace (spaces, tabs, newlines) to a single space, and lower-cases the result.
+```python starter
+def normalise(s):
+    return s
+```
+```python solution
+def normalise(s):
+    return " ".join(s.split()).lower()
+```
+```python tests
+assert normalise("  Hello   World \n") == "hello world"
+assert normalise("A\tB\n\nC") == "a b c"
+assert normalise("") == ""
+```
+:::
+
+:::exercise Parse key=value lines
+Write `parse_config(text)`. It parses lines like `key = value` into a dict. Ignore blank lines and lines whose first non-space character is `#`. Strip spaces around keys and values. Convert values that look like an int or a float to numbers. Raise `ValueError` mentioning the line number (1-based) for a line without `=`.
+```python starter
+def parse_config(text):
+    return {}
+```
+```python solution
+def parse_config(text):
+    out = {}
+    for n, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if "=" not in s:
+            raise ValueError(f"line {n}: expected key = value")
+        k, v = (p.strip() for p in s.split("=", 1))
+        for conv in (int, float):
+            try:
+                v = conv(v)
+                break
+            except ValueError:
+                pass
+        out[k] = v
+    return out
+```
+```python tests
+cfg = parse_config("# comment\nsteps = 100\n\ndt=0.5\nname = water box\n")
+assert cfg == {"steps": 100, "dt": 0.5, "name": "water box"}, cfg
+assert isinstance(cfg["steps"], int) and isinstance(cfg["dt"], float)
+try:
+    parse_config("a = 1\nbroken line")
+    assert False, "should raise ValueError"
+except ValueError as e:
+    assert "line 2" in str(e), str(e)
+```
+:::
+
 ## Module project: a robust XYZ-file parser and writer
 
 **Goal.** Parse multi-frame `.xyz` molecular files (line 1: atom count, line 2: comment, then `symbol x y z` lines; frames repeat). Requirements: (1) skip blank trailing lines, (2) report a helpful error with the **line number** on malformed input, (3) extract `energy=...` from the comment line if present, (4) write the frames back with aligned columns, and (5) compute each frame's centre of mass using a small mass table.

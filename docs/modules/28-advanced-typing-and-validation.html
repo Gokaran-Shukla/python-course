@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Typing &amp; Data Validation · Python Mastery</title>
+<meta name="claude:search" content="An interactive Python course from beginner to research level, with 29 modules, quizzes after every concept, auto-graded exercises, projects and challenge problems with line-by-line solutions. Readers run and edit code in the browser and step through a memory visualizer showing names, frames and heap objects. Similar to an online textbook or tutorial site.">
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li><li class=""><a href="../modules/23-standard-library-tour.html" data-mod="23-standard-library-tour"><span class="mnum">23</span><span class="mtitle">The Standard Library Tour: Batteries Included</span><span class="mprog" data-mod="23-standard-library-tour"></span></a></li><li class=""><a href="../modules/24-pandas-data-analysis.html" data-mod="24-pandas-data-analysis"><span class="mnum">24</span><span class="mtitle">Data Analysis with pandas</span><span class="mprog" data-mod="24-pandas-data-analysis"></span></a></li><li class=""><a href="../modules/25-matplotlib-figures.html" data-mod="25-matplotlib-figures"><span class="mnum">25</span><span class="mtitle">Publication-Quality Figures with Matplotlib</span><span class="mprog" data-mod="25-matplotlib-figures"></span></a></li><li class=""><a href="../modules/26-scipy-numerical-methods.html" data-mod="26-scipy-numerical-methods"><span class="mnum">26</span><span class="mtitle">Scientific Computing with SciPy</span><span class="mprog" data-mod="26-scipy-numerical-methods"></span></a></li><li class=""><a href="../modules/27-data-formats-and-research-tooling.html" data-mod="27-data-formats-and-research-tooling"><span class="mnum">27</span><span class="mtitle">Research Data &amp; Tooling — HDF5, Formats, git, Jupyter</span><span class="mprog" data-mod="27-data-formats-and-research-tooling"></span></a></li><li class="active"><a href="../modules/28-advanced-typing-and-validation.html" data-mod="28-advanced-typing-and-validation"><span class="mnum">28</span><span class="mtitle">Advanced Typing &amp; Data Validation</span><span class="mprog" data-mod="28-advanced-typing-and-validation"></span></a></li><li class=""><a href="../modules/29-autodiff-gpu-and-ml-tensors.html" data-mod="29-autodiff-gpu-and-ml-tensors"><span class="mnum">29</span><span class="mtitle">Autodiff, GPUs &amp; Tensor Frameworks</span><span class="mprog" data-mod="29-autodiff-gpu-and-ml-tensors"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="28-advanced-typing-and-validation">
+  <div class="module-hero">
+    <div class="kicker">Module 28 <span class="pill focus">★★ Important</span><span class="pill">⏱ 6 h</span><span class="pill">9 quizzes</span><span class="pill">2 exercises</span></div>
+    <h1>Advanced Typing &amp; Data Validation</h1>
+    <p class="lede">Why static types pay off in research code; generics with type parameters (PEP 695), bounds and constraints; Protocols for structural typing; TypedDict, Literal, Final, NewType for units and IDs; overload and ParamSpec for decorators that keep signatures; typing NumPy arrays; running mypy/pyright; runtime validation with dataclass checks and pydantic models for configs and APIs.</p>
+    <div class="mod-score" data-mod="28-advanced-typing-and-validation"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#28-1-generics-type-parameters">28.1 Generics: type parameters</a></li><li><a href="#28-2-protocols-structural-duck-typing">28.2 Protocols: structural (&quot;duck&quot;) typing</a></li><li><a href="#28-3-precise-types-literal-typeddict-final-newtype-annotated">28.3 Precise types: Literal, TypedDict, Final, NewType, Annotated</a></li><li><a href="#28-4-overload-paramspec-and-typed-decorators">28.4 overload, ParamSpec and typed decorators</a></li><li><a href="#28-5-typing-numpy-code-and-running-a-checker">28.5 Typing NumPy code and running a checker</a></li><li><a href="#28-6-runtime-validation-with-pydantic">28.6 Runtime validation with pydantic</a></li><li><a href="#practice-exercises-auto-graded">Practice exercises (auto-graded)</a></li><li><a href="#module-project-a-typed-validated-plug-in-pipeline">Module project: a typed, validated plug-in pipeline</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Modules 4 and 15 introduced annotations. This module goes to the level used in serious libraries: types that <strong>catch real bugs before you run a 3-day job</strong>, and runtime validation that <strong>rejects a bad config file in the first millisecond</strong> instead of at hour 40.</p>
+<aside class="callout note"><div class="callout-title">Static vs runtime</div><p>Annotations are <strong>not enforced</strong> by Python at runtime. A <em>static checker</em> (mypy, pyright) reads them and reports inconsistencies without running code. <em>Runtime validators</em> (pydantic, your own checks) inspect actual values as the program runs. Research code benefits from both.</p></aside>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="mf">3.14159</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> <span class="n">r</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">area</span><span class="p">(</span><span class="s2">"2"</span> <span class="o">*</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="kc">False</span> <span class="k">else</span> <span class="n">area</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span>   <span class="c1"># fine</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">area</span><span class="p">(</span><span class="s2">"2"</span><span class="p">)</span>                                  <span class="c1"># annotations don't stop this...</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"runtime error only when executed:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">area</span><span class="o">.</span><span class="vm">__annotations__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def area(r: float) -&gt; float:
+    return 3.14159 * r * r
+
+print(area(&quot;2&quot; * 1) if False else area(2.0))   # fine
+try:
+    area(&quot;2&quot;)                                  # annotations don&#x27;t stop this...
+except TypeError as e:
+    print(&quot;runtime error only when executed:&quot;, e)
+print(area.__annotations__)</textarea></div>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does Python do at runtime with <code>def f(x: int) -&gt; str</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q1"><span class="opt-text">Converts <code>x</code> to int automatically</span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q1"><span class="opt-text">Raises TypeError if <code>x</code> is not an int</span></label><label class="opt" data-correct="1"><input type="radio" name="28-advanced-typing-and-validation-q1"><span class="opt-text">Stores the annotations in <code>f.__annotations__</code>; nothing is checked</span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q1"><span class="opt-text">Refuses to compile if the body returns an int</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Enforcement comes from tools (mypy/pyright) or libraries (pydantic, beartype) — not the interpreter.</p></div></div>
+<h2 id="28-1-generics-type-parameters"><a class="anchor" href="#28-1-generics-type-parameters">#</a>28.1 Generics: type parameters</h2>
+<p>A generic function or class works for many types while preserving the relation between them.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Callable</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">first</span><span class="p">[</span><span class="n">T</span><span class="p">](</span><span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>          <span class="c1"># PEP 695 syntax (Python 3.12+)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">argbest</span><span class="p">[</span><span class="n">T</span><span class="p">,</span> <span class="n">K</span><span class="p">](</span><span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">T</span><span class="p">],</span> <span class="n">K</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="p">[</span><span class="n">T</span><span class="p">]:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">T</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">T</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_items</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="n">Stack</span><span class="p">[</span><span class="nb">int</span><span class="p">]()</span>
+</span><span class="ln"><span class="n">s</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span> <span class="n">s</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="p">([</span><span class="s2">"Fe"</span><span class="p">,</span> <span class="s2">"Ni"</span><span class="p">]),</span> <span class="n">argbest</span><span class="p">([(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mf">8.3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mf">9.1</span><span class="p">)],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">s</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Stack</span><span class="o">.</span><span class="n">__type_params__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from collections.abc import Sequence, Callable
+
+def first[T](items: Sequence[T]) -&gt; T:          # PEP 695 syntax (Python 3.12+)
+    return items[0]
+
+def argbest[T, K](items: Sequence[T], key: Callable[[T], K]) -&gt; T:
+    return min(items, key=key)
+
+class Stack[T]:
+    def __init__(self) -&gt; None:
+        self._items: list[T] = []
+    def push(self, x: T) -&gt; None:
+        self._items.append(x)
+    def pop(self) -&gt; T:
+        return self._items.pop()
+
+s = Stack[int]()
+s.push(3); s.push(4)
+print(first([&quot;Fe&quot;, &quot;Ni&quot;]), argbest([(1, -8.3), (2, -9.1)], key=lambda r: r[1]), s.pop())
+print(Stack.__type_params__)</textarea></div>
+<p>A checker now knows <code>first(["Fe"])</code> is a <code>str</code> and <code>s.pop()</code> is an <code>int</code> — and flags <code>s.push("x")</code>.</p>
+<p><strong>Bounds and constraints:</strong></p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">SupportsFloat</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">[</span><span class="n">N</span><span class="p">:</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)](</span><span class="n">xs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">N</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">N</span><span class="p">:</span>          <span class="c1"># constrained: exactly int OR float</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">xs</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">mean_of</span><span class="p">[</span><span class="n">T</span><span class="p">:</span> <span class="n">SupportsFloat</span><span class="p">](</span><span class="n">xs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">T</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>   <span class="c1"># bounded: anything convertible to float</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="n">total</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">]),</span> <span class="n">mean_of</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="kc">True</span><span class="p">]))</span>
+</span></code></pre><textarea class="raw" hidden>from typing import SupportsFloat
+
+def total[N: (int, float)](xs: list[N]) -&gt; N:          # constrained: exactly int OR float
+    return sum(xs[1:], xs[0])
+
+def mean_of[T: SupportsFloat](xs: list[T]) -&gt; float:   # bounded: anything convertible to float
+    return sum(float(x) for x in xs) / len(xs)
+
+print(total([1, 2, 3]), total([0.5, 0.25]), mean_of([1, 2.5, True]))</textarea></div>
+<p>Before 3.12 you write <code>T = TypeVar("T")</code> and <code>class Stack(Generic[T])</code> — you will see both styles.</p>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>For <code>def first[T](items: Sequence[T]) -&gt; T</code>, what does a type checker infer for <code>first([1.0, 2.0])</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q2"><span class="opt-text"><code>Sequence[float]</code></span></label><label class="opt" data-correct="1"><input type="radio" name="28-advanced-typing-and-validation-q2"><span class="opt-text"><code>float</code></span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q2"><span class="opt-text"><code>Any</code></span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q2"><span class="opt-text"><code>object</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>T is bound to <code>float</code> from the argument, so the return type is <code>float</code>.</p></div></div>
+<h2 id="28-2-protocols-structural-duck-typing"><a class="anchor" href="#28-2-protocols-structural-duck-typing">#</a>28.2 Protocols: structural ("duck") typing</h2>
+<p>A <code>Protocol</code> describes <em>what an object can do</em>. Any class with matching methods satisfies it — no inheritance needed (Module 13's duck typing, now checkable).</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@runtime_checkable</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Hamiltonian</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n_orbitals</span><span class="p">:</span> <span class="nb">int</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">h_k</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span> <span class="o">...</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Chain</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">n_orbitals</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">t</span> <span class="o">=</span> <span class="n">t</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">h_k</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">t</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">])]])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Graphene</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">n_orbitals</span> <span class="o">=</span> <span class="mi">2</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">h_k</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">f</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">k</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">f</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">conj</span><span class="p">(</span><span class="n">f</span><span class="p">),</span> <span class="mi">0</span><span class="p">]])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">bands</span><span class="p">(</span><span class="n">model</span><span class="p">:</span> <span class="n">Hamiltonian</span><span class="p">,</span> <span class="n">ks</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvalsh</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">h_k</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">])</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">ks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Chain</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">Graphene</span><span class="p">()):</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">Hamiltonian</span><span class="p">),</span> <span class="n">bands</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">ks</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="s2">"not a model"</span><span class="p">,</span> <span class="n">Hamiltonian</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from typing import Protocol, runtime_checkable
+import numpy as np
+
+@runtime_checkable
+class Hamiltonian(Protocol):
+    n_orbitals: int
+    def h_k(self, k: np.ndarray) -&gt; np.ndarray: ...
+
+class Chain:
+    n_orbitals = 1
+    def __init__(self, t: float) -&gt; None:
+        self.t = t
+    def h_k(self, k: np.ndarray) -&gt; np.ndarray:
+        return np.array([[-2 * self.t * np.cos(k[0])]])
+
+class Graphene:
+    n_orbitals = 2
+    def h_k(self, k: np.ndarray) -&gt; np.ndarray:
+        f = 1 + np.exp(1j * k[0]) + np.exp(1j * k[1])
+        return np.array([[0, -f], [-np.conj(f), 0]])
+
+def bands(model: Hamiltonian, ks: np.ndarray) -&gt; np.ndarray:
+    return np.array([np.linalg.eigvalsh(model.h_k(k)) for k in ks])
+
+ks = np.array([[0.0, 0.0], [np.pi, 0.0]])
+for m in (Chain(1.0), Graphene()):
+    print(type(m).__name__, isinstance(m, Hamiltonian), bands(m, ks).round(3).tolist())
+print(isinstance(&quot;not a model&quot;, Hamiltonian))</textarea></div>
+<ul>
+<li>Protocols decouple your algorithms from concrete classes — great for plug-in models, solvers, file readers.</li>
+<li><code>@runtime_checkable</code> allows <code>isinstance</code> checks, but those only test that the attributes <strong>exist</strong>, not their signatures.</li>
+</ul>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q3" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about <code>typing.Protocol</code> are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q3"><span class="opt-text">A class satisfies a protocol by having matching members — it need not inherit from it</span></label><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q3"><span class="opt-text">Static checkers verify method signatures against the protocol</span></label><label class="opt" data-correct="0"><input type="checkbox" name="28-advanced-typing-and-validation-q3"><span class="opt-text"><code>isinstance</code> with a runtime-checkable protocol verifies argument types</span></label><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q3"><span class="opt-text">Protocols are well suited to "anything that has an <code>h_k(k)</code> method" style interfaces</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Runtime <code>isinstance</code> with a protocol checks presence only.</p></div></div>
+<h2 id="28-3-precise-types-literal-typeddict-final-newtype-annotated"><a class="anchor" href="#28-3-precise-types-literal-typeddict-final-newtype-annotated">#</a>28.3 Precise types: Literal, TypedDict, Final, NewType, Annotated</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypedDict</span><span class="p">,</span> <span class="n">NotRequired</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">NewType</span><span class="p">,</span> <span class="n">Annotated</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">Method</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"PBE"</span><span class="p">,</span> <span class="s2">"SCAN"</span><span class="p">,</span> <span class="s2">"HSE06"</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">RunConfig</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">material</span><span class="p">:</span> <span class="nb">str</span>
+</span><span class="ln">    <span class="n">method</span><span class="p">:</span> <span class="n">Method</span>
+</span><span class="ln">    <span class="n">ecut_eV</span><span class="p">:</span> <span class="nb">float</span>
+</span><span class="ln">    <span class="n">kgrid</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</span><span class="ln">    <span class="n">spin_orbit</span><span class="p">:</span> <span class="n">NotRequired</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">MAX_ECUT_EV</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="mf">2000.0</span>                        <span class="c1"># checker flags reassignment</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">Kelvin</span> <span class="o">=</span> <span class="n">NewType</span><span class="p">(</span><span class="s2">"Kelvin"</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>                  <span class="c1"># distinct type for the checker, a plain float at runtime</span>
+</span><span class="ln"><span class="n">Celsius</span> <span class="o">=</span> <span class="n">NewType</span><span class="p">(</span><span class="s2">"Celsius"</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">to_kelvin</span><span class="p">(</span><span class="n">c</span><span class="p">:</span> <span class="n">Celsius</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Kelvin</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">Kelvin</span><span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="mf">273.15</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">Energy</span> <span class="o">=</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="s2">"unit:eV"</span><span class="p">]</span>               <span class="c1"># metadata for tools (pydantic, docs) — ignored by checkers</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">cfg</span><span class="p">:</span> <span class="n">RunConfig</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"material"</span><span class="p">:</span> <span class="s2">"Fe"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"PBE"</span><span class="p">,</span> <span class="s2">"ecut_eV"</span><span class="p">:</span> <span class="mf">520.0</span><span class="p">,</span> <span class="s2">"kgrid"</span><span class="p">:</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">)}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"method"</span><span class="p">],</span> <span class="n">to_kelvin</span><span class="p">(</span><span class="n">Celsius</span><span class="p">(</span><span class="mf">25.0</span><span class="p">)),</span> <span class="nb">type</span><span class="p">(</span><span class="n">to_kelvin</span><span class="p">(</span><span class="n">Celsius</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)))</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">RunConfig</span><span class="o">.</span><span class="n">__required_keys__</span><span class="p">,</span> <span class="n">RunConfig</span><span class="o">.</span><span class="n">__optional_keys__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from typing import Literal, TypedDict, NotRequired, Final, NewType, Annotated
+
+Method = Literal[&quot;PBE&quot;, &quot;SCAN&quot;, &quot;HSE06&quot;]
+
+class RunConfig(TypedDict):
+    material: str
+    method: Method
+    ecut_eV: float
+    kgrid: tuple[int, int, int]
+    spin_orbit: NotRequired[bool]
+
+MAX_ECUT_EV: Final = 2000.0                        # checker flags reassignment
+
+Kelvin = NewType(&quot;Kelvin&quot;, float)                  # distinct type for the checker, a plain float at runtime
+Celsius = NewType(&quot;Celsius&quot;, float)
+def to_kelvin(c: Celsius) -&gt; Kelvin:
+    return Kelvin(c + 273.15)
+
+Energy = Annotated[float, &quot;unit:eV&quot;]               # metadata for tools (pydantic, docs) — ignored by checkers
+
+cfg: RunConfig = {&quot;material&quot;: &quot;Fe&quot;, &quot;method&quot;: &quot;PBE&quot;, &quot;ecut_eV&quot;: 520.0, &quot;kgrid&quot;: (12, 12, 12)}
+print(cfg[&quot;method&quot;], to_kelvin(Celsius(25.0)), type(to_kelvin(Celsius(0.0))).__name__)
+print(RunConfig.__required_keys__, RunConfig.__optional_keys__)</textarea></div>
+<p><code>NewType</code> is a cheap way to make the checker catch <em>unit</em> and <em>ID</em> mix-ups (passing a <code>Celsius</code> where a <code>Kelvin</code> is expected, a <code>SampleId</code> where a <code>RunId</code> is expected) with zero runtime cost.</p>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q4" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p><code>Kelvin = NewType("Kelvin", float)</code>. What does <code>type(Kelvin(300.0))</code> return at runtime?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q4"><span class="opt-text"><code>Kelvin</code></span></label><label class="opt" data-correct="1"><input type="radio" name="28-advanced-typing-and-validation-q4"><span class="opt-text"><code>float</code></span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q4"><span class="opt-text"><code>NewType</code></span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q4"><span class="opt-text"><code>str</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>NewType exists only for the type checker; at runtime it is the identity function.</p></div></div>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q5" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which mistakes would a type checker catch with the declarations above?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q5"><span class="opt-text"><code>cfg = {"material": "Fe", "method": "PBE0", ...}</code> (not an allowed Literal)</span></label><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q5"><span class="opt-text">Omitting the required key <code>kgrid</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q5"><span class="opt-text"><code>to_kelvin(Kelvin(300.0))</code></span></label><label class="opt" data-correct="0"><input type="checkbox" name="28-advanced-typing-and-validation-q5"><span class="opt-text"><code>ecut_eV</code> being negative</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Value constraints (positivity, ranges) need runtime validation (§28.6).</p></div></div>
+<h2 id="28-4-overload-paramspec-and-typed-decorators"><a class="anchor" href="#28-4-overload-paramspec-and-typed-decorators">#</a>28.4 overload, ParamSpec and typed decorators</h2>
+<p><code>@overload</code> describes functions whose return type depends on argument types:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">overload</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@overload</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">ev_to_nm</span><span class="p">(</span><span class="n">e</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span> <span class="o">...</span>
+</span><span class="ln"><span class="nd">@overload</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">ev_to_nm</span><span class="p">(</span><span class="n">e</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span> <span class="o">...</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">ev_to_nm</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">return</span> <span class="mf">1239.841984</span> <span class="o">/</span> <span class="n">e</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">ev_to_nm</span><span class="p">(</span><span class="mf">2.0</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">ev_to_nm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">]))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>from typing import overload
+import numpy as np
+
+@overload
+def ev_to_nm(e: float) -&gt; float: ...
+@overload
+def ev_to_nm(e: np.ndarray) -&gt; np.ndarray: ...
+def ev_to_nm(e):
+    return 1239.841984 / e
+
+print(round(ev_to_nm(2.0), 3), ev_to_nm(np.array([1.0, 3.1])).round(1))</textarea></div>
+<p><code>ParamSpec</code> lets a decorator preserve the wrapped function's full signature (Module 14's decorators lose it under <code>Callable[..., Any]</code>):</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">timed</span><span class="p">[</span><span class="o">**</span><span class="n">P</span><span class="p">,</span> <span class="n">R</span><span class="p">](</span><span class="n">fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">R</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">R</span><span class="p">]:</span>
+</span><span class="ln">    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">P</span><span class="o">.</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">R</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">fn</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">finally</span><span class="p">:</span>
+</span><span class="ln">            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> took </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">wrapper</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@timed</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">relax</span><span class="p">(</span><span class="n">structure</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">fmax</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="o">-</span><span class="mf">8.31</span> <span class="k">if</span> <span class="n">structure</span> <span class="o">==</span> <span class="s2">"Fe"</span> <span class="k">else</span> <span class="o">-</span><span class="mf">5.57</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">relax</span><span class="p">(</span><span class="s2">"Fe"</span><span class="p">,</span> <span class="n">fmax</span><span class="o">=</span><span class="mf">0.02</span><span class="p">),</span> <span class="n">relax</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import functools, time
+from collections.abc import Callable
+
+def timed[**P, R](fn: Callable[P, R]) -&gt; Callable[P, R]:
+    @functools.wraps(fn)
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -&gt; R:
+        t0 = time.perf_counter()
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            print(f&quot;{fn.__name__} took {1e3 * (time.perf_counter() - t0):.2f} ms&quot;)
+    return wrapper
+
+@timed
+def relax(structure: str, fmax: float = 0.01) -&gt; float:
+    return -8.31 if structure == &quot;Fe&quot; else -5.57
+
+print(relax(&quot;Fe&quot;, fmax=0.02), relax.__name__)</textarea></div>
+<p>A checker now flags <code>relax(3)</code> or <code>relax("Fe", fmx=0.1)</code> through the decorator, and knows the result is a <code>float</code>.</p>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q6" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why annotate a decorator as <code>Callable[P, R] -&gt; Callable[P, R]</code> with a ParamSpec <code>P</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q6"><span class="opt-text">It makes the decorator faster</span></label><label class="opt" data-correct="1"><input type="radio" name="28-advanced-typing-and-validation-q6"><span class="opt-text">The decorated function keeps its exact parameter list and return type for the type checker</span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q6"><span class="opt-text">It is required for <code>functools.wraps</code></span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q6"><span class="opt-text">It enforces argument types at runtime</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Without it, decorated functions appear as <code>(...) -&gt; Any</code> and lose all checking.</p></div></div>
+<h2 id="28-5-typing-numpy-code-and-running-a-checker"><a class="anchor" href="#28-5-typing-numpy-code-and-running-a-checker">#</a>28.5 Typing NumPy code and running a checker</h2>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">FloatArray</span> <span class="o">=</span> <span class="n">npt</span><span class="o">.</span><span class="n">NDArray</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">FloatArray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">v</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">as_array</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FloatArray</span><span class="p">:</span>            <span class="c1"># accepts lists, tuples, arrays, scalars</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">normalize</span><span class="p">(</span><span class="n">as_array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])),</span> <span class="n">FloatArray</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+import numpy.typing as npt
+
+FloatArray = npt.NDArray[np.float64]
+
+def normalize(v: FloatArray) -&gt; FloatArray:
+    return v / np.linalg.norm(v)
+
+def as_array(x: npt.ArrayLike) -&gt; FloatArray:            # accepts lists, tuples, arrays, scalars
+    return np.asarray(x, dtype=np.float64)
+
+print(normalize(as_array([3, 4])), FloatArray)</textarea></div>
+<p>Shapes are not (yet) checked statically; document them in names or docstrings, or assert at runtime (<code>assert v.ndim == 1</code>).</p>
+<p>Running a checker in a project:</p>
+<div class="code" data-lang="bash"><div class="code-head"><span class="code-label">Shell</span><span class="code-actions"></span></div><pre><code><span class="ln">pip<span class="w"> </span>install<span class="w"> </span>mypy<span class="w">            </span><span class="c1"># or: pip install pyright</span>
+</span><span class="ln">mypy<span class="w"> </span>src/<span class="w">                   </span><span class="c1"># report type errors</span>
+</span><span class="ln">mypy<span class="w"> </span>--strict<span class="w"> </span>src/mylib/<span class="w">    </span><span class="c1"># maximal checking for a new, well-typed package</span>
+</span></code></pre><textarea class="raw" hidden>pip install mypy            # or: pip install pyright
+mypy src/                   # report type errors
+mypy --strict src/mylib/    # maximal checking for a new, well-typed package</textarea></div>
+<div class="code" data-lang="toml"><div class="code-head"><span class="code-label">TOML</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="c1"># pyproject.toml</span>
+</span><span class="ln"><span class="k">[tool.mypy]</span>
+</span><span class="ln"><span class="n">python_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3.12"</span>
+</span><span class="ln"><span class="n">warn_unused_ignores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</span><span class="ln"><span class="n">disallow_untyped_defs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</span><span class="ln"><span class="n">plugins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pydantic.mypy"</span><span class="p">]</span>
+</span></code></pre><textarea class="raw" hidden># pyproject.toml
+[tool.mypy]
+python_version = &quot;3.12&quot;
+warn_unused_ignores = true
+disallow_untyped_defs = true
+plugins = [&quot;pydantic.mypy&quot;]</textarea></div>
+<p>Adopt gradually: annotate public functions first, run the checker in CI (Module 22), tighten over time. Use <code># type: ignore[code]</code> sparingly and specifically.</p>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q7" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>What does <code>npt.ArrayLike</code> express in a function signature?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q7"><span class="opt-text">Only <code>np.ndarray</code></span></label><label class="opt" data-correct="1"><input type="radio" name="28-advanced-typing-and-validation-q7"><span class="opt-text">Anything NumPy can convert to an array (lists, tuples, scalars, arrays…)</span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q7"><span class="opt-text">An array of a fixed shape</span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q7"><span class="opt-text">A pandas DataFrame only</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Accept <code>ArrayLike</code> at the boundary, convert once with <code>np.asarray</code>, and return a precise <code>NDArray[...]</code>.</p></div></div>
+<h2 id="28-6-runtime-validation-with-pydantic"><a class="anchor" href="#28-6-runtime-validation-with-pydantic">#</a>28.6 Runtime validation with pydantic</h2>
+<p>Configs come from files, users and other programs — untyped by nature. <strong>pydantic</strong> turns type hints into a validator and parser: wrong types, missing fields and violated constraints raise a clear error immediately.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Annotated</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span><span class="p">,</span> <span class="n">model_validator</span><span class="p">,</span> <span class="n">ValidationError</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">PositiveFloat</span> <span class="o">=</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">Field</span><span class="p">(</span><span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">KGrid</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">nk</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+</span><span class="ln">    <span class="n">shift</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"nk"</span><span class="p">)</span>
+</span><span class="ln">    <span class="nd">@classmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">positive</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"all k-grid divisions must be &gt;= 1"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">v</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">DFTConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">):</span>               <span class="c1"># unknown keys are errors (typos!)</span>
+</span><span class="ln">    <span class="n">material</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">method</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"PBE"</span><span class="p">,</span> <span class="s2">"SCAN"</span><span class="p">,</span> <span class="s2">"HSE06"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"PBE"</span>
+</span><span class="ln">    <span class="n">ecut_eV</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">520.0</span>
+</span><span class="ln">    <span class="n">smearing_eV</span><span class="p">:</span> <span class="n">PositiveFloat</span> <span class="o">=</span> <span class="mf">0.05</span>
+</span><span class="ln">    <span class="n">kgrid</span><span class="p">:</span> <span class="n">KGrid</span>
+</span><span class="ln">    <span class="n">spin_polarized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span class="ln">    <span class="n">magmom</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">magmom_needs_spin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">magmom</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">spin_polarized</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"magmom given but spin_polarized is False"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">raw</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"material"</span><span class="p">:</span> <span class="s2">"Fe"</span><span class="p">,</span> <span class="s2">"ecut_eV"</span><span class="p">:</span> <span class="s2">"600"</span><span class="p">,</span> <span class="s2">"kgrid"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nk"</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">]},</span> <span class="s2">"spin_polarized"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"magmom"</span><span class="p">:</span> <span class="p">[</span><span class="mf">2.2</span><span class="p">]}</span>
+</span><span class="ln"><span class="n">cfg</span> <span class="o">=</span> <span class="n">DFTConfig</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">ecut_eV</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">ecut_eV</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">kgrid</span><span class="o">.</span><span class="n">nk</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">method</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">model_dump_json</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">bad</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"material"</span><span class="p">:</span> <span class="s2">"Fe"</span><span class="p">,</span> <span class="s2">"ecut_eV"</span><span class="p">:</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="s2">"kgrid"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"nk"</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">]},</span> <span class="s2">"magmon"</span><span class="p">:</span> <span class="p">[</span><span class="mf">2.2</span><span class="p">]}</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">DFTConfig</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">err</span> <span class="ow">in</span> <span class="n">e</span><span class="o">.</span><span class="n">errors</span><span class="p">():</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"."</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">err</span><span class="p">[</span><span class="s2">"loc"</span><span class="p">])),</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">err</span><span class="p">[</span><span class="s2">"msg"</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>from typing import Literal, Annotated
+from pydantic import BaseModel, Field, field_validator, model_validator, ValidationError
+
+PositiveFloat = Annotated[float, Field(gt=0)]
+
+class KGrid(BaseModel):
+    nk: tuple[int, int, int]
+    shift: tuple[float, float, float] = (0.0, 0.0, 0.0)
+
+    @field_validator(&quot;nk&quot;)
+    @classmethod
+    def positive(cls, v):
+        if min(v) &lt; 1:
+            raise ValueError(&quot;all k-grid divisions must be &gt;= 1&quot;)
+        return v
+
+class DFTConfig(BaseModel, extra=&quot;forbid&quot;):               # unknown keys are errors (typos!)
+    material: str = Field(min_length=1)
+    method: Literal[&quot;PBE&quot;, &quot;SCAN&quot;, &quot;HSE06&quot;] = &quot;PBE&quot;
+    ecut_eV: PositiveFloat = 520.0
+    smearing_eV: PositiveFloat = 0.05
+    kgrid: KGrid
+    spin_polarized: bool = False
+    magmom: list[float] | None = None
+
+    @model_validator(mode=&quot;after&quot;)
+    def magmom_needs_spin(self):
+        if self.magmom is not None and not self.spin_polarized:
+            raise ValueError(&quot;magmom given but spin_polarized is False&quot;)
+        return self
+
+raw = {&quot;material&quot;: &quot;Fe&quot;, &quot;ecut_eV&quot;: &quot;600&quot;, &quot;kgrid&quot;: {&quot;nk&quot;: [12, 12, 12]}, &quot;spin_polarized&quot;: True, &quot;magmom&quot;: [2.2]}
+cfg = DFTConfig.model_validate(raw)
+print(cfg.ecut_eV, type(cfg.ecut_eV).__name__, cfg.kgrid.nk, cfg.method)
+print(cfg.model_dump_json())
+
+bad = {&quot;material&quot;: &quot;Fe&quot;, &quot;ecut_eV&quot;: -10, &quot;kgrid&quot;: {&quot;nk&quot;: [12, 0, 12]}, &quot;magmon&quot;: [2.2]}
+try:
+    DFTConfig.model_validate(bad)
+except ValidationError as e:
+    for err in e.errors():
+        print(&quot;.&quot;.join(map(str, err[&quot;loc&quot;])), &quot;-&gt;&quot;, err[&quot;msg&quot;])</textarea></div>
+<ul>
+<li>pydantic <strong>coerces</strong> compatible input (<code>"600"</code> → <code>600.0</code>) in its default lax mode; use <code>strict=True</code> (per model or field) to refuse.</li>
+<li><code>extra="forbid"</code> catches typos like <code>magmon</code> — invaluable for config files.</li>
+<li><code>model_json_schema()</code> produces a JSON Schema for documentation and editors.</li>
+<li>For lightweight cases, a <code>@dataclass</code> with checks in <code>__post_init__</code> (Module 13) is enough.</li>
+</ul>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q8" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Validating the <code>bad</code> dict above reports errors for…</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q8"><span class="opt-text"><code>ecut_eV</code> (must be &gt; 0)</span></label><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q8"><span class="opt-text"><code>kgrid.nk</code> (a zero division)</span></label><label class="opt" data-correct="1"><input type="checkbox" name="28-advanced-typing-and-validation-q8"><span class="opt-text"><code>magmon</code> (extra field not permitted)</span></label><label class="opt" data-correct="0"><input type="checkbox" name="28-advanced-typing-and-validation-q8"><span class="opt-text"><code>material</code></span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>pydantic collects <em>all</em> errors in one pass, each with its location — much better than failing on the first.</p></div></div>
+<div class="quiz" data-qid="28-advanced-typing-and-validation-q9" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>With default settings, what does pydantic do with <code>"ecut_eV": "600"</code> for a <code>float</code> field?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q9"><span class="opt-text">Raises a ValidationError</span></label><label class="opt" data-correct="1"><input type="radio" name="28-advanced-typing-and-validation-q9"><span class="opt-text">Converts it to <code>600.0</code></span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q9"><span class="opt-text">Keeps the string</span></label><label class="opt" data-correct="0"><input type="radio" name="28-advanced-typing-and-validation-q9"><span class="opt-text">Converts it to <code>600</code> (int)</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Lax mode parses numeric strings. Strict mode would reject them.</p></div></div>
+<h2 id="practice-exercises-auto-graded"><a class="anchor" href="#practice-exercises-auto-graded">#</a>Practice exercises (auto-graded)</h2>
+<p>Write code in the editor and press <strong>▶ Run tests</strong> — tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.</p>
+<div class="exercise" data-eid="28-advanced-typing-and-validation-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">A typed LRU cache class</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write a generic <code>class LRU[K, V]</code> with <code>__init__(self, capacity: int)</code>, <code>get(self, key: K) -&gt; V | None</code> (marks the key as recently used) and <code>put(self, key: K, value: V) -&gt; None</code> (evicts the least-recently used item when over capacity), plus <code>__len__</code>. Use <code>collections.OrderedDict</code> and PEP 695 syntax.</p></div><textarea class="ex-starter" hidden>class LRU:
+    def __init__(self, capacity):
+        self.d = {}
+    def get(self, key):
+        return self.d.get(key)
+    def put(self, key, value):
+        self.d[key] = value
+    def __len__(self):
+        return len(self.d)</textarea><textarea class="ex-tests" hidden>[&quot;c = LRU(2)&quot;, &quot;c.put(\&quot;a\&quot;, 1); c.put(\&quot;b\&quot;, 2)&quot;, &quot;assert c.get(\&quot;a\&quot;) == 1&quot;, &quot;c.put(\&quot;c\&quot;, 3)&quot;, &quot;assert c.get(\&quot;b\&quot;) is None, \&quot;b was least recently used and must be evicted\&quot;&quot;, &quot;assert c.get(\&quot;a\&quot;) == 1 and c.get(\&quot;c\&quot;) == 3 and len(c) == 2&quot;, &quot;c.put(\&quot;a\&quot;, 10)&quot;, &quot;c.put(\&quot;d\&quot;, 4)&quot;, &quot;assert c.get(\&quot;c\&quot;) is None and c.get(\&quot;a\&quot;) == 10&quot;, &quot;assert len(LRU.__type_params__) == 2, \&quot;use class LRU[K, V]\&quot;&quot;]</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 5 tests your code must pass</summary><div class="answer-body"><ul><li><code>assert c.get(&quot;a&quot;) == 1</code></li><li><code>assert c.get(&quot;b&quot;) is None, &quot;b was least recently used and must be evicted&quot;</code></li><li><code>assert c.get(&quot;a&quot;) == 1 and c.get(&quot;c&quot;) == 3 and len(c) == 2</code></li><li><code>assert c.get(&quot;c&quot;) is None and c.get(&quot;a&quot;) == 10</code></li><li><code>assert len(LRU.__type_params__) == 2, &quot;use class LRU[K, V]&quot;</code></li></ul></div></details><details class="answer"><summary>Reference solution (try first!)</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">LRU</span><span class="p">[</span><span class="n">K</span><span class="p">,</span> <span class="n">V</span><span class="p">]:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">capacity</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span> <span class="o">=</span> <span class="n">capacity</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">:</span> <span class="n">OrderedDict</span><span class="p">[</span><span class="n">K</span><span class="p">,</span> <span class="n">V</span><span class="p">]</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="n">K</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">V</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">return</span> <span class="kc">None</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="o">.</span><span class="n">move_to_end</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="n">K</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">V</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="o">.</span><span class="n">move_to_end</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span><span class="p">:</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="o">.</span><span class="n">popitem</span><span class="p">(</span><span class="n">last</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_d</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from collections import OrderedDict
+
+class LRU[K, V]:
+    def __init__(self, capacity: int) -&gt; None:
+        self.capacity = capacity
+        self._d: OrderedDict[K, V] = OrderedDict()
+    def get(self, key: K) -&gt; V | None:
+        if key not in self._d:
+            return None
+        self._d.move_to_end(key)
+        return self._d[key]
+    def put(self, key: K, value: V) -&gt; None:
+        self._d[key] = value
+        self._d.move_to_end(key)
+        if len(self._d) &gt; self.capacity:
+            self._d.popitem(last=False)
+    def __len__(self) -&gt; int:
+        return len(self._d)</textarea></div></div></details></div>
+<div class="exercise" data-eid="28-advanced-typing-and-validation-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Validate a simulation config</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Define a pydantic model <code>MDConfig</code> with: <code>temperature_K</code> (float, &gt; 0), <code>timestep_fs</code> (float, &gt; 0 and ≤ 5), <code>steps</code> (int, ≥ 1), <code>ensemble</code> (one of <code>"NVE"</code>, <code>"NVT"</code>, <code>"NPT"</code>, default <code>"NVT"</code>), <code>thermostat_tau_fs</code> (optional float &gt; 0). Forbid extra fields, and add a model validator: NVE must <strong>not</strong> have <code>thermostat_tau_fs</code>; NVT/NPT <strong>must</strong> have it.</p></div><textarea class="ex-starter" hidden>from pydantic import BaseModel
+
+class MDConfig(BaseModel):
+    temperature_K: float
+    timestep_fs: float
+    steps: int</textarea><textarea class="ex-tests" hidden>[&quot;from pydantic import ValidationError&quot;, &quot;ok = MDConfig(temperature_K=300, timestep_fs=1.0, steps=1000, thermostat_tau_fs=100)&quot;, &quot;assert ok.ensemble == \&quot;NVT\&quot; and ok.temperature_K == 300.0&quot;, &quot;assert MDConfig(temperature_K=300, timestep_fs=2, steps=5, ensemble=\&quot;NVE\&quot;).thermostat_tau_fs is None&quot;, &quot;def rejects(**kw):\n    try:\n        MDConfig(**kw)\n    except ValidationError:\n        return True\n    return False&quot;, &quot;assert rejects(temperature_K=-1, timestep_fs=1, steps=1, thermostat_tau_fs=10), \&quot;temperature must be &gt; 0\&quot;&quot;, &quot;assert rejects(temperature_K=300, timestep_fs=10, steps=1, thermostat_tau_fs=10), \&quot;timestep must be &lt;= 5\&quot;&quot;, &quot;assert rejects(temperature_K=300, timestep_fs=1, steps=1, ensemble=\&quot;NVE\&quot;, thermostat_tau_fs=10)&quot;, &quot;assert rejects(temperature_K=300, timestep_fs=1, steps=1, ensemble=\&quot;NPT\&quot;)&quot;, &quot;assert rejects(temperature_K=300, timestep_fs=1, steps=1, thermostat_tau_fs=10, stpes=5), \&quot;extra fields must be forbidden\&quot;&quot;]</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 7 tests your code must pass</summary><div class="answer-body"><ul><li><code>assert ok.ensemble == &quot;NVT&quot; and ok.temperature_K == 300.0</code></li><li><code>assert MDConfig(temperature_K=300, timestep_fs=2, steps=5, ensemble=&quot;NVE&quot;).thermostat_tau_fs is None</code></li><li><code>assert rejects(temperature_K=-1, timestep_fs=1, steps=1, thermostat_tau_fs=10), &quot;temperature must be &gt; 0&quot;</code></li><li><code>assert rejects(temperature_K=300, timestep_fs=10, steps=1, thermostat_tau_fs=10), &quot;timestep must be &lt;= 5&quot;</code></li><li><code>assert rejects(temperature_K=300, timestep_fs=1, steps=1, ensemble=&quot;NVE&quot;, thermostat_tau_fs=10)</code></li><li><code>assert rejects(temperature_K=300, timestep_fs=1, steps=1, ensemble=&quot;NPT&quot;)</code></li><li><code>assert rejects(temperature_K=300, timestep_fs=1, steps=1, thermostat_tau_fs=10, stpes=5), &quot;extra fields must be forbidden&quot;</code></li></ul></div></details><details class="answer"><summary>Reference solution (try first!)</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">model_validator</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">MDConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">temperature_K</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">timestep_fs</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">ensemble</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"NVE"</span><span class="p">,</span> <span class="s2">"NVT"</span><span class="p">,</span> <span class="s2">"NPT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"NVT"</span>
+</span><span class="ln">    <span class="n">thermostat_tau_fs</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">check_thermostat</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ensemble</span> <span class="o">==</span> <span class="s2">"NVE"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">thermostat_tau_fs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"NVE must not have a thermostat"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ensemble</span> <span class="o">!=</span> <span class="s2">"NVE"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">thermostat_tau_fs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ensemble</span><span class="si">}</span><span class="s2"> requires thermostat_tau_fs"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">self</span>
+</span></code></pre><textarea class="raw" hidden>from typing import Literal
+from pydantic import BaseModel, Field, model_validator
+
+class MDConfig(BaseModel, extra=&quot;forbid&quot;):
+    temperature_K: float = Field(gt=0)
+    timestep_fs: float = Field(gt=0, le=5)
+    steps: int = Field(ge=1)
+    ensemble: Literal[&quot;NVE&quot;, &quot;NVT&quot;, &quot;NPT&quot;] = &quot;NVT&quot;
+    thermostat_tau_fs: float | None = Field(default=None, gt=0)
+
+    @model_validator(mode=&quot;after&quot;)
+    def check_thermostat(self):
+        if self.ensemble == &quot;NVE&quot; and self.thermostat_tau_fs is not None:
+            raise ValueError(&quot;NVE must not have a thermostat&quot;)
+        if self.ensemble != &quot;NVE&quot; and self.thermostat_tau_fs is None:
+            raise ValueError(f&quot;{self.ensemble} requires thermostat_tau_fs&quot;)
+        return self</textarea></div></div></details></div>
+<h2 id="module-project-a-typed-validated-plug-in-pipeline"><a class="anchor" href="#module-project-a-typed-validated-plug-in-pipeline">#</a>Module project: a typed, validated plug-in pipeline</h2>
+<p><strong>Goal.</strong> Build a mini analysis pipeline where (1) analysis steps are plug-ins satisfying a <code>Step</code> protocol with a typed <code>run</code> method; (2) a registry maps names to step classes via a decorator that preserves types; (3) the pipeline is configured by a pydantic model (list of steps with their parameters, validated per step); and (4) running it on data returns typed results. Unknown step names and bad parameters must fail at config-load time.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span><span class="p">,</span> <span class="n">ValidationError</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Step</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">Params</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span> <span class="o">...</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">REGISTRY</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">Step</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">[</span><span class="n">S</span><span class="p">:</span> <span class="n">Step</span><span class="p">](</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">deco</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">S</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">S</span><span class="p">]:</span>
+</span><span class="ln">        <span class="n">REGISTRY</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span>
+</span><span class="ln">        <span class="k">return</span> <span class="bp">cls</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">deco</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@register</span><span class="p">(</span><span class="s2">"detrend"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Detrend</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">class</span><span class="w"> </span><span class="nc">Params</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="s2">"Detrend.Params"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">p</span> <span class="o">=</span> <span class="n">p</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">x</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">polyval</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">order</span><span class="p">),</span> <span class="n">t</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@register</span><span class="p">(</span><span class="s2">"smooth"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Smooth</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">class</span><span class="w"> </span><span class="nc">Params</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">        <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"window"</span><span class="p">)</span>
+</span><span class="ln">        <span class="nd">@classmethod</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">odd</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">w</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">w</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"window must be odd"</span><span class="p">)</span>
+</span><span class="ln">            <span class="k">return</span> <span class="n">w</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="s2">"Smooth.Params"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">p</span> <span class="o">=</span> <span class="n">p</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">window</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">p</span><span class="o">.</span><span class="n">window</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"same"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">StepSpec</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+</span><span class="ln">    <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span class="ln">    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
+</span><span class="ln">    <span class="nd">@classmethod</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">known</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="n">n</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">REGISTRY</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown step </span><span class="si">{</span><span class="n">n</span><span class="si">!r}</span><span class="s2">; available: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">REGISTRY</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">n</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">PipelineConfig</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">StepSpec</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">PipelineConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Step</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Step</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">cfg</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+</span><span class="ln">        <span class="bp">cls</span> <span class="o">=</span> <span class="n">REGISTRY</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">cls</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">Params</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">params</span><span class="p">)))</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Step</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">x</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">x</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">signal</span> <span class="o">=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+</span><span class="ln"><span class="n">cfg</span> <span class="o">=</span> <span class="n">PipelineConfig</span><span class="o">.</span><span class="n">model_validate</span><span class="p">({</span><span class="s2">"steps"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"detrend"</span><span class="p">,</span> <span class="s2">"params"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"order"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}},</span>
+</span><span class="ln">                                               <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"smooth"</span><span class="p">,</span> <span class="s2">"params"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"window"</span><span class="p">:</span> <span class="mi">9</span><span class="p">}}]})</span>
+</span><span class="ln"><span class="n">out</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">build</span><span class="p">(</span><span class="n">cfg</span><span class="p">),</span> <span class="n">signal</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"residual trend slope: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">bad</span> <span class="ow">in</span> <span class="p">({</span><span class="s2">"steps"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"fourier"</span><span class="p">}]},</span>
+</span><span class="ln">            <span class="p">{</span><span class="s2">"steps"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"smooth"</span><span class="p">,</span> <span class="s2">"params"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"window"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}}]},</span>
+</span><span class="ln">            <span class="p">{</span><span class="s2">"steps"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"detrend"</span><span class="p">,</span> <span class="s2">"params"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"ordr"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}}]}):</span>
+</span><span class="ln">    <span class="k">try</span><span class="p">:</span>
+</span><span class="ln">        <span class="n">build</span><span class="p">(</span><span class="n">PipelineConfig</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">bad</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="s2">"rejected:"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"msg"</span><span class="p">])</span>
+</span></code></pre><textarea class="raw" hidden>from typing import Protocol, Any, ClassVar
+import numpy as np
+from pydantic import BaseModel, Field, field_validator, ValidationError
+
+class Step(Protocol):
+    Params: ClassVar[type[BaseModel]]
+    def run(self, x: np.ndarray) -&gt; np.ndarray: ...
+
+REGISTRY: dict[str, type[Step]] = {}
+
+def register[S: Step](name: str):
+    def deco(cls: type[S]) -&gt; type[S]:
+        REGISTRY[name] = cls
+        return cls
+    return deco
+
+@register(&quot;detrend&quot;)
+class Detrend:
+    class Params(BaseModel, extra=&quot;forbid&quot;):
+        order: int = Field(1, ge=0, le=5)
+    def __init__(self, p: &quot;Detrend.Params&quot;) -&gt; None:
+        self.p = p
+    def run(self, x: np.ndarray) -&gt; np.ndarray:
+        t = np.arange(x.size)
+        return x - np.polyval(np.polyfit(t, x, self.p.order), t)
+
+@register(&quot;smooth&quot;)
+class Smooth:
+    class Params(BaseModel, extra=&quot;forbid&quot;):
+        window: int = Field(5, ge=1)
+        @field_validator(&quot;window&quot;)
+        @classmethod
+        def odd(cls, w: int) -&gt; int:
+            if w % 2 == 0:
+                raise ValueError(&quot;window must be odd&quot;)
+            return w
+    def __init__(self, p: &quot;Smooth.Params&quot;) -&gt; None:
+        self.p = p
+    def run(self, x: np.ndarray) -&gt; np.ndarray:
+        k = np.ones(self.p.window) / self.p.window
+        return np.convolve(x, k, mode=&quot;same&quot;)
+
+class StepSpec(BaseModel):
+    name: str
+    params: dict[str, Any] = {}
+    @field_validator(&quot;name&quot;)
+    @classmethod
+    def known(cls, n: str) -&gt; str:
+        if n not in REGISTRY:
+            raise ValueError(f&quot;unknown step {n!r}; available: {sorted(REGISTRY)}&quot;)
+        return n
+
+class PipelineConfig(BaseModel, extra=&quot;forbid&quot;):
+    steps: list[StepSpec] = Field(min_length=1)
+
+def build(cfg: PipelineConfig) -&gt; list[Step]:
+    out: list[Step] = []
+    for spec in cfg.steps:
+        cls = REGISTRY[spec.name]
+        out.append(cls(cls.Params.model_validate(spec.params)))
+    return out
+
+def run(steps: list[Step], x: np.ndarray) -&gt; np.ndarray:
+    for s in steps:
+        x = s.run(x)
+    return x
+
+rng = np.random.default_rng(0)
+signal = 0.05 * np.arange(200) + np.sin(np.arange(200) / 8) + rng.normal(0, 0.3, 200)
+cfg = PipelineConfig.model_validate({&quot;steps&quot;: [{&quot;name&quot;: &quot;detrend&quot;, &quot;params&quot;: {&quot;order&quot;: 1}},
+                                               {&quot;name&quot;: &quot;smooth&quot;, &quot;params&quot;: {&quot;window&quot;: 9}}]})
+out = run(build(cfg), signal)
+print(out.shape, f&quot;residual trend slope: {np.polyfit(np.arange(200), out, 1)[0]:.1e}&quot;)
+
+for bad in ({&quot;steps&quot;: [{&quot;name&quot;: &quot;fourier&quot;}]},
+            {&quot;steps&quot;: [{&quot;name&quot;: &quot;smooth&quot;, &quot;params&quot;: {&quot;window&quot;: 4}}]},
+            {&quot;steps&quot;: [{&quot;name&quot;: &quot;detrend&quot;, &quot;params&quot;: {&quot;ordr&quot;: 2}}]}):
+    try:
+        build(PipelineConfig.model_validate(bad))
+    except ValidationError as e:
+        print(&quot;rejected:&quot;, e.errors()[0][&quot;msg&quot;])</textarea></div>
+<ul>
+<li><strong>L5–L7</strong> The <code>Step</code> protocol: every plug-in has a nested pydantic <code>Params</code> model (a class variable) and a <code>run(x) -&gt; x</code> method.</li>
+<li><strong>L9</strong> Registry from name to class, typed so a checker knows its values satisfy <code>Step</code>.</li>
+<li><strong>L11–L15</strong> A decorator <em>factory</em>: <code>register("detrend")</code> returns <code>deco</code>, which stores the class and returns it <strong>unchanged</strong> — typed with a bounded type parameter (<code>S: Step</code>), so the checker verifies each registered class satisfies the protocol and keeps its precise type.</li>
+<li><strong>L17–L25</strong> <code>Detrend</code>: parameters (polynomial order 0–5, extra keys forbidden) and a run method subtracting a fitted polynomial.</li>
+<li><strong>L27–L41</strong> <code>Smooth</code>: a moving average whose window must be a positive <strong>odd</strong> integer (custom field validator) so the kernel is centred.</li>
+<li><strong>L43–L51</strong> <code>StepSpec</code> validates the <em>name</em> against the registry at load time, listing the available steps in the error message.</li>
+<li><strong>L53–L54</strong> The whole config: at least one step, no extra keys.</li>
+<li><strong>L56–L61</strong> <code>build</code> validates each step's parameters with <strong>that step's own</strong> <code>Params</code> model — parameter errors are caught before any computation.</li>
+<li><strong>L63–L66</strong> Run the steps in order.</li>
+<li><strong>L68–L73</strong> A drifting noisy sine wave; after detrending and smoothing, the fitted residual slope is ~10⁻⁵ or smaller — the trend is gone.</li>
+<li><strong>L75–L81</strong> Three bad configs are rejected with precise messages: unknown step <code>fourier</code>; even window; a typo <code>ordr</code> (extra field). In a real project this happens the moment the config file is loaded.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1 — A protocol with a generic.</strong> Define a generic protocol <code>Reader[T]</code> with <code>def read(self, path: str) -&gt; T</code>, implement two readers (returning <code>dict[str, float]</code> and <code>list[str]</code>), and write <code>load_all[T](reader: Reader[T], paths: list[str]) -&gt; list[T]</code>.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Reader</span><span class="p">[</span><span class="n">T</span><span class="p">](</span><span class="n">Protocol</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span> <span class="o">...</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">EnergyReader</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">{</span><span class="s2">"E_total"</span><span class="p">:</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)),</span> <span class="s2">"E_fermi"</span><span class="p">:</span> <span class="mf">5.2</span><span class="p">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">LinesReader</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span class="ln">        <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">:line</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">load_all</span><span class="p">[</span><span class="n">T</span><span class="p">](</span><span class="n">reader</span><span class="p">:</span> <span class="n">Reader</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="n">paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">T</span><span class="p">]:</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">[</span><span class="n">reader</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">load_all</span><span class="p">(</span><span class="n">EnergyReader</span><span class="p">(),</span> <span class="p">[</span><span class="s2">"OUTCAR"</span><span class="p">,</span> <span class="s2">"run2/OUTCAR"</span><span class="p">]))</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">load_all</span><span class="p">(</span><span class="n">LinesReader</span><span class="p">(),</span> <span class="p">[</span><span class="s2">"a.txt"</span><span class="p">]))</span>
+</span></code></pre><textarea class="raw" hidden>from typing import Protocol
+
+class Reader[T](Protocol):
+    def read(self, path: str) -&gt; T: ...
+
+class EnergyReader:
+    def read(self, path: str) -&gt; dict[str, float]:
+        return {&quot;E_total&quot;: -float(len(path)), &quot;E_fermi&quot;: 5.2}
+
+class LinesReader:
+    def read(self, path: str) -&gt; list[str]:
+        return [f&quot;{path}:line{i}&quot; for i in range(2)]
+
+def load_all[T](reader: Reader[T], paths: list[str]) -&gt; list[T]:
+    return [reader.read(p) for p in paths]
+
+print(load_all(EnergyReader(), [&quot;OUTCAR&quot;, &quot;run2/OUTCAR&quot;]))
+print(load_all(LinesReader(), [&quot;a.txt&quot;]))</textarea></div>
+<ul>
+<li><strong>L3–L4</strong> A protocol can be generic: a reader of <code>T</code> has <code>read(path) -&gt; T</code>.</li>
+<li><strong>L6–L12</strong> Two structurally compatible classes — no inheritance. A checker infers <code>EnergyReader</code> is a <code>Reader[dict[str, float]]</code>.</li>
+<li><strong>L14–L15</strong> The generic function ties the element type of the result to the reader: <code>load_all(EnergyReader(), …)</code> is <code>list[dict[str, float]]</code>.</li>
+<li><strong>L17–L18</strong> Each call works with its own result type (the energy reader here fakes values from the path length for the demo).</li>
+</ul></div></details>
+<p><strong>Challenge 2 — Units with NewType arithmetic pitfalls.</strong> Show that <code>Kelvin(300) + Kelvin(10)</code> is a plain <code>float</code> at both runtime <em>and</em> for the checker, and design a tiny frozen dataclass <code>Quantity</code> with a unit string that refuses to add mismatched units at runtime.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NewType</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">Kelvin</span> <span class="o">=</span> <span class="n">NewType</span><span class="p">(</span><span class="s2">"Kelvin"</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+</span><span class="ln"><span class="n">s</span> <span class="o">=</span> <span class="n">Kelvin</span><span class="p">(</span><span class="mf">300.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">Kelvin</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Quantity</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span>
+</span><span class="ln">    <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s2">"Quantity"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Quantity"</span><span class="p">:</span>
+</span><span class="ln">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">)</span> <span class="ow">or</span> <span class="n">other</span><span class="o">.</span><span class="n">unit</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">:</span>
+</span><span class="ln">            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot add </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">other</span><span class="p">,</span><span class="w"> </span><span class="s1">'unit'</span><span class="p">,</span><span class="w"> </span><span class="nb">type</span><span class="p">(</span><span class="n">other</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Quantity</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Quantity</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">)</span> <span class="o">+</span> <span class="n">Quantity</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">Quantity</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">)</span> <span class="o">+</span> <span class="n">Quantity</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"eV"</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="s2">"refused:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>from dataclasses import dataclass
+from typing import NewType
+
+Kelvin = NewType(&quot;Kelvin&quot;, float)
+s = Kelvin(300.0) + Kelvin(10.0)
+print(type(s).__name__)
+
+@dataclass(frozen=True)
+class Quantity:
+    value: float
+    unit: str
+    def __add__(self, other: &quot;Quantity&quot;) -&gt; &quot;Quantity&quot;:
+        if not isinstance(other, Quantity) or other.unit != self.unit:
+            raise TypeError(f&quot;cannot add {self.unit} and {getattr(other, &#x27;unit&#x27;, type(other).__name__)}&quot;)
+        return Quantity(self.value + other.value, self.unit)
+
+print(Quantity(300, &quot;K&quot;) + Quantity(10, &quot;K&quot;))
+try:
+    Quantity(300, &quot;K&quot;) + Quantity(1, &quot;eV&quot;)
+except TypeError as e:
+    print(&quot;refused:&quot;, e)</textarea></div>
+<ul>
+<li><strong>L4–L6</strong> <code>NewType</code> values degrade to the base type under arithmetic: <code>float + float</code> → <code>float</code> (the checker agrees). NewType protects <em>function boundaries</em>, not computations.</li>
+<li><strong>L8–L15</strong> A frozen dataclass carrying its unit; <code>__add__</code> checks unit compatibility at runtime and returns a new value (immutable).</li>
+<li><strong>L17–L21</strong> Same units add; mismatched units raise immediately. For real work use a units library (<code>pint</code>, <code>astropy.units</code>) that also handles conversions and multiplication.</li>
+</ul></div></details>
+<p><strong>Challenge 3 — Strict versus lax.</strong> Show the difference between lax and strict pydantic models on the input <code>{"n": "3", "x": 1}</code> for fields <code>n: int</code>, <code>x: float</code>, and explain when each is appropriate.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">ValidationError</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Lax</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+</span><span class="ln">    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Strict</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">model_config</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+</span><span class="ln">    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="s2">"3"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">Lax</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+</span><span class="ln"><span class="k">try</span><span class="p">:</span>
+</span><span class="ln">    <span class="n">Strict</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln"><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">([(</span><span class="n">err</span><span class="p">[</span><span class="s2">"loc"</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">err</span><span class="p">[</span><span class="s2">"type"</span><span class="p">])</span> <span class="k">for</span> <span class="n">err</span> <span class="ow">in</span> <span class="n">e</span><span class="o">.</span><span class="n">errors</span><span class="p">()])</span>
+</span></code></pre><textarea class="raw" hidden>from pydantic import BaseModel, ConfigDict, ValidationError
+
+class Lax(BaseModel):
+    n: int
+    x: float
+
+class Strict(BaseModel):
+    model_config = ConfigDict(strict=True)
+    n: int
+    x: float
+
+data = {&quot;n&quot;: &quot;3&quot;, &quot;x&quot;: 1}
+print(Lax.model_validate(data))
+try:
+    Strict.model_validate(data)
+except ValidationError as e:
+    print([(err[&quot;loc&quot;][0], err[&quot;type&quot;]) for err in e.errors()])</textarea></div>
+<ul>
+<li><strong>L3–L5</strong> Default (lax) model.</li>
+<li><strong>L7–L10</strong> Strict mode: no type coercion.</li>
+<li><strong>L13</strong> Lax parses <code>"3"</code> → <code>3</code> and <code>1</code> → <code>1.0</code> — convenient for human-edited config files and query strings.</li>
+<li><strong>L14–L17</strong> Strict rejects the string for <code>n</code> (<code>int_type</code>). Note <code>x=1</code> is still accepted in strict mode: an int is a valid float in pydantic's strict rules. Strict suits machine-to-machine data where a wrong type signals a bug upstream.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="28-advanced-typing-and-validation">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="27-data-formats-and-research-tooling.html">← 27. Research Data &amp; Tooling — HDF5, Formats, git, Jupyter</a><a class="next" href="29-autodiff-gpu-and-ml-tensors.html">29. Autodiff, GPUs &amp; Tensor Frameworks →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

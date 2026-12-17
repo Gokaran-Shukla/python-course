@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autodiff, GPUs &amp; Tensor Frameworks · Python Mastery</title>
+<meta name="claude:search" content="An interactive Python course from beginner to research level, with 29 modules, quizzes after every concept, auto-graded exercises, projects and challenge problems with line-by-line solutions. Readers run and edit code in the browser and step through a memory visualizer showing names, frames and heap objects. Similar to an online textbook or tutorial site.">
+<meta name="description" content="From first principles to expert: data structures, memory and performance">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<script>try{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pygments.css">
+
+</head>
+<body data-page="module" data-root="../">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="../index.html">🐍 <span>Python Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="../playground.html">Playground</a>
+    <a href="../arena.html">Practice Arena</a>
+    <a href="../progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class=""><a href="../modules/01-getting-started.html" data-mod="01-getting-started"><span class="mnum">1</span><span class="mtitle">Getting Started: How Python Runs Your Code</span><span class="mprog" data-mod="01-getting-started"></span></a></li><li class=""><a href="../modules/02-values-types-operators.html" data-mod="02-values-types-operators"><span class="mnum">2</span><span class="mtitle">Values, Types and Operators</span><span class="mprog" data-mod="02-values-types-operators"></span></a></li><li class=""><a href="../modules/03-control-flow.html" data-mod="03-control-flow"><span class="mnum">3</span><span class="mtitle">Control Flow: Decisions, Loops and Patterns</span><span class="mprog" data-mod="03-control-flow"></span></a></li><li class=""><a href="../modules/04-functions-scope.html" data-mod="04-functions-scope"><span class="mnum">4</span><span class="mtitle">Functions, Arguments and Scope</span><span class="mprog" data-mod="04-functions-scope"></span></a></li><li class=""><a href="../modules/05-memory-model.html" data-mod="05-memory-model"><span class="mnum">5</span><span class="mtitle">Names, Objects and the Memory Model</span><span class="mprog" data-mod="05-memory-model"></span></a></li><li class=""><a href="../modules/06-strings-bytes-unicode.html" data-mod="06-strings-bytes-unicode"><span class="mnum">6</span><span class="mtitle">Strings, Bytes and Unicode</span><span class="mprog" data-mod="06-strings-bytes-unicode"></span></a></li><li class=""><a href="../modules/07-lists-tuples-internals.html" data-mod="07-lists-tuples-internals"><span class="mnum">7</span><span class="mtitle">Lists and Tuples: Dynamic Arrays from the Inside</span><span class="mprog" data-mod="07-lists-tuples-internals"></span></a></li><li class=""><a href="../modules/08-dicts-sets-hashing.html" data-mod="08-dicts-sets-hashing"><span class="mnum">8</span><span class="mtitle">Dicts and Sets: Hash Tables in Depth</span><span class="mprog" data-mod="08-dicts-sets-hashing"></span></a></li><li class=""><a href="../modules/09-data-structures-linear.html" data-mod="09-data-structures-linear"><span class="mnum">9</span><span class="mtitle">Classic Data Structures I: Stacks, Queues, Linked Lists, Heaps</span><span class="mprog" data-mod="09-data-structures-linear"></span></a></li><li class=""><a href="../modules/10-data-structures-trees-graphs.html" data-mod="10-data-structures-trees-graphs"><span class="mnum">10</span><span class="mtitle">Classic Data Structures II: Trees, Tries, Graphs, Union-Find</span><span class="mprog" data-mod="10-data-structures-trees-graphs"></span></a></li><li class=""><a href="../modules/11-algorithms-complexity.html" data-mod="11-algorithms-complexity"><span class="mnum">11</span><span class="mtitle">Algorithms and Complexity Analysis</span><span class="mprog" data-mod="11-algorithms-complexity"></span></a></li><li class=""><a href="../modules/12-iterators-generators.html" data-mod="12-iterators-generators"><span class="mnum">12</span><span class="mtitle">Iterators, Generators and Lazy Evaluation</span><span class="mprog" data-mod="12-iterators-generators"></span></a></li><li class=""><a href="../modules/13-oop-data-model.html" data-mod="13-oop-data-model"><span class="mnum">13</span><span class="mtitle">Object-Oriented Python and the Data Model</span><span class="mprog" data-mod="13-oop-data-model"></span></a></li><li class=""><a href="../modules/14-closures-decorators-context.html" data-mod="14-closures-decorators-context"><span class="mnum">14</span><span class="mtitle">Closures, Decorators and Context Managers</span><span class="mprog" data-mod="14-closures-decorators-context"></span></a></li><li class=""><a href="../modules/15-errors-testing-typing.html" data-mod="15-errors-testing-typing"><span class="mnum">15</span><span class="mtitle">Exceptions, Testing, Debugging and Type Hints</span><span class="mprog" data-mod="15-errors-testing-typing"></span></a></li><li class=""><a href="../modules/16-files-modules-packaging.html" data-mod="16-files-modules-packaging"><span class="mnum">16</span><span class="mtitle">Files, Modules, Packages and Environments</span><span class="mprog" data-mod="16-files-modules-packaging"></span></a></li><li class=""><a href="../modules/17-memory-management.html" data-mod="17-memory-management"><span class="mnum">17</span><span class="mtitle">Memory Management Deep Dive</span><span class="mprog" data-mod="17-memory-management"></span></a></li><li class=""><a href="../modules/18-cpython-internals.html" data-mod="18-cpython-internals"><span class="mnum">18</span><span class="mtitle">CPython Internals: Bytecode, Frames and the C Layer</span><span class="mprog" data-mod="18-cpython-internals"></span></a></li><li class=""><a href="../modules/19-metaprogramming.html" data-mod="19-metaprogramming"><span class="mnum">19</span><span class="mtitle">Metaprogramming: Descriptors, Metaclasses and AST</span><span class="mprog" data-mod="19-metaprogramming"></span></a></li><li class=""><a href="../modules/20-concurrency-parallelism.html" data-mod="20-concurrency-parallelism"><span class="mnum">20</span><span class="mtitle">Concurrency and Parallelism: Threads, Processes, asyncio, the GIL</span><span class="mprog" data-mod="20-concurrency-parallelism"></span></a></li><li class=""><a href="../modules/21-high-performance-numpy.html" data-mod="21-high-performance-numpy"><span class="mnum">21</span><span class="mtitle">High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba</span><span class="mprog" data-mod="21-high-performance-numpy"></span></a></li><li class=""><a href="../modules/22-research-software-capstone.html" data-mod="22-research-software-capstone"><span class="mnum">22</span><span class="mtitle">Research Software Engineering and Capstone</span><span class="mprog" data-mod="22-research-software-capstone"></span></a></li><li class=""><a href="../modules/23-standard-library-tour.html" data-mod="23-standard-library-tour"><span class="mnum">23</span><span class="mtitle">The Standard Library Tour: Batteries Included</span><span class="mprog" data-mod="23-standard-library-tour"></span></a></li><li class=""><a href="../modules/24-pandas-data-analysis.html" data-mod="24-pandas-data-analysis"><span class="mnum">24</span><span class="mtitle">Data Analysis with pandas</span><span class="mprog" data-mod="24-pandas-data-analysis"></span></a></li><li class=""><a href="../modules/25-matplotlib-figures.html" data-mod="25-matplotlib-figures"><span class="mnum">25</span><span class="mtitle">Publication-Quality Figures with Matplotlib</span><span class="mprog" data-mod="25-matplotlib-figures"></span></a></li><li class=""><a href="../modules/26-scipy-numerical-methods.html" data-mod="26-scipy-numerical-methods"><span class="mnum">26</span><span class="mtitle">Scientific Computing with SciPy</span><span class="mprog" data-mod="26-scipy-numerical-methods"></span></a></li><li class=""><a href="../modules/27-data-formats-and-research-tooling.html" data-mod="27-data-formats-and-research-tooling"><span class="mnum">27</span><span class="mtitle">Research Data &amp; Tooling — HDF5, Formats, git, Jupyter</span><span class="mprog" data-mod="27-data-formats-and-research-tooling"></span></a></li><li class=""><a href="../modules/28-advanced-typing-and-validation.html" data-mod="28-advanced-typing-and-validation"><span class="mnum">28</span><span class="mtitle">Advanced Typing &amp; Data Validation</span><span class="mprog" data-mod="28-advanced-typing-and-validation"></span></a></li><li class="active"><a href="../modules/29-autodiff-gpu-and-ml-tensors.html" data-mod="29-autodiff-gpu-and-ml-tensors"><span class="mnum">29</span><span class="mtitle">Autodiff, GPUs &amp; Tensor Frameworks</span><span class="mprog" data-mod="29-autodiff-gpu-and-ml-tensors"></span></a></li></ol><div class="side-foot"><a href="../index.html#plan">Study plan</a> · <a href="../cheatsheet.html">Cheat sheet</a></div></aside>
+  <main class="content" id="main">
+<article class="module" data-module="29-autodiff-gpu-and-ml-tensors">
+  <div class="module-hero">
+    <div class="kicker">Module 29 <span class="pill focus">★★★ Core focus (researcher level)</span><span class="pill">⏱ 9 h</span><span class="pill">8 quizzes</span><span class="pill">2 exercises</span></div>
+    <h1>Autodiff, GPUs &amp; Tensor Frameworks</h1>
+    <p class="lede">How automatic differentiation works (forward vs reverse mode, computational graphs) by building a reverse-mode engine from scratch; training a neural network with only NumPy; the tensor frameworks (PyTorch, JAX) and their mental models — autograd, jit, vmap, devices; GPU computing with CuPy and when GPUs actually help; numerical precision, reproducibility and memory on accelerators; physics-informed uses of autodiff (forces from energies, fitting models through solvers).</p>
+    <div class="mod-score" data-mod="29-autodiff-gpu-and-ml-tensors"></div>
+  </div>
+  <details class="toc" open><summary>In this module</summary><ol><li><a href="#29-1-three-ways-to-get-a-derivative">29.1 Three ways to get a derivative</a></li><li><a href="#29-2-forward-mode-with-dual-numbers">29.2 Forward mode with dual numbers</a></li><li><a href="#29-3-reverse-mode-build-a-tiny-autograd-engine">29.3 Reverse mode: build a tiny autograd engine</a></li><li><a href="#29-4-a-neural-network-in-pure-numpy">29.4 A neural network in pure NumPy</a></li><li><a href="#29-5-pytorch-and-jax-the-mental-models">29.5 PyTorch and JAX: the mental models</a></li><li><a href="#29-6-gpus-when-they-help-and-how-to-use-them">29.6 GPUs: when they help and how to use them</a></li><li><a href="#29-7-precision-reproducibility-and-memory-on-accelerators">29.7 Precision, reproducibility and memory on accelerators</a></li><li><a href="#practice-exercises-auto-graded">Practice exercises (auto-graded)</a></li><li><a href="#module-project-fit-a-potential-by-differentiating-through-a-simulation">Module project: fit a potential by differentiating through a simulation</a></li><li><a href="#challenge-problems">Challenge problems</a></li></ol></details>
+  <p>Gradients power machine learning, but also force fields (F = −∇E), sensitivity analysis, inverse design and parameter fitting through simulators. This module builds autodiff from first principles — so the frameworks stop being magic — and then maps the ideas onto PyTorch, JAX and GPUs.</p>
+<aside class="callout note"><div class="callout-title">Running the examples</div><p>Everything except the PyTorch/JAX/CuPy snippets (marked not-runnable) runs in your browser with NumPy. The framework snippets are exact, current code to run on your own machine or cluster.</p></aside>
+<h2 id="29-1-three-ways-to-get-a-derivative"><a class="anchor" href="#29-1-three-ways-to-get-a-derivative">#</a>29.1 Three ways to get a derivative</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>Cost / accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symbolic</td>
+<td>manipulate formulas (SymPy)</td>
+<td>exact, but expressions swell; no loops/ifs</td>
+</tr>
+<tr>
+<td>Finite differences</td>
+<td>(f(x+h) − f(x−h)) / 2h</td>
+<td>2 evaluations <strong>per input</strong>; truncation vs rounding error</td>
+</tr>
+<tr>
+<td><strong>Automatic differentiation</strong></td>
+<td>apply the chain rule to each elementary operation as the program runs</td>
+<td>exact to rounding; cost a small multiple of one evaluation</td>
+</tr>
+</tbody>
+</table>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+</span><span class="ln"><span class="n">df</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span>
+</span><span class="ln"><span class="n">x0</span> <span class="o">=</span> <span class="mf">1.3</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">1e-1</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="mf">1e-5</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="mf">1e-11</span><span class="p">,</span> <span class="mf">1e-13</span><span class="p">]:</span>
+</span><span class="ln">    <span class="n">fd</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x0</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">x0</span> <span class="o">-</span> <span class="n">h</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"h=</span><span class="si">{</span><span class="n">h</span><span class="si">:</span><span class="s2">.0e</span><span class="si">}</span><span class="s2">  error=</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">fd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">df</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+
+f = lambda x: np.sin(x) * np.exp(-x / 3)
+df = lambda x: np.cos(x) * np.exp(-x / 3) - np.sin(x) * np.exp(-x / 3) / 3
+x0 = 1.3
+for h in [1e-1, 1e-3, 1e-5, 1e-8, 1e-11, 1e-13]:
+    fd = (f(x0 + h) - f(x0 - h)) / (2 * h)
+    print(f&quot;h={h:.0e}  error={abs(fd - df(x0)):.1e}&quot;)</textarea></div>
+<p>The error first drops (truncation ∝ h²), then rises again (rounding ∝ ε/h). The best h ≈ ε^(1/3) ≈ 10⁻⁵ gives ~10 correct digits at most. Autodiff has no step size and is exact to rounding.</p>
+<div class="quiz" data-qid="29-autodiff-gpu-and-ml-tensors-q1" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why does the central-difference error grow again for very small h?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q1"><span class="opt-text">Truncation error increases as h shrinks</span></label><label class="opt" data-correct="1"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q1"><span class="opt-text">f(x+h) and f(x−h) become nearly equal, so their difference suffers catastrophic cancellation; rounding error ∝ ε/h grows</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q1"><span class="opt-text">NumPy cannot represent small h</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q1"><span class="opt-text">sin is inaccurate near 1.3</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Module 2's floating-point lessons in action.</p></div></div>
+<h2 id="29-2-forward-mode-with-dual-numbers"><a class="anchor" href="#29-2-forward-mode-with-dual-numbers">#</a>29.2 Forward mode with dual numbers</h2>
+<p>Carry (value, derivative) pairs through the computation: a + bε with ε² = 0. Every operation applies its derivative rule.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Dual</span><span class="p">:</span>
+</span><span class="ln">    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"v"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">v</span><span class="p">,</span> <span class="n">d</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Dual</span><span class="p">)</span> <span class="k">else</span> <span class="n">Dual</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">+</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">+</span> <span class="n">o</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln">    <span class="fm">__radd__</span> <span class="o">=</span> <span class="fm">__add__</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Dual</span><span class="p">)</span> <span class="k">else</span> <span class="n">Dual</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>       <span class="c1"># product rule</span>
+</span><span class="ln">    <span class="fm">__rmul__</span> <span class="o">=</span> <span class="fm">__mul__</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__truediv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Dual</span><span class="p">)</span> <span class="k">else</span> <span class="n">Dual</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">/</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">d</span><span class="p">)</span> <span class="o">/</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">v</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">v</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="n">Dual</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">v</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">v</span><span class="p">)</span> <span class="o">*</span> <span class="n">x</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">y</span> <span class="o">=</span> <span class="n">sin</span><span class="p">(</span><span class="n">Dual</span><span class="p">(</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span> <span class="o">*</span> <span class="n">exp</span><span class="p">(</span><span class="n">Dual</span><span class="p">(</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="o">-</span><span class="mi">3</span><span class="p">)</span>               <span class="c1"># seed dx/dx = 1</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">1.3</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">1.3</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">1.3</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">1.3</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math
+
+class Dual:
+    __slots__ = (&quot;v&quot;, &quot;d&quot;)
+    def __init__(self, v, d=0.0):
+        self.v, self.d = v, d
+    def __add__(self, o):
+        o = o if isinstance(o, Dual) else Dual(o)
+        return Dual(self.v + o.v, self.d + o.d)
+    __radd__ = __add__
+    def __mul__(self, o):
+        o = o if isinstance(o, Dual) else Dual(o)
+        return Dual(self.v * o.v, self.d * o.v + self.v * o.d)       # product rule
+    __rmul__ = __mul__
+    def __truediv__(self, o):
+        o = o if isinstance(o, Dual) else Dual(o)
+        return Dual(self.v / o.v, (self.d * o.v - self.v * o.d) / o.v ** 2)
+
+def sin(x): return Dual(math.sin(x.v), math.cos(x.v) * x.d)
+def exp(x): return Dual(math.exp(x.v), math.exp(x.v) * x.d)
+
+y = sin(Dual(1.3, 1.0)) * exp(Dual(1.3, 1.0) / -3)               # seed dx/dx = 1
+print(y.v, y.d)
+print(math.cos(1.3) * math.exp(-1.3 / 3) - math.sin(1.3) * math.exp(-1.3 / 3) / 3)</textarea></div>
+<p>Forward mode costs one pass <strong>per input direction</strong>. Great for few inputs and many outputs (Jacobian columns); poor for a loss of a million parameters.</p>
+<div class="quiz" data-qid="29-autodiff-gpu-and-ml-tensors-q2" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>A neural network has 10⁶ parameters and one scalar loss. Which mode computes the full gradient in about one forward+backward pass?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q2"><span class="opt-text">Forward mode</span></label><label class="opt" data-correct="1"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q2"><span class="opt-text">Reverse mode (backpropagation)</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q2"><span class="opt-text">Finite differences</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q2"><span class="opt-text">Symbolic differentiation</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Reverse mode costs O(1) passes per <strong>output</strong>; forward mode costs O(1) per <strong>input</strong>.</p></div></div>
+<h2 id="29-3-reverse-mode-build-a-tiny-autograd-engine"><a class="anchor" href="#29-3-reverse-mode-build-a-tiny-autograd-engine">#</a>29.3 Reverse mode: build a tiny autograd engine</h2>
+<p>Record the computation as a graph of nodes. Each node remembers its parents and the local derivative. <code>backward()</code> walks the graph in <strong>reverse topological order</strong>, accumulating <code>grad</code> (the adjoint ∂L/∂node) with the chain rule.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Value</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="p">(),</span> <span class="n">op</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="mf">0.0</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_parents</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_op</span> <span class="o">=</span> <span class="n">parents</span><span class="p">,</span> <span class="n">op</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">_backward</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="kc">None</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">other</span> <span class="o">=</span> <span class="n">other</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Value</span><span class="p">)</span> <span class="k">else</span> <span class="n">Value</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">out</span> <span class="o">=</span> <span class="n">Value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">),</span> <span class="s2">"+"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">_backward</span><span class="p">():</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="n">out</span><span class="o">.</span><span class="n">grad</span>
+</span><span class="ln">            <span class="n">other</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="n">out</span><span class="o">.</span><span class="n">grad</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">_backward</span> <span class="o">=</span> <span class="n">_backward</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">other</span> <span class="o">=</span> <span class="n">other</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Value</span><span class="p">)</span> <span class="k">else</span> <span class="n">Value</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">out</span> <span class="o">=</span> <span class="n">Value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">*</span> <span class="n">other</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">),</span> <span class="s2">"*"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">_backward</span><span class="p">():</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="n">other</span><span class="o">.</span><span class="n">data</span> <span class="o">*</span> <span class="n">out</span><span class="o">.</span><span class="n">grad</span>
+</span><span class="ln">            <span class="n">other</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">*</span> <span class="n">out</span><span class="o">.</span><span class="n">grad</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">_backward</span> <span class="o">=</span> <span class="n">_backward</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">out</span> <span class="o">=</span> <span class="n">Value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">**</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="p">,),</span> <span class="sa">f</span><span class="s2">"**</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">_backward</span><span class="p">():</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="n">k</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">**</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">out</span><span class="o">.</span><span class="n">grad</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">_backward</span> <span class="o">=</span> <span class="n">_backward</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">out</span> <span class="o">=</span> <span class="n">Value</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">),</span> <span class="p">(</span><span class="bp">self</span><span class="p">,),</span> <span class="s2">"exp"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">_backward</span><span class="p">():</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="n">out</span><span class="o">.</span><span class="n">data</span> <span class="o">*</span> <span class="n">out</span><span class="o">.</span><span class="n">grad</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">_backward</span> <span class="o">=</span> <span class="n">_backward</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">tanh</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">t</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">out</span> <span class="o">=</span> <span class="n">Value</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="p">(</span><span class="bp">self</span><span class="p">,),</span> <span class="s2">"tanh"</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">_backward</span><span class="p">():</span>
+</span><span class="ln">            <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">out</span><span class="o">.</span><span class="n">grad</span>
+</span><span class="ln">        <span class="n">out</span><span class="o">.</span><span class="n">_backward</span> <span class="o">=</span> <span class="n">_backward</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">out</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="fm">__radd__</span> <span class="o">=</span> <span class="fm">__add__</span>
+</span><span class="ln">    <span class="fm">__rmul__</span> <span class="o">=</span> <span class="fm">__mul__</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="bp">self</span> <span class="o">*</span> <span class="o">-</span><span class="mi">1</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span> <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Value</span><span class="p">)</span> <span class="k">else</span> <span class="n">Value</span><span class="p">(</span><span class="o">-</span><span class="n">o</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__truediv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span> <span class="k">return</span> <span class="bp">self</span> <span class="o">*</span> <span class="p">(</span><span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Value</span><span class="p">)</span> <span class="k">else</span> <span class="n">Value</span><span class="p">(</span><span class="n">o</span><span class="p">))</span> <span class="o">**</span> <span class="o">-</span><span class="mi">1</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">backward</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">order</span><span class="p">,</span> <span class="n">seen</span> <span class="o">=</span> <span class="p">[],</span> <span class="nb">set</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+</span><span class="ln">                <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">v</span><span class="o">.</span><span class="n">_parents</span><span class="p">:</span>
+</span><span class="ln">                    <span class="n">visit</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln">                <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">visit</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+</span><span class="ln">            <span class="n">v</span><span class="o">.</span><span class="n">_backward</span><span class="p">()</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">Value</span><span class="p">(</span><span class="mf">1.5</span><span class="p">),</span> <span class="n">Value</span><span class="p">(</span><span class="o">-</span><span class="mf">0.7</span><span class="p">)</span>
+</span><span class="ln"><span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span> <span class="o">+</span> <span class="n">x</span><span class="o">.</span><span class="n">exp</span><span class="p">())</span><span class="o">.</span><span class="n">tanh</span><span class="p">()</span> <span class="o">+</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">y</span>
+</span><span class="ln"><span class="n">f</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"f = </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">data</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">, df/dx = </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">grad</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">, df/dy = </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">grad</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="n">h</span> <span class="o">=</span> <span class="mf">1e-6</span>
+</span><span class="ln"><span class="n">F</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">b</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a</span><span class="p">))</span> <span class="o">+</span> <span class="n">a</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">b</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"finite diff: </span><span class="si">{</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="mf">1.5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.7</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">F</span><span class="p">(</span><span class="mf">1.5</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.7</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.7</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">F</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.7</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import math
+
+class Value:
+    def __init__(self, data, parents=(), op=&quot;&quot;):
+        self.data, self.grad = float(data), 0.0
+        self._parents, self._op = parents, op
+        self._backward = lambda: None
+
+    def __add__(self, other):
+        other = other if isinstance(other, Value) else Value(other)
+        out = Value(self.data + other.data, (self, other), &quot;+&quot;)
+        def _backward():
+            self.grad += out.grad
+            other.grad += out.grad
+        out._backward = _backward
+        return out
+
+    def __mul__(self, other):
+        other = other if isinstance(other, Value) else Value(other)
+        out = Value(self.data * other.data, (self, other), &quot;*&quot;)
+        def _backward():
+            self.grad += other.data * out.grad
+            other.grad += self.data * out.grad
+        out._backward = _backward
+        return out
+
+    def __pow__(self, k):
+        out = Value(self.data ** k, (self,), f&quot;**{k}&quot;)
+        def _backward():
+            self.grad += k * self.data ** (k - 1) * out.grad
+        out._backward = _backward
+        return out
+
+    def exp(self):
+        out = Value(math.exp(self.data), (self,), &quot;exp&quot;)
+        def _backward():
+            self.grad += out.data * out.grad
+        out._backward = _backward
+        return out
+
+    def tanh(self):
+        t = math.tanh(self.data)
+        out = Value(t, (self,), &quot;tanh&quot;)
+        def _backward():
+            self.grad += (1 - t * t) * out.grad
+        out._backward = _backward
+        return out
+
+    __radd__ = __add__
+    __rmul__ = __mul__
+    def __neg__(self): return self * -1
+    def __sub__(self, o): return self + (-o if isinstance(o, Value) else Value(-o))
+    def __truediv__(self, o): return self * (o if isinstance(o, Value) else Value(o)) ** -1
+
+    def backward(self):
+        order, seen = [], set()
+        def visit(v):
+            if id(v) not in seen:
+                seen.add(id(v))
+                for p in v._parents:
+                    visit(p)
+                order.append(v)
+        visit(self)
+        self.grad = 1.0
+        for v in reversed(order):
+            v._backward()
+
+x, y = Value(1.5), Value(-0.7)
+f = (x * y + x.exp()).tanh() + x ** 2 / y
+f.backward()
+print(f&quot;f = {f.data:.6f}, df/dx = {x.grad:.6f}, df/dy = {y.grad:.6f}&quot;)
+h = 1e-6
+F = lambda a, b: math.tanh(a * b + math.exp(a)) + a ** 2 / b
+print(f&quot;finite diff: {(F(1.5 + h, -0.7) - F(1.5 - h, -0.7)) / (2 * h):.6f}, {(F(1.5, -0.7 + h) - F(1.5, -0.7 - h)) / (2 * h):.6f}&quot;)</textarea></div>
+<div class="code runnable viz" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">parents</span><span class="p">):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">=</span> <span class="n">val</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">parents</span> <span class="o">=</span> <span class="n">parents</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="mf">0.0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="p">())</span>
+</span><span class="ln"><span class="n">b</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="p">())</span>
+</span><span class="ln"><span class="n">c</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">val</span> <span class="o">*</span> <span class="n">b</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+</span><span class="ln"><span class="n">c</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span class="ln"><span class="n">a</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="n">b</span><span class="o">.</span><span class="n">val</span> <span class="o">*</span> <span class="n">c</span><span class="o">.</span><span class="n">grad</span>
+</span><span class="ln"><span class="n">b</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="n">a</span><span class="o">.</span><span class="n">val</span> <span class="o">*</span> <span class="n">c</span><span class="o">.</span><span class="n">grad</span>
+</span></code></pre><textarea class="raw" hidden>class Node:
+    def __init__(self, val, parents):
+        self.val = val
+        self.parents = parents
+        self.grad = 0.0
+
+a = Node(2.0, ())
+b = Node(3.0, ())
+c = Node(a.val * b.val, (a, b))
+c.grad = 1.0
+a.grad += b.val * c.grad
+b.grad += a.val * c.grad</textarea></div>
+<p>Key points:</p>
+<ul>
+<li><strong><code>+=</code> in every backward rule</strong>: a node used twice receives gradient contributions from both uses (multivariable chain rule).</li>
+<li><strong>Topological order</strong> guarantees a node's <code>grad</code> is complete before it propagates to its parents.</li>
+<li>Memory: the graph keeps every intermediate value alive until <code>backward()</code> — why training large models is memory-bound (and why "gradient checkpointing" recomputes instead of storing).</li>
+</ul>
+<div class="quiz" data-qid="29-autodiff-gpu-and-ml-tensors-q3" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Why do the backward functions use <code>self.grad += ...</code> instead of <code>self.grad = ...</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q3"><span class="opt-text">For speed</span></label><label class="opt" data-correct="1"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q3"><span class="opt-text">A value may feed several operations; its total derivative is the <strong>sum</strong> of contributions along all paths</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q3"><span class="opt-text">Because grad starts at 1</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q3"><span class="opt-text">To avoid recursion</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>e.g. for f = x·x, both operands are the same node and each contributes x.</p></div></div>
+<div class="quiz" data-qid="29-autodiff-gpu-and-ml-tensors-q4" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about reverse-mode autodiff are true?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q4"><span class="opt-text">It requires storing (or recomputing) intermediate values from the forward pass</span></label><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q4"><span class="opt-text">Its cost for one scalar output is a small constant multiple of the forward pass, independent of the number of inputs</span></label><label class="opt" data-correct="0"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q4"><span class="opt-text">It approximates derivatives with a step size</span></label><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q4"><span class="opt-text">Gradients must be reset (zeroed) between independent backward passes, or they accumulate</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Forgetting <code>optimizer.zero_grad()</code> is the PyTorch version of the last point.</p></div></div>
+<h2 id="29-4-a-neural-network-in-pure-numpy"><a class="anchor" href="#29-4-a-neural-network-in-pure-numpy">#</a>29.4 A neural network in pure NumPy</h2>
+<p>Frameworks vectorize the same chain rule over tensors. Here is a two-layer network with hand-derived backprop — the exact computation PyTorch automates.</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</span><span class="ln"><span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">X</span><span class="p">)</span>                       <span class="c1"># target function</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">H</span> <span class="o">=</span> <span class="mi">32</span>
+</span><span class="ln"><span class="n">W1</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">H</span><span class="p">));</span> <span class="n">b1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+</span><span class="ln"><span class="n">W2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">H</span><span class="p">),</span> <span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="mi">1</span><span class="p">));</span> <span class="n">b2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">lr</span> <span class="o">=</span> <span class="mf">0.05</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3001</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">z1</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="n">W1</span> <span class="o">+</span> <span class="n">b1</span>                    <span class="c1"># forward</span>
+</span><span class="ln">    <span class="n">a1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">z1</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">pred</span> <span class="o">=</span> <span class="n">a1</span> <span class="o">@</span> <span class="n">W2</span> <span class="o">+</span> <span class="n">b2</span>
+</span><span class="ln">    <span class="n">loss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">pred</span> <span class="o">-</span> <span class="n">Y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="n">g_pred</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">pred</span> <span class="o">-</span> <span class="n">Y</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>    <span class="c1"># backward: dL/dpred</span>
+</span><span class="ln">    <span class="n">g_W2</span> <span class="o">=</span> <span class="n">a1</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">g_pred</span>
+</span><span class="ln">    <span class="n">g_b2</span> <span class="o">=</span> <span class="n">g_pred</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">g_a1</span> <span class="o">=</span> <span class="n">g_pred</span> <span class="o">@</span> <span class="n">W2</span><span class="o">.</span><span class="n">T</span>
+</span><span class="ln">    <span class="n">g_z1</span> <span class="o">=</span> <span class="n">g_a1</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a1</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>         <span class="c1"># tanh'</span>
+</span><span class="ln">    <span class="n">g_W1</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">g_z1</span>
+</span><span class="ln">    <span class="n">g_b1</span> <span class="o">=</span> <span class="n">g_z1</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">((</span><span class="n">W1</span><span class="p">,</span> <span class="n">g_W1</span><span class="p">),</span> <span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">g_b1</span><span class="p">),</span> <span class="p">(</span><span class="n">W2</span><span class="p">,</span> <span class="n">g_W2</span><span class="p">),</span> <span class="p">(</span><span class="n">b2</span><span class="p">,</span> <span class="n">g_b2</span><span class="p">)):</span>
+</span><span class="ln">        <span class="n">p</span> <span class="o">-=</span> <span class="n">lr</span> <span class="o">*</span> <span class="n">g</span>                     <span class="c1"># in-place SGD update</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">epoch</span> <span class="o">%</span> <span class="mi">1000</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"epoch </span><span class="si">{</span><span class="n">epoch</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2">  loss </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">Xt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">5</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">Xt</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">Xt</span> <span class="o">@</span> <span class="n">W1</span> <span class="o">+</span> <span class="n">b1</span><span class="p">)</span> <span class="o">@</span> <span class="n">W2</span> <span class="o">+</span> <span class="n">b2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Xt</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">Xt</span><span class="p">)]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+
+rng = np.random.default_rng(0)
+X = rng.uniform(-np.pi, np.pi, (512, 1))
+Y = np.sin(X) + 0.3 * np.sin(3 * X)                       # target function
+
+H = 32
+W1 = rng.normal(0, 1.0, (1, H)); b1 = np.zeros(H)
+W2 = rng.normal(0, 1 / np.sqrt(H), (H, 1)); b2 = np.zeros(1)
+lr = 0.05
+for epoch in range(3001):
+    z1 = X @ W1 + b1                    # forward
+    a1 = np.tanh(z1)
+    pred = a1 @ W2 + b2
+    loss = np.mean((pred - Y) ** 2)
+
+    g_pred = 2 * (pred - Y) / len(X)    # backward: dL/dpred
+    g_W2 = a1.T @ g_pred
+    g_b2 = g_pred.sum(0)
+    g_a1 = g_pred @ W2.T
+    g_z1 = g_a1 * (1 - a1 ** 2)         # tanh&#x27;
+    g_W1 = X.T @ g_z1
+    g_b1 = g_z1.sum(0)
+
+    for p, g in ((W1, g_W1), (b1, g_b1), (W2, g_W2), (b2, g_b2)):
+        p -= lr * g                     # in-place SGD update
+    if epoch % 1000 == 0:
+        print(f&quot;epoch {epoch:4d}  loss {loss:.5f}&quot;)
+
+Xt = np.linspace(-np.pi, np.pi, 5)[:, None]
+print(np.c_[Xt, np.tanh(Xt @ W1 + b1) @ W2 + b2, np.sin(Xt) + 0.3 * np.sin(3 * Xt)].round(3))</textarea></div>
+<div class="quiz" data-qid="29-autodiff-gpu-and-ml-tensors-q5" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>In the backward pass, why is <code>g_W1 = X.T @ g_z1</code>?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q5"><span class="opt-text">It is a convention</span></label><label class="opt" data-correct="1"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q5"><span class="opt-text">z1 = X·W1 + b1, so ∂L/∂W1 = Xᵀ·(∂L/∂z1) — the matrix form of the chain rule summed over the batch</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q5"><span class="opt-text">To transpose the output</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q5"><span class="opt-text">Because tanh is odd</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Every linear layer's weight gradient is (input)ᵀ × (upstream gradient).</p></div></div>
+<h2 id="29-5-pytorch-and-jax-the-mental-models"><a class="anchor" href="#29-5-pytorch-and-jax-the-mental-models">#</a>29.5 PyTorch and JAX: the mental models</h2>
+<p><strong>PyTorch</strong> — eager execution, dynamic graph recorded as you run; tensors carry <code>requires_grad</code>, <code>.backward()</code> fills <code>.grad</code>.</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
+</span><span class="ln"><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">3.14</span><span class="p">,</span> <span class="mf">3.14</span><span class="p">,</span> <span class="mi">512</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span><span class="ln"><span class="n">Y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">X</span><span class="p">)</span>
+</span><span class="ln"><span class="n">model</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">(),</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+</span><span class="ln"><span class="n">opt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-2</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">opt</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>                      <span class="c1"># clear accumulated grads</span>
+</span><span class="ln">    <span class="n">loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">model</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">-</span> <span class="n">Y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                      <span class="c1"># reverse-mode autodiff through the recorded graph</span>
+</span><span class="ln">    <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># forces from an energy model: F = -dE/dR</span>
+</span><span class="ln"><span class="n">R</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln"><span class="n">E</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">torch</span><span class="o">.</span><span class="n">pdist</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="o">**</span> <span class="mi">12</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">torch</span><span class="o">.</span><span class="n">pdist</span><span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="o">**</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mi">4</span>
+</span><span class="ln"><span class="n">F</span> <span class="o">=</span> <span class="o">-</span><span class="n">torch</span><span class="o">.</span><span class="n">autograd</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">R</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span><span class="ln"><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>                    <span class="c1"># inference: no graph, less memory</span>
+</span><span class="ln">    <span class="n">yhat</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import torch
+
+device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
+torch.manual_seed(0)
+X = torch.linspace(-3.14, 3.14, 512, device=device).unsqueeze(1)
+Y = torch.sin(X) + 0.3 * torch.sin(3 * X)
+model = torch.nn.Sequential(torch.nn.Linear(1, 32), torch.nn.Tanh(), torch.nn.Linear(32, 1)).to(device)
+opt = torch.optim.Adam(model.parameters(), lr=1e-2)
+for epoch in range(2000):
+    opt.zero_grad()                      # clear accumulated grads
+    loss = torch.mean((model(X) - Y) ** 2)
+    loss.backward()                      # reverse-mode autodiff through the recorded graph
+    opt.step()
+print(loss.item())
+
+# forces from an energy model: F = -dE/dR
+R = torch.randn(10, 3, requires_grad=True)
+E = (1 / torch.pdist(R) ** 12 - 1 / torch.pdist(R) ** 6).sum() * 4
+F = -torch.autograd.grad(E, R)[0]
+with torch.no_grad():                    # inference: no graph, less memory
+    yhat = model(X)</textarea></div>
+<p><strong>JAX</strong> — NumPy-like API with <em>composable function transformations</em> on pure functions: <code>grad</code>, <code>jit</code> (XLA compilation), <code>vmap</code> (auto-vectorization), <code>pmap</code>/sharding (multi-device).</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span><span class="o">,</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">energy</span><span class="p">(</span><span class="n">R</span><span class="p">):</span>                                   <span class="c1"># pure function: no side effects, no in-place mutation</span>
+</span><span class="ln">    <span class="n">d</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">R</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">R</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">jnp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">R</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</span><span class="ln">    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">d</span> <span class="o">**</span> <span class="o">-</span><span class="mi">12</span> <span class="o">-</span> <span class="n">d</span> <span class="o">**</span> <span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">forces</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="k">lambda</span> <span class="n">R</span><span class="p">:</span> <span class="o">-</span><span class="n">jax</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">energy</span><span class="p">)(</span><span class="n">R</span><span class="p">))</span>  <span class="c1"># compiled gradient</span>
+</span><span class="ln"><span class="n">key</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">PRNGKey</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                       <span class="c1"># explicit, splittable RNG state</span>
+</span><span class="ln"><span class="n">R</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span> <span class="o">*</span> <span class="mi">2</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">forces</span><span class="p">(</span><span class="n">R</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</span><span class="ln"><span class="n">batched</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">energy</span><span class="p">)</span>                        <span class="c1"># energies of many configurations at once</span>
+</span><span class="ln"><span class="n">hessian</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">hessian</span><span class="p">(</span><span class="n">energy</span><span class="p">)</span>                     <span class="c1"># second derivatives compose freely</span>
+</span></code></pre><textarea class="raw" hidden>import jax, jax.numpy as jnp
+
+def energy(R):                                   # pure function: no side effects, no in-place mutation
+    d = jnp.linalg.norm(R[:, None] - R[None, :], axis=-1) + jnp.eye(R.shape[0])
+    return 2 * jnp.sum(jnp.triu(d ** -12 - d ** -6, 1))
+
+forces = jax.jit(lambda R: -jax.grad(energy)(R))  # compiled gradient
+key = jax.random.PRNGKey(0)                       # explicit, splittable RNG state
+R = jax.random.normal(key, (10, 3)) * 2
+print(forces(R).shape)
+batched = jax.vmap(energy)                        # energies of many configurations at once
+hessian = jax.hessian(energy)                     # second derivatives compose freely</textarea></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>PyTorch</th>
+<th>JAX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Style</td>
+<td>object-oriented modules, mutable tensors</td>
+<td>functional, immutable arrays</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>dynamic (recorded each run)</td>
+<td>traced &amp; compiled with <code>jit</code></td>
+</tr>
+<tr>
+<td>Gradients</td>
+<td><code>.backward()</code> / <code>autograd.grad</code></td>
+<td><code>grad(f)</code> returns a function</td>
+</tr>
+<tr>
+<td>Randomness</td>
+<td>global seeded generator</td>
+<td>explicit keys (<code>split</code>)</td>
+</tr>
+<tr>
+<td>Strengths</td>
+<td>ecosystem, flexibility</td>
+<td>composable transforms, scientific computing, TPUs</td>
+</tr>
+</tbody>
+</table>
+<div class="quiz" data-qid="29-autodiff-gpu-and-ml-tensors-q6" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>Which statements about JAX are correct?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q6"><span class="opt-text"><code>jax.grad(f)</code> returns a new function computing the gradient of f</span></label><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q6"><span class="opt-text">Functions under <code>jit</code> should be pure: side effects such as <code>print</code> or appending to a global list happen only during tracing</span></label><label class="opt" data-correct="0"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q6"><span class="opt-text">JAX arrays can be modified in place with <code>x[0] = 1</code></span></label><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q6"><span class="opt-text"><code>vmap</code> vectorizes a function written for one example over a batch dimension</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>JAX uses <code>x.at[0].set(1)</code> which returns a new array.</p></div></div>
+<h2 id="29-6-gpus-when-they-help-and-how-to-use-them"><a class="anchor" href="#29-6-gpus-when-they-help-and-how-to-use-them">#</a>29.6 GPUs: when they help and how to use them</h2>
+<p>A GPU has thousands of simple cores and very high memory bandwidth — excellent for large, regular, data-parallel array operations; poor for small, branchy or serial work. The costs to remember:</p>
+<ul>
+<li><strong>Transfer</strong>: host↔device copies over PCIe are slow (~10–30 GB/s vs ~1–3 TB/s on-device). Keep data on the GPU.</li>
+<li><strong>Launch overhead</strong>: each kernel launch costs microseconds; tiny arrays never amortize it.</li>
+<li><strong>Asynchrony</strong>: GPU calls return before the work finishes — synchronize before timing.</li>
+<li><strong>Precision</strong>: consumer GPUs are far faster in float32 than float64; ML uses float32/bfloat16, while many physics codes need float64.</li>
+</ul>
+<p><strong>CuPy</strong> is a drop-in NumPy for NVIDIA GPUs (used in your own orbital-Hall codes):</p>
+<div class="code" data-lang="python"><div class="code-head"><span class="code-label">Python · display only</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">H_cpu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">4096</span><span class="p">,</span> <span class="mi">4096</span><span class="p">)</span>
+</span><span class="ln"><span class="n">H</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">H_cpu</span><span class="p">)</span>                           <span class="c1"># host -&gt; device (do this once)</span>
+</span><span class="ln"><span class="n">H</span> <span class="o">=</span> <span class="p">(</span><span class="n">H</span> <span class="o">+</span> <span class="n">H</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+</span><span class="ln"><span class="n">w</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>                        <span class="c1"># runs on the GPU (cuSOLVER)</span>
+</span><span class="ln"><span class="n">cp</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">Stream</span><span class="o">.</span><span class="n">null</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>               <span class="c1"># wait before stopping a timer</span>
+</span><span class="ln"><span class="n">w_host</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">asnumpy</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>                          <span class="c1"># device -&gt; host only for the final result</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">kernel_agnostic</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">xp</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">get_array_module</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                  <span class="c1"># write code once for NumPy and CuPy</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">with</span> <span class="n">cp</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">Device</span><span class="p">(</span><span class="mi">0</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">mem</span> <span class="o">=</span> <span class="n">cp</span><span class="o">.</span><span class="n">get_default_memory_pool</span><span class="p">()</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="n">mem</span><span class="o">.</span><span class="n">used_bytes</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e9</span><span class="p">,</span> <span class="s2">"GB in use"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+import cupy as cp
+
+H_cpu = np.random.rand(4096, 4096)
+H = cp.asarray(H_cpu)                           # host -&gt; device (do this once)
+H = (H + H.T) / 2
+w, v = cp.linalg.eigh(H)                        # runs on the GPU (cuSOLVER)
+cp.cuda.Stream.null.synchronize()               # wait before stopping a timer
+w_host = cp.asnumpy(w)                          # device -&gt; host only for the final result
+
+def kernel_agnostic(x):
+    xp = cp.get_array_module(x)                  # write code once for NumPy and CuPy
+    return xp.sum(xp.exp(-x ** 2))
+
+with cp.cuda.Device(0):
+    mem = cp.get_default_memory_pool()
+    print(mem.used_bytes() / 1e9, &quot;GB in use&quot;)</textarea></div>
+<p>Quick decision guide:</p>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">gpu_worth_it</span><span class="p">(</span><span class="n">n_elements</span><span class="p">,</span> <span class="n">ops_per_element</span><span class="p">,</span> <span class="n">transfers_per_step</span><span class="p">,</span> <span class="n">dtype_bytes</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">cpu</span> <span class="o">=</span> <span class="n">n_elements</span> <span class="o">*</span> <span class="n">ops_per_element</span> <span class="o">/</span> <span class="mf">5e10</span>                              <span class="c1"># ~50 GFLOP/s effective CPU</span>
+</span><span class="ln">    <span class="n">gpu</span> <span class="o">=</span> <span class="n">n_elements</span> <span class="o">*</span> <span class="n">ops_per_element</span> <span class="o">/</span> <span class="mf">5e12</span> <span class="o">+</span> <span class="mf">10e-6</span>                     <span class="c1"># ~5 TFLOP/s + launch overhead</span>
+</span><span class="ln">    <span class="n">xfer</span> <span class="o">=</span> <span class="n">transfers_per_step</span> <span class="o">*</span> <span class="n">n_elements</span> <span class="o">*</span> <span class="n">dtype_bytes</span> <span class="o">/</span> <span class="mf">15e9</span>            <span class="c1"># PCIe ~15 GB/s</span>
+</span><span class="ln">    <span class="k">return</span> <span class="n">cpu</span><span class="p">,</span> <span class="n">gpu</span> <span class="o">+</span> <span class="n">xfer</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">ops</span><span class="p">,</span> <span class="n">tr</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1_000</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">10_000_000</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">10_000_000</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">4096</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]:</span>
+</span><span class="ln">    <span class="n">c</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">gpu_worth_it</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">ops</span><span class="p">,</span> <span class="n">tr</span><span class="p">)</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n=</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">&gt;10,</span><span class="si">}</span><span class="s2"> ops/elem=</span><span class="si">{</span><span class="n">ops</span><span class="si">:</span><span class="s2">&gt;5</span><span class="si">}</span><span class="s2"> transfers=</span><span class="si">{</span><span class="n">tr</span><span class="si">}</span><span class="s2">: CPU </span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> s, GPU </span><span class="si">{</span><span class="n">g</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> s -&gt; </span><span class="si">{</span><span class="s1">'GPU'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'CPU'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>def gpu_worth_it(n_elements, ops_per_element, transfers_per_step, dtype_bytes=8):
+    cpu = n_elements * ops_per_element / 5e10                              # ~50 GFLOP/s effective CPU
+    gpu = n_elements * ops_per_element / 5e12 + 10e-6                     # ~5 TFLOP/s + launch overhead
+    xfer = transfers_per_step * n_elements * dtype_bytes / 15e9            # PCIe ~15 GB/s
+    return cpu, gpu + xfer
+
+for n, ops, tr in [(1_000, 10, 1), (10_000_000, 100, 0), (10_000_000, 2, 2), (4096 ** 2, 4096, 0)]:
+    c, g = gpu_worth_it(n, ops, tr)
+    print(f&quot;n={n:&gt;10,} ops/elem={ops:&gt;5} transfers={tr}: CPU {c:.2e} s, GPU {g:.2e} s -&gt; {&#x27;GPU&#x27; if g &lt; c else &#x27;CPU&#x27;}&quot;)</textarea></div>
+<p>These are order-of-magnitude assumptions, not benchmarks — but they show the pattern: <strong>high arithmetic intensity, data resident on the device → GPU wins; small or transfer-bound work → CPU wins.</strong> Always measure on your hardware.</p>
+<div class="quiz" data-qid="29-autodiff-gpu-and-ml-tensors-q7" data-type="multi"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge multi">Multiple answers — select all that apply</span></div><div class="quiz-q"><p>A GPU version of your code is <em>slower</em> than NumPy. Plausible causes?</p></div><div class="opts"><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q7"><span class="opt-text">Arrays are copied host↔device every iteration</span></label><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q7"><span class="opt-text">Arrays are small, so kernel-launch overhead dominates</span></label><label class="opt" data-correct="1"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q7"><span class="opt-text">The timing did not synchronize, or includes one-time compilation/initialization</span></label><label class="opt" data-correct="0"><input type="checkbox" name="29-autodiff-gpu-and-ml-tensors-q7"><span class="opt-text">GPUs are always faster than CPUs for linear algebra</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Profile with <code>nvprof</code>/Nsight or framework profilers before optimizing.</p></div></div>
+<h2 id="29-7-precision-reproducibility-and-memory-on-accelerators"><a class="anchor" href="#29-7-precision-reproducibility-and-memory-on-accelerators">#</a>29.7 Precision, reproducibility and memory on accelerators</h2>
+<ul>
+<li><strong>Mixed precision</strong>: compute in float16/bfloat16, keep master weights and reductions in float32. Fine for ML; dangerous for ill-conditioned physics (Module 2: a 10⁻³ relative error in bfloat16 is 2–3 digits).</li>
+<li><strong>Non-determinism</strong>: parallel reductions in different orders give different rounding (floating-point addition is not associative). Seed everything (<code>torch.manual_seed</code>, explicit JAX keys), enable deterministic algorithms (<code>torch.use_deterministic_algorithms(True)</code>), and expect bitwise differences across hardware anyway.</li>
+<li><strong>Memory</strong>: activations stored for backprop usually dominate. Reduce with smaller batches, gradient checkpointing, mixed precision, <code>torch.no_grad()</code> for inference.</li>
+</ul>
+<div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+</span><span class="ln"><span class="n">s_fwd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">array_split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">64</span><span class="p">):</span>                 <span class="c1"># a different "parallel" reduction order</span>
+</span><span class="ln">    <span class="n">s_fwd</span> <span class="o">+=</span> <span class="n">chunk</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"float32 sum, two orders:"</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">s_fwd</span><span class="p">,</span> <span class="s2">" float64:"</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"bfloat16-like precision (8 bits mantissa):"</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">**</span> <span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="s2">" float32:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+
+rng = np.random.default_rng(0)
+x = rng.normal(size=1_000_000).astype(np.float32)
+s_fwd = np.float32(0)
+for chunk in np.array_split(x, 64):                 # a different &quot;parallel&quot; reduction order
+    s_fwd += chunk.sum()
+print(&quot;float32 sum, two orders:&quot;, x.sum(), s_fwd, &quot; float64:&quot;, x.astype(np.float64).sum())
+print(&quot;bfloat16-like precision (8 bits mantissa):&quot;, 2.0 ** -8, &quot; float32:&quot;, np.finfo(np.float32).eps)</textarea></div>
+<div class="quiz" data-qid="29-autodiff-gpu-and-ml-tensors-q8" data-type="single"><div class="quiz-head"><span class="quiz-tag">Quiz</span><span class="quiz-badge single">Single answer</span></div><div class="quiz-q"><p>Two runs of the same GPU training script with the same seed give slightly different losses after 1000 steps. Most likely reason?</p></div><div class="opts"><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q8"><span class="opt-text">A bug in Python</span></label><label class="opt" data-correct="1"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q8"><span class="opt-text">Non-deterministic parallel reductions/atomic operations change the rounding order, and tiny differences grow through training</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q8"><span class="opt-text">The seed was ignored entirely</span></label><label class="opt" data-correct="0"><input type="radio" name="29-autodiff-gpu-and-ml-tensors-q8"><span class="opt-text">GPUs use random arithmetic</span></label></div><div class="quiz-actions"><button class="btn check">Check answer</button><button class="btn ghost retry" hidden>Try again</button><span class="verdict" aria-live="polite"></span></div><div class="explain" hidden><p>Use deterministic modes when you need bitwise reproducibility, at some speed cost.</p></div></div>
+<h2 id="practice-exercises-auto-graded"><a class="anchor" href="#practice-exercises-auto-graded">#</a>Practice exercises (auto-graded)</h2>
+<p>Write code in the editor and press <strong>▶ Run tests</strong> — tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.</p>
+<div class="exercise" data-eid="29-autodiff-gpu-and-ml-tensors-ex1"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Gradient check</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Write <code>grad_check(f, grad, x, h=1e-6)</code> returning the <strong>maximum relative error</strong> between the analytic gradient <code>grad(x)</code> (a NumPy array, same shape as <code>x</code>) and a central finite-difference gradient computed one component at a time. Relative error per component: |a − n| / max(|a| + |n|, 1e-12).</p></div><textarea class="ex-starter" hidden>import numpy as np
+
+def grad_check(f, grad, x, h=1e-6):
+    return 0.0</textarea><textarea class="ex-tests" hidden>[&quot;import numpy as np&quot;, &quot;f = lambda x: np.sum(np.sin(x) * x ** 2)&quot;, &quot;good = lambda x: np.cos(x) * x ** 2 + 2 * x * np.sin(x)&quot;, &quot;bad = lambda x: np.cos(x) * x ** 2&quot;, &quot;x = np.array([0.3, -1.2, 2.0])&quot;, &quot;assert grad_check(f, good, x) &lt; 1e-7&quot;, &quot;assert grad_check(f, bad, x) &gt; 1e-2, \&quot;a wrong gradient must give a large error\&quot;&quot;, &quot;assert grad_check(lambda x: np.sum(x ** 3), lambda x: 3 * x ** 2, np.ones((2, 2))) &lt; 1e-7&quot;]</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 3 tests your code must pass</summary><div class="answer-body"><ul><li><code>assert grad_check(f, good, x) &lt; 1e-7</code></li><li><code>assert grad_check(f, bad, x) &gt; 1e-2, &quot;a wrong gradient must give a large error&quot;</code></li><li><code>assert grad_check(lambda x: np.sum(x ** 3), lambda x: 3 * x ** 2, np.ones((2, 2))) &lt; 1e-7</code></li></ul></div></details><details class="answer"><summary>Reference solution (try first!)</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">grad_check</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">grad</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">e</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span>
+</span><span class="ln">        <span class="n">n</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">e</span><span class="p">)</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">e</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+</span><span class="ln">    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="mf">1e-12</span><span class="p">)))</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+
+def grad_check(f, grad, x, h=1e-6):
+    x = np.asarray(x, dtype=float)
+    a = np.asarray(grad(x), dtype=float)
+    n = np.zeros_like(x)
+    for i in range(x.size):
+        e = np.zeros_like(x)
+        e.flat[i] = h
+        n.flat[i] = (f(x + e) - f(x - e)) / (2 * h)
+    return float(np.max(np.abs(a - n) / np.maximum(np.abs(a) + np.abs(n), 1e-12)))</textarea></div></div></details></div>
+<div class="exercise" data-eid="29-autodiff-gpu-and-ml-tensors-ex2"><div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span><span class="ex-title">Extend the autograd engine</span><span class="ex-status">not solved yet</span></div><div class="ex-prompt"><p>Using a minimal reverse-mode engine, implement <code>Var</code> with <code>__add__</code>, <code>__mul__</code>, <code>sin()</code> and <code>backward()</code>, such that for f = sin(x·y) + x, after <code>f.backward()</code>, <code>x.grad</code> = y·cos(xy) + 1 and <code>y.grad</code> = x·cos(xy). Gradients must accumulate correctly when a variable is used more than once.</p></div><textarea class="ex-starter" hidden>import math
+
+class Var:
+    def __init__(self, v):
+        self.v, self.grad = v, 0.0
+    def backward(self):
+        pass</textarea><textarea class="ex-tests" hidden>[&quot;import math&quot;, &quot;x, y = Var(0.7), Var(-1.3)&quot;, &quot;f = (x * y).sin() + x&quot;, &quot;f.backward()&quot;, &quot;assert abs(f.v - (math.sin(0.7 * -1.3) + 0.7)) &lt; 1e-12&quot;, &quot;assert abs(x.grad - (-1.3 * math.cos(0.7 * -1.3) + 1)) &lt; 1e-12, x.grad&quot;, &quot;assert abs(y.grad - (0.7 * math.cos(0.7 * -1.3))) &lt; 1e-12, y.grad&quot;, &quot;z = Var(3.0)&quot;, &quot;g = z * z + z&quot;, &quot;g.backward()&quot;, &quot;assert abs(z.grad - 7.0) &lt; 1e-12, \&quot;d(z^2 + z)/dz = 2z + 1 = 7\&quot;&quot;]</textarea><div class="ex-editor-wrap"></div><div class="ex-actions"><button class="btn ex-run">▶ Run tests</button><button class="btn ghost ex-reset">↺ Reset</button><span class="hint">Ctrl+Enter runs the tests · your code is saved in this browser</span></div><div class="ex-results" hidden></div><details class="answer"><summary>The 4 tests your code must pass</summary><div class="answer-body"><ul><li><code>assert abs(f.v - (math.sin(0.7 * -1.3) + 0.7)) &lt; 1e-12</code></li><li><code>assert abs(x.grad - (-1.3 * math.cos(0.7 * -1.3) + 1)) &lt; 1e-12, x.grad</code></li><li><code>assert abs(y.grad - (0.7 * math.cos(0.7 * -1.3))) &lt; 1e-12, y.grad</code></li><li><code>assert abs(z.grad - 7.0) &lt; 1e-12, &quot;d(z^2 + z)/dz = 2z + 1 = 7&quot;</code></li></ul></div></details><details class="answer"><summary>Reference solution (try first!)</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Var</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="p">()):</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="mf">0.0</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">parents</span> <span class="o">=</span> <span class="n">parents</span>            <span class="c1"># tuple of (parent, local_derivative)</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Var</span><span class="p">)</span> <span class="k">else</span> <span class="n">Var</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Var</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">+</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="p">((</span><span class="bp">self</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">o</span> <span class="o">=</span> <span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">Var</span><span class="p">)</span> <span class="k">else</span> <span class="n">Var</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Var</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="p">((</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">v</span><span class="p">),</span> <span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">sin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="k">return</span> <span class="n">Var</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">),</span> <span class="p">((</span><span class="bp">self</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)),))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">backward</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">order</span><span class="p">,</span> <span class="n">seen</span> <span class="o">=</span> <span class="p">[],</span> <span class="nb">set</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</span><span class="ln">                <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">parents</span><span class="p">:</span>
+</span><span class="ln">                    <span class="n">visit</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln">                <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">visit</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span><span class="ln">        <span class="bp">self</span><span class="o">.</span><span class="n">grad</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">local</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">parents</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">p</span><span class="o">.</span><span class="n">grad</span> <span class="o">+=</span> <span class="n">local</span> <span class="o">*</span> <span class="n">n</span><span class="o">.</span><span class="n">grad</span>
+</span></code></pre><textarea class="raw" hidden>import math
+
+class Var:
+    def __init__(self, v, parents=()):
+        self.v, self.grad = float(v), 0.0
+        self.parents = parents            # tuple of (parent, local_derivative)
+    def __add__(self, o):
+        o = o if isinstance(o, Var) else Var(o)
+        return Var(self.v + o.v, ((self, 1.0), (o, 1.0)))
+    def __mul__(self, o):
+        o = o if isinstance(o, Var) else Var(o)
+        return Var(self.v * o.v, ((self, o.v), (o, self.v)))
+    def sin(self):
+        return Var(math.sin(self.v), ((self, math.cos(self.v)),))
+    def backward(self):
+        order, seen = [], set()
+        def visit(n):
+            if id(n) not in seen:
+                seen.add(id(n))
+                for p, _ in n.parents:
+                    visit(p)
+                order.append(n)
+        visit(self)
+        self.grad = 1.0
+        for n in reversed(order):
+            for p, local in n.parents:
+                p.grad += local * n.grad</textarea></div></div></details></div>
+<h2 id="module-project-fit-a-potential-by-differentiating-through-a-simulation"><a class="anchor" href="#module-project-fit-a-potential-by-differentiating-through-a-simulation">#</a>Module project: fit a potential by differentiating through a simulation</h2>
+<p><strong>Goal.</strong> "Differentiable physics": learn the parameters of a model by differentiating a loss <em>through</em> a numerical solver. Reference data: the trajectory of a particle in an unknown anharmonic potential V(x) = ½k x² + ¼g x⁴, integrated with velocity Verlet. Starting from wrong (k, g), (1) write the simulator, (2) compute the gradient of the trajectory mismatch with respect to (k, g) by <strong>forward-mode</strong> sensitivities propagated alongside the state (exact derivatives of the discrete integrator), (3) verify the gradient with finite differences, and (4) recover (k, g) with Gauss–Newton/Adam-style updates.</p>
+<details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">dt</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mi">600</span>
+</span><span class="ln"><span class="n">k_true</span><span class="p">,</span> <span class="n">g_true</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.5</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">v0</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sens</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">x</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">x0</span><span class="p">,</span> <span class="n">v0</span>
+</span><span class="ln">    <span class="n">dx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span> <span class="n">dv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">acc</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">k</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="n">g</span> <span class="o">*</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">3</span>
+</span><span class="ln">    <span class="n">dacc</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">x</span> <span class="o">**</span> <span class="mi">3</span><span class="p">])</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">k</span> <span class="o">-</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">g</span> <span class="o">*</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">dx</span>
+</span><span class="ln">    <span class="n">a</span><span class="p">,</span> <span class="n">da</span> <span class="o">=</span> <span class="n">acc</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">dacc</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dx</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">xs</span><span class="p">,</span> <span class="n">dxs</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">],</span> <span class="p">[</span><span class="n">dx</span><span class="o">.</span><span class="n">copy</span><span class="p">()]</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">v</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span class="ln">        <span class="n">dx</span> <span class="o">=</span> <span class="n">dx</span> <span class="o">+</span> <span class="n">dv</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">da</span> <span class="o">*</span> <span class="n">dt</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span class="ln">        <span class="n">a_new</span><span class="p">,</span> <span class="n">da_new</span> <span class="o">=</span> <span class="n">acc</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">dacc</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dx</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">v</span> <span class="o">=</span> <span class="n">v</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">a_new</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
+</span><span class="ln">        <span class="n">dv</span> <span class="o">=</span> <span class="n">dv</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">da</span> <span class="o">+</span> <span class="n">da_new</span><span class="p">)</span> <span class="o">*</span> <span class="n">dt</span>
+</span><span class="ln">        <span class="n">a</span><span class="p">,</span> <span class="n">da</span> <span class="o">=</span> <span class="n">a_new</span><span class="p">,</span> <span class="n">da_new</span>
+</span><span class="ln">        <span class="n">xs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="n">dxs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dx</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+</span><span class="ln">    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">dxs</span><span class="p">))</span> <span class="k">if</span> <span class="n">sens</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">data</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="n">k_true</span><span class="p">,</span> <span class="n">g_true</span><span class="p">)</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">,</span> <span class="n">steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">loss_and_grad</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">xs</span><span class="p">,</span> <span class="n">J</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">,</span> <span class="n">sens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">r</span> <span class="o">=</span> <span class="n">xs</span> <span class="o">-</span> <span class="n">data</span>
+</span><span class="ln">    <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">r</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span> <span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">r</span> <span class="o">/</span> <span class="n">r</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">J</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">])</span>
+</span><span class="ln"><span class="n">L</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">loss_and_grad</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln"><span class="n">h</span> <span class="o">=</span> <span class="mf">1e-6</span>
+</span><span class="ln"><span class="n">fd</span> <span class="o">=</span> <span class="p">[(</span><span class="n">loss_and_grad</span><span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">loss_and_grad</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">h</span> <span class="o">*</span> <span class="n">e</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"analytic grad:"</span><span class="p">,</span> <span class="n">grad</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="s2">" finite diff:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">L</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">J</span> <span class="o">=</span> <span class="n">loss_and_grad</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">step</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">J</span> <span class="o">+</span> <span class="mf">1e-8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">J</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">r</span><span class="p">)</span>
+</span><span class="ln">    <span class="n">p</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="n">step</span>
+</span><span class="ln">    <span class="k">if</span> <span class="n">it</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">it</span> <span class="o">==</span> <span class="mi">11</span><span class="p">:</span>
+</span><span class="ln">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"iter </span><span class="si">{</span><span class="n">it</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">  loss </span><span class="si">{</span><span class="n">L</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">  k = </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  g = </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"true:"</span><span class="p">,</span> <span class="n">k_true</span><span class="p">,</span> <span class="n">g_true</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+
+dt, steps = 0.01, 600
+k_true, g_true = 2.0, 0.5
+
+def simulate(k, g, x0=1.2, v0=0.0, sens=False):
+    x, v = x0, v0
+    dx = np.zeros(2); dv = np.zeros(2)
+    acc = lambda x: -k * x - g * x ** 3
+    dacc = lambda x, dx: np.array([-x, -x ** 3]) + (-k - 3 * g * x ** 2) * dx
+    a, da = acc(x), dacc(x, dx)
+    xs, dxs = [x], [dx.copy()]
+    for _ in range(steps):
+        x = x + v * dt + 0.5 * a * dt ** 2
+        dx = dx + dv * dt + 0.5 * da * dt ** 2
+        a_new, da_new = acc(x), dacc(x, dx)
+        v = v + 0.5 * (a + a_new) * dt
+        dv = dv + 0.5 * (da + da_new) * dt
+        a, da = a_new, da_new
+        xs.append(x); dxs.append(dx.copy())
+    return (np.array(xs), np.array(dxs)) if sens else np.array(xs)
+
+rng = np.random.default_rng(0)
+data = simulate(k_true, g_true) + rng.normal(0, 0.005, steps + 1)
+
+def loss_and_grad(p):
+    xs, J = simulate(*p, sens=True)
+    r = xs - data
+    return 0.5 * np.mean(r ** 2), J.T @ r / r.size, r, J
+
+p = np.array([1.0, 1.5])
+L, grad, _, _ = loss_and_grad(p)
+h = 1e-6
+fd = [(loss_and_grad(p + h * e)[0] - loss_and_grad(p - h * e)[0]) / (2 * h) for e in np.eye(2)]
+print(&quot;analytic grad:&quot;, grad.round(8), &quot; finite diff:&quot;, np.round(fd, 8))
+
+for it in range(12):
+    L, grad, r, J = loss_and_grad(p)
+    step = np.linalg.solve(J.T @ J + 1e-8 * np.eye(2), J.T @ r)
+    p = p - step
+    if it % 3 == 0 or it == 11:
+        print(f&quot;iter {it:2d}  loss {L:.3e}  k = {p[0]:.4f}  g = {p[1]:.4f}&quot;)
+print(&quot;true:&quot;, k_true, g_true)</textarea></div>
+<ul>
+<li><strong>L3–L4</strong> Time step, number of steps and the true (hidden) parameters.</li>
+<li><strong>L6–L8</strong> The simulator state is (x, v); alongside it we carry <strong>sensitivities</strong> dx = ∂x/∂(k, g) and dv = ∂v/∂(k, g), two-component vectors starting at zero (initial conditions don't depend on the parameters).</li>
+<li><strong>L9–L10</strong> Acceleration a(x) = −kx − gx³, and its total derivative with respect to (k, g): the explicit part (−x, −x³) plus ∂a/∂x · dx (chain rule through the state). This is forward-mode autodiff written by hand for the integrator.</li>
+<li><strong>L11–L12</strong> Initial acceleration and the trajectory/sensitivity history.</li>
+<li><strong>L13–L20</strong> Velocity Verlet: position update, new acceleration, velocity update with the averaged acceleration. Each line has a sensitivity twin obtained by differentiating it — so the derivatives are <strong>exact for the discrete scheme</strong>, not the continuous ODE.</li>
+<li><strong>L21</strong> Return the trajectory, and optionally the Jacobian J[t] = ∂x_t/∂(k, g) (shape 601 × 2).</li>
+<li><strong>L23–L24</strong> Noisy "experimental" data from the true parameters.</li>
+<li><strong>L26–L29</strong> Loss L = ½·mean(r²) with residual r = x(p) − data; its gradient is Jᵀr/N (chain rule through the residuals).</li>
+<li><strong>L31–L35</strong> Gradient check at a wrong starting point: analytic and finite-difference gradients agree to ~8 digits — always do this before trusting a hand-written derivative.</li>
+<li><strong>L37–L42</strong> Gauss–Newton: linearize x(p + δ) ≈ x(p) + Jδ and solve the 2×2 normal equations (with a tiny damping) for the step. With exact Jacobians it converges in a handful of iterations to k ≈ 2.0, g ≈ 0.5 (up to the noise).</li>
+<li>Frameworks automate exactly this: in JAX, <code>jax.jacfwd(simulate)</code> or <code>jax.grad(loss)</code> through a <code>lax.scan</code> loop gives the same numbers; reverse mode would be preferable with many parameters.</li>
+</ul></div></details>
+<h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
+<p><strong>Challenge 1 — Jacobian–vector vs vector–Jacobian.</strong> For f(x) = A·tanh(x) with A of shape (3, 1000), compute the full Jacobian by (a) 1000 forward-mode JVPs and (b) 3 reverse-mode VJPs, both analytically with NumPy, and confirm they agree. Explain the cost difference.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="n">A</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1000</span><span class="p">))</span>
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+</span><span class="ln"><span class="n">d</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">jvp</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">A</span> <span class="o">@</span> <span class="p">(</span><span class="n">d</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span>
+</span><span class="ln"><span class="n">vjp</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">u</span><span class="p">)</span> <span class="o">*</span> <span class="n">d</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">J_fwd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">jvp</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">1000</span><span class="p">)])</span>
+</span><span class="ln"><span class="n">J_rev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">vjp</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="n">J_fwd</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">J_fwd</span><span class="p">,</span> <span class="n">J_rev</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+
+rng = np.random.default_rng(0)
+A = rng.normal(size=(3, 1000))
+x = rng.normal(size=1000)
+d = 1 - np.tanh(x) ** 2
+
+jvp = lambda v: A @ (d * v)
+vjp = lambda u: (A.T @ u) * d
+
+J_fwd = np.column_stack([jvp(e) for e in np.eye(1000)])
+J_rev = np.vstack([vjp(e) for e in np.eye(3)])
+print(J_fwd.shape, np.allclose(J_fwd, J_rev))</textarea></div>
+<ul>
+<li><strong>L4–L6</strong> A map from 1000 inputs to 3 outputs; d is tanh′ at x (the diagonal of ∂tanh/∂x).</li>
+<li><strong>L8</strong> A JVP pushes an input direction v forward: J·v = A·(d ⊙ v) — one forward pass gives one <strong>column</strong>.</li>
+<li><strong>L9</strong> A VJP pulls an output direction u back: uᵀJ = (Aᵀu) ⊙ d — one reverse pass gives one <strong>row</strong>.</li>
+<li><strong>L11–L12</strong> 1000 JVPs (one per input basis vector) vs 3 VJPs (one per output) build the same 3×1000 Jacobian.</li>
+<li><strong>L13</strong> Prints <code>(3, 1000) True</code>. Reverse mode wins when outputs ≪ inputs (losses, energies); forward mode when inputs ≪ outputs.</li>
+</ul></div></details>
+<p><strong>Challenge 2 — Forces by autodiff.</strong> Using the <code>Value</code> engine of §29.3 (re-declared compactly), compute the Lennard-Jones energy of three atoms in 2-D and the forces as −∂E/∂coordinates; verify that the total force is zero (Newton's third law).</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span class="ln">
+</span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">V</span><span class="p">:</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">(),</span> <span class="n">g</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span> <span class="n">s</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">g</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">gf</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">g</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span> <span class="n">o</span> <span class="o">=</span> <span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span> <span class="k">else</span> <span class="n">V</span><span class="p">(</span><span class="n">o</span><span class="p">);</span> <span class="k">return</span> <span class="n">V</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">d</span> <span class="o">+</span> <span class="n">o</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">o</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">u</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span> <span class="n">o</span> <span class="o">=</span> <span class="n">o</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">V</span><span class="p">)</span> <span class="k">else</span> <span class="n">V</span><span class="p">(</span><span class="n">o</span><span class="p">);</span> <span class="k">return</span> <span class="n">V</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">d</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">o</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="n">u</span> <span class="o">*</span> <span class="n">o</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">u</span> <span class="o">*</span> <span class="n">s</span><span class="o">.</span><span class="n">d</span><span class="p">))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span> <span class="k">return</span> <span class="n">V</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">d</span> <span class="o">**</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,),</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="p">(</span><span class="n">u</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="n">s</span><span class="o">.</span><span class="n">d</span> <span class="o">**</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),))</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span> <span class="k">return</span> <span class="n">s</span> <span class="o">+</span> <span class="n">o</span> <span class="o">*</span> <span class="o">-</span><span class="mi">1</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">backward</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">order</span><span class="p">,</span> <span class="n">seen</span> <span class="o">=</span> <span class="p">[],</span> <span class="nb">set</span><span class="p">()</span>
+</span><span class="ln">        <span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+</span><span class="ln">                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">n</span><span class="p">));</span> <span class="p">[</span><span class="n">visit</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">n</span><span class="o">.</span><span class="n">p</span><span class="p">];</span> <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span><span class="ln">        <span class="n">visit</span><span class="p">(</span><span class="n">s</span><span class="p">);</span> <span class="n">s</span><span class="o">.</span><span class="n">g</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span class="ln">        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+</span><span class="ln">            <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">gf</span><span class="p">:</span>
+</span><span class="ln">                <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">gq</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="o">.</span><span class="n">gf</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">g</span><span class="p">)):</span> <span class="n">q</span><span class="o">.</span><span class="n">g</span> <span class="o">+=</span> <span class="n">gq</span>
+</span><span class="ln">
+</span><span class="ln"><span class="n">pos</span> <span class="o">=</span> <span class="p">[[</span><span class="n">V</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">V</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)],</span> <span class="p">[</span><span class="n">V</span><span class="p">(</span><span class="mf">1.1</span><span class="p">),</span> <span class="n">V</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)],</span> <span class="p">[</span><span class="n">V</span><span class="p">(</span><span class="mf">0.4</span><span class="p">),</span> <span class="n">V</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)]]</span>
+</span><span class="ln"><span class="n">E</span> <span class="o">=</span> <span class="n">V</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">r2</span> <span class="o">=</span> <span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">pos</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">pos</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">pos</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span class="ln">        <span class="n">E</span> <span class="o">=</span> <span class="n">E</span> <span class="o">+</span> <span class="p">(</span><span class="n">r2</span> <span class="o">**</span> <span class="o">-</span><span class="mi">6</span> <span class="o">-</span> <span class="n">r2</span> <span class="o">**</span> <span class="o">-</span><span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span>
+</span><span class="ln"><span class="n">E</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</span><span class="ln"><span class="n">F</span> <span class="o">=</span> <span class="p">[[</span><span class="o">-</span><span class="n">c</span><span class="o">.</span><span class="n">g</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">atom</span><span class="p">]</span> <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">pos</span><span class="p">]</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"E = </span><span class="si">{</span><span class="n">E</span><span class="o">.</span><span class="n">d</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"forces:"</span><span class="p">,</span> <span class="p">[[</span><span class="nb">round</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">atom</span><span class="p">]</span> <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">F</span><span class="p">])</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"sum of forces:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">F</span><span class="p">),</span> <span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)])</span>
+</span></code></pre><textarea class="raw" hidden>import math
+
+class V:
+    def __init__(s, d, p=(), g=None): s.d, s.g, s.p, s.gf = float(d), 0.0, p, g
+    def __add__(s, o): o = o if isinstance(o, V) else V(o); return V(s.d + o.d, (s, o), lambda u: (u, u))
+    def __mul__(s, o): o = o if isinstance(o, V) else V(o); return V(s.d * o.d, (s, o), lambda u: (u * o.d, u * s.d))
+    def __pow__(s, k): return V(s.d ** k, (s,), lambda u: (u * k * s.d ** (k - 1),))
+    def __sub__(s, o): return s + o * -1
+    def backward(s):
+        order, seen = [], set()
+        def visit(n):
+            if id(n) not in seen:
+                seen.add(id(n)); [visit(q) for q in n.p]; order.append(n)
+        visit(s); s.g = 1.0
+        for n in reversed(order):
+            if n.gf:
+                for q, gq in zip(n.p, n.gf(n.g)): q.g += gq
+
+pos = [[V(0.0), V(0.0)], [V(1.1), V(0.1)], [V(0.4), V(1.0)]]
+E = V(0.0)
+for i in range(3):
+    for j in range(i + 1, 3):
+        r2 = (pos[i][0] - pos[j][0]) ** 2 + (pos[i][1] - pos[j][1]) ** 2
+        E = E + (r2 ** -6 - r2 ** -3) * 4
+E.backward()
+F = [[-c.g for c in atom] for atom in pos]
+print(f&quot;E = {E.d:.6f}&quot;)
+print(&quot;forces:&quot;, [[round(f, 5) for f in atom] for atom in F])
+print(&quot;sum of forces:&quot;, [round(sum(f[k] for f in F), 12) for k in range(2)])</textarea></div>
+<ul>
+<li><strong>L3–L17</strong> A compact reverse-mode engine: each node stores parents and a function mapping its upstream gradient to its parents' contributions; <code>backward</code> is the same topological sweep as §29.3.</li>
+<li><strong>L19</strong> Three atoms with differentiable coordinates.</li>
+<li><strong>L20–L24</strong> Pair energy 4(r⁻¹² − r⁻⁶) written with r² (avoids a square root): (r²)⁻⁶ = r⁻¹².</li>
+<li><strong>L25–L26</strong> One backward pass gives ∂E/∂ every coordinate; forces are the negatives.</li>
+<li><strong>L29</strong> The forces sum to zero (to rounding) — translation invariance of E implies Newton's third law, a built-in consistency check on autodiff forces.</li>
+</ul></div></details>
+<p><strong>Challenge 3 — Learning-rate stability.</strong> For gradient descent on f(x) = ½λx², show analytically and numerically that it converges iff 0 &lt; η &lt; 2/λ, and connect this to choosing learning rates by the largest Hessian eigenvalue.</p>
+<details class="answer"><summary>Solution</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="n">lam</span> <span class="o">=</span> <span class="mf">4.0</span>
+</span><span class="ln"><span class="k">for</span> <span class="n">eta</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">):</span>
+</span><span class="ln">    <span class="n">x</span> <span class="o">=</span> <span class="mf">1.0</span>
+</span><span class="ln">    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>
+</span><span class="ln">        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">eta</span> <span class="o">*</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">x</span>
+</span><span class="ln">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"eta=</span><span class="si">{</span><span class="n">eta</span><span class="si">:</span><span class="s2">&lt;5</span><span class="si">}</span><span class="s2"> factor=</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">eta</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lam</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">  |x_50|=</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre><textarea class="raw" hidden>lam = 4.0
+for eta in (0.1, 0.45, 0.5, 0.55):
+    x = 1.0
+    for _ in range(50):
+        x = x - eta * lam * x
+    print(f&quot;eta={eta:&lt;5} factor={1 - eta * lam:+.2f}  |x_50|={abs(x):.2e}&quot;)</textarea></div>
+<ul>
+<li><strong>L1</strong> Curvature λ (the Hessian eigenvalue of this 1-D quadratic).</li>
+<li><strong>L2–L5</strong> Each step multiplies x by (1 − ηλ), so x_n = (1 − ηλ)ⁿ x₀.</li>
+<li><strong>L6</strong> Converges iff |1 − ηλ| &lt; 1 ⇔ 0 &lt; η &lt; 2/λ = 0.5: η = 0.1 and 0.45 converge (0.45 oscillates, factor −0.8), η = 0.5 gives factor −1 (bounces forever, |x| = 1), η = 0.55 diverges. For a multivariate loss the condition uses the <strong>largest</strong> Hessian eigenvalue, while convergence speed is limited by the smallest — the condition number again (§26.1), and the reason adaptive optimizers (Adam) and preconditioning exist.</li>
+</ul></div></details>
+  <div class="module-done"><button class="btn" id="mark-done" data-mod="29-autodiff-gpu-and-ml-tensors">Mark module as completed ✓</button></div>
+  <nav class="prevnext"><a class="prev" href="28-advanced-typing-and-validation.html">← 28. Advanced Typing &amp; Data Validation</a><a class="next" href="../progress.html">See your progress →</a></nav>
+</article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/visualizer.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

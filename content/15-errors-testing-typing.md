@@ -391,6 +391,75 @@ Which statements about Python type hints are true?
 > mypy is a static analyser. It reads the code without running it.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Validate and raise precise errors
+Write `make_config(dt, steps, method)` that returns a dict but validates its inputs. `dt` must be a positive number (`TypeError` for a non-number, `ValueError` for ≤ 0). `steps` must be an int ≥ 1 (`bool` is rejected with `TypeError`). `method` must be one of `{"euler", "verlet"}` (`ValueError` listing the options).
+```python starter
+def make_config(dt, steps, method):
+    return {"dt": dt, "steps": steps, "method": method}
+```
+```python solution
+def make_config(dt, steps, method):
+    if isinstance(dt, bool) or not isinstance(dt, (int, float)):
+        raise TypeError(f"dt must be a number, got {type(dt).__name__}")
+    if dt <= 0:
+        raise ValueError("dt must be positive")
+    if isinstance(steps, bool) or not isinstance(steps, int):
+        raise TypeError("steps must be an int")
+    if steps < 1:
+        raise ValueError("steps must be >= 1")
+    options = {"euler", "verlet"}
+    if method not in options:
+        raise ValueError(f"method must be one of {sorted(options)}, got {method!r}")
+    return {"dt": float(dt), "steps": steps, "method": method}
+```
+```python tests
+assert make_config(0.1, 10, "verlet") == {"dt": 0.1, "steps": 10, "method": "verlet"}
+def raises(exc, *args):
+    try:
+        make_config(*args)
+    except exc:
+        return True
+    return False
+assert raises(TypeError, "0.1", 10, "euler")
+assert raises(ValueError, -1, 10, "euler")
+assert raises(TypeError, 0.1, True, "euler"), "bool is not a valid step count"
+assert raises(ValueError, 0.1, 0, "euler")
+assert raises(ValueError, 0.1, 5, "rk4")
+```
+:::
+
+:::exercise Write the tests: a property checker
+Write `check_sort(fn, trials=500)`. It tests a sorting function against random integer lists (seed 0), checking that the output is ordered **and** is a permutation of the input. It returns the first failing input list, or `None` if `fn` passes every trial.
+```python starter
+def check_sort(fn, trials=500):
+    return None
+```
+```python solution
+import random
+from collections import Counter
+
+def check_sort(fn, trials=500):
+    rng = random.Random(0)
+    for _ in range(trials):
+        xs = [rng.randint(-5, 5) for _ in range(rng.randint(0, 8))]
+        out = fn(list(xs))
+        if any(a > b for a, b in zip(out, out[1:])) or Counter(out) != Counter(xs):
+            return xs
+    return None
+```
+```python tests
+assert check_sort(sorted) is None
+assert check_sort(lambda xs: sorted(set(xs))) is not None, "dropping duplicates must be caught"
+assert check_sort(lambda xs: xs) is not None, "an identity 'sort' must be caught"
+bad = check_sort(lambda xs: sorted(xs)[:-1] if len(xs) > 3 else sorted(xs))
+assert bad is not None and len(bad) > 3
+```
+:::
+
 ## Module project: a fully tested numerical root finder
 
 **Goal.** Implement `find_root(f, a, b, *, tol=1e-12, max_iter=100, method="brent-lite")` supporting `"bisection"` and `"newton"` (with a numerical derivative) and a hybrid `"brent-lite"` (a Newton step if it stays inside the bracket, otherwise bisection). Requirements: type hints, custom exceptions (`BracketError` when f(a) and f(b) have the same sign, `ConvergenceError`), logging at DEBUG level, and a **test suite** (plain functions using assert, runnable without pytest here) covering correctness, edge cases, error paths and a property test on random cubic polynomials.

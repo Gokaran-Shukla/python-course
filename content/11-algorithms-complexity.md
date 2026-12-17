@@ -394,6 +394,60 @@ Why does greedy "largest coin first" fail for coins {1, 3, 4} and amount 6?
 > Greedy works for "canonical" coin systems like {1, 5, 10, 25}, but not in general. DP is always correct.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Binary search for the first occurrence
+Write `first_index(a, x)`. It returns the index of the **first** occurrence of `x` in the sorted list `a`, or -1 if `x` is absent. It must be O(log n): no `in`, `index` or linear scans, and no `bisect` module.
+```python starter
+def first_index(a, x):
+    return a.index(x) if x in a else -1
+```
+```python solution
+def first_index(a, x):
+    lo, hi = 0, len(a)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if a[mid] < x:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo if lo < len(a) and a[lo] == x else -1
+```
+```python tests
+assert first_index([1, 2, 2, 2, 5], 2) == 1
+assert first_index([1, 2, 2, 2, 5], 5) == 4
+assert first_index([1, 2, 2, 2, 5], 3) == -1
+assert first_index([], 1) == -1
+assert ".index(" not in __SOURCE__ and " in a" not in __SOURCE__ and "bisect" not in __SOURCE__, "implement the binary search yourself"
+```
+:::
+
+:::exercise Longest common subsequence
+Write `lcs(a, b)`. It returns the **length** of the longest common subsequence of two strings, using dynamic programming in O(len(a)·len(b)) time.
+```python starter
+def lcs(a, b):
+    return 0
+```
+```python solution
+def lcs(a, b):
+    prev = [0] * (len(b) + 1)
+    for ca in a:
+        cur = [0]
+        for j, cb in enumerate(b, 1):
+            cur.append(prev[j - 1] + 1 if ca == cb else max(prev[j], cur[j - 1]))
+        prev = cur
+    return prev[-1]
+```
+```python tests
+assert lcs("ABCBDAB", "BDCABA") == 4
+assert lcs("", "abc") == 0
+assert lcs("GATTACA", "GCATGCU") == 4
+assert lcs("x" * 300, "x" * 300) == 300
+```
+:::
+
 ## Module project: an empirical complexity analyser
 
 **Goal.** Write `estimate_exponent(func, make_input, sizes)`. It times `func` on inputs of increasing size, fits a straight line to log(time) against log(n) by least squares (write the fit yourself), and returns the slope. Use it to show:

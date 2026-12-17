@@ -307,6 +307,62 @@ Which are lazy (produce items on demand)?
 > `sorted` must materialise everything, so it would never finish on an infinite iterator.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise A lazy batching generator
+Write a generator `batched(iterable, n)`. It yields tuples of up to `n` items. It must be **lazy**: it must work on an infinite iterator, and it must never pull more items than it needs. Don't use `itertools.batched`.
+```python starter
+def batched(iterable, n):
+    # Hint: get an iterator with iter(), then take n items at a time with itertools.islice
+    ...
+```
+```python solution
+from itertools import islice
+
+def batched(iterable, n):
+    it = iter(iterable)
+    while True:
+        chunk = tuple(islice(it, n))
+        if not chunk:
+            return
+        yield chunk
+```
+```python tests
+assert list(batched(range(7), 3)) == [(0, 1, 2), (3, 4, 5), (6,)]
+from itertools import count
+g = batched(count(), 2)
+assert next(g) == (0, 1) and next(g) == (2, 3), "must work lazily on an infinite iterator"
+import types
+assert isinstance(batched([], 2), types.GeneratorType), "batched must be a generator function"
+assert list(batched([], 2)) == []
+```
+:::
+
+:::exercise Running mean pipeline
+Write a generator `running_mean(values)`. It yields the mean of all values seen so far after each new value, in O(1) memory.
+```python starter
+def running_mean(values):
+    seen = []
+    for v in values:
+        seen.append(v)
+        yield sum(seen) / len(seen)
+```
+```python solution
+def running_mean(values):
+    total = 0.0
+    for n, v in enumerate(values, 1):
+        total += v
+        yield total / n
+```
+```python tests
+assert list(running_mean([2, 4, 6])) == [2.0, 3.0, 4.0]
+assert list(running_mean([])) == []
+assert "append" not in __SOURCE__ and "list(" not in __SOURCE__, "keep O(1) memory: no stored history"
+```
+:::
+
 ## Module project: a streaming statistics engine for huge files
 
 **Goal.** Write a pipeline that processes a (simulated) 5-million-line molecular-dynamics log in **constant memory**. Requirements:

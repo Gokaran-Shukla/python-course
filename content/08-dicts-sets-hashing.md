@@ -314,6 +314,54 @@ Which tools give O(1) average-time membership tests?
 > Counter is a dict subclass. Lists require a linear scan.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Word frequency, top k
+Write `top_words(text, k)`. It returns the `k` most frequent words (lower-cased, letters and apostrophes only) as `(word, count)` pairs, sorted by count descending, then word ascending.
+```python starter
+def top_words(text, k):
+    return []
+```
+```python solution
+import re
+from collections import Counter
+
+def top_words(text, k):
+    counts = Counter(re.findall(r"[a-z']+", text.lower()))
+    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
+```
+```python tests
+t = "The cat and the hat. The bat? And THE end!"
+assert top_words(t, 2) == [("the", 4), ("and", 2)]
+assert top_words(t, 3)[2] == ("bat", 1), "ties broken alphabetically"
+assert top_words("", 3) == []
+```
+:::
+
+:::exercise Invert a mapping
+Write `invert(d)`. It inverts a dict whose values may repeat: each value maps to a **sorted list** of the keys that had it. The values must be hashable.
+```python starter
+def invert(d):
+    return {v: k for k, v in d.items()}
+```
+```python solution
+from collections import defaultdict
+
+def invert(d):
+    out = defaultdict(list)
+    for k, v in d.items():
+        out[v].append(k)
+    return {v: sorted(ks) for v, ks in out.items()}
+```
+```python tests
+assert invert({"Fe": "metal", "Cu": "metal", "Si": "semi", "Ge": "semi", "O": "gas"}) == \
+    {"metal": ["Cu", "Fe"], "semi": ["Ge", "Si"], "gas": ["O"]}
+assert invert({}) == {}
+```
+:::
+
 ## Module project: implement a hash map with open addressing
 
 **Goal.** Build `HashMap` from scratch, with `__setitem__`, `__getitem__`, `__delitem__`, `__contains__`, `__len__` and `__iter__` (insertion order is not required). Use linear probing, tombstones for deletion, and resize to 2× when the load factor (live + tombstones) exceeds ⅔. Instrument it to count **probes**, and measure the average probes per lookup at load factors 0.25, 0.5, 0.66 and 0.9 (disable resizing for the experiment).

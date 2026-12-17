@@ -386,6 +386,87 @@ Which patterns can leak memory in a long-running Python process?
 > Locals die with the frame when the function returns (unless captured by closures, generators or tracebacks).
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Deep size, counting shared objects once
+Write `deep_size(obj)`. It returns the total `sys.getsizeof` of `obj` and everything reachable through lists, tuples, sets, frozensets and dicts (keys and values), counting each object **once** by `id`, so it is safe on cycles.
+```python starter
+import sys
+
+def deep_size(obj):
+    return sys.getsizeof(obj)
+```
+```python solution
+import sys
+
+def deep_size(obj):
+    seen, stack, total = set(), [obj], 0
+    while stack:
+        o = stack.pop()
+        if id(o) in seen:
+            continue
+        seen.add(id(o))
+        total += sys.getsizeof(o)
+        if isinstance(o, dict):
+            stack.extend(o.keys()); stack.extend(o.values())
+        elif isinstance(o, (list, tuple, set, frozenset)):
+            stack.extend(o)
+    return total
+```
+```python tests
+import sys
+x = [1.5]
+assert deep_size(x) == sys.getsizeof(x) + sys.getsizeof(1.5)
+shared = [0.25] * 100
+assert deep_size(shared) == sys.getsizeof(shared) + sys.getsizeof(0.25), "shared objects count once"
+loop = []; loop.append(loop)
+assert deep_size(loop) == sys.getsizeof(loop), "must survive cycles"
+d = {"k": [1, 2]}
+assert deep_size(d) > sys.getsizeof(d)
+```
+:::
+
+:::exercise A cache that doesn't leak
+Write `class Registry` with `get(name, factory)`. It returns the cached object for `name`, or calls `factory()` to create one and caches it. The cache must hold objects **weakly**, so an object nobody else uses disappears from the cache. Also provide `__len__`.
+```python starter
+class Registry:
+    def __init__(self):
+        self._cache = {}
+    def get(self, name, factory):
+        if name not in self._cache:
+            self._cache[name] = factory()
+        return self._cache[name]
+    def __len__(self):
+        return len(self._cache)
+```
+```python solution
+import weakref
+
+class Registry:
+    def __init__(self):
+        self._cache = weakref.WeakValueDictionary()
+    def get(self, name, factory):
+        obj = self._cache.get(name)
+        if obj is None:
+            obj = factory()
+            self._cache[name] = obj
+        return obj
+    def __len__(self):
+        return len(self._cache)
+```
+```python tests
+import gc
+class Thing: pass
+reg = Registry()
+a = reg.get("a", Thing); b = reg.get("a", Thing)
+assert a is b and len(reg) == 1
+del a, b; gc.collect()
+assert len(reg) == 0, "unused objects must be released"
+```
+:::
+
 ## Module project: a memory-diet for a particle simulation
 
 **Goal.** A naive simulation stores 200 000 particles as instances with a `__dict__` and a history list of every step's positions. Measure it with `tracemalloc`, then apply three optimisations and measure each:

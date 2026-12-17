@@ -308,6 +308,78 @@ What does `action="store_true"` do for an argparse option such as `--dry-run`?
 > `action="count"` counts repeated flags, which is useful for `-v`/`-vv`/`-vvv` verbosity.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Atomic JSON writer
+Write `save_json(path, data)`. It writes JSON **atomically**: write to a temporary file in the same directory, then `os.replace` it over the target. If serialisation fails, the original file must be untouched and no temporary file may be left behind.
+```python starter
+import json
+
+def save_json(path, data):
+    with open(path, "w") as f:
+        json.dump(data, f)
+```
+```python solution
+import json, os, tempfile
+
+def save_json(path, data):
+    d = os.path.dirname(os.path.abspath(path))
+    fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+```
+```python tests
+import os, json, tempfile
+d = tempfile.mkdtemp(); p = os.path.join(d, "r.json")
+save_json(p, {"a": 1})
+assert json.load(open(p)) == {"a": 1}
+try:
+    save_json(p, {"bad": {1, 2}})
+except TypeError:
+    pass
+assert json.load(open(p)) == {"a": 1}, "a failed save must not corrupt the existing file"
+assert os.listdir(d) == ["r.json"], f"leftover files: {os.listdir(d)}"
+```
+:::
+
+:::exercise Summarise a CSV with the csv module
+Write `column_means(text)`. It takes CSV **text** with a header row, and returns a dict mapping each numeric column to its mean. A column counts as numeric if every non-empty value in it parses as a float. Ignore empty cells.
+```python starter
+def column_means(text):
+    return {}
+```
+```python solution
+import csv, io
+
+def column_means(text):
+    rows = list(csv.DictReader(io.StringIO(text)))
+    out = {}
+    for col in (rows[0].keys() if rows else []):
+        vals = [r[col] for r in rows if r[col] not in ("", None)]
+        try:
+            nums = [float(v) for v in vals]
+        except ValueError:
+            continue
+        if nums:
+            out[col] = sum(nums) / len(nums)
+    return out
+```
+```python tests
+t = "name,T,E\na,300,-1.5\nb,310,\nc,320,-2.5\n"
+assert column_means(t) == {"T": 310.0, "E": -2.0}
+assert column_means("x,y\n") == {}
+assert column_means('s,v\n"a,b",1\nc,3\n') == {"v": 2.0}, "quoted commas must be handled by csv"
+```
+:::
+
 ## Module project: `datasum`, a small, installable data-summary tool
 
 **Goal.** Create a mini package in a temporary directory with this layout: `datasum/__init__.py`, `datasum/core.py` (`summarise(path)` returns the row count and the per-column mean, min and max for numeric CSV columns), and `datasum/cli.py` (argparse: `datasum FILE [--columns a,b] [--json]`). Make it runnable with `python -m datasum`, and write the `pyproject.toml`. Then run it on a generated CSV through a **subprocess**, exactly as a user would.

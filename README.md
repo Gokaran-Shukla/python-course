@@ -1,14 +1,15 @@
 # Python Mastery: from first principles to research level
 
-An exhaustive, interactive, open Python course in **22 modules (~160 hours)**. It takes you from your first `print` to CPython internals, memory allocators, high-performance NumPy and research-grade software engineering.
+An exhaustive, interactive, open Python course in **29 modules (~216 hours)**. It takes you from your first `print` to CPython internals, memory allocators, high-performance NumPy, pandas/Matplotlib/SciPy, HDF5, typed and validated code, automatic differentiation and GPUs, and research-grade software engineering.
 
 **▶ Open the course website: https://gokaran-shukla.github.io/python-course/**
 
 ## What makes it different
 
-- **Run and edit every example in your browser.** Real CPython, compiled to WebAssembly (Pyodide), runs in a background worker, so infinite loops can be stopped and never freeze the page. NumPy loads automatically when imported.
+- **Run and edit every example in your browser.** Real CPython, compiled to WebAssembly (Pyodide), runs in a background worker, so infinite loops can be stopped and never freeze the page. NumPy, pandas, SciPy, Matplotlib (figures appear under the output), h5py and pydantic load automatically when imported.
 - **🧠 Memory visualizer.** Step through code and watch names, frames and heap objects, with arrows showing which name refers to which object. Aliasing, copying, mutable defaults, recursion and linked lists finally become visible.
-- **A quiz after every concept** (196 questions, single-answer and multiple-answer), each with an explanation.
+- **A quiz after every concept** (266 questions, single-answer and multiple-answer), each with an explanation.
+- **58 auto-graded coding exercises** (two per module): write code in the browser, press ▶ Run tests, and see exactly which tests pass.
 - **A guided project after every module**, plus **challenge problems with full line-by-line solutions**.
 - **Deliberate weighting:** almost half the course covers the memory model, data structures, algorithms, memory management and high-performance computing.
 - **Practice Arena:** random exams drawn from the whole course, plus a personal review deck of the questions you got wrong.
@@ -41,6 +42,13 @@ An exhaustive, interactive, open Python course in **22 modules (~160 hours)**. I
 | 20 | Concurrency and Parallelism: Threads, Processes, asyncio, the GIL | Expert |
 | 21 | ★ High-Performance Scientific Python: NumPy Internals, Vectorisation, Numba | Expert |
 | 22 | ★ Research Software Engineering and Capstone (a tested MD engine) | Research |
+| 23 | The Standard Library Tour: datetime, enum, subprocess, sqlite3, hashing, web APIs | Researcher |
+| 24 | ★ Data Analysis with pandas | Researcher |
+| 25 | ★ Publication-Quality Figures with Matplotlib | Researcher |
+| 26 | ★ Scientific Computing with SciPy | Researcher |
+| 27 | Research Data & Tooling: HDF5, Formats, git, Jupyter | Researcher |
+| 28 | Advanced Typing & Data Validation (generics, Protocols, pydantic) | Researcher |
+| 29 | ★ Autodiff, GPUs & Tensor Frameworks (PyTorch, JAX, CuPy) | Researcher |
 
 ## Repository layout
 
@@ -48,7 +56,7 @@ An exhaustive, interactive, open Python course in **22 modules (~160 hours)**. I
 content/        course source: one Markdown file per module (+ study plan, cheat sheet)
 assets/         front-end: app.js, visualizer.js, py-worker.js (Pyodide), tracer.py, style.css
 tools/build.py  static-site generator  ->  docs/  (served by GitHub Pages)
-tools/check.py  executes every code example and validates line references in answers
+tools/check.py  executes every code example, validates every exercise and line references in answers
 docs/           the generated website (do not edit by hand)
 ```
 
@@ -64,12 +72,18 @@ Question                          markdown (hidden until clicked)  callout box
 - [x] right
 > explanation
 :::
+
+:::exercise Title
+```python starter      ```python solution      ```python tests
+...                    ...                     assert ...  (one test per statement)
+```                    ```                     ```
+:::
 ````
 
 ### Build locally
 
 ```bash
-python3 -m pip install markdown pygments numpy
+python3 -m pip install markdown pygments numpy pandas scipy matplotlib h5py pydantic
 python3 tools/check.py        # run every example
 python3 tools/build.py        # generate docs/
 python3 -m http.server -d docs 8000   # open http://localhost:8000

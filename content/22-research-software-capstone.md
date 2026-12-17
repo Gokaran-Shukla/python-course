@@ -37,6 +37,15 @@ Where should the core numerical logic of a research project live?
 > Separating library code from exploration makes it testable, reusable and reviewable.
 :::
 
+:::quiz multi
+Why prefer a `src/` layout with `pip install -e .` over importing scripts from the working directory?
+- [x] Tests import the installed package, catching missing files or bad package configuration
+- [x] Code is importable from anywhere (notebooks, scripts, other projects)
+- [ ] It makes the code run faster
+- [x] Dependencies are declared in `pyproject.toml` and installed with the package
+> The src layout prevents accidentally importing the un-installed source tree.
+:::
+
 ## 22.2 Reproducibility: seeds, environments, provenance
 
 Three things must be pinned for someone (including future you) to reproduce a result: **code version**, **environment** and **inputs, including random seeds**.
@@ -80,6 +89,15 @@ Which practices improve reproducibility?
 - [ ] Relying on the global random state set somewhere at import time
 - [x] Spawning independent child generators for parallel workers
 > Hidden global state is the enemy of reproducibility, especially with parallelism.
+:::
+
+:::quiz single
+Which practice best makes a stochastic simulation reproducible?
+- [ ] Calling `np.random.seed(42)` somewhere in a module
+- [x] Creating one `np.random.default_rng(seed)` from a recorded seed and passing it (or spawned children) explicitly to every function that draws random numbers
+- [ ] Using `time.time()` as the seed
+- [ ] Avoiding random numbers
+> Explicit generator objects make the random stream part of the function's inputs, and the seed is saved with the results.
 :::
 
 ## 22.3 Testing numerical code
@@ -132,6 +150,15 @@ Halving the time step reduces the error of a method by a factor of ~8. What is i
 > error ∝ dtᵖ, so the ratio 2ᵖ = 8 gives p = 3.
 :::
 
+:::quiz multi
+Good tests for numerical code include…
+- [x] Comparisons against analytic results in limiting cases
+- [x] Checks of conserved quantities and symmetries (energy, momentum, invariance)
+- [x] Convergence-order tests (error shrinks as h^p when the step is refined)
+- [ ] `assert result == 0.30000000000000004`
+> Compare floats with tolerances (`np.allclose`, `pytest.approx`), never exact equality of computed values.
+:::
+
 ## 22.4 Documentation, style and code review
 
 - **Docstrings** (NumPy style) on every public function: a summary, the parameters with **units**, the return values, any exceptions raised, and a short example. Tools such as Sphinx and mkdocstrings turn them into websites.
@@ -177,6 +204,15 @@ What does `doctest` do with the `>>>` lines in a docstring?
 > Executable documentation stays correct, because it is tested.
 :::
 
+:::quiz single
+In code review of research software, which comment is most valuable?
+- [ ] "Rename `x` to `xx`."
+- [x] "This loop mixes units: `E` is in eV here but Hartree in `relax()`; please convert at the boundary and add a test."
+- [ ] "I would have used tabs."
+- [ ] "Looks good."
+> Prioritise correctness, units, numerical stability and tests over style — let formatters (ruff/black) handle style.
+:::
+
 ## 22.5 Continuous integration and releases
 
 A CI workflow runs the tests on every push and pull request, across Python versions and operating systems:
@@ -214,6 +250,64 @@ Which belong in a healthy research-software release process?
 - [x] A citable archive (e.g. a Zenodo DOI) and a CITATION.cff
 - [ ] Emailing zip files of the code to collaborators
 > Automation and citability make your software trustworthy and creditable.
+:::
+
+:::quiz multi
+What should a CI pipeline for a scientific package do on every push?
+- [x] Run the test suite on several Python versions/operating systems
+- [x] Run linters and type checks
+- [x] Build the package (and docs) to catch packaging errors
+- [ ] Run the full 3-day production simulation
+> Keep CI fast; run expensive validation on a schedule or before releases.
+:::
+
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Observed convergence order
+Write `observed_order(errors, hs)`. It estimates the convergence order p from pairs of consecutive (error, step size) values, using p = log(e₁/e₂)/log(h₁/h₂). It returns the list of estimates rounded to 2 decimals.
+```python starter
+def observed_order(errors, hs):
+    return []
+```
+```python solution
+import math
+
+def observed_order(errors, hs):
+    return [round(math.log(errors[i] / errors[i + 1]) / math.log(hs[i] / hs[i + 1]), 2)
+            for i in range(len(errors) - 1)]
+```
+```python tests
+hs = [0.1, 0.05, 0.025]
+assert observed_order([h ** 2 for h in hs], hs) == [2.0, 2.0]
+assert observed_order([3 * h ** 4 for h in hs], hs) == [4.0, 4.0]
+assert observed_order([1e-3, 5e-4], [0.2, 0.1]) == [1.0]
+```
+:::
+
+:::exercise Reproducible random streams
+Write `make_streams(seed, n)`. It returns `n` independent NumPy `Generator` objects derived from one seed, using `np.random.SeedSequence(seed).spawn(n)`. Calling it again with the same seed must reproduce exactly the same streams, and different streams must differ.
+```python starter
+import numpy as np
+
+def make_streams(seed, n):
+    return [np.random.default_rng() for _ in range(n)]
+```
+```python solution
+import numpy as np
+
+def make_streams(seed, n):
+    return [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(n)]
+```
+```python tests
+import numpy as np
+a = [g.random(3) for g in make_streams(42, 4)]
+b = [g.random(3) for g in make_streams(42, 4)]
+assert all(np.array_equal(x, y) for x, y in zip(a, b)), "same seed must reproduce the streams"
+assert not np.array_equal(a[0], a[1]), "streams must differ from each other"
+assert len(make_streams(1, 7)) == 7
+```
 :::
 
 ## Capstone project: `mdlite`, a tested molecular-dynamics engine
@@ -537,7 +631,7 @@ for name, method in [("euler", euler), ("rk4", rk4)]:
 
 ## Where to go next
 
-You now have the full toolkit, from first principles to research-grade engineering. To keep growing:
+You now have the full toolkit, from first principles to research-grade engineering. **Part V** applies it to day-to-day science: the standard library (Module 23), pandas (24), Matplotlib figures (25), SciPy (26), research data, git and Jupyter (27), advanced typing and validation (28), and autodiff, GPUs and tensor frameworks (29). Beyond the course:
 
 - **Read great code:** the CPython standard library (`collections`, `functools`, `heapq` are short and beautiful), NumPy, scikit-learn, ASE, pymatgen.
 - **Contribute** to an open-source scientific package. Start with documentation or tests.

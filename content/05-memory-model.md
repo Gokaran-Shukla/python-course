@@ -399,6 +399,51 @@ Which of these increase the reference count of the object `obj`?
 > A deep copy creates *new* objects that refer to new things. The original gains no references from the copy (only temporarily from the call argument itself).
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Independent grid
+`make_grid(rows, cols, fill)` must return a list of lists in which **no two rows are the same object**. The tests check identity, not just values.
+```python starter
+def make_grid(rows, cols, fill=0):
+    return [[fill] * cols] * rows
+```
+```python solution
+def make_grid(rows, cols, fill=0):
+    return [[fill] * cols for _ in range(rows)]
+```
+```python tests
+g = make_grid(3, 4)
+assert g == [[0] * 4] * 3
+assert len({id(r) for r in g}) == 3, "rows must be distinct objects"
+g[0][0] = 9
+assert g[1][0] == 0, "changing one row must not change another"
+```
+:::
+
+:::exercise Who is aliased?
+Write `aliases(names)`, where `names` is a dict mapping a variable name to an object. Return a sorted list of sorted tuples of the names that refer to the **same object** (only groups of 2 or more). Use identity, not equality.
+```python starter
+def aliases(names):
+    return []
+```
+```python solution
+def aliases(names):
+    groups = {}
+    for name, obj in names.items():
+        groups.setdefault(id(obj), []).append(name)
+    return sorted(tuple(sorted(g)) for g in groups.values() if len(g) > 1)
+```
+```python tests
+a = [1]; b = a; c = [1]; d = c; e = {}
+assert aliases({"a": a, "b": b, "c": c, "d": d, "e": e}) == [("a", "b"), ("c", "d")]
+assert aliases({"x": [1], "y": [1]}) == [], "equal but distinct objects are not aliases"
+s = "shared"
+assert aliases({"p": s, "q": s, "r": s}) == [("p", "q", "r")]
+```
+:::
+
 ## Module project: write `deep_equal` and `my_deepcopy`
 
 **Goal.** Without using the `copy` module:

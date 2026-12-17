@@ -63,6 +63,23 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
     return meta, text
 
 
+def split_tests(lines: list[str]) -> list[str]:
+    """Split a tests block into individual tests: each top-level statement (plus its indented
+    continuation lines) is one test. Lines starting with '#' are ignored."""
+    tests: list[list[str]] = []
+    for ln in lines:
+        if not ln.strip() or ln.lstrip().startswith("#") and not ln.startswith(" "):
+            continue
+        cont = re.match(r"(except\b|else\s*:|elif\b|finally\s*:)", ln)
+        prev = tests[-1][-1] if tests else ""
+        if tests and (ln[0] in " \t" or cont or prev.lstrip().startswith("@")
+                      or prev.rstrip().endswith(("(", "[", "{", ",", "\\"))):
+            tests[-1].append(ln)
+        else:
+            tests.append([ln])
+    return ["\n".join(t) for t in tests]
+
+
 def slugify(s: str) -> str:
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"[^\w\s.-]", "", s).strip().lower()
@@ -83,6 +100,7 @@ class Renderer:
         self.quiz_count = 0
         self.code_count = 0
         self.quizzes: list[dict] = []
+        self.exercises: list[str] = []
         self.current_concept = ""
 
     # placeholder mechanism keeps our HTML away from the markdown converter
@@ -184,6 +202,8 @@ class Renderer:
     def block(self, kind: str, arg: str, inner: list[str]) -> str:
         if kind == "quiz":
             return self.quiz(arg or "single", inner)
+        if kind == "exercise":
+            return self.exercise(arg, inner)
         if kind == "answer":
             summary = html.escape(arg) if arg else "Show full answer (line by line)"
             return (f'<details class="answer"><summary>{summary}</summary>'
@@ -195,6 +215,47 @@ class Renderer:
             return (f'<aside class="callout {kind}"><div class="callout-title">{title}</div>'
                     f'{self.sub_render(inner)}</aside>')
         raise SyntaxError(f"{self.module_id}: unknown block :::{kind}")
+
+    def exercise(self, title: str, lines: list[str]) -> str:
+        """Auto-graded exercise: prompt + ```python starter / solution / tests blocks."""
+        eid = f"{self.module_id}-ex{len(self.exercises) + 1}"
+        self.exercises.append(eid)
+        parts: dict[str, list[str]] = {}
+        prompt: list[str] = []
+        i = 0
+        while i < len(lines):
+            m = re.match(r"^```python\s+(starter|solution|tests)\s*$", lines[i])
+            if m:
+                j = i + 1
+                body = []
+                while not lines[j].startswith("```"):
+                    body.append(lines[j]); j += 1
+                parts[m.group(1)] = body
+                i = j + 1
+                continue
+            prompt.append(lines[i]); i += 1
+        for need in ("starter", "solution", "tests"):
+            if need not in parts:
+                raise SyntaxError(f"{eid}: exercise missing ```python {need} block")
+        tests = split_tests(parts["tests"])
+        shown = [t for t in tests if re.search(r"\bassert\b", t)]
+        test_list = "".join(f"<li><code>{html.escape(t.splitlines()[0][:150])}</code></li>" for t in shown)
+        return (f'<div class="exercise" data-eid="{eid}">'
+                f'<div class="ex-head"><span class="ex-tag">Exercise · auto-graded</span>'
+                f'<span class="ex-title">{html.escape(title)}</span><span class="ex-status">not solved yet</span></div>'
+                f'<div class="ex-prompt">{self.sub_render(prompt)}</div>'
+                f'<textarea class="ex-starter" hidden>{html.escape(chr(10).join(parts["starter"]))}</textarea>'
+                f'<textarea class="ex-tests" hidden>{html.escape(json.dumps(tests))}</textarea>'
+                f'<div class="ex-editor-wrap"></div>'
+                f'<div class="ex-actions"><button class="btn ex-run">▶ Run tests</button>'
+                f'<button class="btn ghost ex-reset">↺ Reset</button>'
+                f'<span class="hint">Ctrl+Enter runs the tests · your code is saved in this browser</span></div>'
+                f'<div class="ex-results" hidden></div>'
+                f'<details class="answer"><summary>The {len(shown)} tests your code must pass</summary>'
+                f'<div class="answer-body"><ul>{test_list}</ul></div></details>'
+                f'<details class="answer"><summary>Reference solution (try first!)</summary><div class="answer-body">'
+                f'{self.code_block(chr(10).join(parts["solution"]), "python", "")}</div></details>'
+                f'</div>')
 
     def quiz(self, qtype: str, lines: list[str]) -> str:
         if qtype not in ("single", "multi"):
@@ -256,7 +317,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · {SITE_TITLE}</title>
-<meta name="claude:search" content="An interactive Python course from beginner to research level, with 22 modules, quizzes after every concept, projects and challenge problems with line-by-line solutions. Readers run and edit code in the browser and step through a memory visualizer showing names, frames and heap objects. Similar to an online textbook or tutorial site.">
+<meta name="claude:search" content="An interactive Python course from beginner to research level, with 29 modules, quizzes after every concept, auto-graded exercises, projects and challenge problems with line-by-line solutions. Readers run and edit code in the browser and step through a memory visualizer showing names, frames and heap objects. Similar to an online textbook or tutorial site.">
 <meta name="description" content="{SITE_TAGLINE}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
 <script>try{{var t=localStorage.getItem('pm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}}catch(e){{}}</script>
@@ -310,7 +371,7 @@ def card_html(m: dict) -> str:
     return (f'<a class="card" href="modules/{m["id"]}.html" data-mod="{m["id"]}">'
             f'<div class="card-top"><span class="cnum">{m["num"]:02d}</span>{focus}</div>'
             f'<h3>{html.escape(m["title"])}</h3><p>{html.escape(m["summary"])}</p>'
-            f'<div class="card-foot"><span>{len(m["quizzes"])} quizzes · {m["time"]}</span>'
+            f'<div class="card-foot"><span>{len(m["quizzes"])} quizzes · {len(m["exercises"])} exercises · {m["time"]}</span>'
             f'<span class="ring" data-mod="{m["id"]}"></span></div></a>')
 
 
@@ -370,7 +431,7 @@ def build() -> None:
         total_quiz += r.quiz_count
         manifest.append({"id": m["id"], "num": m["num"], "title": m["title"],
                          "summary": m["summary"], "focus": m["focus"], "time": m["time"], "part": m["part"],
-                         "quizzes": [q["id"] for q in r.quizzes],
+                         "quizzes": [q["id"] for q in r.quizzes], "exercises": r.exercises,
                          "concepts": [{"id": s, "title": t} for s, t in toc]})
         prev_m = modules[idx - 1] if idx > 0 else None
         next_m = modules[idx + 1] if idx + 1 < len(modules) else None
@@ -386,7 +447,7 @@ def build() -> None:
         body = f"""
 <article class="module" data-module="{m['id']}">
   <div class="module-hero">
-    <div class="kicker">Module {m['num']:02d} {focus}{tm}<span class="pill">{r.quiz_count} quizzes</span></div>
+    <div class="kicker">Module {m['num']:02d} {focus}{tm}<span class="pill">{r.quiz_count} quizzes</span><span class="pill">{len(r.exercises)} exercises</span></div>
     <h1>{html.escape(m['title'])}</h1>
     <p class="lede">{html.escape(m['summary'])}</p>
     <div class="mod-score" data-mod="{m['id']}"></div>
@@ -503,7 +564,7 @@ then test yourself under exam conditions. Wrong answers go into your <b>review d
             page("Cheat sheet", '<article class="module">' + r.render(cs.read_text()) + "</article>",
                  nav, "", page_id="cheatsheet"))
 
-    print(f"built {len(modules)} modules, {total_quiz} quizzes, "
+    print(f"built {len(modules)} modules, {total_quiz} quizzes, {sum(len(m['exercises']) for m in manifest)} exercises, "
           f"{sum(1 for q in quizbank if q['type']=='multi')} multi-answer → {OUT}")
 
 

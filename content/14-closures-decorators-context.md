@@ -361,6 +361,88 @@ What does `ExitStack` solve?
 > Nested `with` statements need the count at write time. ExitStack handles it dynamically.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise A memoising decorator with stats
+Write a decorator `memo` that caches results keyed by the positional arguments, preserves the function's name with `functools.wraps`, and exposes `func.hits` and `func.misses` counters.
+```python starter
+def memo(func):
+    return func
+```
+```python solution
+import functools
+
+def memo(func):
+    cache = {}
+    @functools.wraps(func)
+    def wrapper(*args):
+        if args in cache:
+            wrapper.hits += 1
+        else:
+            wrapper.misses += 1
+            cache[args] = func(*args)
+        return cache[args]
+    wrapper.hits = wrapper.misses = 0
+    return wrapper
+```
+```python tests
+@memo
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+assert fib(30) == 832040
+assert fib.__name__ == "fib", "use functools.wraps"
+assert getattr(fib, "misses", None) == 31 and getattr(fib, "hits", None) == 28, "expected 31 misses and 28 hits"
+```
+:::
+
+:::exercise A timing context manager that also works as a decorator
+Write a class `timer(label)` that works **both** as `with timer("x") as t:` (after the block, `t.elapsed` is the seconds taken) and as `@timer("x")` on a function (each call appends its duration to `timer.log`, a class-level list of `(label, seconds)`).
+```python starter
+class timer:
+    log = []
+    def __init__(self, label):
+        self.label = label
+```
+```python solution
+import functools, time
+
+class timer:
+    log = []
+    def __init__(self, label):
+        self.label = label
+        self.elapsed = None
+    def __enter__(self):
+        self._t0 = time.perf_counter()
+        return self
+    def __exit__(self, *exc):
+        self.elapsed = time.perf_counter() - self._t0
+        return False
+    def __call__(self, func):
+        @functools.wraps(func)
+        def wrapper(*a, **k):
+            t0 = time.perf_counter()
+            try:
+                return func(*a, **k)
+            finally:
+                timer.log.append((self.label, time.perf_counter() - t0))
+        return wrapper
+```
+```python tests
+import time
+with timer("block") as t:
+    time.sleep(0.02)
+assert t.elapsed is not None and t.elapsed >= 0.015
+@timer("f")
+def f(x):
+    return x * 2
+assert f(21) == 42 and f.__name__ == "f"
+assert timer.log[-1][0] == "f" and timer.log[-1][1] >= 0
+```
+:::
+
 ## Module project: a reproducible-experiment toolkit
 
 **Goal.** Build three reusable tools for research scripts:
