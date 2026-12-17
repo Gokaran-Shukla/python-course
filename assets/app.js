@@ -23,7 +23,7 @@
   };
   function data() {
     const d = Store.load();
-    d.quiz = d.quiz || {}; d.done = d.done || {}; d.review = d.review || []; d.code = d.code || {};
+    d.quiz = d.quiz || {}; d.done = d.done || {}; d.review = d.review || []; d.code = d.code || {}; d.ex = d.ex || {};
     return d;
   }
 
@@ -107,15 +107,19 @@
       this.pending.clear();
       this.setState("idle");
     },
-    async run(code, mode = "run", timeoutMs = 12000) {
+    async run(code, mode = "run", timeoutMs = 12000, tests = null) {
       await this.start();
       const id = ++this.seq;
+      // Heavy scientific packages (numpy, pandas, scipy, matplotlib) download on first import:
+      // give those cells a longer budget before declaring an infinite loop.
+      if (/^\s*(import|from)\s+(pandas|scipy|matplotlib|sklearn)/m.test(code)) timeoutMs = Math.max(timeoutMs, 90000);
+      else if (/^\s*(import|from)\s+numpy/m.test(code)) timeoutMs = Math.max(timeoutMs, 45000);
       return new Promise((resolve) => {
         const timer = setTimeout(() => {
-          this.restart("Stopped: the code ran longer than " + timeoutMs / 1000 + " s (infinite loop?). Python was restarted.");
+          this.restart("Stopped: the code ran longer than " + Math.round(timeoutMs / 1000) + " s (infinite loop?). Python was restarted.");
         }, timeoutMs);
         this.pending.set(id, { resolve, timer });
-        this.worker.postMessage({ id, code, mode });
+        this.worker.postMessage({ id, code, mode, tests });
       });
     },
     stop() { this.restart("Stopped by you. Python was restarted."); },
@@ -137,6 +141,11 @@
   });
 
   /* ------------------------------------------------------------ code blocks */
+  function imagesHtml(imgs) {
+    if (!imgs || !imgs.length) return "";
+    return '<div class="figs">' + imgs.map((b, i) => `<img alt="Figure ${i + 1}" src="data:image/png;base64,${b}">`).join("") + "</div>";
+  }
+  window.PMImagesHtml = imagesHtml;
   function escapeHtml(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
   function setupCode(block, idx) {
@@ -218,10 +227,11 @@
         const ms = Math.round(performance.now() - t0);
         if (r.type === "done") {
           outEl.className = "output ok";
-          outEl.innerHTML = (r.out ? escapeHtml(r.out) : '<span class="muted">(no output)</span>') + `<span class="timing">✓ ${ms} ms</span>`;
+          const hasImg = r.images && r.images.length;
+          outEl.innerHTML = (r.out ? escapeHtml(r.out) : (hasImg ? "" : '<span class="muted">(no output)</span>')) + imagesHtml(r.images) + `<span class="timing">✓ ${ms} ms</span>`;
         } else if (r.type === "error") {
           outEl.className = "output err";
-          outEl.innerHTML = (r.out ? escapeHtml(r.out) : "") + '<span class="tb">' + escapeHtml(r.error) + "</span>";
+          outEl.innerHTML = (r.out ? escapeHtml(r.out) : "") + imagesHtml(r.images) + '<span class="tb">' + escapeHtml(r.error) + "</span>";
         } else {
           outEl.className = "output err"; outEl.textContent = r.error || "Stopped.";
         }
@@ -250,6 +260,79 @@
   }
 
   safe("code", () => $$(".code").forEach((b, i) => safe("code#" + i, () => setupCode(b, i))));
+
+  /* ------------------------------------------------------------ auto-graded exercises */
+  function setupExercise(el) {
+    const eid = el.dataset.eid;
+    const starter = $("textarea.ex-starter", el).value;
+    let tests = [];
+    try { tests = JSON.parse($("textarea.ex-tests", el).value); } catch (e) {}
+    const wrap = $(".ex-editor-wrap", el);
+    const status = $(".ex-status", el);
+    const results = $(".ex-results", el);
+    const runBtn = $(".ex-run", el), resetBtn = $(".ex-reset", el);
+    const key = "ex:" + eid;
+    const ed = document.createElement("textarea");
+    ed.className = "editor"; ed.spellcheck = false; ed.setAttribute("aria-label", "Exercise code editor");
+    const saved = data().code[key];
+    ed.value = saved != null ? saved : starter;
+    const fit = () => { ed.style.height = "auto"; ed.style.height = Math.max(110, ed.scrollHeight + 4) + "px"; };
+    ed.addEventListener("input", () => { fit(); Store.update((d) => { d.code[key] = ed.value; }); });
+    ed.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const st = ed.selectionStart, en = ed.selectionEnd;
+        ed.value = ed.value.slice(0, st) + "    " + ed.value.slice(en);
+        ed.selectionStart = ed.selectionEnd = st + 4; fit();
+      } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); grade(); }
+    });
+    wrap.appendChild(ed); setTimeout(fit, 0);
+    const markSolved = () => { status.textContent = "✓ Solved"; status.className = "ex-status solved"; el.classList.add("solved"); };
+    if (data().ex && data().ex[eid]) markSolved();
+    resetBtn.addEventListener("click", () => {
+      if (ed.value !== starter && !confirm("Replace your code with the starter code?")) return;
+      ed.value = starter; ed.dispatchEvent(new Event("input"));
+    });
+    let busy = false;
+    async function grade() {
+      if (busy) return;
+      busy = true; runBtn.disabled = true;
+      results.hidden = false; results.className = "ex-results running";
+      results.textContent = Py.state === "ready" ? "Running the tests…" : "Starting Python in your browser (first run downloads ~10 MB)…";
+      try {
+        const r = await Py.run(ed.value, "test", 30000, tests);
+        if (r.type === "killed" || (r.type === "error" && !r.results)) {
+          results.className = "ex-results err";
+          results.innerHTML = '<span class="tb">' + escapeHtml(r.error || "Stopped.") + "</span>";
+          return;
+        }
+        // Setup lines (no assert) are executed but only reported if they fail.
+        const res = (r.results || []).filter(([src, ok]) => /\bassert\b/.test(src) || !ok);
+        const passed = res.filter((x) => x[1]).length;
+        let html = "";
+        if (r.error) {
+          html += `<div class="ex-sum bad">Your code raised an error before the tests could run.</div><span class="tb">${escapeHtml(r.error)}</span>`;
+        } else {
+          const all = passed === res.length && res.length > 0;
+          html += `<div class="ex-sum ${all ? "good" : "bad"}">${all ? "🎉 All " + res.length + " tests passed!" : passed + " / " + res.length + " tests passed"}</div>`;
+          html += '<ul class="ex-list">' + res.map(([src, ok, msg]) =>
+            `<li class="${ok ? "pass" : "fail"}"><span class="ex-mark">${ok ? "✓" : "✗"}</span><code>${escapeHtml(src.split("\n")[0].slice(0, 140))}</code>${ok ? "" : `<div class="ex-msg">${escapeHtml(msg)}</div>`}</li>`).join("") + "</ul>";
+          if (all) {
+            Store.update((d) => { d.ex = d.ex || {}; d.ex[eid] = Date.now(); });
+            markSolved(); refreshScores(); toast("🎉 Exercise solved!");
+          }
+        }
+        if (r.out) html += `<div class="ex-out"><div class="col-title">Printed output</div><pre>${escapeHtml(r.out)}</pre></div>`;
+        html += imagesHtml(r.images);
+        results.className = "ex-results"; results.innerHTML = html;
+      } catch (e) {
+        results.className = "ex-results err";
+        results.textContent = "Python could not start here (" + (e.message || e) + "). Copy the code and the tests below and run them locally.";
+      } finally { busy = false; runBtn.disabled = false; }
+    }
+    runBtn.addEventListener("click", grade);
+  }
+  safe("exercises", () => $$(".exercise").forEach((el) => safe("ex", () => setupExercise(el))));
 
   /* ------------------------------------------------------------ quizzes */
   function gradeQuiz(el) {
@@ -307,10 +390,14 @@
 
   /* ------------------------------------------------------------ progress widgets */
   function modStats(m, d) {
-    const total = m.quizzes.length;
-    const ok = m.quizzes.filter((q) => d.quiz[q] && d.quiz[q].ok).length;
+    const exs = m.exercises || [];
+    const qok = m.quizzes.filter((q) => d.quiz[q] && d.quiz[q].ok).length;
+    const exok = exs.filter((e) => d.ex[e]).length;
+    const total = m.quizzes.length + exs.length;
+    const ok = qok + exok;
     const tried = m.quizzes.filter((q) => d.quiz[q]).length;
-    return { total, ok, tried, pct: total ? Math.round((ok / total) * 100) : 0, done: !!d.done[m.id] };
+    return { total, ok, qok, exok, qtotal: m.quizzes.length, extotal: exs.length, tried,
+             pct: total ? Math.round((ok / total) * 100) : 0, done: !!d.done[m.id] };
   }
   function ring(pct, done) {
     const r = 14, c = 2 * Math.PI * r;
@@ -325,7 +412,7 @@
       $$(`.mprog[data-mod="${m.id}"]`).forEach((e) => { e.textContent = s.done ? "✓" : s.ok ? s.pct + "%" : ""; e.classList.toggle("done", s.done); });
       $$(`.ring[data-mod="${m.id}"]`).forEach((e) => (e.innerHTML = ring(s.pct, s.done)));
       $$(`.mod-score[data-mod="${m.id}"]`).forEach((e) => {
-        e.innerHTML = `<div class="meter"><div style="width:${s.pct}%"></div></div><span>${s.ok}/${s.total} quizzes correct${s.done ? " · module completed ✓" : ""}</span>`;
+        e.innerHTML = `<div class="meter"><div style="width:${s.pct}%"></div></div><span>${s.qok}/${s.qtotal} quizzes · ${s.exok}/${s.extotal} exercises${s.done ? " · module completed ✓" : ""}</span>`;
       });
     });
     safe("hero", () => {
@@ -333,7 +420,9 @@
       const all = M.reduce((a, m) => a + m.quizzes.length, 0);
       const ok = Object.values(d.quiz).filter((q) => q.ok).length;
       const done = Object.keys(d.done).length;
-      hs.innerHTML = `<div><b>${ok}</b><span>/ ${all} quizzes solved</span></div><div><b>${done}</b><span>/ ${M.length} modules done</span></div><div><b>${d.review.length}</b><span>in review deck</span></div>`;
+      const allEx = M.reduce((a, m) => a + (m.exercises || []).length, 0);
+      const exDone = Object.keys(d.ex).length;
+      hs.innerHTML = `<div><b>${ok}</b><span>/ ${all} quizzes solved</span></div><div><b>${exDone}</b><span>/ ${allEx} exercises passed</span></div><div><b>${done}</b><span>/ ${M.length} modules done</span></div><div><b>${d.review.length}</b><span>in review deck</span></div>`;
       const cont = $("#continue-btn");
       if (d.last && cont) {
         const m = M.find((x) => x.id === d.last);
@@ -439,7 +528,7 @@
       const rows = M.map((m) => {
         const s = modStats(m, d);
         return `<tr><td>${String(m.num).padStart(2, "0")}</td><td><a href="modules/${m.id}.html">${escapeHtml(m.title)}</a></td>` +
-          `<td><div class="meter"><div style="width:${s.pct}%"></div></div></td><td>${s.ok}/${s.total}</td><td>${s.done ? "✓" : ""}</td></tr>`;
+          `<td><div class="meter"><div style="width:${s.pct}%"></div></div></td><td>${s.qok}/${s.qtotal}</td><td>${s.exok}/${s.extotal}</td><td>${s.done ? "✓" : ""}</td></tr>`;
       }).join("");
       const all = M.reduce((a, m) => a + m.quizzes.length, 0);
       const ok = Object.values(d.quiz).filter((q) => q.ok).length;
@@ -449,8 +538,9 @@
         `<div class="stat-row"><div><b>${ok}/${all}</b><span>quizzes solved</span></div>` +
         `<div><b>${tried ? Math.round((first / tried) * 100) : 0}%</b><span>right on first try</span></div>` +
         `<div><b>${Object.keys(d.done).length}/${M.length}</b><span>modules completed</span></div>` +
+        `<div><b>${Object.keys(d.ex).length}/${M.reduce((a, m) => a + (m.exercises || []).length, 0)}</b><span>exercises passed</span></div>` +
         `<div><b>${d.review.length}</b><span>questions to review <a href="arena.html#review">→ practise</a></span></div></div>` +
-        `<table class="prog-table"><thead><tr><th>#</th><th>Module</th><th>Mastery</th><th>Quizzes</th><th>Done</th></tr></thead><tbody>${rows}</tbody></table>`;
+        `<table class="prog-table"><thead><tr><th>#</th><th>Module</th><th>Mastery</th><th>Quizzes</th><th>Exercises</th><th>Done</th></tr></thead><tbody>${rows}</tbody></table>`;
     };
     render();
     $("#export-prog").addEventListener("click", () => {

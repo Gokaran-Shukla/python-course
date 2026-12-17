@@ -134,6 +134,15 @@ When is `__getattr__` invoked?
 > That makes it cheap and safe for fallbacks. `__getattribute__` is the one that intercepts every access.
 :::
 
+:::quiz single
+Which method is called **only** when normal attribute lookup fails?
+- [x] `__getattr__`
+- [ ] `__getattribute__`
+- [ ] `__setattr__`
+- [ ] `__get__`
+> `__getattribute__` runs for every lookup; `__getattr__` is the fallback after an AttributeError.
+:::
+
 ## 19.3 `__init_subclass__` and class decorators
 
 `__init_subclass__` lets a base class run code whenever it is **subclassed**. It covers most of the plugin-registration and validation use cases that once needed metaclasses:
@@ -176,6 +185,15 @@ except TypeError as e:
 - [ ] It sets `LennardJones.__name__`
 - [ ] It is a syntax error
 > Keyword arguments in a class statement are passed to `__init_subclass__` (and to the metaclass).
+:::
+
+:::quiz multi
+What can `__init_subclass__` do?
+- [x] Register every subclass in a registry when the subclass is defined
+- [x] Validate that subclasses define required attributes, raising at class-definition time
+- [x] Accept keyword arguments given in the class statement, e.g. `class A(Base, tag="x")`
+- [ ] Run once per instance creation
+> It runs once per subclass definition — a lightweight alternative to most metaclass uses.
 :::
 
 ## 19.4 How a class is created; metaclasses
@@ -241,6 +259,15 @@ Which statements about Python classes and metaclasses are true?
 > A base class is in the class's MRO. A metaclass is the class's **type**, and controls how the class object is built and behaves.
 :::
 
+:::quiz single
+When Python executes a `class` statement, which happens **first**?
+- [x] The metaclass's `__prepare__` creates the namespace, then the class body executes inside it
+- [ ] `type.__call__` creates an instance
+- [ ] `__init_subclass__` of the new class runs
+- [ ] The class body runs after the class object is created
+> Order: determine metaclass → `__prepare__` → execute body → `metaclass(name, bases, ns)` → `__init_subclass__` of the parent → class decorators.
+:::
+
 ## 19.5 Transforming code with the `ast` module
 
 You can parse source into a tree, **transform** it with `ast.NodeTransformer`, and compile the result. Uses include instrumentation, domain-specific languages, linters (ruff and flake8 work on the AST), and pytest's assert rewriting (which is how pytest shows the values of the sub-expressions in failed asserts).
@@ -290,6 +317,94 @@ Which function safely converts the string `"[1, 2.5, 'x']"` from an untrusted fi
 - [x] `ast.literal_eval`
 - [ ] `compile`
 > `literal_eval` accepts only literals: strings, numbers, tuples, lists, dicts, sets, booleans and None.
+:::
+
+:::quiz multi
+Which statements about the `ast` module are correct?
+- [x] `ast.parse` turns source into a tree without executing it
+- [x] `ast.literal_eval` safely evaluates literals only, unlike `eval`
+- [x] An `ast.NodeTransformer` can rewrite a tree, which you then `compile` and run
+- [ ] Comments are preserved as nodes in the AST
+> Comments are discarded by the parser; use `tokenize` if you need them.
+:::
+
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise A typed attribute descriptor
+Write a descriptor `Typed(type_)` that stores values per instance and raises `TypeError` when you assign a value of the wrong type. It learns its attribute name through `__set_name__`. Accessed on the class, it returns itself.
+```python starter
+class Typed:
+    def __init__(self, type_):
+        self.type_ = type_
+```
+```python solution
+class Typed:
+    def __init__(self, type_):
+        self.type_ = type_
+    def __set_name__(self, owner, name):
+        self.name = name
+    def __get__(self, obj, objtype=None):
+        if obj is None:
+            return self
+        return obj.__dict__[self.name]
+    def __set__(self, obj, value):
+        if not isinstance(value, self.type_):
+            raise TypeError(f"{self.name} must be {self.type_.__name__}, got {type(value).__name__}")
+        obj.__dict__[self.name] = value
+```
+```python tests
+class Atom:
+    symbol = Typed(str)
+    z = Typed(int)
+    def __init__(self, symbol, z):
+        self.symbol, self.z = symbol, z
+a = Atom("Fe", 26)
+assert (a.symbol, a.z) == ("Fe", 26)
+assert isinstance(Atom.z, Typed), "class access returns the descriptor"
+try:
+    a.z = "26"; assert False
+except TypeError as e:
+    assert "z" in str(e)
+b = Atom("Ni", 28)
+assert a.z == 26 and b.z == 28, "values are stored per instance"
+```
+:::
+
+:::exercise Auto-registering plugins
+Write a base class `Plugin` that uses `__init_subclass__` to register every subclass in `Plugin.registry` under its `name` class attribute, which is required (raise `TypeError` if a subclass lacks it). Also write `Plugin.create(name)`, which instantiates the plugin with that name.
+```python starter
+class Plugin:
+    registry = {}
+```
+```python solution
+class Plugin:
+    registry = {}
+    def __init_subclass__(cls, **kw):
+        super().__init_subclass__(**kw)
+        name = cls.__dict__.get("name")
+        if not isinstance(name, str):
+            raise TypeError(f"{cls.__name__} must define a 'name' string")
+        Plugin.registry[name] = cls
+    @classmethod
+    def create(cls, name):
+        return cls.registry[name]()
+```
+```python tests
+class CSVReader(Plugin):
+    name = "csv"
+class JSONReader(Plugin):
+    name = "json"
+assert set(Plugin.registry) >= {"csv", "json"}
+assert isinstance(Plugin.create("json"), JSONReader)
+try:
+    class Nameless(Plugin):
+        pass
+    assert False, "a subclass without name must raise TypeError"
+except TypeError:
+    pass
+```
 :::
 
 ## Module project: a declarative, validated, unit-aware configuration model

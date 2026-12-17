@@ -446,6 +446,108 @@ Why does the Euler integrator's energy drift while velocity Verlet's stays near 
 > This is a key point in molecular dynamics: the choice of integrator matters more than the step size for long-time stability.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise A Fraction-like value class
+Implement `Frac(num, den)`. It is stored in lowest terms with a positive denominator, and needs `+`, `*` and `==`, plus `__repr__` (`Frac(1, 2)`) and `__hash__`. It must also work with ints on either side (`1 + Frac(1, 2)`). Raise `ZeroDivisionError` for a zero denominator.
+```python starter
+class Frac:
+    def __init__(self, num, den):
+        self.num, self.den = num, den
+```
+```python solution
+from math import gcd
+
+class Frac:
+    def __init__(self, num, den=1):
+        if den == 0:
+            raise ZeroDivisionError("zero denominator")
+        if den < 0:
+            num, den = -num, -den
+        g = gcd(num, den) or 1
+        self.num, self.den = num // g, den // g
+
+    @staticmethod
+    def _lift(o):
+        if isinstance(o, Frac):
+            return o
+        if isinstance(o, int):
+            return Frac(o, 1)
+        return NotImplemented
+
+    def __add__(self, o):
+        o = self._lift(o)
+        if o is NotImplemented:
+            return o
+        return Frac(self.num * o.den + o.num * self.den, self.den * o.den)
+    __radd__ = __add__
+
+    def __mul__(self, o):
+        o = self._lift(o)
+        if o is NotImplemented:
+            return o
+        return Frac(self.num * o.num, self.den * o.den)
+    __rmul__ = __mul__
+
+    def __eq__(self, o):
+        o = self._lift(o)
+        return NotImplemented if o is NotImplemented else (self.num, self.den) == (o.num, o.den)
+
+    def __hash__(self):
+        return hash((self.num, self.den))
+
+    def __repr__(self):
+        return f"Frac({self.num}, {self.den})"
+```
+```python tests
+assert Frac(2, 4) == Frac(1, 2) and repr(Frac(2, -4)) == "Frac(-1, 2)"
+assert Frac(1, 2) + Frac(1, 3) == Frac(5, 6)
+assert 1 + Frac(1, 2) == Frac(3, 2) and Frac(1, 2) + 1 == Frac(3, 2)
+assert 2 * Frac(3, 4) == Frac(3, 2)
+assert len({Frac(1, 2), Frac(2, 4)}) == 1, "equal fractions must hash equally"
+try:
+    Frac(1, 0); assert False
+except ZeroDivisionError:
+    pass
+```
+:::
+
+:::exercise A sequence that behaves like a list
+Write `Ring(items)`, a read-only circular sequence. `len()` is the number of items. `r[i]` works for **any** integer, wrapping around (`r[len(r)]` is `r[0]`). Iteration yields each item once. `x in r` works. An empty Ring raises `IndexError` on indexing.
+```python starter
+class Ring:
+    def __init__(self, items):
+        self.items = list(items)
+```
+```python solution
+class Ring:
+    def __init__(self, items):
+        self._items = tuple(items)
+    def __len__(self):
+        return len(self._items)
+    def __getitem__(self, i):
+        if not self._items:
+            raise IndexError("empty ring")
+        return self._items[i % len(self._items)]
+    def __iter__(self):
+        return iter(self._items)
+    def __contains__(self, x):
+        return x in self._items
+```
+```python tests
+r = Ring("abc")
+assert len(r) == 3 and r[0] == "a" and r[3] == "a" and r[-1] == "c" and r[100] == "b"
+assert list(r) == ["a", "b", "c"], "iteration must stop after one lap"
+assert "b" in r and "z" not in r
+try:
+    Ring([])[0]; assert False
+except IndexError:
+    pass
+```
+:::
+
 ## Module project: a Polynomial class that behaves like a number
 
 **Goal.** Implement `Polynomial` with coefficients stored lowest degree first. It needs: `__repr__`/`__str__` (pretty form like `3x^2 - x + 2`), `+ - *` with other polynomials **and** numbers on either side, `**` with a non-negative int, `==`, `__call__` (Horner evaluation), `derivative()`, `integral(c=0)`, `__len__` (degree + 1), `__getitem__` (coefficient), and `__hash__` (immutable). Verify by checking (p·q)′ = p′q + pq′.

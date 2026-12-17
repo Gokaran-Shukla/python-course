@@ -239,3 +239,32 @@ details.answer > summary::before { content: "🔓 "; }
   .topbar, .sidebar, .code-actions, .quiz-actions, .prevnext, .module-done, .py-status { display: none !important; }
   .layout { display: block; } details.answer { display: block; } .explain { display: block !important; }
 }
+
+/* figures from matplotlib */
+.figs { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.figs img { max-width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+
+/* auto-graded exercises */
+.exercise { border: 1px solid var(--line); border-top: 4px solid var(--good); border-radius: var(--radius); background: var(--card); margin: 1.6em 0; box-shadow: var(--shadow); overflow: hidden; }
+.exercise.solved { border-top-color: var(--good); }
+.ex-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 18px 0; }
+.ex-tag { font: 800 12px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--good); }
+.ex-title { font-weight: 800; }
+.ex-status { margin-left: auto; font-size: 13px; color: var(--muted); }
+.ex-status.solved { color: var(--good); font-weight: 800; }
+.ex-prompt { padding: 0 18px; }
+.ex-editor-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ex-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 18px; }
+.ex-actions .hint { font-size: 12.5px; color: var(--muted); }
+.ex-results { padding: 10px 18px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.ex-results.running { color: var(--muted); }
+.ex-results .tb { display: block; white-space: pre-wrap; font: 13px var(--mono); color: var(--bad); }
+.ex-sum { font-weight: 800; margin-bottom: 6px; } .ex-sum.good { color: var(--good); } .ex-sum.bad { color: var(--bad); }
+.ex-list { list-style: none; margin: 0; padding: 0; }
+.ex-list li { padding: 4px 0; border-top: 1px dashed var(--line); font-size: 13.5px; }
+.ex-list code { font: 12.5px var(--mono); }
+.ex-mark { display: inline-block; width: 1.4em; font-weight: 800; }
+.ex-list .pass .ex-mark { color: var(--good); } .ex-list .fail .ex-mark { color: var(--bad); }
+.ex-msg { margin-left: 1.4em; color: var(--bad); font: 12.5px var(--mono); white-space: pre-wrap; }
+.ex-out pre { background: var(--code-bg); color: var(--code-ink); padding: 8px 12px; border-radius: 8px; font: 12.5px var(--mono); white-space: pre-wrap; }
+.exercise details.answer { margin: 0 18px 14px; }

@@ -110,6 +110,15 @@ In a stack machine, what does `BINARY_OP` (+) do?
 > Stack machines need no register allocation, which makes bytecode compact and easy to compile to. The price is extra push/pop traffic.
 :::
 
+:::quiz multi
+Which statements about CPython's evaluation loop are true?
+- [x] Bytecode instructions push and pop operands on a per-frame value stack
+- [x] `a + b` compiles to loads of `a` and `b` followed by a single `BINARY_OP` instruction
+- [ ] Each Python line becomes exactly one bytecode instruction
+- [x] Local variables are accessed by index (`LOAD_FAST`), which is why locals are faster than globals
+> `dis.dis` shows several instructions for most lines; locals live in a fixed array in the frame.
+:::
+
 ## 18.3 The specialising adaptive interpreter (3.11+)
 
 PEP 659 made CPython 3.11 about 25% faster on average. Instructions **specialise** themselves at run time based on the types they observe. After a few executions, a generic `BINARY_OP` that always sees ints is rewritten **in place** to `BINARY_OP_ADD_INT`, and a `LOAD_ATTR` on instances of one class becomes `LOAD_ATTR_INSTANCE_VALUE` with a cached offset. If the assumption breaks (a different type shows up), the instruction **de-optimises** and adapts again.
@@ -137,6 +146,15 @@ Which statements about the specialising interpreter are true?
 - [ ] It requires type hints to work
 - [x] Type-stable hot loops benefit the most
 > Specialisation is driven by the observed run-time types. Annotations are ignored.
+:::
+
+:::quiz single
+In CPython 3.11+, what happens when a specialised instruction such as `BINARY_OP_ADD_INT` meets operands of a different type?
+- [ ] It raises TypeError
+- [x] It "deoptimises" back to the generic instruction (and may re-specialise later), so semantics never change
+- [ ] It silently converts the operands to int
+- [ ] The whole function is recompiled to machine code
+> Specialisation is a transparent speed-up guarded by type checks; correctness never depends on it.
 :::
 
 ## 18.4 Objects in C: PyObject and PyTypeObject
@@ -188,6 +206,15 @@ What actually happens when Python evaluates `a + b` for two floats?
 - [ ] It compiles a new machine-code function
 - [ ] It converts both to strings and parses the result
 > Slots make operator dispatch a pointer call. Python-level `__add__` methods on user classes are reached through slot wrappers.
+:::
+
+:::quiz multi
+Which fields are present in every CPython object header (`PyObject`)?
+- [x] A reference count
+- [x] A pointer to the object's type
+- [ ] The object's name
+- [ ] A lock for the GIL
+> `ob_refcnt` and `ob_type`; variable-size objects add `ob_size` (PyVarObject).
 :::
 
 ## 18.5 Reaching C: ctypes, cffi, Cython, pybind11 and the C API
@@ -248,6 +275,83 @@ In the CPython C API, what must you do with a *new reference* returned by a func
 - [ ] Call `free()` on it
 - [ ] Copy it with `memcpy`
 > Ownership discipline is the core of C-API programming. Tools such as Cython automate it.
+:::
+
+:::quiz single
+You need to call a small existing C library function from Python with no compiler available on the target machine. Which tool fits best?
+- [x] `ctypes` (load the shared library and declare argument/return types)
+- [ ] Cython
+- [ ] pybind11
+- [ ] Writing a C extension with the CPython C API
+> Cython, pybind11 and the C API all need compilation; ctypes works at runtime with a prebuilt `.so`/`.dll`.
+:::
+
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Count bytecode operations
+Write `count_ops(func)`. It returns a dict mapping each **opcode name** to how many times it appears in the function's bytecode, ignoring `CACHE` and `RESUME`. Use `dis.get_instructions`.
+```python starter
+def count_ops(func):
+    return {}
+```
+```python solution
+import dis
+from collections import Counter
+
+def count_ops(func):
+    return dict(Counter(i.opname for i in dis.get_instructions(func) if i.opname not in ("CACHE", "RESUME")))
+```
+```python tests
+def f(a, b):
+    return a + b
+ops = count_ops(f)
+assert ops.get("BINARY_OP") == 1, ops
+assert "RESUME" not in ops and "CACHE" not in ops
+assert sum(v for k, v in ops.items() if k.startswith("RETURN")) == 1
+def g(x):
+    return x * x + x * 2
+assert count_ops(g).get("BINARY_OP") == 3
+```
+:::
+
+:::exercise Evaluate arithmetic with the ast module (safely)
+Write `safe_eval(expr)`. It evaluates arithmetic on number literals only: `+ - * / ** %`, unary minus and parentheses. Walk an `ast` tree yourself. Any other syntax (names, calls, attributes) raises `ValueError`. Never call `eval`.
+```python starter
+def safe_eval(expr):
+    return eval(expr)
+```
+```python solution
+import ast, operator
+
+_BIN = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+        ast.Div: operator.truediv, ast.Pow: operator.pow, ast.Mod: operator.mod}
+
+def safe_eval(expr):
+    def ev(node):
+        if isinstance(node, ast.Expression):
+            return ev(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in _BIN:
+            return _BIN[type(node.op)](ev(node.left), ev(node.right))
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+            v = ev(node.operand)
+            return -v if isinstance(node.op, ast.USub) else v
+        raise ValueError(f"unsupported syntax: {type(node).__name__}")
+    return ev(ast.parse(expr, mode="eval"))
+```
+```python tests
+assert safe_eval("2 + 3 * 4") == 14
+assert safe_eval("-(2 ** 3) / 4 % 3") == (-(2 ** 3) / 4) % 3
+for bad in ["__import__('os')", "x + 1", "len([1])", "(1).real"]:
+    try:
+        safe_eval(bad); assert False, f"{bad!r} must be rejected"
+    except ValueError:
+        pass
+assert "eval(" not in __SOURCE__.replace("safe_eval(", "").replace("literal_eval(", ""), "do not call eval"
+```
 :::
 
 ## Module project: compile Python expressions to your own VM

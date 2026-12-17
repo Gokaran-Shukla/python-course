@@ -448,6 +448,83 @@ Why is the monotonic-stack "next greater element" algorithm O(n) despite its nes
 > This is amortised analysis again: count the total pushes and pops, not the per-iteration worst case.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Queue with two stacks
+Implement `Queue` with `enqueue(x)`, `dequeue()` (raises `IndexError` when empty) and `__len__`, using **two Python lists as stacks**, with only `append` and `pop()` at the end. Each operation must be amortised O(1).
+```python starter
+class Queue:
+    def __init__(self):
+        self.items = []
+    def enqueue(self, x):
+        self.items.append(x)
+    def dequeue(self):
+        return self.items.pop(0)
+    def __len__(self):
+        return len(self.items)
+```
+```python solution
+class Queue:
+    def __init__(self):
+        self._in, self._out = [], []
+    def enqueue(self, x):
+        self._in.append(x)
+    def dequeue(self):
+        if not self._out:
+            while self._in:
+                self._out.append(self._in.pop())
+        if not self._out:
+            raise IndexError("dequeue from empty queue")
+        return self._out.pop()
+    def __len__(self):
+        return len(self._in) + len(self._out)
+```
+```python tests
+q = Queue()
+for i in range(5): q.enqueue(i)
+assert [q.dequeue(), q.dequeue()] == [0, 1]
+q.enqueue(5)
+assert [q.dequeue() for _ in range(4)] == [2, 3, 4, 5]
+assert len(q) == 0
+assert "pop(0)" not in __SOURCE__, "use two stacks, not list.pop(0)"
+try:
+    q.dequeue(); assert False, "empty dequeue must raise IndexError"
+except IndexError:
+    pass
+```
+:::
+
+:::exercise k smallest with a heap
+Write `k_smallest(iterable, k)`. It returns the k smallest items in ascending order, using a **bounded max-heap** of size k (negate the values with `heapq`), so memory is O(k). It must work on a generator.
+```python starter
+def k_smallest(iterable, k):
+    return sorted(iterable)[:k]
+```
+```python solution
+import heapq
+
+def k_smallest(iterable, k):
+    if k <= 0:
+        return []
+    heap = []
+    for x in iterable:
+        if len(heap) < k:
+            heapq.heappush(heap, -x)
+        elif -heap[0] > x:
+            heapq.heapreplace(heap, -x)
+    return sorted(-v for v in heap)
+```
+```python tests
+assert k_smallest([5, 1, 9, 3, 7, 2], 3) == [1, 2, 3]
+assert k_smallest((x * 7919 % 1000 for x in range(10_000)), 4) == [0, 0, 0, 0]
+assert k_smallest([4, 2], 5) == [2, 4]
+assert k_smallest([1, 2, 3], 0) == []
+assert "sorted(iterable)" not in __SOURCE__, "don't sort the whole input"
+```
+:::
+
 ## Module project: an LRU cache from a dict and a doubly linked list
 
 **Goal.** Implement `LRUCache(capacity)` with `get(key)` and `put(key, value)`, both **O(1)**. When full, evict the **least recently used** key. Use a dict that maps key → node, plus a doubly linked list with a sentinel that keeps the recency order. Then verify it against `functools.lru_cache` semantics on a random workload, and add hit/miss statistics.

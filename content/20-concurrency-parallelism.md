@@ -301,6 +301,70 @@ A program is 95% parallelisable. What is the maximum possible speed-up with unli
 > 1 / (1 − 0.95) = 20. The 5% serial part dominates eventually.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Concurrent async fetches with a limit
+Write `async def fetch_all(urls, fetch, limit)`. It calls the async function `fetch(url)` for every URL, with at most `limit` running at once. It returns the results **in input order**. Use `asyncio.Semaphore` and `asyncio.gather`.
+```python starter
+import asyncio
+
+async def fetch_all(urls, fetch, limit):
+    return [await fetch(u) for u in urls]
+```
+```python solution
+import asyncio
+
+async def fetch_all(urls, fetch, limit):
+    sem = asyncio.Semaphore(limit)
+    async def one(u):
+        async with sem:
+            return await fetch(u)
+    return await asyncio.gather(*(one(u) for u in urls))
+```
+```python tests
+import asyncio, time
+active = peak = 0
+async def fake_fetch(u):
+    global active, peak
+    active += 1; peak = max(peak, active)
+    await asyncio.sleep(0.05)
+    active -= 1
+    return u.upper()
+t0 = time.perf_counter()
+out = asyncio.run(fetch_all(["a", "b", "c", "d", "e", "f"], fake_fetch, 3))
+elapsed = time.perf_counter() - t0
+assert out == ["A", "B", "C", "D", "E", "F"], "results must keep input order"
+assert peak == 3, f"at most 3 concurrent fetches (peak was {peak})"
+assert elapsed < 0.25, f"should run concurrently (took {elapsed:.2f}s)"
+```
+:::
+
+:::exercise Amdahl's law in reverse
+Write `parallel_fraction(speedup, n)`. Given a measured speed-up on `n` workers, return the parallel fraction `p` implied by Amdahl's law, S = 1/((1−p) + p/n). Then write `max_speedup(p)`, the limit as n → ∞.
+```python starter
+def parallel_fraction(speedup, n):
+    return 0.0
+
+def max_speedup(p):
+    return 0.0
+```
+```python solution
+def parallel_fraction(speedup, n):
+    return (1 - 1 / speedup) / (1 - 1 / n)
+
+def max_speedup(p):
+    return float("inf") if p >= 1 else 1 / (1 - p)
+```
+```python tests
+assert abs(parallel_fraction(1 / (0.1 + 0.9 / 8), 8) - 0.9) < 1e-12
+assert abs(max_speedup(0.95) - 20) < 1e-9
+assert max_speedup(1.0) == float("inf")
+assert abs(parallel_fraction(1.0, 4)) < 1e-12, "no speed-up means p = 0"
+```
+:::
+
 ## Module project: an async, rate-limited "job runner" for simulations
 
 **Goal.** Simulate submitting 20 calculations to a cluster API that allows **at most 4 concurrent jobs**. Each job has a random run time, and 10% fail transiently and must be **retried** (up to 2 times) with exponential back-off. Report a progress line as each job finishes, the total wall time against the sum of the job times, and a summary of the failures. Use only asyncio (it runs in the browser).

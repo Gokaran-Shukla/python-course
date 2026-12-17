@@ -322,6 +322,81 @@ Which are sound performance-engineering practices?
 > Premature optimisation wastes effort and introduces bugs. Measure, change one thing, and measure again.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Vectorise a pairwise computation
+Write `pair_energy(pos, eps=1.0, sigma=1.0)`. It returns the total Lennard-Jones energy Σ_{i<j} 4ε[(σ/r)¹² − (σ/r)⁶] for an (N, 3) NumPy array, **with no Python loops** (no `for` or `while`). Use broadcasting.
+```python starter
+import numpy as np
+
+def pair_energy(pos, eps=1.0, sigma=1.0):
+    e = 0.0
+    for i in range(len(pos)):
+        for j in range(i + 1, len(pos)):
+            r = np.linalg.norm(pos[i] - pos[j])
+            e += 4 * eps * ((sigma / r) ** 12 - (sigma / r) ** 6)
+    return e
+```
+```python solution
+import numpy as np
+
+def pair_energy(pos, eps=1.0, sigma=1.0):
+    d = pos[:, None, :] - pos[None, :, :]
+    r2 = np.einsum("ijk,ijk->ij", d, d)
+    iu = np.triu_indices(len(pos), k=1)
+    s6 = (sigma * sigma / r2[iu]) ** 3
+    return float(np.sum(4 * eps * (s6 * s6 - s6)))
+```
+```python tests
+import numpy as np
+two = np.array([[0.0, 0, 0], [2 ** (1 / 6), 0, 0]])
+assert abs(pair_energy(two) + 1.0) < 1e-12, "the LJ minimum is -eps at r = 2^(1/6) sigma"
+rng = np.random.default_rng(0)
+p = rng.random((30, 3)) * 5
+ref = sum(4 * ((1 / np.linalg.norm(p[i] - p[j])) ** 12 - (1 / np.linalg.norm(p[i] - p[j])) ** 6)
+          for i in range(30) for j in range(i + 1, 30))
+assert abs(pair_energy(p) - ref) < 1e-9 * max(1, abs(ref))
+assert "for " not in __SOURCE__ and "while" not in __SOURCE__, "no Python loops allowed"
+```
+:::
+
+:::exercise Views, not copies
+Write `every_other_row_view(a)`. It returns a **view** of every other row of a 2-D array (rows 0, 2, 4…), so that writing to the result changes `a`. Then write `standardise_inplace(a)`, which subtracts each column's mean and divides by its standard deviation **in place** (it returns None and allocates no new array of a's size for the result).
+```python starter
+import numpy as np
+
+def every_other_row_view(a):
+    return a[[i for i in range(0, len(a), 2)]]
+
+def standardise_inplace(a):
+    return (a - a.mean(0)) / a.std(0)
+```
+```python solution
+import numpy as np
+
+def every_other_row_view(a):
+    return a[::2]
+
+def standardise_inplace(a):
+    a -= a.mean(axis=0)
+    a /= a.std(axis=0)
+```
+```python tests
+import numpy as np
+a = np.arange(12.0).reshape(6, 2)
+v = every_other_row_view(a)
+assert np.shares_memory(a, v) and v.shape == (3, 2)
+v[0, 0] = -1
+assert a[0, 0] == -1
+b = np.random.default_rng(1).normal(5, 3, (100, 4))
+ident = id(b)
+assert standardise_inplace(b) is None and id(b) == ident
+assert np.allclose(b.mean(0), 0) and np.allclose(b.std(0), 1)
+```
+:::
+
 ## Module project: Lennard-Jones forces at three levels of performance
 
 **Goal.** For N atoms in a periodic cubic box, compute the total Lennard-Jones energy and the forces (with the minimum-image convention and a cutoff) in three ways: (1) pure Python loops, (2) fully vectorised NumPy with broadcasting, (3) vectorised NumPy processed in **chunks** to bound memory. Verify that all three agree, check that the forces equal −∇E by finite differences, and time each version.

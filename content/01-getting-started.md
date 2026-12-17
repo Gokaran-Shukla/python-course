@@ -222,6 +222,52 @@ In a traceback, where is the most specific information about *what* went wrong?
 > "Most recent call last" means the bottom of the traceback is where the exception was raised, and the very last line says what it was.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Temperature converter
+Write `c_to_f(c)` and `f_to_c(f)`. Each returns a float rounded to 2 decimals. Use F = C × 9/5 + 32.
+```python starter
+def c_to_f(c):
+    ...
+
+def f_to_c(f):
+    ...
+```
+```python solution
+def c_to_f(c):
+    return round(c * 9 / 5 + 32, 2)
+
+def f_to_c(f):
+    return round((f - 32) * 5 / 9, 2)
+```
+```python tests
+assert c_to_f(0) == 32.0, "0 °C is 32 °F"
+assert c_to_f(100) == 212.0, "100 °C is 212 °F"
+assert c_to_f(-40) == -40.0, "-40 is the same on both scales"
+assert f_to_c(98.6) == 37.0, "98.6 °F is 37 °C"
+assert f_to_c(c_to_f(21.5)) == 21.5, "round trip should return the input"
+```
+:::
+
+:::exercise Formatted report line
+Write `report(name, value, unit)`. It returns a string with the name left-aligned in 10 characters, the value right-aligned in 10 characters with 3 decimals, then a space and the unit. Example: `report("mass", 1.5, "kg")` gives `'mass           1.500 kg'`.
+```python starter
+def report(name, value, unit):
+    return ""
+```
+```python solution
+def report(name, value, unit):
+    return f"{name:<10}{value:>10.3f} {unit}"
+```
+```python tests
+assert report("mass", 1.5, "kg") == "mass           1.500 kg", repr(report("mass", 1.5, "kg"))
+assert report("T", 300, "K") == "T            300.000 K"
+assert len(report("x", 1, "m")) == 22
+```
+:::
+
 ## Module project: a unit-converter CLI
 
 **Goal.** Write `convert.py`, a small command-line tool. It asks for a value and a unit (`km`, `mi`, `kg`, `lb`, `C`, `F`), prints the converted value to 3 decimals, and keeps going until the user types `q`. It must not crash on bad input.

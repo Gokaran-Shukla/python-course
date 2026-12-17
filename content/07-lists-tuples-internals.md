@@ -330,6 +330,51 @@ Roughly how much memory does a Python list of 1 million *distinct* floats use (6
 > 8 MB of pointers plus 1 M × 24-byte float objects. A NumPy float64 array needs 8 MB.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Chunk a sequence
+Write `chunks(seq, n)`. It returns a list of consecutive slices of length `n`; the last one may be shorter. It must work for lists, tuples and strings (each slice keeps the input's type). Raise `ValueError` if `n < 1`.
+```python starter
+def chunks(seq, n):
+    return [seq]
+```
+```python solution
+def chunks(seq, n):
+    if n < 1:
+        raise ValueError("n must be >= 1")
+    return [seq[i:i + n] for i in range(0, len(seq), n)]
+```
+```python tests
+assert chunks([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]]
+assert chunks("abcdef", 3) == ["abc", "def"]
+assert chunks((1, 2, 3), 5) == [(1, 2, 3)]
+assert chunks([], 3) == []
+try:
+    chunks([1], 0); assert False, "n=0 must raise"
+except ValueError:
+    pass
+```
+:::
+
+:::exercise Stable multi-key sort
+`records` are tuples `(name, group, score)`. Write `rank(records)`, which returns them sorted by group ascending, then score **descending**, then name ascending.
+```python starter
+def rank(records):
+    return list(records)
+```
+```python solution
+def rank(records):
+    return sorted(records, key=lambda r: (r[1], -r[2], r[0]))
+```
+```python tests
+data = [("eve", "B", 90), ("bob", "A", 85), ("amy", "A", 92), ("dan", "B", 90), ("cal", "A", 85)]
+assert rank(data) == [("amy", "A", 92), ("bob", "A", 85), ("cal", "A", 85), ("dan", "B", 90), ("eve", "B", 90)]
+assert rank([]) == []
+```
+:::
+
 ## Module project: build your own DynamicArray
 
 **Goal.** Implement `DynamicArray`, a list-like container on top of a fixed-capacity storage block (simulate the C array with `[None] * capacity`). It needs `append`, `pop`, `__getitem__`, `__setitem__`, `__len__`, `insert` and `__iter__`. Then:

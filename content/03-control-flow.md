@@ -338,6 +338,79 @@ What does `match [1, 2, 3]:` with `case [first, *rest]:` bind?
 > A starred capture in a sequence pattern always collects into a **list**.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Collatz length
+Write `collatz_len(n)`. It returns the number of steps to reach 1 (n → n/2 if even, else 3n+1). `collatz_len(1)` is 0. Then write `longest_below(limit)`, which returns the `n < limit` with the most steps. Break ties by the smallest n.
+```python starter
+def collatz_len(n):
+    ...
+
+def longest_below(limit):
+    ...
+```
+```python solution
+def collatz_len(n):
+    steps = 0
+    while n != 1:
+        n = n // 2 if n % 2 == 0 else 3 * n + 1
+        steps += 1
+    return steps
+
+def longest_below(limit):
+    best_n, best = 1, 0
+    for n in range(1, limit):
+        s = collatz_len(n)
+        if s > best:
+            best_n, best = n, s
+    return best_n
+```
+```python tests
+assert collatz_len(1) == 0
+assert collatz_len(6) == 8
+assert collatz_len(27) == 111
+assert longest_below(10) == 9
+assert longest_below(1000) == 871
+```
+:::
+
+:::exercise Comprehension practice
+Using **one comprehension each**, write:
+- `squares_of_odds(xs)`: the squares of the odd numbers in `xs`, in order;
+- `char_count(s)`: a dict mapping each distinct letter (lower-cased, letters only) to its count;
+- `pairs(n)`: all tuples `(i, j)` with `0 <= i < j < n`.
+```python starter
+def squares_of_odds(xs):
+    return []
+
+def char_count(s):
+    return {}
+
+def pairs(n):
+    return []
+```
+```python solution
+def squares_of_odds(xs):
+    return [x * x for x in xs if x % 2]
+
+def char_count(s):
+    low = s.lower()
+    return {c: low.count(c) for c in low if c.isalpha()}
+
+def pairs(n):
+    return [(i, j) for i in range(n) for j in range(i + 1, n)]
+```
+```python tests
+assert squares_of_odds([1, 2, 3, 4, 5]) == [1, 9, 25]
+assert squares_of_odds([]) == []
+assert char_count("Hello, World") == {"h": 1, "e": 1, "l": 3, "o": 2, "w": 1, "r": 1, "d": 1}
+assert pairs(3) == [(0, 1), (0, 2), (1, 2)]
+assert len(pairs(10)) == 45
+```
+:::
+
 ## Module project: prime sieve and number-classification report
 
 **Goal.** For all n ≤ 10 000: (1) build the list of primes with the **Sieve of Eratosthenes**, (2) count twin primes (p, p+2), (3) classify every n ≤ 30 as *prime*, *perfect*, *square*, or *other* using `match`, and (4) find the first n whose Collatz sequence takes more than 200 steps.

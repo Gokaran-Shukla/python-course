@@ -429,6 +429,65 @@ What happens when you call `mean("abc")` with the type-hinted `mean` above?
 > Annotations are just metadata. `sum("abc")` tries `0 + "a"`, which raises `TypeError`. Static checkers would flag the call before you run it.
 :::
 
+## Practice exercises (auto-graded)
+
+Write the code in the editor and press **▶ Run tests**. The tests run in your browser and report exactly which cases pass or fail. Your code is saved automatically.
+
+:::exercise Fix the mutable default
+This function has the mutable-default bug. Rewrite it so that every call without `log` starts with a fresh list, while passing a list still appends to it.
+```python starter
+def record(event, log=[]):
+    log.append(event)
+    return log
+```
+```python solution
+def record(event, log=None):
+    if log is None:
+        log = []
+    log.append(event)
+    return log
+```
+```python tests
+assert record("a") == ["a"]
+assert record("b") == ["b"], "second call must not see the first call's event"
+mine = ["x"]
+assert record("y", mine) is mine and mine == ["x", "y"], "a passed list must be mutated and returned"
+```
+:::
+
+:::exercise A counter factory with nonlocal
+Write `make_counter(start=0, step=1)`. It returns a function. Each call to that function returns the next value, starting with `start`. The returned function also needs a `.reset()` attribute that restarts the count.
+```python starter
+def make_counter(start=0, step=1):
+    def counter():
+        return start
+    return counter
+```
+```python solution
+def make_counter(start=0, step=1):
+    value = start
+    def counter():
+        nonlocal value
+        current = value
+        value += step
+        return current
+    def reset():
+        nonlocal value
+        value = start
+    counter.reset = reset
+    return counter
+```
+```python tests
+c = make_counter()
+assert [c(), c(), c()] == [0, 1, 2]
+d = make_counter(10, 5)
+assert [d(), d()] == [10, 15]
+assert c() == 3, "counters must be independent"
+d.reset()
+assert d() == 10, "reset() must restart the count"
+```
+:::
+
 ## Module project: a numerical-integration toolkit
 
 **Goal.** Write `integrate(f, a, b, *, n=1000, method="simpson")` supporting the `"rectangle"`, `"trapezoid"` and `"simpson"` rules. Dispatch through a dict of functions (first-class functions). Then study the convergence: for ∫₀^π sin x dx = 2, print the error for n = 10, 100, 1000 for each method and observe orders O(1/n), O(1/n²) and O(1/n⁴).
