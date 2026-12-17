@@ -177,7 +177,7 @@ Why design a figure at its final printed size, instead of making it large and sc
 ## 25.5 Colour maps, images and contours
 
 - **Sequential** data (magnitudes: density, temperature): `viridis`, `cividis`, `magma`. These are perceptually uniform and colour-blind safe.
-- **Diverging** data around a meaningful centre (a difference, a spin polarisation): `RdBu_r`, `coolwarm`, with **symmetric limits** (`TwoSlopeNorm` or vmin = −vmax).
+- **Diverging** data around a meaningful centre (a difference, a spin polarisation): `RdBu_r`, `coolwarm`, **centred** on that value: `vmin = −vmax` (equal scale on both sides, preferred) or `TwoSlopeNorm(0)` (each side stretched independently — say so in the caption).
 - **Cyclic** data (phases, angles): `twilight`, `hsv`.
 - **Avoid `jet`/rainbow.** Its brightness is non-monotonic, so it creates false features.
 
@@ -335,7 +335,7 @@ assert len(fig.axes) == 2, "add a colour bar (it creates a second axes)"
 
 ## Module project: a complete figure for a paper
 
-**Goal.** Produce Figure 1 of an imaginary paper on a 2-D magnet, at single-column width (3.4 in) with consistent styling. It has three panels: **(a)** magnetisation versus temperature, with error bars and a mean-field fit (fit $M(T) = M_0(1 - T/T_c)^{\beta}$ with `scipy.optimize.curve_fit` in Module 26; here we use the known parameters); **(b)** a hysteresis loop with field sweeps up and down, with arrows showing the direction; **(c)** a real-space spin-texture map with a diverging colour map and a colour bar. Panel letters go in the corners, and the result is saved as a vector PDF.
+**Goal.** Produce Figure 1 of an imaginary paper on a 2-D magnet, at single-column width (3.4 in) with consistent styling. It has three panels: **(a)** magnetisation versus temperature, with error bars and a critical power-law fit (fit $M(T) = M_0(1 - T/T_c)^{\beta}$ with `scipy.optimize.curve_fit` in Module 26; here we use the known parameters); **(b)** a hysteresis loop with field sweeps up and down, with arrows showing the direction; **(c)** a real-space spin-texture map with a diverging colour map and a colour bar. Panel letters go in the corners, and the result is saved as a vector PDF.
 
 :::answer Full solution with explanation
 ```python
@@ -356,8 +356,8 @@ M_obs = M_true + rng.normal(0, 0.02, T.size)
 M_err = np.full(T.size, 0.025)
 
 H = np.linspace(-1, 1, 200)
-up = np.tanh((H + 0.25) / 0.12)
-down = np.tanh((H - 0.25) / 0.12)
+up = np.tanh((H - 0.25) / 0.12)
+down = np.tanh((H + 0.25) / 0.12)
 
 x, y = np.meshgrid(np.linspace(-3, 3, 120), np.linspace(-3, 3, 120))
 r = np.hypot(x, y)
@@ -483,9 +483,9 @@ fig.colorbar(q, ax=ax, label="$m_z$")
 ax.set(aspect="equal", xlabel="x", ylabel="y", title="Vortex texture")
 print(np.allclose(mx ** 2 + my ** 2 + mz ** 2, 1))
 ```
-- **L4** Grid coordinates. A tiny offset avoids dividing by zero at the centre.
-- **L5–L6** An out-of-plane core: m_z decays from 1 at the centre. The in-plane magnitude follows from |m| = 1.
-- **L7** A tangential (curling) direction, (−y, x)/r, scaled by the in-plane magnitude. That is a vortex.
-- **L9** `quiver(x, y, u, v, c)`: the fifth argument colours the arrows. `pivot="mid"` centres each arrow on its grid point.
-- **L12** Verifies that the vectors are unit length, so it prints `True`.
+- **L4–L5** Grid coordinates. A tiny offset avoids dividing by zero at the centre.
+- **L6–L7** An out-of-plane core: m_z decays from 1 at the centre. The in-plane magnitude follows from |m| = 1.
+- **L8** A tangential (curling) direction, (−y, x)/r, scaled by the in-plane magnitude. That is a vortex.
+- **L10** `quiver(x, y, u, v, c)`: the fifth argument colours the arrows. `pivot="mid"` centres each arrow on its grid point.
+- **L13** Verifies that the vectors are unit length, so it prints `True`.
 :::

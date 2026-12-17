@@ -399,7 +399,7 @@ print(tidy.groupby("lab")["dev"].mean().round(4).sort_values(ascending=False))
 - **L12** Stack into one **tidy** long table: one row per measurement (§24.6).
 - **L14** Pivot back to wide format just to eyeball the data: S3 from lab C (0.95) is suspicious.
 - **L16–L20** A robust z-score uses the median and the MAD (scaled by 1.4826 to match σ for Gaussian data), so a single outlier cannot mask itself the way it would with the mean and std. If the MAD is 0, the score is undefined (NaN), never ±∞.
-- **L22–L23** Compute the score **within each sample** with `groupby().transform`, then flag |z| > 3.5, the common Iglewicz–Hoaglin threshold. It flags S3/C.
+- **L22–L23** Compute the score **within each sample** with `groupby().transform`, then flag |z| > 3.5, the common Iglewicz–Hoaglin threshold. It flags S3/C. With only three labs per sample the MAD is itself unstable (the honest S1/C value scores |z| ≈ 3.4, just under the cut), so treat this as a screening step to inspect, not an automatic verdict.
 - **L26–L28** Keep the valid, non-outlier rows and aggregate them with named aggregations (mean, std, count).
 - **L30–L33** Join each sample's consensus mean back onto the measurements, compute the absolute deviation, and average it per lab. Lab C disagrees most, driven by its outlier, even though that outlier was excluded from the consensus.
 :::

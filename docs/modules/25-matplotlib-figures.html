@@ -269,7 +269,7 @@ print(&quot;outside the context:&quot;, mpl.rcParams[&quot;font.size&quot;])</te
 <h2 id="25-5-colour-maps-images-and-contours"><a class="anchor" href="#25-5-colour-maps-images-and-contours">#</a>25.5 Colour maps, images and contours</h2>
 <ul>
 <li><strong>Sequential</strong> data (magnitudes: density, temperature): <code>viridis</code>, <code>cividis</code>, <code>magma</code>. These are perceptually uniform and colour-blind safe.</li>
-<li><strong>Diverging</strong> data around a meaningful centre (a difference, a spin polarisation): <code>RdBu_r</code>, <code>coolwarm</code>, with <strong>symmetric limits</strong> (<code>TwoSlopeNorm</code> or vmin = −vmax).</li>
+<li><strong>Diverging</strong> data around a meaningful centre (a difference, a spin polarisation): <code>RdBu_r</code>, <code>coolwarm</code>, <strong>centred</strong> on that value: <code>vmin = −vmax</code> (equal scale on both sides, preferred) or <code>TwoSlopeNorm(0)</code> (each side stretched independently — say so in the caption).</li>
 <li><strong>Cyclic</strong> data (phases, angles): <code>twilight</code>, <code>hsv</code>.</li>
 <li><strong>Avoid <code>jet</code>/rainbow.</strong> Its brightness is non-monotonic, so it creates false features.</li>
 </ul>
@@ -408,7 +408,7 @@ def diverging_map(Z):
     fig.colorbar(im, ax=ax)
     return fig, im</textarea></div></div></details></div>
 <h2 id="module-project-a-complete-figure-for-a-paper"><a class="anchor" href="#module-project-a-complete-figure-for-a-paper">#</a>Module project: a complete figure for a paper</h2>
-<p><strong>Goal.</strong> Produce Figure 1 of an imaginary paper on a 2-D magnet, at single-column width (3.4 in) with consistent styling. It has three panels: <strong>(a)</strong> magnetisation versus temperature, with error bars and a mean-field fit (fit $M(T) = M_0(1 - T/T_c)^{\beta}$ with <code>scipy.optimize.curve_fit</code> in Module 26; here we use the known parameters); <strong>(b)</strong> a hysteresis loop with field sweeps up and down, with arrows showing the direction; <strong>(c)</strong> a real-space spin-texture map with a diverging colour map and a colour bar. Panel letters go in the corners, and the result is saved as a vector PDF.</p>
+<p><strong>Goal.</strong> Produce Figure 1 of an imaginary paper on a 2-D magnet, at single-column width (3.4 in) with consistent styling. It has three panels: <strong>(a)</strong> magnetisation versus temperature, with error bars and a critical power-law fit (fit $M(T) = M_0(1 - T/T_c)^{\beta}$ with <code>scipy.optimize.curve_fit</code> in Module 26; here we use the known parameters); <strong>(b)</strong> a hysteresis loop with field sweeps up and down, with arrows showing the direction; <strong>(c)</strong> a real-space spin-texture map with a diverging colour map and a colour bar. Panel letters go in the corners, and the result is saved as a vector PDF.</p>
 <details class="answer"><summary>Full solution with explanation</summary><div class="answer-body"><div class="code runnable" data-lang="python"><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
 </span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
@@ -426,8 +426,8 @@ def diverging_map(Z):
 </span><span class="ln"><span class="n">M_err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">T</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mf">0.025</span><span class="p">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="n">H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
-</span><span class="ln"><span class="n">up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">((</span><span class="n">H</span> <span class="o">+</span> <span class="mf">0.25</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.12</span><span class="p">)</span>
-</span><span class="ln"><span class="n">down</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">((</span><span class="n">H</span> <span class="o">-</span> <span class="mf">0.25</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.12</span><span class="p">)</span>
+</span><span class="ln"><span class="n">up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">((</span><span class="n">H</span> <span class="o">-</span> <span class="mf">0.25</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.12</span><span class="p">)</span>
+</span><span class="ln"><span class="n">down</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">((</span><span class="n">H</span> <span class="o">+</span> <span class="mf">0.25</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.12</span><span class="p">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">120</span><span class="p">))</span>
 </span><span class="ln"><span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
@@ -479,8 +479,8 @@ M_obs = M_true + rng.normal(0, 0.02, T.size)
 M_err = np.full(T.size, 0.025)
 
 H = np.linspace(-1, 1, 200)
-up = np.tanh((H + 0.25) / 0.12)
-down = np.tanh((H - 0.25) / 0.12)
+up = np.tanh((H - 0.25) / 0.12)
+down = np.tanh((H + 0.25) / 0.12)
 
 x, y = np.meshgrid(np.linspace(-3, 3, 120), np.linspace(-3, 3, 120))
 r = np.hypot(x, y)
@@ -637,11 +637,11 @@ fig.colorbar(q, ax=ax, label=&quot;$m_z$&quot;)
 ax.set(aspect=&quot;equal&quot;, xlabel=&quot;x&quot;, ylabel=&quot;y&quot;, title=&quot;Vortex texture&quot;)
 print(np.allclose(mx ** 2 + my ** 2 + mz ** 2, 1))</textarea></div>
 <ul>
-<li><strong>L4</strong> Grid coordinates. A tiny offset avoids dividing by zero at the centre.</li>
-<li><strong>L5–L6</strong> An out-of-plane core: m_z decays from 1 at the centre. The in-plane magnitude follows from |m| = 1.</li>
-<li><strong>L7</strong> A tangential (curling) direction, (−y, x)/r, scaled by the in-plane magnitude. That is a vortex.</li>
-<li><strong>L9</strong> <code>quiver(x, y, u, v, c)</code>: the fifth argument colours the arrows. <code>pivot="mid"</code> centres each arrow on its grid point.</li>
-<li><strong>L12</strong> Verifies that the vectors are unit length, so it prints <code>True</code>.</li>
+<li><strong>L4–L5</strong> Grid coordinates. A tiny offset avoids dividing by zero at the centre.</li>
+<li><strong>L6–L7</strong> An out-of-plane core: m_z decays from 1 at the centre. The in-plane magnitude follows from |m| = 1.</li>
+<li><strong>L8</strong> A tangential (curling) direction, (−y, x)/r, scaled by the in-plane magnitude. That is a vortex.</li>
+<li><strong>L10</strong> <code>quiver(x, y, u, v, c)</code>: the fifth argument colours the arrows. <code>pivot="mid"</code> centres each arrow on its grid point.</li>
+<li><strong>L13</strong> Verifies that the vectors are unit length, so it prints <code>True</code>.</li>
 </ul></div></details>
   <div class="module-done"><button class="btn" id="mark-done" data-mod="25-matplotlib-figures">Mark module as completed ✓</button></div>
   <nav class="prevnext"><a class="prev" href="24-pandas-data-analysis.html">← 24. Data Analysis with pandas</a><a class="next" href="26-scipy-numerical-methods.html">26. Scientific Computing with SciPy →</a></nav>

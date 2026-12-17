@@ -242,6 +242,8 @@ Xt = np.linspace(-np.pi, np.pi, 5)[:, None]
 print(np.c_[Xt, np.tanh(Xt @ W1 + b1) @ W2 + b2, np.sin(Xt) + 0.3 * np.sin(3 * Xt)].round(3))
 ```
 
+Plain SGD with a fixed step captures the sin x part but struggles with the faster sin 3x component (the loss plateaus around 0.02, and a larger learning rate diverges). That is exactly why practical training uses adaptive optimizers such as Adam — compare the PyTorch version below.
+
 :::quiz single
 In the backward pass, why is `g_W1 = X.T @ g_z1`?
 - [ ] It is a convention
@@ -285,8 +287,8 @@ with torch.no_grad():                    # inference: no graph, less memory
 import jax, jax.numpy as jnp
 
 def energy(R):                                   # pure function: no side effects, no in-place mutation
-    d = jnp.linalg.norm(R[:, None] - R[None, :], axis=-1) + jnp.eye(R.shape[0])
-    return 2 * jnp.sum(jnp.triu(d ** -12 - d ** -6, 1))
+    r2 = jnp.sum((R[:, None] - R[None, :]) ** 2, -1) + jnp.eye(R.shape[0])   # r^2; no sqrt -> no NaN gradient on the diagonal
+    return 4 * jnp.sum(jnp.triu(r2 ** -6 - r2 ** -3, 1))                  # each pair once
 
 forces = jax.jit(lambda R: -jax.grad(energy)(R))  # compiled gradient
 key = jax.random.PRNGKey(0)                       # explicit, splittable RNG state
@@ -322,7 +324,7 @@ A GPU has thousands of simple cores and very high memory bandwidth — excellent
 - **Asynchrony**: GPU calls return before the work finishes — synchronize before timing.
 - **Precision**: consumer GPUs are far faster in float32 than float64; ML uses float32/bfloat16, while many physics codes need float64.
 
-**CuPy** is a drop-in NumPy for NVIDIA GPUs (used in your own orbital-Hall codes):
+**CuPy** is a drop-in NumPy for NVIDIA GPUs:
 
 ```python norun
 import numpy as np
@@ -366,12 +368,12 @@ A GPU version of your code is *slower* than NumPy. Plausible causes?
 - [x] Arrays are small, so kernel-launch overhead dominates
 - [x] The timing did not synchronize, or includes one-time compilation/initialization
 - [ ] GPUs are always faster than CPUs for linear algebra
-> Profile with `nvprof`/Nsight or framework profilers before optimizing.
+> Profile with Nsight Systems (`nsys`) / Nsight Compute or framework profilers before optimizing.
 :::
 
 ## 29.7 Precision, reproducibility and memory on accelerators
 
-- **Mixed precision**: compute in float16/bfloat16, keep master weights and reductions in float32. Fine for ML; dangerous for ill-conditioned physics (Module 2: a 10⁻³ relative error in bfloat16 is 2–3 digits).
+- **Mixed precision**: compute in float16/bfloat16, keep master weights and reductions in float32. Fine for ML; dangerous for ill-conditioned physics (Module 2: bfloat16 has a relative error up to ~4×10⁻³, i.e. about 2 significant digits).
 - **Non-determinism**: parallel reductions in different orders give different rounding (floating-point addition is not associative). Seed everything (`torch.manual_seed`, explicit JAX keys), enable deterministic algorithms (`torch.use_deterministic_algorithms(True)`), and expect bitwise differences across hardware anyway.
 - **Memory**: activations stored for backprop usually dominate. Reduce with smaller batches, gradient checkpointing, mixed precision, `torch.no_grad()` for inference.
 
@@ -384,7 +386,7 @@ s_fwd = np.float32(0)
 for chunk in np.array_split(x, 64):                 # a different "parallel" reduction order
     s_fwd += chunk.sum()
 print("float32 sum, two orders:", x.sum(), s_fwd, " float64:", x.astype(np.float64).sum())
-print("bfloat16-like precision (8 bits mantissa):", 2.0 ** -8, " float32:", np.finfo(np.float32).eps)
+print("bfloat16 eps (7+1 bits):", 2.0 ** -7, " float32 eps:", np.finfo(np.float32).eps)
 ```
 
 :::quiz single
@@ -490,7 +492,7 @@ assert abs(z.grad - 7.0) < 1e-12, "d(z^2 + z)/dz = 2z + 1 = 7"
 
 ## Module project: fit a potential by differentiating through a simulation
 
-**Goal.** "Differentiable physics": learn the parameters of a model by differentiating a loss *through* a numerical solver. Reference data: the trajectory of a particle in an unknown anharmonic potential V(x) = ½k x² + ¼g x⁴, integrated with velocity Verlet. Starting from wrong (k, g), (1) write the simulator, (2) compute the gradient of the trajectory mismatch with respect to (k, g) by **forward-mode** sensitivities propagated alongside the state (exact derivatives of the discrete integrator), (3) verify the gradient with finite differences, and (4) recover (k, g) with Gauss–Newton/Adam-style updates.
+**Goal.** "Differentiable physics": learn the parameters of a model by differentiating a loss *through* a numerical solver. Reference data: the trajectory of a particle in an unknown anharmonic potential V(x) = ½k x² + ¼g x⁴, integrated with velocity Verlet. Starting from wrong (k, g), (1) write the simulator, (2) compute the gradient of the trajectory mismatch with respect to (k, g) by **forward-mode** sensitivities propagated alongside the state (exact derivatives of the discrete integrator), (3) verify the gradient with finite differences, and (4) recover (k, g) with Gauss–Newton updates.
 
 :::answer Full solution with explanation
 ```python

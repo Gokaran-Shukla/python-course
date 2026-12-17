@@ -25,14 +25,14 @@ Results outlive the code that produced them. This module is about storing data s
 import io, json
 import numpy as np
 
-a = np.linspace(0, 1, 5) ** 3
+a = np.linspace(0, 1, 7) ** 3
 buf = io.BytesIO()
 np.savez_compressed(buf, energies=a, kpts=np.eye(3))      # several arrays in one exact binary file
 buf.seek(0)
 with np.load(buf) as z:
     print(z.files, np.array_equal(z["energies"], a))
 
-print(repr(float(f"{a[1]:.6g}")), "vs exact", repr(a[1]))       # text rounding loses information
+print(repr(float(f"{a[1]:.6g}")), "vs exact", repr(float(a[1])))       # text rounding loses information
 print(json.dumps({"material": "Fe", "E_eV": a.tolist()[:2], "converged": True}))
 ```
 
@@ -46,7 +46,7 @@ Which formats preserve float64 values exactly?
 - [x] HDF5 datasets with dtype float64
 - [ ] CSV written with `"%.6g"`
 - [x] Parquet float64 columns
-> Text can be exact only if you print 17 significant digits (`repr`) — and is still slow and large.
+> Text is exact only with enough digits: `%.17g` always round-trips, and `repr` gives the *shortest* string (≤ 17 digits) that does — still slow and large.
 :::
 
 ## 27.2 HDF5 with h5py: groups, datasets, attributes
@@ -177,7 +177,7 @@ You want to mark the exact code used for a paper so you can reproduce Figure 3 l
 - [x] Commit everything and create an annotated tag (e.g. `git tag -a paper-v1`), and record the commit hash in the figure metadata
 - [ ] Email the code to yourself
 - [ ] Rely on memory
-> Tags are permanent, human-readable names for commits; archive the tagged release on Zenodo to get a DOI.
+> Tags are stable, human-readable names for commits; archive the tagged release on Zenodo to get a DOI.
 :::
 
 :::quiz multi
@@ -416,7 +416,7 @@ for fmt in ("%.6g", "%.15g", "%.17g"):
 ```
 - **L4** 10 000 random doubles.
 - **L5–L8** Write and re-read with three precisions.
-- **L9** `%.6g` loses ~10 digits (relative error ~10⁻⁶); `%.15g` is still not always exact; **17 significant digits** always round-trip an IEEE double (that is what `repr` guarantees with the shortest such string). Binary formats are exact *and* smaller.
+- **L9** `%.6g` loses ~10 digits (relative error ~10⁻⁶); `%.15g` is still not always exact; **17 significant digits** (`%.17g`) always round-trip an IEEE double; `repr` produces the *shortest* string (≤ 17 digits) that round-trips. Binary formats are exact *and* smaller.
 :::
 
 **Challenge 2 — Read a slab of a huge dataset without loading it.** Create a chunked HDF5 dataset of shape (4000, 4000) and compute the mean of rows 1000–1099 while reading only those rows; confirm via the dataset's chunk info how many chunks were touched.
@@ -434,13 +434,13 @@ with h5py.File(buf, "w") as f:
         ds[i:i + 100] = np.full((100, 4000), i / 100, dtype="f4")
     slab = ds[1000:1100]
     print(slab.shape, float(slab.mean()))
-    touched = {ds.id.get_chunk_info_by_coord((r, 0)).chunk_offset for r in range(1000, 1100)}
-    print("chunks touched:", touched, "of", ds.id.get_num_chunks())
+    touched = {ds.id.get_chunk_info_by_coord((r, 0)).byte_offset for r in range(1000, 1100)}
+    print("chunks touched:", len(touched), "of", ds.id.get_num_chunks())
 ```
 - **L6** 64 MB of float32 if dense; chunks of 100 full rows, compressed with fast LZF.
 - **L7–L8** Fill it chunk by chunk (each block constant = its chunk index), never holding the full array.
 - **L9–L10** Slicing reads only the requested rows → 100 × 4000 floats; mean = 10.0 (chunk 10).
-- **L11–L12** Each row in 1000–1099 maps to the same chunk with offset (1000, 0): exactly **1 of 40** chunks was needed. A chunk layout aligned with the access pattern is the key to fast HDF5 I/O.
+- **L11–L12** Ask HDF5 where each requested row is stored on disk: all 100 rows live in the same chunk (one distinct byte offset), so exactly **1 of 40** chunks was needed. A chunk layout aligned with the access pattern is the key to fast HDF5 I/O.
 :::
 
 **Challenge 3 — Is my working tree clean?** Write `git_state(repo)` that returns `(commit_hash, dirty)` by calling `git rev-parse HEAD` and `git status --porcelain` via `subprocess` (Module 23), returning `("unknown", True)` if git is unavailable or the directory is not a repository.
