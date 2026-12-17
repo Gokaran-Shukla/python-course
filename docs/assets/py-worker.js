@@ -86,7 +86,7 @@ self.onmessage = async (ev) => {
     if (out.length > 4000) out.splice(0, out.length - 4000);
   };
   pyodide.setStdout({ batched: (s) => push(s + "\n") });
-  pyodide.setStderr({ batched: (s) => push(s + "\n") });
+  pyodide.setStderr({ batched: (s) => { if (!/^Matplotlib is building the font cache/.test(s)) push(s + "\n"); } });
   try {
     try {
       await pyodide.loadPackagesFromImports(code + "\n" + (tests || []).join("\n"), { messageCallback: () => {} });

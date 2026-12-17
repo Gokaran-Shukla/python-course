@@ -39,7 +39,7 @@ for city in ["Europe/Dublin", "America/New_York", "Asia/Kolkata", "Asia/Tokyo"]:
 ```
 
 :::warn Naive datetimes are a classic research-data bug
-Mixing naive local timestamps from instruments in different time zones, or across a daylight-saving change, silently shifts your data by an hour. Python refuses to compare naive and aware datetimes (`TypeError`), which is a hint to fix the data at ingestion. For measuring durations in code, use `time.perf_counter()` or `time.monotonic()`, never wall-clock differences.
+Mixing naive local timestamps from instruments in different time zones, or across a daylight-saving change, silently shifts your data by an hour. Ordering comparisons (`<`, `>`) between naive and aware datetimes raise `TypeError`, while `==` silently returns `False` — both are hints to fix the data at ingestion. For measuring durations in code, use `time.perf_counter()` or `time.monotonic()`, never wall-clock differences.
 :::
 
 :::quiz single
@@ -55,9 +55,9 @@ What is the safest way to store timestamps from instruments located in several c
 Which statements are true?
 - [x] `datetime.now(timezone.utc)` returns an aware datetime
 - [x] Subtracting two datetimes gives a `timedelta`
-- [ ] Comparing a naive and an aware datetime is allowed and assumes UTC
+- [ ] Comparing a naive and an aware datetime with `<` is allowed and assumes UTC
 - [x] `zoneinfo.ZoneInfo("Europe/Dublin")` knows the daylight-saving rules
-> Comparing naive with aware datetimes raises `TypeError`.
+> Ordering comparisons between naive and aware datetimes raise `TypeError` (and `==` quietly returns `False`).
 :::
 
 ## 23.2 Enumerations

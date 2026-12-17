@@ -464,12 +464,13 @@ from pydantic import BaseModel, Field, field_validator, ValidationError
 
 class Step(Protocol):
     Params: ClassVar[type[BaseModel]]
+    def __init__(self, p: Any) -> None: ...
     def run(self, x: np.ndarray) -> np.ndarray: ...
 
 REGISTRY: dict[str, type[Step]] = {}
 
-def register[S: Step](name: str):
-    def deco(cls: type[S]) -> type[S]:
+def register(name: str):
+    def deco[S: Step](cls: type[S]) -> type[S]:
         REGISTRY[name] = cls
         return cls
     return deco
@@ -541,17 +542,17 @@ for bad in ({"steps": [{"name": "fourier"}]},
         print("rejected:", e.errors()[0]["msg"])
 ```
 
-- **L5–L7** The `Step` protocol: every plug-in has a nested pydantic `Params` model (a class variable) and a `run(x) -> x` method.
-- **L9** Registry from name to class, typed so a checker knows its values satisfy `Step`.
-- **L11–L15** A decorator *factory*: `register("detrend")` returns `deco`, which stores the class and returns it **unchanged** — typed with a bounded type parameter (`S: Step`), so the checker verifies each registered class satisfies the protocol and keeps its precise type.
-- **L17–L25** `Detrend`: parameters (polynomial order 0–5, extra keys forbidden) and a run method subtracting a fitted polynomial.
-- **L27–L41** `Smooth`: a moving average whose window must be a positive **odd** integer (custom field validator) so the kernel is centred.
-- **L43–L51** `StepSpec` validates the *name* against the registry at load time, listing the available steps in the error message.
-- **L53–L54** The whole config: at least one step, no extra keys.
-- **L56–L61** `build` validates each step's parameters with **that step's own** `Params` model — parameter errors are caught before any computation.
-- **L63–L66** Run the steps in order.
-- **L68–L73** A drifting noisy sine wave; after detrending and smoothing, the fitted residual slope is ~10⁻⁵ or smaller — the trend is gone.
-- **L75–L81** Three bad configs are rejected with precise messages: unknown step `fourier`; even window; a typo `ordr` (extra field). In a real project this happens the moment the config file is loaded.
+- **L5–L8** The `Step` protocol: every plug-in has a nested pydantic `Params` model (a class variable), a constructor taking its validated parameters, and a `run(x) -> x` method.
+- **L10** Registry from name to class, typed so a checker knows its values satisfy `Step`.
+- **L12–L16** A decorator *factory*: `register("detrend")` returns `deco`, which stores the class and returns it **unchanged** — `deco` is generic with a bounded type parameter (`S: Step`), so a checker verifies that each decorated class satisfies the protocol and keeps its precise type. (The type parameter must sit on `deco`, the function that actually receives the class — on the outer factory it would never be bound.)
+- **L18–L26** `Detrend`: parameters (polynomial order 0–5, extra keys forbidden) and a run method subtracting a fitted polynomial.
+- **L28–L42** `Smooth`: a moving average whose window must be a positive **odd** integer (custom field validator) so the kernel is centred.
+- **L44–L52** `StepSpec` validates the *name* against the registry at load time, listing the available steps in the error message.
+- **L54–L55** The whole config: at least one step, no extra keys.
+- **L57–L62** `build` validates each step's parameters with **that step's own** `Params` model — parameter errors are caught before any computation.
+- **L64–L67** Run the steps in order.
+- **L69–L74** A drifting noisy sine wave; after detrending and smoothing, the fitted residual slope is ~10⁻⁵ or smaller — the trend is gone.
+- **L76–L82** Three bad configs are rejected with precise messages: unknown step `fourier`; even window; a typo `ordr` (extra field). In a real project this happens the moment the config file is loaded.
 :::
 
 ## Challenge problems

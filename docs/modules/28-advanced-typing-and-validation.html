@@ -534,12 +534,13 @@ class MDConfig(BaseModel, extra=&quot;forbid&quot;):
 </span><span class="ln">
 </span><span class="ln"><span class="k">class</span><span class="w"> </span><span class="nc">Step</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
 </span><span class="ln">    <span class="n">Params</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="n">BaseModel</span><span class="p">]]</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
 </span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span> <span class="o">...</span>
 </span><span class="ln">
 </span><span class="ln"><span class="n">REGISTRY</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">Step</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">[</span><span class="n">S</span><span class="p">:</span> <span class="n">Step</span><span class="p">](</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">deco</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">S</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">S</span><span class="p">]:</span>
+</span><span class="ln"><span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+</span><span class="ln">    <span class="k">def</span><span class="w"> </span><span class="nf">deco</span><span class="p">[</span><span class="n">S</span><span class="p">:</span> <span class="n">Step</span><span class="p">](</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">S</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">S</span><span class="p">]:</span>
 </span><span class="ln">        <span class="n">REGISTRY</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span>
 </span><span class="ln">        <span class="k">return</span> <span class="bp">cls</span>
 </span><span class="ln">    <span class="k">return</span> <span class="n">deco</span>
@@ -615,12 +616,13 @@ from pydantic import BaseModel, Field, field_validator, ValidationError
 
 class Step(Protocol):
     Params: ClassVar[type[BaseModel]]
+    def __init__(self, p: Any) -&gt; None: ...
     def run(self, x: np.ndarray) -&gt; np.ndarray: ...
 
 REGISTRY: dict[str, type[Step]] = {}
 
-def register[S: Step](name: str):
-    def deco(cls: type[S]) -&gt; type[S]:
+def register(name: str):
+    def deco[S: Step](cls: type[S]) -&gt; type[S]:
         REGISTRY[name] = cls
         return cls
     return deco
@@ -691,17 +693,17 @@ for bad in ({&quot;steps&quot;: [{&quot;name&quot;: &quot;fourier&quot;}]},
     except ValidationError as e:
         print(&quot;rejected:&quot;, e.errors()[0][&quot;msg&quot;])</textarea></div>
 <ul>
-<li><strong>L5–L7</strong> The <code>Step</code> protocol: every plug-in has a nested pydantic <code>Params</code> model (a class variable) and a <code>run(x) -&gt; x</code> method.</li>
-<li><strong>L9</strong> Registry from name to class, typed so a checker knows its values satisfy <code>Step</code>.</li>
-<li><strong>L11–L15</strong> A decorator <em>factory</em>: <code>register("detrend")</code> returns <code>deco</code>, which stores the class and returns it <strong>unchanged</strong> — typed with a bounded type parameter (<code>S: Step</code>), so the checker verifies each registered class satisfies the protocol and keeps its precise type.</li>
-<li><strong>L17–L25</strong> <code>Detrend</code>: parameters (polynomial order 0–5, extra keys forbidden) and a run method subtracting a fitted polynomial.</li>
-<li><strong>L27–L41</strong> <code>Smooth</code>: a moving average whose window must be a positive <strong>odd</strong> integer (custom field validator) so the kernel is centred.</li>
-<li><strong>L43–L51</strong> <code>StepSpec</code> validates the <em>name</em> against the registry at load time, listing the available steps in the error message.</li>
-<li><strong>L53–L54</strong> The whole config: at least one step, no extra keys.</li>
-<li><strong>L56–L61</strong> <code>build</code> validates each step's parameters with <strong>that step's own</strong> <code>Params</code> model — parameter errors are caught before any computation.</li>
-<li><strong>L63–L66</strong> Run the steps in order.</li>
-<li><strong>L68–L73</strong> A drifting noisy sine wave; after detrending and smoothing, the fitted residual slope is ~10⁻⁵ or smaller — the trend is gone.</li>
-<li><strong>L75–L81</strong> Three bad configs are rejected with precise messages: unknown step <code>fourier</code>; even window; a typo <code>ordr</code> (extra field). In a real project this happens the moment the config file is loaded.</li>
+<li><strong>L5–L8</strong> The <code>Step</code> protocol: every plug-in has a nested pydantic <code>Params</code> model (a class variable), a constructor taking its validated parameters, and a <code>run(x) -&gt; x</code> method.</li>
+<li><strong>L10</strong> Registry from name to class, typed so a checker knows its values satisfy <code>Step</code>.</li>
+<li><strong>L12–L16</strong> A decorator <em>factory</em>: <code>register("detrend")</code> returns <code>deco</code>, which stores the class and returns it <strong>unchanged</strong> — <code>deco</code> is generic with a bounded type parameter (<code>S: Step</code>), so a checker verifies that each decorated class satisfies the protocol and keeps its precise type. (The type parameter must sit on <code>deco</code>, the function that actually receives the class — on the outer factory it would never be bound.)</li>
+<li><strong>L18–L26</strong> <code>Detrend</code>: parameters (polynomial order 0–5, extra keys forbidden) and a run method subtracting a fitted polynomial.</li>
+<li><strong>L28–L42</strong> <code>Smooth</code>: a moving average whose window must be a positive <strong>odd</strong> integer (custom field validator) so the kernel is centred.</li>
+<li><strong>L44–L52</strong> <code>StepSpec</code> validates the <em>name</em> against the registry at load time, listing the available steps in the error message.</li>
+<li><strong>L54–L55</strong> The whole config: at least one step, no extra keys.</li>
+<li><strong>L57–L62</strong> <code>build</code> validates each step's parameters with <strong>that step's own</strong> <code>Params</code> model — parameter errors are caught before any computation.</li>
+<li><strong>L64–L67</strong> Run the steps in order.</li>
+<li><strong>L69–L74</strong> A drifting noisy sine wave; after detrending and smoothing, the fitted residual slope is ~10⁻⁵ or smaller — the trend is gone.</li>
+<li><strong>L76–L82</strong> Three bad configs are rejected with precise messages: unknown step <code>fourier</code>; even window; a typo <code>ordr</code> (extra field). In a real project this happens the moment the config file is loaded.</li>
 </ul></div></details>
 <h2 id="challenge-problems"><a class="anchor" href="#challenge-problems">#</a>Challenge problems</h2>
 <p><strong>Challenge 1 — A protocol with a generic.</strong> Define a generic protocol <code>Reader[T]</code> with <code>def read(self, path: str) -&gt; T</code>, implement two readers (returning <code>dict[str, float]</code> and <code>list[str]</code>), and write <code>load_all[T](reader: Reader[T], paths: list[str]) -&gt; list[T]</code>.</p>

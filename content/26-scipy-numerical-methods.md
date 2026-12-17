@@ -171,7 +171,7 @@ corr = cov / np.outer(err, err)
 print("corr(Tc, beta) =", round(corr[1, 2], 2))
 ```
 
-- `absolute_sigma=True`: your σ are real measurement errors, so the covariance is not rescaled. With `False` (the default) the errors are rescaled by the reduced χ².
+- `absolute_sigma=True`: your σ are real measurement errors, so the covariance is not rescaled. With `False` (the default) the covariance is scaled by the reduced χ², so the errors scale by √χ²ᵣ.
 - Uncertainty = sqrt of the covariance **diagonal**. Strong off-diagonal correlation (e.g. Tc–β) means the parameters are not independently determined.
 - The bound Tc > 96 keeps 1 − T/Tc positive for all data — otherwise the power law is undefined and the fit can wander.
 
@@ -313,8 +313,8 @@ print(f"Welch t = {t_res.statistic:.2f}, p = {t_res.pvalue:.4f}")
 print("Mann-Whitney p =", round(stats.mannwhitneyu(a, b).pvalue, 4))          # non-parametric
 ci = stats.t.interval(0.95, df=a.size - 1, loc=a.mean(), scale=stats.sem(a))
 print("95% CI for mean(a):", np.round(ci, 4))
-boot = stats.bootstrap((b - b.mean() + a.mean(),), np.mean, n_resamples=2000, random_state=1)
-print("bootstrap CI width:", round(boot.confidence_interval.high - boot.confidence_interval.low, 4))
+boot = stats.bootstrap((a,), np.mean, n_resamples=2000, random_state=1)                 # no normality assumption
+print("bootstrap 95% CI for mean(a):", np.round([boot.confidence_interval.low, boot.confidence_interval.high], 4))
 x = np.linspace(0, 10, 30); y = 2.0 * x + 1 + rng.normal(0, 1, 30)
 lr = stats.linregress(x, y)
 print(f"slope = {lr.slope:.3f} ± {lr.stderr:.3f}, r^2 = {lr.rvalue**2:.3f}")
@@ -451,7 +451,7 @@ print(f"decay constant kappa = {p[1]:.3f} ± {np.sqrt(cov[1, 1]):.3f} per unit b
 - **L19–L21** With the barrier, the low-lying states are pushed up slightly (they must avoid the barrier region).
 - **L23–L27** For the DOS we need all eigenvalues; N = 400 is small enough to go dense (`eigvalsh`). Each level is broadened into a normalized Lorentzian of width η; dividing by N normalizes the DOS so it integrates to ~1 (slightly less, because Lorentzian tails extend beyond the grid).
 - **L29–L34** A wave packet centred at x₀ = 100 with mean momentum k₀ = π/2 (group velocity 2t·sin k₀ = 2 sites per unit time) and width σ. We evolve ψ(T) = exp(−iHT)ψ(0) **without forming the exponential**: `expm_multiply` uses only sparse mat-vecs. The packet reaches the barrier at x = 200 around t ≈ 50, and the transmitted part has moved well beyond it by T = 120 but not yet reflected off the far end. Probability to the right of the barrier (beyond 220) is the transmission.
-- **L36–L38** The packet's energy is E = −2t·cos k₀ = 0. Inside the barrier the local band is [V₀ − 2t, V₀ + 2t], so for V₀ < 2t the packet simply propagates over it (T ≈ 1 — try it). Only for V₀ > 2t is E = 0 outside the local band and the packet must **tunnel**; we choose heights 2.2–2.6 in that regime, where T drops by ~two orders of magnitude.
+- **L36–L38** The packet's energy is E = −2t·cos k₀ = 0. Inside the barrier the local band is [V₀ − 2t, V₀ + 2t], so for V₀ < 2t the packet simply propagates over it (T ≈ 1 — try it). Only for V₀ > 2t is E = 0 outside the local band and the packet must **tunnel**; we choose heights 2.2–2.6 in that regime, where T drops by about three orders of magnitude.
 - **L40–L43** Fit T(V) = A·exp(−κV) (initial guess from the first point and a rough slope, since κ is large here) and report κ with its covariance-based uncertainty. For a smooth barrier this is only approximately exponential — the reported uncertainty reflects the scatter around the model, a reminder that the fit summarises but does not prove the functional form.
 :::
 
