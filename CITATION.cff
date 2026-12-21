@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Python Mastery: from first principles to research level"
+abstract: "An exhaustive, interactive, open Python course in 29 modules (~216 hours). It takes you from your first print to CPython internals, memory allocators, high-performance NumPy, pandas/Matplotlib/SciPy, HDF5, typed and validated code, automatic differentiation and GPUs, and research-grade software engineering."
+authors:
+  - family-names: Shukla
+    given-names: Gokaran
+    orcid: "https://orcid.org/0000-0001-9332-3332"
+repository-code: "https://github.com/Gokaran-Shukla/python-course"
+url: "https://gokaran-shukla.github.io/python-course/"
+license:
+  - CC-BY-4.0
+  - MIT
